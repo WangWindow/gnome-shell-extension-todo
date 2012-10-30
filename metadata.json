@@ -1,0 +1,9 @@
+{
+  "description": "todo.txt interface for gnome-shell", 
+  "name": "Todo.txt", 
+  "shell-version": [
+    "3.4"
+  ], 
+  "url": "http://lapino.be", 
+  "uuid": "todo.txt@bart.libert.gmail.com"
+}
