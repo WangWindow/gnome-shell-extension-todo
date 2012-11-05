@@ -72,7 +72,15 @@ TasksManager.prototype =
 				if (lines[i][0] != '#' && lines[i] != '' && lines[i] != '\n')
 				{
 					let todoItem = new JsTodo.TodoTxtItem(_(lines[i]));
-					let item = new PopupMenu.PopupMenuItem(todoItem.text + todoItem.projects);
+					let item = new PopupMenu.PopupMenuItem(todoItem.text);
+					if (todoItem.projects != null) {
+						let projectsLabel = new St.Label({ text: todoItem.projects.join() });
+						item.addActor(projectsLabel);
+					}
+					if (todoItem.contexts != null) {
+						let contextsLabel = new St.Label({ text: todoItem.contexts.join() });
+						item.addActor(contextsLabel);
+					}
 					let textClicked = lines[i];
 					item.connect('activate', function(){
 						buttonText.set_text(_("[...]"));
@@ -110,7 +118,7 @@ TasksManager.prototype =
 		    	if (symbol == Clutter.Return)
 		    	{
 				tasksMenu.close();
-				buttonText.set_text(_("(...)"));
+				buttonText.set_text(_("[-*-]"));
 				var newTask = new TodoTxtItem(o.get_text());
 				global.logError("BLA"); 
 				addTask(newTask.toString(),varFile);
