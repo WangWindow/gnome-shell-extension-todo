@@ -15,17 +15,18 @@ const Gio = imports.gi.Gio;
 const Shell = imports.gi.Shell;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const JsTodo = Extension.imports.jsTodoTxt;
+const Lib = Extension.imports.lib;
 
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
+
+const schema = "org.gnome.shell.extensions.TodoTxt"
 
 const TODO_FILE = "/home/blibert/todo/todo.txt"
 
 // TasksManager function
 function TasksManager(metadata)
 {	
-	this.file = TODO_FILE;
-
 	let locales = metadata.path + "/locale";
 	Gettext.bindtextdomain('todotxt', locales);
 
@@ -35,6 +36,8 @@ function TasksManager(metadata)
 // Prototype
 TasksManager.prototype =
 {
+	schema: null,
+	settings: null,
 	__proto__: PanelMenu.Button.prototype,
 	
     	_init: function() 
@@ -45,6 +48,11 @@ TasksManager.prototype =
 		this.buttonText.set_style("text-align:center;");
 		this.actor.add_actor(this.buttonText);
 		this.buttonText.get_parent().add_style_class_name("panelButtonWidth");
+		this.schema = schema;
+
+		let settings = new Lib.Settings(this.schema);
+		this.settings = settings.getSettings();
+		this.file = this.settings.get_string("todotxt-location");
 			
 		this._refresh();
 	},

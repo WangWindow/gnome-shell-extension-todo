@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="gnome-shell-extensions-TodoTxt">
+  <schema path="/org/gnome/shell/extensions/TodoTxt/" id="org.gnome.shell.extensions.TodoTxt">
+    <key name="todotxt-location" type="s">
+      <default>'~/todo.txt'</default>
+      <summary>Location of the todo.txt file</summary>
+      <description/>
+    </key>
+  </schema>
+</schemalist>
