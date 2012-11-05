@@ -117,12 +117,10 @@ TasksManager.prototype =
 			let symbol = e.get_key_symbol();
 		    	if (symbol == Clutter.Return)
 		    	{
-				tasksMenu.close();
-				buttonText.set_text(_("[-*-]"));
-				var newTask = new TodoTxtItem(o.get_text());
-				global.logError("BLA"); 
-				addTask(newTask.toString(),varFile);
-		    		entryNewTask.set_text('');
+					tasksMenu.close();
+					buttonText.set_text(_("..."));
+					var newTask = new JsTodo.TodoTxtItem(o.get_text());
+					addTask(newTask.toString(),varFile);
 			}
 		});
 		
@@ -162,7 +160,7 @@ function removeTask(text,file)
 	{
 		let content = Shell.get_file_contents_utf8_sync(file);
 		let tasks = content.toString().split('\n');
-		let newText = "#tasks";
+		let newText = "";
 		
 		for (let i=0; i<tasks.length; i++)
 		{
@@ -171,8 +169,8 @@ function removeTask(text,file)
 			{
 				if(tasks[i][0] != '#')
 				{
-					newText += "\n";
 					newText += tasks[i];
+					newText += "\n";
 				}
 			}
 		}
