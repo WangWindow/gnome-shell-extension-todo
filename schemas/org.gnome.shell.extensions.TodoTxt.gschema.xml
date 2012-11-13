@@ -6,5 +6,10 @@
       <summary>Location of the todo.txt file</summary>
       <description/>
     </key>
+    <key name="donetxt-location" type="s">
+      <default>'~/done.txt'</default>
+      <summary>Location of the done.txt file</summary>
+      <description/>
+    </key>
   </schema>
 </schemalist>
