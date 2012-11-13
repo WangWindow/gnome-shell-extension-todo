@@ -23,9 +23,8 @@ const _ = Gettext.domain('todotxt').gettext;
 const schema = "org.gnome.shell.extensions.TodoTxt"
 
 const TODO_FILE = "/home/blibert/todo/todo.txt"
-
-// TasksManager function
-function TasksManager(metadata)
+// TodoTxtManager function
+function TodoTxtManager(metadata)
 {	
 	let locales = metadata.path + "/locale";
 	Gettext.bindtextdomain('todotxt', locales);
@@ -34,7 +33,7 @@ function TasksManager(metadata)
 }
 
 // Prototype
-TasksManager.prototype =
+TodoTxtManager.prototype =
 {
 	schema: null,
 	settings: null,
@@ -209,5 +208,5 @@ function addTask(text,file)
 // Init function
 function init(metadata) 
 {		
-	return new TasksManager(metadata);
+	return new TodoTxtManager(metadata);
 }
