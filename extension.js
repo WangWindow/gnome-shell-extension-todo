@@ -54,15 +54,81 @@ TodoTxtManager.prototype =
 			
 		this._refresh();
 	},
-	
+
+	_createNewTaskEntry: function()
+	{
+		this.newTask = new St.Entry(
+			{
+				name: "newTaskEntry",
+				hint_text: _("New task..."),
+				track_hover: true,
+				can_focus: true
+			});
+
+		let tasksMenu = this.menu;
+		let buttonText = this.buttonText;
+		let varFile = this.file;
+
+		let entryNewTask = this.newTask.clutter_text;
+
+		entryNewTask.connect('key-press-event', function(o,e)
+		{
+			let symbol = e.get_key_symbol();
+				if (symbol == Clutter.Return)
+				{
+					tasksMenu.close();
+					buttonText.set_text(_("..."));
+					var newTask = new JsTodo.TodoTxtItem(o.get_text());
+					addTask(newTask.toString(),varFile);
+			}
+		});
+	},
+
+	_createTodoItem: function(line) {
+					let buttonText = this.buttonText;
+					let todoItem = new JsTodo.TodoTxtItem(_(line));
+					let item = new PopupMenu.PopupMenuItem(todoItem.text);
+					let projectsLabel = new St.Label({ text: "" });
+					let varFile = this.file;
+					if (todoItem.projects != null) {
+						projectsLabel.set_text(todoItem.projects.join());
+					}
+					item.addActor(projectsLabel);
+					let contextsLabel = new St.Label({ text: "" });
+					if (todoItem.contexts != null) {
+						contextsLabel.set_text(todoItem.contexts.join());
+					}
+					item.addActor(contextsLabel);
+					let textClicked = line;
+					item.connect('activate', function(){
+
+						editTask = new St.Entry(
+						{
+							name: "editTaskEntry",
+							track_hover: true,
+							can_focus: true
+						});	
+						editTask.clutter_text.insert_text(todoItem.toString(), 0);
+						editTask.clutter_text.set_cursor_position(todoItem.toString().length);
+
+						entryNewTask.set_text('');
+						entryNewTask.insert_text(todoItem.toString(), 0);
+//			  		buttonText.set_text(_("[...]"));
+//						//removeTask(textClicked,varFile);
+					});
+					return item;
+	},
+
 	_refresh: function()
 	{    		
 		let varFile = this.file;
 		let tasksMenu = this.menu;
 		let buttonText = this.buttonText;
 
-    		// Clear
-    		tasksMenu.removeAll();
+		this._createNewTaskEntry();
+			
+		// Clear
+		tasksMenu.removeAll();
 		
     		// Sync
 		if (GLib.file_test(this.file, GLib.FileTest.EXISTS))
@@ -71,29 +137,14 @@ TodoTxtManager.prototype =
 			
 			let lines = content.toString().split('\n');
 			let tasks = 0;
-			
+
 			for (let i=0; i<lines.length; i++)
 			{
 				// if not a comment && not empty
 				if (lines[i][0] != '#' && lines[i] != '' && lines[i] != '\n')
 				{
-					let todoItem = new JsTodo.TodoTxtItem(_(lines[i]));
-					let item = new PopupMenu.PopupMenuItem(todoItem.text);
-					if (todoItem.projects != null) {
-						let projectsLabel = new St.Label({ text: todoItem.projects.join() });
-						item.addActor(projectsLabel);
-					}
-					if (todoItem.contexts != null) {
-						let contextsLabel = new St.Label({ text: todoItem.contexts.join() });
-						item.addActor(contextsLabel);
-					}
-					let textClicked = lines[i];
-					item.connect('activate', function(){
-						buttonText.set_text(_("[...]"));
-						removeTask(textClicked,varFile);
-					});
+					item = this._createTodoItem(lines[i]);
 					tasksMenu.addMenuItem(item);
-					
 					tasks += 1;
 				}
 			}
@@ -110,25 +161,6 @@ TodoTxtManager.prototype =
 		// Bottom section
 		let bottomSection = new PopupMenu.PopupMenuSection();
 		
-		this.newTask = new St.Entry(
-		{
-			name: "newTaskEntry",
-			hint_text: _("New task..."),
-			track_hover: true,
-			can_focus: true
-		});
-		let entryNewTask = this.newTask.clutter_text;
-		entryNewTask.connect('key-press-event', function(o,e)
-		{
-			let symbol = e.get_key_symbol();
-		    	if (symbol == Clutter.Return)
-		    	{
-					tasksMenu.close();
-					buttonText.set_text(_("..."));
-					var newTask = new JsTodo.TodoTxtItem(o.get_text());
-					addTask(newTask.toString(),varFile);
-			}
-		});
 		
 		bottomSection.actor.add_actor(this.newTask);
 		bottomSection.actor.add_style_class_name("newTaskSection");
