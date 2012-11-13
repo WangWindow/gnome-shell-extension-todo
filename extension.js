@@ -99,7 +99,25 @@ TodoTxtManager.prototype =
 						contextsLabel.set_text(todoItem.contexts.join());
 					}
 					item.addActor(contextsLabel);
+					let doneButton = new St.Button({ 
+							child: new St.Icon ({
+								icon_name: 'dialog-ok', 
+								icon_type: St.IconType.FULLCOLOR,
+								icon_size: 16})
+							});
+					let deleteButton = new St.Button({
+							child: new St.Icon ({ 
+								icon_name: 'edit-delete', 
+								icon_type: St.IconType.FULLCOLOR,
+								icon_size: 16})
+							});
 					let textClicked = line;
+					deleteButton.connect('clicked', function() {
+							buttonText.set_text("[...]");
+							removeTask(textClicked, varFile);
+					});
+					item.addActor(doneButton);
+					item.addActor(deleteButton);
 					item.connect('activate', function(){
 
 						editTask = new St.Entry(
