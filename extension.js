@@ -22,7 +22,6 @@ const _ = Gettext.domain('todotxt').gettext;
 
 const schema = "org.gnome.shell.extensions.TodoTxt"
 
-const TODO_FILE = "/home/blibert/todo/todo.txt"
 // TodoTxtManager function
 function TodoTxtManager(metadata)
 {	
