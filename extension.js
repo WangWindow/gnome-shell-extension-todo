@@ -140,8 +140,8 @@ TodoTxtManager.prototype =
 
 			for (let i=0; i<lines.length; i++)
 			{
-				// if not a comment && not empty
-				if (lines[i][0] != '#' && lines[i] != '' && lines[i] != '\n')
+				// if not empty
+				if (lines[i] != '' && lines[i] != '\n')
 				{
 					item = this._createTodoItem(lines[i]);
 					tasksMenu.addMenuItem(item);
