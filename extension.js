@@ -47,7 +47,8 @@ TodoTxtManager.prototype = {
 
 		let settings = new Lib.Settings(this.schema);
 		this.settings = settings.getSettings();
-		this.file = this.settings.get_string("todotxt-location");
+		this.todofile = this.settings.get_string("todotxt-location");
+		this.donefile = this.settings.get_string("donetxt-location");
 
 		this._refresh();
 	},
@@ -62,7 +63,7 @@ TodoTxtManager.prototype = {
 
 		let tasksMenu = this.menu;
 		let buttonText = this.buttonText;
-		let varFile = this.file;
+		let varFile = this.todofile;
 
 		let entryNewTask = this.newTask.clutter_text;
 
@@ -84,7 +85,8 @@ TodoTxtManager.prototype = {
 		let projectsLabel = new St.Label({
 			text: ""
 		});
-		let varFile = this.file;
+		let varTodoFile = this.todofile;
+		let varDoneFile = this.donefile;
 		if (todoItem.projects != null) {
 			projectsLabel.set_text(todoItem.projects.join());
 		}
@@ -103,6 +105,10 @@ TodoTxtManager.prototype = {
 				icon_size: 16
 			})
 		});
+		doneButton.connect('clicked', function() {
+			buttonText.set_text("[...]");
+			completeTask(textClicked, varTodoFile, varDoneFile);
+		});
 		let deleteButton = new St.Button({
 			child: new St.Icon({
 				icon_name: 'edit-delete',
@@ -113,7 +119,7 @@ TodoTxtManager.prototype = {
 		let textClicked = line;
 		deleteButton.connect('clicked', function() {
 			buttonText.set_text("[...]");
-			removeTask(textClicked, varFile);
+			removeTask(textClicked, varTodoFile);
 		});
 		item.addActor(doneButton);
 		item.addActor(deleteButton);
@@ -136,7 +142,7 @@ TodoTxtManager.prototype = {
 	},
 
 	_refresh: function() {
-		let varFile = this.file;
+		let varFile = this.todofile;
 		let tasksMenu = this.menu;
 		let buttonText = this.buttonText;
 
@@ -146,11 +152,11 @@ TodoTxtManager.prototype = {
 		tasksMenu.removeAll();
 
 		// Sync
-		let jsTextFile = new JsTextFile.JsTextFile(this.file);
-		if (!jsTextFile.exists()) {
+		let todoFile = new JsTextFile.JsTextFile(this.todofile);
+		if (!todoFile.exists()) {
 			return false;
 		}
-		let lines = jsTextFile.getLines();
+		let lines = todoFile.getLines();
 		let tasks = 0;
 
 		for (let i = 0; i < lines.length; i++) {
@@ -164,7 +170,7 @@ TodoTxtManager.prototype = {
 		buttonText.set_text("[" + tasks + "]");
 		if (tasks < 10) buttonText.get_parent().add_style_class_name("panelButtonWidth");
 		else buttonText.get_parent().remove_style_class_name("panelButtonWidth");
-		
+
 		// Separator
 		this.Separator = new PopupMenu.PopupSeparatorMenuItem();
 		tasksMenu.addMenuItem(this.Separator);
@@ -176,7 +182,9 @@ TodoTxtManager.prototype = {
 		bottomSection.actor.add_style_class_name("newTaskSection");
 		tasksMenu.addMenuItem(bottomSection);
 		tasksMenu.connect('open-state-changed', Lang.bind(this, function(menu, isOpen) {
-			if (isOpen) {this.newTask.grab_key_focus();}
+			if (isOpen) {
+				this.newTask.grab_key_focus();
+			}
 		}));
 		return true;
 	},
@@ -187,7 +195,7 @@ TodoTxtManager.prototype = {
 		Main.panel._menus.addMenu(this.menu);
 
 		// Refresh menu
-		let fileM = Gio.file_new_for_path(this.file);
+		let fileM = Gio.file_new_for_path(this.todofile);
 		this.monitor = fileM.monitor(Gio.FileMonitorFlags.NONE, null);
 		this.monitor.connect('changed', Lang.bind(this, this._refresh));
 	},
@@ -214,6 +222,15 @@ function addTask(text, file) {
 	if (jsTextFile.addLine(text)) {
 		jsTextFile.saveFile();
 	}
+}
+
+// Mark task as completed
+function completeTask(text, taskFile, doneFile) {
+	let task = new JsTodo.TodoTxtItem(text);
+	task.complete = true;
+	task.completed = new Date();
+	addTask(task.toString(), doneFile);
+	removeTask(text, taskFile);
 }
 
 // Init function
