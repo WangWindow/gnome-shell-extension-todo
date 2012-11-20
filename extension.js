@@ -9,11 +9,10 @@ const PopupMenu = imports.ui.popupMenu;
 const Main = imports.ui.main;
 const Lang = imports.lang;
 const Clutter = imports.gi.Clutter;
-const GLib = imports.gi.GLib;
 const Gio = imports.gi.Gio;
-const Shell = imports.gi.Shell;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const JsTodo = Extension.imports.jsTodoTxt;
+const JsTextFile = Extension.imports.jsTextFile;
 const Lib = Extension.imports.lib;
 
 const Gettext = imports.gettext;
@@ -147,28 +146,25 @@ TodoTxtManager.prototype = {
 		tasksMenu.removeAll();
 
 		// Sync
-		if (GLib.file_test(this.file, GLib.FileTest.EXISTS)) {
-			let content = Shell.get_file_contents_utf8_sync(this.file);
+		let jsTextFile = new JsTextFile.JsTextFile(this.file);
+		if (!jsTextFile.exists()) {
+			return false;
+		}
+		let lines = jsTextFile.getLines();
+		let tasks = 0;
 
-			let lines = content.toString().split('\n');
-			let tasks = 0;
-
-			for (let i = 0; i < lines.length; i++) {
-				// if not empty
-				if (lines[i] != '' && lines[i] != '\n') {
-					item = this._createTodoItem(lines[i]);
-					tasksMenu.addMenuItem(item);
-					tasks += 1;
-				}
+		for (let i = 0; i < lines.length; i++) {
+			// if not empty
+			if (lines[i] != '' && lines[i] != '\n') {
+				item = this._createTodoItem(lines[i]);
+				tasksMenu.addMenuItem(item);
+				tasks += 1;
 			}
-			buttonText.set_text("[" + tasks + "]");
-			if (tasks < 10) buttonText.get_parent().add_style_class_name("panelButtonWidth");
-			else buttonText.get_parent().remove_style_class_name("panelButtonWidth");
 		}
-		else {
-			global.logError("Todo list : Error while reading file : " + varFile);
-		}
-
+		buttonText.set_text("[" + tasks + "]");
+		if (tasks < 10) buttonText.get_parent().add_style_class_name("panelButtonWidth");
+		else buttonText.get_parent().remove_style_class_name("panelButtonWidth");
+		
 		// Separator
 		this.Separator = new PopupMenu.PopupSeparatorMenuItem();
 		tasksMenu.addMenuItem(this.Separator);
@@ -205,41 +201,17 @@ TodoTxtManager.prototype = {
 
 // Remove task "text" from file "file"
 function removeTask(text, file) {
-	if (GLib.file_test(file, GLib.FileTest.EXISTS)) {
-		let content = Shell.get_file_contents_utf8_sync(file);
-		let tasks = content.toString().split('\n');
-		let newText = "";
-
-		for (let i = 0; i < tasks.length; i++) {
-			// if not corresponding
-			if (tasks[i] != text) {
-				if (tasks[i][0] != '#') {
-					newText += tasks[i];
-					newText += "\n";
-				}
-			}
-		}
-		let f = Gio.file_new_for_path(file);
-		let out = f.replace(null, false, Gio.FileCreateFlags.NONE, null);
-		Shell.write_string_to_stream(out, newText);
-	}
-	else {
-		global.logError("Todo list : Error while reading file : " + file);
+	let jsTextFile = new JsTextFile.JsTextFile(file);
+	if (jsTextFile.removeLine(text)) {
+		jsTextFile.saveFile();
 	}
 }
 
 // Add task "text" to file "file"
 function addTask(text, file) {
-	if (GLib.file_test(file, GLib.FileTest.EXISTS)) {
-		let content = Shell.get_file_contents_utf8_sync(file);
-		content = content + text + "\n";
-
-		let f = Gio.file_new_for_path(file);
-		let out = f.replace(null, false, Gio.FileCreateFlags.NONE, null);
-		Shell.write_string_to_stream(out, content);
-	}
-	else {
-		global.logError("Todo list : Error while reading file : " + file);
+	let jsTextFile = new JsTextFile.JsTextFile(file);
+	if (jsTextFile.addLine(text)) {
+		jsTextFile.saveFile();
 	}
 }
 
