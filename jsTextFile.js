@@ -51,14 +51,21 @@ JsTextFile.prototype = {
 	},
 
 	// Saves the lines to a file
-	saveFile: function() {
+	saveFile: function(removeEmptyLines) {
 		if (!this.exists()) {
 			return false;
+		}
+		if (removeEmptyLines == true) {
+			this._removeEmptyLines();
 		}
 		let file = Gio.file_new_for_path(this.path);
 		let out = file.replace(null, false, Gio.FileCreateFlags.NONE, null);
 		Shell.write_string_to_stream(out, this.lines.join('\n') + '\n');
 		return true;
+	},
+
+	_removeEmptyLines: function() {
+		this.lines = this.lines.filter(function(value){return (value!="")});
 	},
 
 	getLines: function() {

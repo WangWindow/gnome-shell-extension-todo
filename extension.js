@@ -212,7 +212,7 @@ TodoTxtManager.prototype = {
 function removeTask(text, file) {
 	let jsTextFile = new JsTextFile.JsTextFile(file);
 	if (jsTextFile.removeLine(text)) {
-		jsTextFile.saveFile();
+		jsTextFile.saveFile(true);
 	}
 }
 
@@ -220,7 +220,7 @@ function removeTask(text, file) {
 function addTask(text, file) {
 	let jsTextFile = new JsTextFile.JsTextFile(file);
 	if (jsTextFile.addLine(text)) {
-		jsTextFile.saveFile();
+		jsTextFile.saveFile(true);
 	}
 }
 
