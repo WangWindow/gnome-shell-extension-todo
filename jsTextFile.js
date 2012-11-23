@@ -57,7 +57,7 @@ JsTextFile.prototype = {
 		}
 		let file = Gio.file_new_for_path(this.path);
 		let out = file.replace(null, false, Gio.FileCreateFlags.NONE, null);
-		Shell.write_string_to_stream(out, this.lines.join('\n'));
+		Shell.write_string_to_stream(out, this.lines.join('\n') + '\n');
 		return true;
 	},
 
