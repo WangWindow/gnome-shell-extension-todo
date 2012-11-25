@@ -6,47 +6,41 @@ const Lib = Extension.imports.lib;
 
 const schema = "org.gnome.shell.extensions.TodoTxt";
 
-function init()
-{
+function init() {
 
 }
 
-function buildPrefsWidget()
-{
-    let prefs = new Prefs(schema);
+function buildPrefsWidget() {
+	let prefs = new Prefs(schema);
 
-    return prefs.buildPrefsWidget();
+	return prefs.buildPrefsWidget();
 }
 
-function Prefs(schema)
-{
-    this.init(schema);
+function Prefs(schema) {
+	this.init(schema);
 }
 
-Prefs.prototype =
-{
-    settings: null,
+Prefs.prototype = {
+	settings: null,
 
-    vboxList: null,
-    hboxsList: new Array(),
+	vboxList: null,
+	hboxsList: new Array(),
 
-    init: function(schema)
-    {
+	init: function(schema) {
 		let settings = new Lib.Settings(schema);
 		this.settings = settings.getSettings();
-    },
+	},
 
-	launchFileChooser: function(caller, entryTarget, title)
-    {
+	launchFileChooser: function(caller, entryTarget, title) {
 		let dialogTitle = "Select file"
-		if(title != null) {
+		if (title != null) {
 			dialogTitle = title;
 		}
 		let chooser = new Gtk.FileChooserDialog({
-					title: dialogTitle,
-					action: Gtk.FileChooserAction.OPEN,
-					modal: true
-				});
+			title: dialogTitle,
+			action: Gtk.FileChooserAction.OPEN,
+			modal: true
+		});
 
 		chooser.add_button(Gtk.STOCK_CANCEL, 0);
 		chooser.add_button(Gtk.STOCK_OPEN, 1);
@@ -59,54 +53,108 @@ Prefs.prototype =
 		}
 		chooser.destroy();
 		entryTarget.set_text(filename);
-    },
+	},
 
-    changeTextSetting: function(object, setting, value)
-    {
+	changeTextSetting: function(object, setting, value) {
 		this.settings.set_string(setting, value.get_text());
-    },
+	},
 
-    buildPrefsWidget: function()
-    {
-	let frame = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, border_width: 10 });
+	changeBooleanSetting: function(object, pspec, setting) {
+		this.settings.set_boolean(setting, object.active);
+	},
 
-	let label = new Gtk.Label({ label: "<b>Files</b>", use_markup: true, xalign: 0 });
-	let vbox = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, margin_left: 20 });
+	buildLocationSettings: function(parentContainer, text, setting, description) {
+		let locationHbox = new Gtk.Box({
+			orientation: Gtk.Orientation.HORIZONTAL
+		});
+		let locationLabel = new Gtk.Label({
+			label: text,
+			xalign: 0
+		});
+		var locationValue = new Gtk.Entry({
+			hexpand: true
+		});
+		locationValue.set_text(this.settings.get_string(setting));
+		let locationBrowse = new Gtk.Button({
+			label: "Browse"
+		});
+		locationBrowse.connect("clicked", Lang.bind(this, this.launchFileChooser, locationValue, description));
+		let locationApply = new Gtk.Button({
+			label: "Apply"
+		});
+		locationApply.connect("clicked", Lang.bind(this, this.changeTextSetting, setting, locationValue));
+		locationHbox.pack_start(locationLabel, true, true, 0);
+		locationHbox.add(locationValue);
+		locationHbox.add(locationBrowse);
+		locationHbox.add(locationApply);
 
-	let hboxTodoTxtLocation = new Gtk.Box({orientation: Gtk.Orientation.HORIZONTAL});
-	let labelTodoTxtLocation = new Gtk.Label({label: "Todo.txt location", xalign: 0});
-	var valueTodoTxtLocation = new Gtk.Entry({ hexpand: true });
-	valueTodoTxtLocation.set_text(this.settings.get_string("todotxt-location"));
-	let buttonTodoTxtLocationBrowse = new Gtk.Button({label: "Browse"});
-	buttonTodoTxtLocationBrowse.connect("clicked", Lang.bind(this, this.launchFileChooser, valueTodoTxtLocation, "Select location of todo.txt file"));
-	let buttonTodoTxtLocationApply = new Gtk.Button({ label: "Apply" });
-	buttonTodoTxtLocationApply.connect("clicked", Lang.bind(this, this.changeTextSetting, "todotxt-location", valueTodoTxtLocation));
-	hboxTodoTxtLocation.pack_start(labelTodoTxtLocation, true, true, 0);
-	hboxTodoTxtLocation.add(valueTodoTxtLocation);
-	hboxTodoTxtLocation.add(buttonTodoTxtLocationBrowse);
-	hboxTodoTxtLocation.add(buttonTodoTxtLocationApply);
+		parentContainer.add(locationHbox);
+	},
 
-	let hboxDoneTxtLocation = new Gtk.Box({orientation: Gtk.Orientation.HORIZONTAL});
-	let labelDoneTxtLocation = new Gtk.Label({label: "Done.txt location", xalign: 0});
-	var valueDoneTxtLocation = new Gtk.Entry({ hexpand: true });
-	valueDoneTxtLocation.set_text(this.settings.get_string("donetxt-location"));
-	let buttonDoneTxtLocationBrowse = new Gtk.Button({label: "Browse"});
-	buttonDoneTxtLocationBrowse.connect("clicked", Lang.bind(this, this.launchFileChooser, valueDoneTxtLocation, "Select location of done.txt file"));
-	let buttonDoneTxtLocationApply = new Gtk.Button({ label: "Apply" });
-	buttonDoneTxtLocationApply.connect("clicked", Lang.bind(this, this.changeTextSetting, "donetxt-location", valueDoneTxtLocation));
-	hboxDoneTxtLocation.pack_start(labelDoneTxtLocation, true, true, 0);
-	hboxDoneTxtLocation.add(valueDoneTxtLocation);
-	hboxDoneTxtLocation.add(buttonDoneTxtLocationBrowse);
-	hboxDoneTxtLocation.add(buttonDoneTxtLocationApply);
+	buildFilesSettings: function(parentContainer) {
+		let label = new Gtk.Label({
+			label: "<b>Files</b>",
+			use_markup: true,
+			xalign: 0
+		});
+		let vbox = new Gtk.Box({
+			orientation: Gtk.Orientation.VERTICAL,
+			margin_left: 20
+		});
 
-	vbox.add(hboxTodoTxtLocation);
-	vbox.add(hboxDoneTxtLocation);
+		this.buildLocationSettings(vbox, "Todo.txt location", "todotxt-location", "Select location of todo.txt file");
+		this.buildLocationSettings(vbox, "Done.txt location", "donetxt-location", "Select location of done.txt file");
 
-	frame.add(label);
-	frame.add(vbox);
+		parentContainer.add(label);
+		parentContainer.add(vbox);
+	},
 
-	frame.show_all();
+	buildSettingsSwitch: function(parentContainer, labelText, setting) {
+		let switchHbox = new Gtk.Box({
+			orientation: Gtk.Orientation.HORIZONTAL
+		});
+		let switchLabel = new Gtk.Label({
+			label: labelText,
+			xalign: 0
+		});
+		let settingsSwitch = new Gtk.Switch({
+			active: this.settings.get_boolean(setting)
+		});
+		settingsSwitch.connect('notify::active', Lang.bind(this, this.changeBooleanSetting, setting));
+		switchHbox.pack_start(switchLabel, true, true, 0);
+		switchHbox.add(settingsSwitch);
+		parentContainer.add(switchHbox);
+	},
+	
+	buildGeneralSettings: function(parentContainer) {
+		let label = new Gtk.Label({
+			label: "<b>General</b>",
+			use_markup: true,
+			xalign: 0
+		});
+		let vbox = new Gtk.Box({
+			orientation: Gtk.Orientation.VERTICAL,
+			margin_left: 20
+		});
 
-	return frame;
-    }
+		this.buildSettingsSwitch(vbox, "Auto-archive done tasks", "auto-archive");
+
+		parentContainer.add(label);
+		parentContainer.add(vbox);
+	},
+
+	buildPrefsWidget: function() {
+		let frame = new Gtk.Box({
+			orientation: Gtk.Orientation.VERTICAL,
+			border_width: 10
+		});
+
+		this.buildFilesSettings(frame);
+		this.buildGeneralSettings(frame);
+
+		frame.show_all();
+
+		return frame;
+	}
 }
+

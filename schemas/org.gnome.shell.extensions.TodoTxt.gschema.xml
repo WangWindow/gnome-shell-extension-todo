@@ -11,5 +11,9 @@
       <summary>Location of the done.txt file</summary>
       <description/>
     </key>
+	<key name="auto-archive" type="b">
+      <default>false</default>
+	  <summary>Auto-archive done tasks to the done.txt file or not</summary>
+	</key>
   </schema>
 </schemalist>

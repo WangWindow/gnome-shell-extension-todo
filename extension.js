@@ -229,8 +229,12 @@ function completeTask(text, taskFile, doneFile) {
 	let task = new JsTodo.TodoTxtItem(text);
 	task.complete = true;
 	task.completed = new Date();
-	addTask(task.toString(), doneFile);
+	addTask(task.toString(), taskFile);
 	removeTask(text, taskFile);
+}
+
+function archiveTask(test, taskFile, doneFile) {
+	
 }
 
 // Init function
