@@ -8,6 +8,7 @@ function JsTextFile(path) {
 		return false;
 	}
 	this.path = path;
+	this._loadLines();
 	return true;
 }
 
@@ -38,7 +39,6 @@ JsTextFile.prototype = {
 	// Returns the number in the lines-array that contains the matching string
 	// Returns -1 if text is not found
 	_getLineNum: function(text) {
-		this._loadLines();
 		if (!this.exists()) {
 			return - 1;
 		}
@@ -72,7 +72,6 @@ JsTextFile.prototype = {
 		if (!this.exists()) {
 			global.logError("JsTextFile: no path specified");
 		}
-		this._loadLines();
 		return this.lines;
 	},
 
@@ -89,7 +88,6 @@ JsTextFile.prototype = {
 		if (!this.exists()) {
 			return false;
 		}
-		this._loadLines();
 		this.lines.push(text);
 		return true;
 	}
