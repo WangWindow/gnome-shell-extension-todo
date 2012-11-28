@@ -34,6 +34,7 @@ TodoTxtManager.prototype = {
 	settings: null,
 	autoarchive: false,
 	__proto__: PanelMenu.Button.prototype,
+	connectedSignals: null,
 
 	_init: function() {
 		PanelMenu.Button.prototype._init.call(this, St.Align.START);
@@ -46,11 +47,9 @@ TodoTxtManager.prototype = {
 		this.buttonText.get_parent().add_style_class_name("panelButtonWidth");
 		this.schema = schema;
 
-		let settings = new Lib.Settings(this.schema);
-		this.settings = settings.getSettings();
-		this.todofile = this.settings.get_string("todotxt-location");
-		this.donefile = this.settings.get_string("donetxt-location");
-		this.autoarchive = this.settings.get_boolean("auto-archive");
+		this._loadSettings();
+
+		this._connectSettingsSignals();
 
 		this._refresh();
 	},
@@ -111,6 +110,7 @@ TodoTxtManager.prototype = {
 		doneButton.connect('clicked', function() {
 			buttonText.set_text("[...]");
 			completeTask(textClicked, varTodoFile, varDoneFile, autoArchive);
+			buttonText.set_text("[.+.]");
 		});
 		let deleteButton = new St.Button({
 			child: new St.Icon({
@@ -142,6 +142,21 @@ TodoTxtManager.prototype = {
 			//						//removeTask(textClicked,varFile);
 		});
 		return item;
+	},
+
+	_loadSettings: function() {
+		let settings = new Lib.Settings(this.schema);
+		this.settings = settings.getSettings();
+		this.todofile = this.settings.get_string("todotxt-location");
+		this.donefile = this.settings.get_string("donetxt-location");
+		this.autoarchive = this.settings.get_boolean("auto-archive");
+	},
+
+	_connectSettingsSignals: function() {
+		this.connectedSignals = new Array();
+		this.connectedSignals.push(this.settings.connect("changed::auto-archive", Lang.bind(this, this.onParamChanged)));
+		this.connectedSignals.push(this.settings.connect("changed::todotxt-location", Lang.bind(this, this.onParamChanged)));
+		this.connectedSignals.push(this.settings.connect("changed::donetxt-location", Lang.bind(this, this.onParamChanged)));
 	},
 
 	_refresh: function() {
@@ -208,6 +223,18 @@ TodoTxtManager.prototype = {
 		// Main.panel._statusArea['tasks'].destroy();
 		Main.panel._rightBox.remove_actor(this.actor);
 		this.monitor.cancel();
+		this.connectedSignals.forEach(
+				function(signal) {
+					this.settings.disconnect(signal);
+				}
+				
+		);
+		this.connectedSignals = null;
+	},
+	
+	onParamChanged: function() {
+		this._loadSettings();
+		this._refresh();
 	}
 }
 
