@@ -230,6 +230,7 @@ function addTask(text, file) {
 }
 
 function modifyTask(oldtext, newtext, file) {
+	debug("modifyTask from " + oldtext + " to " + newtext + " in " + file);
 	let jsTextFile = new JsTextFile.JsTextFile(file);
 	if (jsTextFile.modifyLine(oldtext, newtext)) {
 		jsTextFile.saveFile(true);
@@ -248,19 +249,27 @@ function completeTask(text, taskFile, doneFile, autoArchive) {
 		return false;
 	}
 	if(archive) {
+		debug("archiving Task");
 		return archiveTask(task.toString(), taskFile, doneFile);
 	}
+	debug("end of completeTask");
 }
 
 function archiveTask(text, taskFile, doneFile) {
+	debug("archiveTask " + text + " from " + taskFile + " to " + doneFile + "\n");
 	let task = new JsTodo.TodoTxtItem(text);
 	if (!task.complete) {
+		debug("archiveTask: trying to archive task that is not done")
 		return false;
 	}
 	if (addTask(task.toString(), doneFile)) {
 		return removeTask(task.toString(), taskFile);
 	}
 	return false;
+}
+
+function debug(text) {
+	global.log("[todo.txt] " + text + "\n");
 }
 
 // Init function
