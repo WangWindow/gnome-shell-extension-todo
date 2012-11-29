@@ -42,12 +42,7 @@ JsTextFile.prototype = {
 		if (!this.exists()) {
 			return - 1;
 		}
-		for (let i = 0; i < this.lines.length; i++) {
-			if (this.lines[i] == text) {
-				return i;
-			}
-		}
-		return - 1;
+		return this.lines.indexOf(text); 
 	},
 
 	// Saves the lines to a file
