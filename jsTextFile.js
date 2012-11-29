@@ -65,7 +65,9 @@ JsTextFile.prototype = {
 	},
 
 	_removeEmptyLines: function() {
-		this.lines = this.lines.filter(function(value){return (value!="")});
+		this.lines = this.lines.filter(function(value) {
+			return (value != "")
+		});
 	},
 
 	getLines: function() {
@@ -90,6 +92,12 @@ JsTextFile.prototype = {
 		}
 		this.lines.push(text);
 		return true;
-	}
+	},
+
+	modifyLine: function(oldtext, newtext) {
+		if (this.removeLine(oldtext)) {
+			return this.addLine(newtext);
+		}
+	},
 }
 
