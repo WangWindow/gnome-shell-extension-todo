@@ -1,8 +1,11 @@
-// This extension was developed by :
+// This extension was developed by Bart Libert 
+//
+// Based on code by :
 // * Baptiste Saleil http://bsaleil.org/
 // * Arnaud Bonatti https://github.com/Obsidien
 //
 // Licence: GPLv2+
+
 const St = imports.gi.St;
 const PanelMenu = imports.ui.panelMenu;
 const PopupMenu = imports.ui.popupMenu;
@@ -35,9 +38,12 @@ TodoTxtManager.prototype = {
 	autoarchive: false,
 	__proto__: PanelMenu.Button.prototype,
 	connectedSignals: null,
+	tasks: null,
 
 	_init: function() {
 		PanelMenu.Button.prototype._init.call(this, St.Align.START);
+
+		this.tasks = new Array();
 
 		this.buttonText = new St.Label({
 			text: _("[...]")
@@ -64,9 +70,10 @@ TodoTxtManager.prototype = {
 
 		let tasksMenu = this.menu;
 		let buttonText = this.buttonText;
-		let varFile = this.todofile;
 
 		let entryNewTask = this.newTask.clutter_text;
+
+		let _this = this;
 
 		entryNewTask.connect('key-press-event', function(o, e) {
 			let symbol = e.get_key_symbol();
@@ -74,29 +81,28 @@ TodoTxtManager.prototype = {
 				tasksMenu.close();
 				buttonText.set_text(_("..."));
 				var newTask = new JsTodo.TodoTxtItem(o.get_text());
-				addTask(newTask.toString(), varFile);
+				_this.addTask(newTask);
 			}
 		});
 	},
 
-	_createTodoItem: function(line) {
+	_createTodoItem: function(task) {
 		let buttonText = this.buttonText;
-		let todoItem = new JsTodo.TodoTxtItem(_(line));
-		let item = new PopupMenu.PopupMenuItem(todoItem.text);
+		let item = new PopupMenu.PopupMenuItem(_(task.text));
 		let projectsLabel = new St.Label({
 			text: ""
 		});
 		let varTodoFile = this.todofile;
 		let varDoneFile = this.donefile;
-		if (todoItem.projects != null) {
-			projectsLabel.set_text(todoItem.projects.join());
+		if (task.projects != null) {
+			projectsLabel.set_text(task.projects.join());
 		}
 		item.addActor(projectsLabel);
 		let contextsLabel = new St.Label({
 			text: ""
 		});
-		if (todoItem.contexts != null) {
-			contextsLabel.set_text(todoItem.contexts.join());
+		if (task.contexts != null) {
+			contextsLabel.set_text(task.contexts.join());
 		}
 		item.addActor(contextsLabel);
 		let doneButton = new St.Button({
@@ -106,10 +112,12 @@ TodoTxtManager.prototype = {
 				icon_size: 16
 			})
 		});
+		let taskClicked = task;
 		let autoArchive = this.autoarchive;
+		let _this = this;
 		doneButton.connect('clicked', function() {
 			buttonText.set_text("[...]");
-			completeTask(textClicked, varTodoFile, varDoneFile, autoArchive);
+			_this.completeTask(taskClicked);
 			buttonText.set_text("[.+.]");
 		});
 		let deleteButton = new St.Button({
@@ -119,25 +127,23 @@ TodoTxtManager.prototype = {
 				icon_size: 16
 			})
 		});
-		let textClicked = line;
 		deleteButton.connect('clicked', function() {
 			buttonText.set_text("[...]");
-			removeTask(textClicked, varTodoFile);
+			_this.removeTask(taskClicked, varTodoFile);
 		});
 		item.addActor(doneButton);
 		item.addActor(deleteButton);
 		item.connect('activate', function() {
-
 			editTask = new St.Entry({
 				name: "editTaskEntry",
 				track_hover: true,
 				can_focus: true
 			});
-			editTask.clutter_text.insert_text(todoItem.toString(), 0);
-			editTask.clutter_text.set_cursor_position(todoItem.toString().length);
+			editTask.clutter_text.insert_text(task.toString(), 0);
+			editTask.clutter_text.set_cursor_position(task.toString().length);
 
 			entryNewTask.set_text('');
-			entryNewTask.insert_text(todoItem.toString(), 0);
+			entryNewTask.insert_text(task.toString(), 0);
 			//			  		buttonText.set_text(_("[...]"));
 			//						//removeTask(textClicked,varFile);
 		});
@@ -175,18 +181,21 @@ TodoTxtManager.prototype = {
 			return false;
 		}
 		let lines = todoFile.getLines();
-		let tasks = 0;
+
+		this.tasks = new Array();
+		let varTasks = this.tasks;
 
 		for (let i = 0; i < lines.length; i++) {
 			// if not empty
 			if (lines[i] != '' && lines[i] != '\n') {
-				item = this._createTodoItem(lines[i]);
+				let task = new JsTodo.TodoTxtItem(lines[i]);
+				varTasks.push(task);
+				item = this._createTodoItem(task);
 				tasksMenu.addMenuItem(item);
-				tasks += 1;
 			}
 		}
-		buttonText.set_text("[" + tasks + "]");
-		if (tasks < 10) buttonText.get_parent().add_style_class_name("panelButtonWidth");
+		buttonText.set_text("[" + this.tasks.length + "]");
+		if (this.tasks < 10) buttonText.get_parent().add_style_class_name("panelButtonWidth");
 		else buttonText.get_parent().remove_style_class_name("panelButtonWidth");
 
 		// Separator
@@ -224,75 +233,94 @@ TodoTxtManager.prototype = {
 		Main.panel._rightBox.remove_actor(this.actor);
 		this.monitor.cancel();
 		this.connectedSignals.forEach(
-				function(signal) {
-					this.settings.disconnect(signal);
-				}
-				
+		function(signal) {
+			this.settings.disconnect(signal);
+		}
+
 		);
 		this.connectedSignals = null;
 	},
-	
+
 	onParamChanged: function() {
+		debug("onParamChanged");
 		this._loadSettings();
 		this._refresh();
-	}
-}
+	},
 
-// Remove task "text" from file "file"
-function removeTask(text, file) {
-	let jsTextFile = new JsTextFile.JsTextFile(file);
-	if (jsTextFile.removeLine(text)) {
-		return jsTextFile.saveFile(true);
-	}
-	return false;
-}
-
-// Add task "text" to file "file"
-function addTask(text, file) {
-	let jsTextFile = new JsTextFile.JsTextFile(file);
-	if (jsTextFile.addLine(text)) {
-		return jsTextFile.saveFile(true);
-	}
-	return false;
-}
-
-function modifyTask(oldtext, newtext, file) {
-	debug("modifyTask from " + oldtext + " to " + newtext + " in " + file);
-	let jsTextFile = new JsTextFile.JsTextFile(file);
-	if (jsTextFile.modifyLine(oldtext, newtext)) {
-		jsTextFile.saveFile(true);
+	removeTask: function(task) {
+		debug("this.removeTask " + task + " from " + this.todofile);
+		index = this.tasks.indexOf(task);
+		if (index == - 1) {
+			debug("Task not found");
+			return false;
+		}
+		this.tasks.splice(index, 1);
+		return this.saveTasksToFile();
+	},
+	
+	addTask: function(task) {
+		debug("addTask " + task + " to " + this.todofile);
+		this.tasks.push(task);
+		return this.saveTasksToFile();
+	},
+	
+	modifyTask: function(oldTask, newTask, save) {
+		debug("modifyTask " + oldTask + " to " + newTask);
+		let index = this.tasks.indexOf(oldTask);
+		if (index == -1) {
+			debug("Task not found");
+			return false;
+		}
+		this.tasks[index] = newTask;
+		if (save) {
+			return this.saveTasksToFile();
+		}
 		return true;
-	}
-	return false;
-}
+	},
+	
+	completeTask: function(task) {
+		debug("completeTask " + task + ", auto-archive: " + this.autoarchive);
+		let doneTask = new JsTodo.TodoTxtItem(task.toString());
+		doneTask.complete = true;
+		doneTask.completed = new Date();
+		// Modify tasks list, but don't save yet
+		if(!this.modifyTask(task, doneTask, false)){
+			return false;
+		}
+		// If autoarchive is on, archive task and save both files
+		if(this.autoarchive) {
+			debug("archiving Task");
+			return this.archiveTask(doneTask);
+		}
+		// If autoarchive is off, only save todo.txt file
+		return this.saveTasksToFile();
+	},
 
-// Mark task as completed
-function completeTask(text, taskFile, doneFile, autoArchive) {
-	archive = (autoArchive == null) ? false: autoArchive;
-	let task = new JsTodo.TodoTxtItem(text);
-	task.complete = true;
-	task.completed = new Date();
-	if(!modifyTask(text, task.toString(), taskFile)) {
-		return false;
-	}
-	if(archive) {
-		debug("archiving Task");
-		return archiveTask(task.toString(), taskFile, doneFile);
-	}
-	debug("end of completeTask");
-}
+	archiveTask: function(task) {
+		debug("archiveTask " + task + " from " + this.todofile + " to " + this.donefile);
+		if (!task.complete) {
+			debug("archiveTask: trying to archive task that is not done")
+			return false;
+		}
+		let jsTextFile = new JsTextFile.JsTextFile(this.donefile);
+		if(!jsTextFile.addLine(task.toString())) {
+			debug("Could not add task to done file");
+		}
+		if(!jsTextFile.saveFile(true)) {
+			debug("Could not save done file");
+		}
+		return this.removeTask(task);
+	},
 
-function archiveTask(text, taskFile, doneFile) {
-	debug("archiveTask " + text + " from " + taskFile + " to " + doneFile + "\n");
-	let task = new JsTodo.TodoTxtItem(text);
-	if (!task.complete) {
-		debug("archiveTask: trying to archive task that is not done")
-		return false;
+	saveTasksToFile: function() {
+		let jsTextFile = new JsTextFile.JsTextFile(this.todofile);
+		let textArray = new Array();
+		for (let i = 0; i < this.tasks.length; i++) {
+			textArray[i] = this.tasks[i].toString();
+		}
+		jsTextFile.setLines(textArray);
+		return jsTextFile.saveFile(true);
 	}
-	if (addTask(task.toString(), doneFile)) {
-		return removeTask(task.toString(), taskFile);
-	}
-	return false;
 }
 
 function debug(text) {
