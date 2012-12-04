@@ -193,10 +193,16 @@ TodoTxtManager.prototype = {
 			if (lines[i] != '' && lines[i] != '\n') {
 				let task = new JsTodo.TodoTxtItem(lines[i]);
 				varTasks.push(task);
-				item = this._createTodoItem(task);
-				tasksMenu.addMenuItem(item);
 			}
 		}
+
+		this.tasks.sort(this.sortByPriority);
+
+		for (let i = 0; i < varTasks.length; i++){
+			item = this._createTodoItem(varTasks[i]);
+			tasksMenu.addMenuItem(item);
+		};
+
 		buttonText.set_text("[" + this.tasks.length + "]");
 		if (this.tasks < 10) buttonText.get_parent().add_style_class_name("panelButtonWidth");
 		else buttonText.get_parent().remove_style_class_name("panelButtonWidth");
@@ -331,6 +337,19 @@ TodoTxtManager.prototype = {
 		}
 	},
 
+	sortByPriority: function(a,b) {
+		if (a.priority == null) {
+			if(b.priority == null) {
+				return 0;
+			}
+			// Convention: "null" has smaller priority then everything else
+			return 1;
+		}
+		if (b.priority == null) {
+			// Case a==null, b==null already covered
+			return -1;
+		}
+		return (a.priority.charCodeAt(0)-b.priority.charCodeAt(0));
 	}
 }
 
