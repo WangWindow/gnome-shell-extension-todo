@@ -93,6 +93,7 @@ JsTextFile.prototype = {
 		if (this.removeLine(oldtext)) {
 			return this.addLine(newtext);
 		}
+		return false;
 	},
 }
 
