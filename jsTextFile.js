@@ -95,5 +95,9 @@ JsTextFile.prototype = {
 		}
 		return false;
 	},
+
+	setLines: function(newlines) {
+		this.lines = newlines;
+	}
 }
 
