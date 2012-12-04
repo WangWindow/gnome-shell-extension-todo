@@ -5,7 +5,6 @@
 // * Arnaud Bonatti https://github.com/Obsidien
 //
 // Licence: GPLv2+
-
 const St = imports.gi.St;
 const PanelMenu = imports.ui.panelMenu;
 const PopupMenu = imports.ui.popupMenu;
@@ -198,7 +197,7 @@ TodoTxtManager.prototype = {
 
 		this.tasks.sort(this.sortByPriority);
 
-		for (let i = 0; i < varTasks.length; i++){
+		for (let i = 0; i < varTasks.length; i++) {
 			item = this._createTodoItem(varTasks[i]);
 			tasksMenu.addMenuItem(item);
 		};
@@ -273,17 +272,17 @@ TodoTxtManager.prototype = {
 		this.tasks.splice(index, 1);
 		return this.saveTasksToFile();
 	},
-	
+
 	addTask: function(task) {
 		this.debug("addTask " + task + " to " + this.todofile);
 		this.tasks.push(task);
 		return this.saveTasksToFile();
 	},
-	
+
 	modifyTask: function(oldTask, newTask, save) {
 		this.debug("modifyTask " + oldTask + " to " + newTask);
 		let index = this.tasks.indexOf(oldTask);
-		if (index == -1) {
+		if (index == - 1) {
 			this.debug("Task not found");
 			return false;
 		}
@@ -293,18 +292,18 @@ TodoTxtManager.prototype = {
 		}
 		return true;
 	},
-	
+
 	completeTask: function(task) {
 		this.debug("completeTask " + task + ", auto-archive: " + this.autoarchive);
 		let doneTask = new JsTodo.TodoTxtItem(task.toString());
 		doneTask.complete = true;
 		doneTask.completed = new Date();
 		// Modify tasks list, but don't save yet
-		if(!this.modifyTask(task, doneTask, false)){
+		if (!this.modifyTask(task, doneTask, false)) {
 			return false;
 		}
 		// If autoarchive is on, archive task and save both files
-		if(this.autoarchive) {
+		if (this.autoarchive) {
 			this.debug("archiving Task");
 			return this.archiveTask(doneTask);
 		}
@@ -319,10 +318,10 @@ TodoTxtManager.prototype = {
 			return false;
 		}
 		let jsTextFile = new JsTextFile.JsTextFile(this.donefile);
-		if(!jsTextFile.addLine(task.toString())) {
+		if (!jsTextFile.addLine(task.toString())) {
 			this.debug("Could not add task to done file");
 		}
-		if(!jsTextFile.saveFile(true)) {
+		if (!jsTextFile.saveFile(true)) {
 			this.debug("Could not save done file");
 		}
 		return this.removeTask(task);
@@ -339,14 +338,14 @@ TodoTxtManager.prototype = {
 	},
 
 	debug: function(text) {
-		if(this.debugMode) {
+		if (this.debugMode) {
 			global.log("[todo.txt] " + text + "\n");
 		}
 	},
 
-	sortByPriority: function(a,b) {
+	sortByPriority: function(a, b) {
 		if (a.priority == null) {
-			if(b.priority == null) {
+			if (b.priority == null) {
 				return 0;
 			}
 			// Convention: "null" has smaller priority then everything else
@@ -354,12 +353,11 @@ TodoTxtManager.prototype = {
 		}
 		if (b.priority == null) {
 			// Case a==null, b==null already covered
-			return -1;
+			return - 1;
 		}
-		return (a.priority.charCodeAt(0)-b.priority.charCodeAt(0));
+		return (a.priority.charCodeAt(0) - b.priority.charCodeAt(0));
 	}
 }
-
 
 // Init function
 function init(metadata) {
