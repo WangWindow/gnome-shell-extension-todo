@@ -56,8 +56,6 @@ TodoTxtManager.prototype = {
 
 		this._loadSettings();
 
-		this._connectSettingsSignals();
-
 		this._refresh();
 	},
 
@@ -161,11 +159,13 @@ TodoTxtManager.prototype = {
 	},
 
 	_connectSettingsSignals: function() {
-		this.connectedSignals = new Array();
-		this.connectedSignals.push(this.settings.connect("changed::auto-archive", Lang.bind(this, this.onParamChanged)));
-		this.connectedSignals.push(this.settings.connect("changed::todotxt-location", Lang.bind(this, this.onParamChanged)));
-		this.connectedSignals.push(this.settings.connect("changed::donetxt-location", Lang.bind(this, this.onParamChanged)));
-		this.connectedSignals.push(this.settings.connect("changed::debug-mode", Lang.bind(this, this.onParamChanged)));
+		if (this.connectedSignals == null) {
+			this.connectedSignals = new Array();
+			this.connectedSignals.push(this.settings.connect("changed::auto-archive", Lang.bind(this, this.onParamChanged)));
+			this.connectedSignals.push(this.settings.connect("changed::todotxt-location", Lang.bind(this, this.onParamChanged)));
+			this.connectedSignals.push(this.settings.connect("changed::donetxt-location", Lang.bind(this, this.onParamChanged)));
+			this.connectedSignals.push(this.settings.connect("changed::debug-mode", Lang.bind(this, this.onParamChanged)));
+		}
 	},
 
 	_refresh: function() {
@@ -230,6 +230,8 @@ TodoTxtManager.prototype = {
 		Main.panel._rightBox.insert_child_at_index(this.actor, 0);
 		Main.panel._menus.addMenu(this.menu);
 
+		this._connectSettingsSignals();
+
 		// Refresh menu
 		let fileM = Gio.file_new_for_path(this.todofile);
 		this.monitor = fileM.monitor(Gio.FileMonitorFlags.NONE, null);
@@ -241,12 +243,17 @@ TodoTxtManager.prototype = {
 		// Main.panel._statusArea['tasks'].destroy();
 		Main.panel._rightBox.remove_actor(this.actor);
 		this.monitor.cancel();
-		this.connectedSignals.forEach(
-		function(signal) {
-			this.settings.disconnect(signal);
-		}
+		let varSettings = this.settings;
+		if (this.connectedSignals != null) {
+			this.connectedSignals.forEach(
+			function(signal) {
+				if (signal) {
+					varSettings.disconnect(signal);
+				}
+			}
 
-		);
+			);
+		}
 		this.connectedSignals = null;
 	},
 
