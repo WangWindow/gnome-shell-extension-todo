@@ -39,6 +39,7 @@ TodoTxtManager.prototype = {
 	__proto__: PanelMenu.Button.prototype,
 	connectedSignals: null,
 	tasks: null,
+	debugMode: false,
 
 	_init: function() {
 		PanelMenu.Button.prototype._init.call(this, St.Align.START);
@@ -156,6 +157,7 @@ TodoTxtManager.prototype = {
 		this.todofile = this.settings.get_string("todotxt-location");
 		this.donefile = this.settings.get_string("donetxt-location");
 		this.autoarchive = this.settings.get_boolean("auto-archive");
+		this.debugMode = this.settings.get_boolean("debug-mode");
 	},
 
 	_connectSettingsSignals: function() {
@@ -163,6 +165,7 @@ TodoTxtManager.prototype = {
 		this.connectedSignals.push(this.settings.connect("changed::auto-archive", Lang.bind(this, this.onParamChanged)));
 		this.connectedSignals.push(this.settings.connect("changed::todotxt-location", Lang.bind(this, this.onParamChanged)));
 		this.connectedSignals.push(this.settings.connect("changed::donetxt-location", Lang.bind(this, this.onParamChanged)));
+		this.connectedSignals.push(this.settings.connect("changed::debug-mode", Lang.bind(this, this.onParamChanged)));
 	},
 
 	_refresh: function() {
@@ -242,16 +245,16 @@ TodoTxtManager.prototype = {
 	},
 
 	onParamChanged: function() {
-		debug("onParamChanged");
+		this.debug("onParamChanged");
 		this._loadSettings();
 		this._refresh();
 	},
 
 	removeTask: function(task) {
-		debug("this.removeTask " + task + " from " + this.todofile);
+		this.debug("this.removeTask " + task + " from " + this.todofile);
 		index = this.tasks.indexOf(task);
 		if (index == - 1) {
-			debug("Task not found");
+			this.debug("Task not found");
 			return false;
 		}
 		this.tasks.splice(index, 1);
@@ -259,16 +262,16 @@ TodoTxtManager.prototype = {
 	},
 	
 	addTask: function(task) {
-		debug("addTask " + task + " to " + this.todofile);
+		this.debug("addTask " + task + " to " + this.todofile);
 		this.tasks.push(task);
 		return this.saveTasksToFile();
 	},
 	
 	modifyTask: function(oldTask, newTask, save) {
-		debug("modifyTask " + oldTask + " to " + newTask);
+		this.debug("modifyTask " + oldTask + " to " + newTask);
 		let index = this.tasks.indexOf(oldTask);
 		if (index == -1) {
-			debug("Task not found");
+			this.debug("Task not found");
 			return false;
 		}
 		this.tasks[index] = newTask;
@@ -279,7 +282,7 @@ TodoTxtManager.prototype = {
 	},
 	
 	completeTask: function(task) {
-		debug("completeTask " + task + ", auto-archive: " + this.autoarchive);
+		this.debug("completeTask " + task + ", auto-archive: " + this.autoarchive);
 		let doneTask = new JsTodo.TodoTxtItem(task.toString());
 		doneTask.complete = true;
 		doneTask.completed = new Date();
@@ -289,7 +292,7 @@ TodoTxtManager.prototype = {
 		}
 		// If autoarchive is on, archive task and save both files
 		if(this.autoarchive) {
-			debug("archiving Task");
+			this.debug("archiving Task");
 			return this.archiveTask(doneTask);
 		}
 		// If autoarchive is off, only save todo.txt file
@@ -297,17 +300,17 @@ TodoTxtManager.prototype = {
 	},
 
 	archiveTask: function(task) {
-		debug("archiveTask " + task + " from " + this.todofile + " to " + this.donefile);
+		this.debug("archiveTask " + task + " from " + this.todofile + " to " + this.donefile);
 		if (!task.complete) {
-			debug("archiveTask: trying to archive task that is not done")
+			this.debug("archiveTask: trying to archive task that is not done")
 			return false;
 		}
 		let jsTextFile = new JsTextFile.JsTextFile(this.donefile);
 		if(!jsTextFile.addLine(task.toString())) {
-			debug("Could not add task to done file");
+			this.debug("Could not add task to done file");
 		}
 		if(!jsTextFile.saveFile(true)) {
-			debug("Could not save done file");
+			this.debug("Could not save done file");
 		}
 		return this.removeTask(task);
 	},
@@ -320,12 +323,17 @@ TodoTxtManager.prototype = {
 		}
 		jsTextFile.setLines(textArray);
 		return jsTextFile.saveFile(true);
+	},
+
+	debug: function(text) {
+		if(this.debugMode) {
+			global.log("[todo.txt] " + text + "\n");
+		}
+	},
+
 	}
 }
 
-function debug(text) {
-	global.log("[todo.txt] " + text + "\n");
-}
 
 // Init function
 function init(metadata) {

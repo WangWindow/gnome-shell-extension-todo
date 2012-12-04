@@ -15,5 +15,9 @@
       <default>false</default>
 	  <summary>Auto-archive done tasks to the done.txt file or not</summary>
 	</key>
+	<key name="debug-mode" type="b">
+	  <default>false</default>
+	  <summary>Enable debug traces</summary>
+	</key>
   </schema>
 </schemalist>

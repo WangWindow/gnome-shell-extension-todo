@@ -60,6 +60,7 @@ Prefs.prototype = {
 	},
 
 	changeBooleanSetting: function(object, pspec, setting) {
+		log("changeBooleanSetting " + setting + " to " + object.active);
 		this.settings.set_boolean(setting, object.active);
 	},
 
@@ -138,6 +139,7 @@ Prefs.prototype = {
 		});
 
 		this.buildSettingsSwitch(vbox, "Auto-archive done tasks", "auto-archive");
+		this.buildSettingsSwitch(vbox, "Debug mode", "debug-mode");
 
 		parentContainer.add(label);
 		parentContainer.add(vbox);
