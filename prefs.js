@@ -49,10 +49,12 @@ Prefs.prototype = {
 		let filename = null;
 		if (chooser.run() == 1) {
 			filename = chooser.get_filename();
-			log(filename);
+			if (filename) {
+				log(filename);
+				entryTarget.set_text(filename);
+			}
 		}
 		chooser.destroy();
-		entryTarget.set_text(filename);
 	},
 
 	changeTextSetting: function(object, setting, value) {
