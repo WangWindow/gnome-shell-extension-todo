@@ -45,7 +45,6 @@ Prefs.prototype = {
 		chooser.add_button(Gtk.STOCK_CANCEL, 0);
 		chooser.add_button(Gtk.STOCK_OPEN, 1);
 		chooser.set_default_response(1);
-		log("bla" + entryTarget);
 		let filename = null;
 		if (chooser.run() == 1) {
 			filename = chooser.get_filename();
@@ -58,6 +57,7 @@ Prefs.prototype = {
 	},
 
 	changeTextSetting: function(object, setting, value) {
+		log("changeTextSetting" + setting + " to " + value.get_text());
 		this.settings.set_string(setting, value.get_text());
 	},
 
