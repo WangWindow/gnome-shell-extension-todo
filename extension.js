@@ -53,6 +53,8 @@ TodoTxtManager.prototype = {
 		this.buttonText.get_parent().add_style_class_name("panelButtonWidth");
 		this.schema = schema;
 
+		this._initSettings();
+
 		this._loadSettings();
 
 		this._refresh();
@@ -148,9 +150,12 @@ TodoTxtManager.prototype = {
 		return item;
 	},
 
-	_loadSettings: function() {
+	_initSettings: function() {
 		let settings = new Lib.Settings(this.schema);
 		this.settings = settings.getSettings();
+	},
+
+	_loadSettings: function() {
 		this.todofile = this.settings.get_string("todotxt-location");
 		this.donefile = this.settings.get_string("donetxt-location");
 		this.autoarchive = this.settings.get_boolean("auto-archive");
