@@ -19,11 +19,12 @@ This extension enables you to manage your [todo.txt](http://todotxt.com/ "Todo.t
 * ...
 
 ##Credits
-This extension uses [jsTodoTxt] (https://github.com/jmhobbs/jsTodoTxt) by John Hobbs
+This extension uses [jsTodoTxt](https://github.com/jmhobbs/jsTodoTxt "jsTodoTxt homepage") by John Hobbs
 
 Parts of this extension are based on:
-* [Todo list] (https://extensions.gnome.org/extension/162/todo-list/) by bsaleil
-* [SettingsCenter] (https://extensions.gnome.org/extension/341/settingscenter/) by Xes
+
+* [Todo list](https://extensions.gnome.org/extension/162/todo-list/) by bsaleil
+* [SettingsCenter](https://extensions.gnome.org/extension/341/settingscenter/) by Xes
 
 Thank you!
 
