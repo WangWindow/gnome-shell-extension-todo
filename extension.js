@@ -369,3 +369,4 @@ function init(metadata) {
 	return new TodoTxtManager(metadata);
 }
 
+/* vi: set expandtab tabstop=4 shiftwidth=4: */
