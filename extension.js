@@ -295,9 +295,18 @@ TodoTxtManager.prototype = {
         this._connectSettingsSignals();
 
         // Refresh menu
-        let fileM = Gio.file_new_for_path(this.todofile);
-        this.monitor = fileM.monitor(Gio.FileMonitorFlags.NONE, null);
-        this.monitor.connect('changed', Lang.bind(this, this._refresh));
+        let jsTextFile = new JsTextFile.JsTextFile(this.todofile);
+        if (jsTextFile.exists()) {
+            this.debug("File found: " + this.todofile);
+            let fileM = Gio.file_new_for_path(this.todofile);
+            this.monitor = fileM.monitor(Gio.FileMonitorFlags.NONE, null);
+            this.monitor.connect('changed', Lang.bind(this, this._refresh));
+        }
+        else {
+            this.buttonText.set_text("[X]");
+            let errorItem = new PopupMenu.PopupMenuItem(_("No valid todo.txt file specified"));
+            this.menu.addMenuItem(errorItem);
+        }
     },
 
     disable: function() {

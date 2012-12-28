@@ -1,7 +1,8 @@
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2012-12-28 13:24+0100\n"
-"PO-Revision-Date: 2012-12-28 13:29+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2012-12-28 15:01+0100\n"
+"PO-Revision-Date: 2012-12-28 15:04+0100\n"
 "Last-Translator: Bart Libert <lapino@gmail.com>\n"
 "Language-Team: Dutch\n"
 "Language: nl\n"
@@ -10,21 +11,25 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: extension.js:56
+#: extension.js:57
 msgid "[...]"
 msgstr "[...]"
 
-#: extension.js:73
+#: extension.js:74
 msgid "New task..."
 msgstr "Nieuwe taak..."
 
-#: extension.js:89
+#: extension.js:90
 msgid "..."
 msgstr "..."
 
-#: extension.js:244
+#: extension.js:245
 msgid "Ungrouped"
 msgstr "Niet gegroepeerd"
+
+#: extension.js:306
+msgid "No valid todo.txt file specified"
+msgstr "Geen geldig todo.txt bestand opgegeven"
 
 #: prefs.js:39
 msgid "Select file"
