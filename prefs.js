@@ -5,6 +5,9 @@ const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Lib = Extension.imports.lib;
 const Shared = Extension.imports.sharedConstants;
 
+const Gettext = imports.gettext.domain('todotxt');
+const _ = Gettext.gettext;
+
 const schema = "org.gnome.shell.extensions.TodoTxt";
 
 function init() {
