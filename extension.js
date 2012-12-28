@@ -326,6 +326,7 @@ TodoTxtManager.prototype = {
             );
         }
         this.connectedSignals = null;
+        this.monitor.cancel();
     },
 
     onParamChanged: function() {
