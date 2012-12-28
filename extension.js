@@ -17,6 +17,7 @@ const JsTodo = Extension.imports.jsTodoTxt;
 const JsTextFile = Extension.imports.jsTextFile;
 const Lib = Extension.imports.lib;
 const Shared = Extension.imports.sharedConstants;
+const GLib = imports.gi.GLib;
 
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
@@ -160,8 +161,8 @@ TodoTxtManager.prototype = {
     },
 
     _loadSettings: function() {
-        this.todofile = this.settings.get_string("todotxt-location");
-        this.donefile = this.settings.get_string("donetxt-location");
+        this.todofile = this.settings.get_string("todotxt-location").replace("$HOME", GLib.get_home_dir()).replace("~", GLib.get_home_dir());
+        this.donefile = this.settings.get_string("donetxt-location").replace("$HOME", GLib.get_home_dir()).replace("~", GLib.get_home_dir());
         this.autoarchive = this.settings.get_boolean("auto-archive");
         this.debugMode = this.settings.get_boolean("debug-mode");
         this.groupBy = this.settings.get_int("group-by");
