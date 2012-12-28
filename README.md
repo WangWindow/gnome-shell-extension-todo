@@ -18,6 +18,19 @@ This extension enables you to manage your [todo.txt](http://todotxt.com/ "Todo.t
 * There is no possibility to show archived tasks
 * ...
 
+##Screenshots
+Ungrouped mode, some tasks with projects and/or contexts, one task with high priority:
+
+![Ungrouped todo.txt screenshot](http://lapino.be/media/todotxt.png "Todo.txt in ungrouped mode")
+
+Grouped by projects, ungrouped tasks not in a seperate group:
+
+![Grouped todo.txt screenshot](http://lapino.be/media/todotxt_groups.png "Todo.txt in grouped mode")
+
+Preferences:
+
+![Preferences screenshot](http://lapino.be/media/todotxt_prefs.png "Todo.txt preferences")
+
 ##Credits
 This extension uses [jsTodoTxt](https://github.com/jmhobbs/jsTodoTxt "jsTodoTxt homepage") by John Hobbs
 
