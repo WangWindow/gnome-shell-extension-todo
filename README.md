@@ -1,0 +1,32 @@
+# todo.txt gnome-shell extension
+
+This extension enables you to manage your [todo.txt](http://todotxt.com/ "Todo.txt homepage") file from gnome-shell.
+
+##Supported features
+* Adding new tasks
+* Marking tasks as completed
+* Deleting tasks
+* Show tasks grouped by projects or contexts
+* Auto-achive of done tasks to done.txt
+* Tasks are sorted by priority
+
+##Known issues/missing features
+* Editing tasks is not possible from the extension (changes in todo.txt file via other ways are reflected)
+* Task priority is not shown (but is considered for sorting)
+* No confirmation is asked before deleting a task
+* Done tasks are shown in the same way as undone tasks
+* There is no possibility to show archived tasks
+* ...
+
+##Credits
+This extension uses [jsTodoTxt] (https://github.com/jmhobbs/jsTodoTxt) by John Hobbs
+
+Parts of this extension are based on:
+* [Todo list] (https://extensions.gnome.org/extension/162/todo-list/) by bsaleil
+* [SettingsCenter] (https://extensions.gnome.org/extension/341/settingscenter/) by Xes
+
+Thank you!
+
+##Licence
+This code is released under GPLv3
+ 
