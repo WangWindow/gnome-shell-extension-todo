@@ -118,13 +118,10 @@ TodoTxtManager.prototype = {
         item.addActor(contextsLabel);
         let doneButton = new St.Button({
             child: new St.Icon({
-                icon_name: 'dialog-ok',
+                icon_name: 'object-select-symbolic',
                 icon_size: 16
             })
         });
-        if (St.IconType !== undefined){
-            doneButton.child.icon_type = St.IconType.FULLCOLOR; // 3.4 compatibility
-        }
         let taskClicked = task;
         let autoArchive = this.autoarchive;
         let _this = this;
@@ -134,13 +131,10 @@ TodoTxtManager.prototype = {
         });
         let deleteButton = new St.Button({
             child: new St.Icon({
-                icon_name: 'edit-delete',
+                icon_name: 'edit-delete-symbolic',
                 icon_size: 16
             })
         });
-        if (St.IconType !== undefined){
-            deleteButton.child.icon_type = St.IconType.FULLCOLOR; // 3.4 compatibility
-        }
         deleteButton.connect('clicked', function() {
             buttonText.set_text("[...]");
             _this.removeTask(taskClicked, varTodoFile);
