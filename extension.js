@@ -24,6 +24,9 @@ const _ = Gettext.domain('todotxt').gettext;
 
 const schema = "org.gnome.shell.extensions.TodoTxt"
 
+let todoTxt;
+let metaData;
+
 // TodoTxtManager function
 function TodoTxtManager(metadata) {
     let locales = metadata.path + "/locale";
@@ -116,10 +119,12 @@ TodoTxtManager.prototype = {
         let doneButton = new St.Button({
             child: new St.Icon({
                 icon_name: 'dialog-ok',
-                icon_type: St.IconType.FULLCOLOR,
                 icon_size: 16
             })
         });
+        if (St.IconType !== undefined){
+            doneButton.child.icon_type = St.IconType.FULLCOLOR; // 3.4 compatibility
+        }
         let taskClicked = task;
         let autoArchive = this.autoarchive;
         let _this = this;
@@ -130,10 +135,12 @@ TodoTxtManager.prototype = {
         let deleteButton = new St.Button({
             child: new St.Icon({
                 icon_name: 'edit-delete',
-                icon_type: St.IconType.FULLCOLOR,
                 icon_size: 16
             })
         });
+        if (St.IconType !== undefined){
+            deleteButton.child.icon_type = St.IconType.FULLCOLOR; // 3.4 compatibility
+        }
         deleteButton.connect('clicked', function() {
             buttonText.set_text("[...]");
             _this.removeTask(taskClicked, varTodoFile);
@@ -287,10 +294,9 @@ TodoTxtManager.prototype = {
         };
     },
 
-    enable: function() {
-        // Main.panel.addToStatusArea('tasks', this);  // how to destroy that correctly?
-        Main.panel._rightBox.insert_child_at_index(this.actor, 0);
-        Main.panel._menus.addMenu(this.menu);
+    _enable: function() {
+        let menuManager = Main.panel._menus || Main.panel.menuManager;
+        menuManager.addMenu(this.menu);
 
         this._connectSettingsSignals();
 
@@ -309,10 +315,9 @@ TodoTxtManager.prototype = {
         }
     },
 
-    disable: function() {
-        Main.panel._menus.removeMenu(this.menu);
-        // Main.panel._statusArea['tasks'].destroy();
-        Main.panel._rightBox.remove_actor(this.actor);
+    _disable: function() {
+        let menuManager = Main.panel._menus || Main.panel.menuManager;
+        menuManager.removeMenu(this.menu);
         this.monitor.cancel();
         let varSettings = this.settings;
         if (this.connectedSignals != null) {
@@ -427,7 +432,21 @@ TodoTxtManager.prototype = {
 
 // Init function
 function init(metadata) {
-    return new TodoTxtManager(metadata);
+    metaData = metadata;
 }
+
+function enable() {
+    todoTxt = new TodoTxtManager(metaData);
+    todoTxt._enable();
+    Main.panel.addToStatusArea('todoTxt', todoTxt);
+}
+
+function disable() {
+    todoTxt._disable();
+    todoTxt.destroy();
+    todoTxt = null;
+}
+
+
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
