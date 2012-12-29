@@ -31,6 +31,14 @@ Preferences:
 
 ![Preferences screenshot](http://lapino.be/media/todotxt_prefs.png "Todo.txt preferences")
 
+##Installation
+You can either use [the Gnome extensions webpage](http://extensions.gnome.org) or do it yourself:
+
+* Put the code in ~/.local/share/gnome-shell/extensions/todo.txt@bart.libert.gmail.com
+* Execute glib-compile-schemas ~/.local/share/gnome-shell/extensions/todo.txt@bart.libert.gmail.com/schemas
+* Enable the extension with gnome-tweak-tool
+* Configure the extension with gnome-shell-extension-preferences
+
 ##Credits
 This extension uses [jsTodoTxt](https://github.com/jmhobbs/jsTodoTxt "jsTodoTxt homepage") by John Hobbs
 
