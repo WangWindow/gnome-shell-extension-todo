@@ -50,5 +50,5 @@ Parts of this extension are based on:
 Thank you!
 
 ##Licence
-This code is released under GPLv3
+This code is released under GPLv2+
  
