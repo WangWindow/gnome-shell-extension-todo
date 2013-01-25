@@ -142,8 +142,8 @@ TodoTxtManager.prototype = {
 				buttonText.set_text("[...]");
 				_this.archiveTask(taskClicked);
 			})
-            item.actor.add_style_class_name("doneTaskItem");
-            item.addActor(archiveButton);
+			item.actor.add_style_class_name("doneTaskItem");
+			item.addActor(archiveButton);
 		}
 		let deleteButton = new St.Button({
 			child: new St.Icon({
