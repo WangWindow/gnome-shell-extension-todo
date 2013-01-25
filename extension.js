@@ -334,7 +334,7 @@ TodoTxtManager.prototype = {
 	},
 
 	removeTask: function(task) {
-		index = this.tasks.indexOf(task);
+		let index = this.tasks.indexOf(task);
 		if (index == - 1) {
 			this.debug("Task not found");
 			return false;
