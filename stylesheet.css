@@ -41,3 +41,7 @@
 	font-weight: bold;
 	transition-duration: 0;
 }
+
+.doneTaskItem {
+	font-style: italic;
+}

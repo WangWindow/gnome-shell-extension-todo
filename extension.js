@@ -116,19 +116,35 @@ TodoTxtManager.prototype = {
 			contextsLabel.set_text(task.contexts.join());
 		}
 		item.addActor(contextsLabel);
-		let doneButton = new St.Button({
-			child: new St.Icon({
-				icon_name: 'object-select-symbolic',
-				icon_size: 16
-			})
-		});
 		let taskClicked = task;
-		let autoArchive = this.autoarchive;
 		let _this = this;
-		doneButton.connect('clicked', function() {
-			buttonText.set_text("[...]");
-			_this.completeTask(taskClicked);
-		});
+		if (!task.complete) {
+			let doneButton = new St.Button({
+				child: new St.Icon({
+					icon_name: 'object-select-symbolic',
+					icon_size: 16
+				})
+			});
+			doneButton.connect('clicked', function() {
+				buttonText.set_text("[...]");
+				_this.completeTask(taskClicked);
+			});
+			item.addActor(doneButton);
+		}
+		else {
+			let archiveButton = new St.Button({
+				child: new St.Icon({
+					icon_name: 'document-save-symbolic',
+					icon_size: 16
+				})
+			});
+			archiveButton.connect('clicked', function() {
+				buttonText.set_text("[...]");
+				_this.archiveTask(taskClicked);
+			})
+            item.actor.add_style_class_name("doneTaskItem");
+            item.addActor(archiveButton);
+		}
 		let deleteButton = new St.Button({
 			child: new St.Icon({
 				icon_name: 'edit-delete-symbolic',
@@ -139,7 +155,6 @@ TodoTxtManager.prototype = {
 			buttonText.set_text("[...]");
 			_this.removeTask(taskClicked, varTodoFile);
 		});
-		item.addActor(doneButton);
 		item.addActor(deleteButton);
 		item.connect('activate', function() {
 			editTask = new St.Entry({
