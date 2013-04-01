@@ -9,12 +9,12 @@ This extension enables you to manage your [todo.txt](http://todotxt.com/ "Todo.t
 * Show tasks grouped by projects or contexts
 * Auto-achive of done tasks to done.txt
 * Tasks are sorted by priority
+* Done but not archived tasks are shown in italic text and include "archive" button
 
 ##Known issues/missing features
 * Editing tasks is not possible from the extension (changes in todo.txt file via other ways are reflected)
 * Task priority is not shown (but is considered for sorting)
 * No confirmation is asked before deleting a task
-* Done tasks are shown in the same way as undone tasks
 * There is no possibility to show archived tasks
 * ...
 
@@ -51,4 +51,4 @@ Thank you!
 
 ##Licence
 This code is released under GPLv2+
- 
+
