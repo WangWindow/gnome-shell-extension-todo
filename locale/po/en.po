@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2012-12-28 15:01+0100\n"
-"PO-Revision-Date: 2012-12-28 15:03+0100\n"
+"POT-Creation-Date: 2013-04-06 11:58+0200\n"
+"PO-Revision-Date: 2013-04-03 10:56+0200\n"
 "Last-Translator: Bart Libert <bart.libert@gmail.com>\n"
 "Language-Team: English\n"
 "Language: en\n"
@@ -11,23 +11,23 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: extension.js:57
+#: extension.js:60
 msgid "[...]"
 msgstr "[...]"
 
-#: extension.js:74
+#: extension.js:77
 msgid "New task..."
 msgstr "New task..."
 
-#: extension.js:90
+#: extension.js:93
 msgid "..."
 msgstr "..."
 
-#: extension.js:245
+#: extension.js:324
 msgid "Ungrouped"
 msgstr "Ungrouped"
 
-#: extension.js:306
+#: extension.js:385
 msgid "No valid todo.txt file specified"
 msgstr "No valid todo.txt file specified"
 
@@ -98,3 +98,48 @@ msgstr "Group tasks by"
 #: prefs.js:198
 msgid "Put ungrouped tasks in seperate group"
 msgstr "Put ungrouped tasks in seperate group"
+
+#: prefs.js:206
+msgid "<b>Show/hide elements</b>"
+msgstr "<b>Show/hide elements</b>"
+
+#: prefs.js:215
+msgid "Show done/archive task button"
+msgstr "Show done/archive task button"
+
+#: prefs.js:216
+msgid "Show delete task button"
+msgstr "Show delete task button"
+
+#: prefs.js:217
+msgid "Show projects"
+msgstr "Show projects"
+
+#: prefs.js:218
+msgid "Show contexts"
+msgstr "Show contexts"
+
+#: prefs.js:219
+msgid "Show new task entry"
+msgstr "Show new task entry"
+
+#: prefs.js:227
+msgid "<b>Priorities display</b>"
+msgstr "<b>Priorities display</b>"
+
+#: prefs.js:236
+#, fuzzy
+msgid "Style priorities"
+msgstr "Style priorities"
+
+#: prefs.js:247
+msgid "General"
+msgstr "General"
+
+#: prefs.js:258
+msgid "Display"
+msgstr "Display"
+
+#: prefs.js:269
+msgid "Priorities"
+msgstr "Priorities"
