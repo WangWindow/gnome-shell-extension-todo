@@ -97,6 +97,24 @@ TodoTxtManager.prototype = {
         });
     },
 
+    _applyPriorityStyling: function(task, item) {
+        if (!this.stylizePriorities) {
+            return;
+        }
+        markup = this.prioritiesMarkup[task.priority];
+        if (markup == null) {
+            return;
+        }
+        let style = 'color:' + markup[0] + ';';
+        if (markup[1] == true) {
+            style = style + 'font-weight: bold;';
+        }
+        if (markup[2] == true) {
+            style = style + 'font-style: italic;';
+        }
+        item.actor.set_style(style);
+    },
+
     _addLabel: function(task, labelSource, item) {
         let label = new St.Label({
             text: ""
@@ -171,12 +189,25 @@ TodoTxtManager.prototype = {
         this._addProjectsLabel(task, item);
         this._addContextsLabel(task, item);
         this._addButtons(task, item);
+        this._applyPriorityStyling(task, item);
         return item;
     },
 
     _initSettings: function() {
         let settings = new Lib.Settings(this.schema);
         this.settings = settings.getSettings();
+    },
+
+    _unpack_tuple: function(tuple) {
+        return [tuple.get_child_value(0).get_string()[0], tuple.get_child_value(1).get_boolean(), tuple.get_child_value(2).get_boolean()];
+    },
+
+    _unpack_dictionary: function(dict, target) {
+        let returnDict = {};
+        for (let i = 0; i < dict.n_children() - 1;) {
+            target[dict.get_child_value(i).get_string()[0]] = this._unpack_tuple(dict.get_child_value(i + 1));
+            i += 2;
+        };
     },
 
     _loadSettings: function() {
@@ -186,6 +217,11 @@ TodoTxtManager.prototype = {
         this.debugMode = this.settings.get_boolean("debug-mode");
         this.groupBy = this.settings.get_int("group-by");
         this.groupUngrouped = this.settings.get_boolean("group-ungrouped");
+        prioritiesRawValue = this.settings.get_value("priorities-markup");
+        this.prioritiesMarkup = {};
+        for (let i = 0; i < prioritiesRawValue.n_children(); i++) {
+            this._unpack_dictionary(prioritiesRawValue.get_child_value(i), this.prioritiesMarkup);
+        };
     },
 
     _connectSettingsSignals: function() {
@@ -197,6 +233,7 @@ TodoTxtManager.prototype = {
             this.connectedSignals.push(this.settings.connect("changed::debug-mode", Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect("changed::group-by", Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect("changed::group-ungrouped", Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect("changed::priorities-markup", Lang.bind(this, this.onParamChanged)));
         }
     },
 
