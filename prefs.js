@@ -201,15 +201,86 @@ xalign:0});
         parentContainer.add(vbox);
     },
 
+ buildShowHideElementsSettings: function(parentContainer) {
+        let label = new Gtk.Label({
+            label: _("<b>Show/hide elements</b>"),
+            use_markup: true,
+            xalign: 0
+        });
+        let vbox = new Gtk.Box({
+            orientation: Gtk.Orientation.VERTICAL,
+            margin_left: 20
+        });
+
+        this.buildSettingsSwitch(vbox, _("Show done/archive task button"), "show-done-or-archive-button");
+        this.buildSettingsSwitch(vbox, _("Show delete task button"), "show-delete-button");
+        this.buildSettingsSwitch(vbox, _("Show projects"), "show-projects-label");
+        this.buildSettingsSwitch(vbox, _("Show contexts"), "show-contexts-label");
+        this.buildSettingsSwitch(vbox, _("Show new task entry"), "show-new-task-entry");
+
+        parentContainer.add(label);
+        parentContainer.add(vbox);
+    },
+
+    buildPrioritiesSettings: function(parentContainer) {
+        let label = new Gtk.Label({
+            label: _("<b>Priorities display</b>"),
+            use_markup: true,
+            xalign: 0
+        });
+        let vbox = new Gtk.Box({
+            orientation: Gtk.Orientation.VERTICAL,
+            margin_left: 20
+        });
+
+        this.buildSettingsSwitch(vbox, _("Style priorities"), "style-priorities");
+
+        parentContainer.add(label);
+        parentContainer.add(vbox);
+    },
+
+    buildGeneralTab: function(notebook) {
+        let page = new Gtk.Box({
+            orientation: Gtk.Orientation.VERTICAL,
+            border_width: 10
+        });
+        let title = new Gtk.Label({label: _("General")});
+        this.buildFilesSettings(page);
+        this.buildGeneralSettings(page);
+        notebook.append_page(page, title);
+    },
+
+    buildDisplayTab: function(notebook) {
+        let page = new Gtk.Box({
+            orientation: Gtk.Orientation.VERTICAL,
+            border_width: 10
+        });
+        let title = new Gtk.Label({label: _("Display")});
+        this.buildGroupingSettings(page);
+        this.buildShowHideElementsSettings(page);
+        notebook.append_page(page, title);
+    },
+
+    buildPrioritiesTab: function(notebook) {
+        let page = new Gtk.Box({
+            orientation: Gtk.Orientation.VERTICAL,
+            border_width: 10
+        });
+        let title = new Gtk.Label({label: _("Priorities")});
+        this.buildPrioritiesSettings(page);
+        notebook.append_page(page, title);
+    },
     buildPrefsWidget: function() {
+        let notebook = new Gtk.Notebook();
+        this.buildGeneralTab(notebook);
+        this.buildDisplayTab(notebook);
+        this.buildPrioritiesTab(notebook);
         let frame = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,
             border_width: 10
         });
 
-        this.buildFilesSettings(frame);
-        this.buildGeneralSettings(frame);
-        this.buildGroupingSettings(frame);
+        frame.add(notebook);
 
         frame.show_all();
 

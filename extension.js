@@ -98,7 +98,7 @@ TodoTxtManager.prototype = {
     },
 
     _applyPriorityStyling: function(task, item) {
-        if (!this.stylizePriorities) {
+        if (!this.stylePriorities) {
             return;
         }
         markup = this.prioritiesMarkup[task.priority];
@@ -126,11 +126,15 @@ TodoTxtManager.prototype = {
     },
 
     _addProjectsLabel: function(task, item) {
+        if (this.showProjectsLabel) {
         this._addLabel(task, "projects", item);
+        }
     },
 
     _addContextsLabel: function(task, item) {
+        if (this.showContextsLabel) {
         this._addLabel(task, "contexts", item);
+        }
     },
 
     _createButton: function(icon) {
@@ -175,13 +179,17 @@ TodoTxtManager.prototype = {
     },
 
     _addButtons: function(task, item) {
+        if (this.showDoneButton) {
         if (!task.complete) {
             this._addDoneButton(task, item);
         }
         else {
             this._addArchiveButton(task, item);
         }
+        }
+        if (this.showDeleteButton) {
         this._addDeleteButton(task, item);
+        }
     },
 
     _createTodoItem: function(task) {
@@ -222,6 +230,12 @@ TodoTxtManager.prototype = {
         for (let i = 0; i < prioritiesRawValue.n_children(); i++) {
             this._unpack_dictionary(prioritiesRawValue.get_child_value(i), this.prioritiesMarkup);
         };
+        this.showDoneButton = this.settings.get_boolean("show-done-or-archive-button");
+        this.showDeleteButton = this.settings.get_boolean("show-delete-button");
+        this.showProjectsLabel = this.settings.get_boolean("show-projects-label");
+        this.showContextsLabel = this.settings.get_boolean("show-contexts-label");
+        this.showNewTaskEntry = this.settings.get_boolean("show-new-task-entry");
+        this.stylePriorities = this.settings.get_boolean("style-priorities");
     },
 
     _connectSettingsSignals: function() {
@@ -234,6 +248,12 @@ TodoTxtManager.prototype = {
             this.connectedSignals.push(this.settings.connect("changed::group-by", Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect("changed::group-ungrouped", Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect("changed::priorities-markup", Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect("changed::show-done-or-archive-button", Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect("changed::show-delete-button", Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect("changed::show-projects-label", Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect("changed::show-contexts-label", Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect("changed::show-new-task-entry", Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect("changed::style-priorities", Lang.bind(this, this.onParamChanged)));
         }
     },
 
@@ -265,6 +285,9 @@ TodoTxtManager.prototype = {
         this.Separator = new PopupMenu.PopupSeparatorMenuItem();
         tasksMenu.addMenuItem(this.Separator);
 
+        if (!this.showNewTaskEntry) {
+            return true;
+        }
         // Bottom section
         let bottomSection = new PopupMenu.PopupMenuSection();
 

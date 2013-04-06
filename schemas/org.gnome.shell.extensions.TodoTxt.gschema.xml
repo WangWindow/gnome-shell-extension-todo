@@ -27,5 +27,33 @@
 	  <default>false</default>
 	  <summary>When using grouping, should parameters without a group be put in a seperate group or not?</summary>
 	</key>
+	<key name="priorities-markup" type="a{s(sbb)}">
+	  <default>{"A":("rgba(255,0,0,1)", true, false), "B":("rgba(0,255,0,1)", false, true)}</default>
+	  <summary>How to display different priorities. Format: "(priority, color, bold, italic)"</summary>
+	</key>
+	<key name="show-done-or-archive-button" type="b">
+		<default>true</default>
+		<summary>Whether the "mark as done" or "archive" button is visible</summary>
+	</key>
+	<key name="show-delete-button" type="b">
+		<default>true</default>
+		<summary>Whether the "delete" button is visible</summary>
+	</key>
+	<key name="show-projects-label" type="b">
+		<default>true</default>
+		<summary>Whether the project are visible</summary>
+	</key>
+	<key name="show-contexts-label" type="b">
+		<default>true</default>
+		<summary>Whether the contexts are visible</summary>
+	</key>
+	<key name="show-new-task-entry" type="b">
+		<default>true</default>
+		<summary>Whether the "new task" entry is visible</summary>
+	</key>
+	<key name="style-priorities" type="b">
+		<default>false</default>
+		<summary>Whether tasks should be styled according to their priority</summary>
+	</key>
   </schema>
 </schemalist>
