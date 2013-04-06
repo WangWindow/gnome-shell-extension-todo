@@ -101,7 +101,7 @@ TodoTxtManager.prototype = {
         if (!this.stylePriorities) {
             return;
         }
-        markup = this.prioritiesMarkup[task.priority];
+        let markup = this.prioritiesMarkup[task.priority];
         if (markup == null) {
             return;
         }
@@ -225,7 +225,7 @@ TodoTxtManager.prototype = {
         this.debugMode = this.settings.get_boolean("debug-mode");
         this.groupBy = this.settings.get_int("group-by");
         this.groupUngrouped = this.settings.get_boolean("group-ungrouped");
-        prioritiesRawValue = this.settings.get_value("priorities-markup");
+        let prioritiesRawValue = this.settings.get_value("priorities-markup");
         this.prioritiesMarkup = {};
         for (let i = 0; i < prioritiesRawValue.n_children(); i++) {
             this._unpack_dictionary(prioritiesRawValue.get_child_value(i), this.prioritiesMarkup);
