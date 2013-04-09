@@ -18,6 +18,7 @@ const JsTextFile = Extension.imports.jsTextFile;
 const Lib = Extension.imports.lib;
 const Shared = Extension.imports.sharedConstants;
 const GLib = imports.gi.GLib;
+const JsPacker = Extension.imports.jsPacker;
 
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
@@ -206,18 +207,6 @@ TodoTxtManager.prototype = {
         this.settings = settings.getSettings();
     },
 
-    _unpack_tuple: function(tuple) {
-        return [tuple.get_child_value(0).get_string()[0], tuple.get_child_value(1).get_boolean(), tuple.get_child_value(2).get_boolean()];
-    },
-
-    _unpack_dictionary: function(dict, target) {
-        let returnDict = {};
-        for (let i = 0; i < dict.n_children() - 1;) {
-            target[dict.get_child_value(i).get_string()[0]] = this._unpack_tuple(dict.get_child_value(i + 1));
-            i += 2;
-        };
-    },
-
     _loadSettings: function() {
         this.todofile = this.settings.get_string("todotxt-location").replace("$HOME", GLib.get_home_dir()).replace("~", GLib.get_home_dir());
         this.donefile = this.settings.get_string("donetxt-location").replace("$HOME", GLib.get_home_dir()).replace("~", GLib.get_home_dir());
@@ -228,7 +217,7 @@ TodoTxtManager.prototype = {
         let prioritiesRawValue = this.settings.get_value("priorities-markup");
         this.prioritiesMarkup = {};
         for (let i = 0; i < prioritiesRawValue.n_children(); i++) {
-            this._unpack_dictionary(prioritiesRawValue.get_child_value(i), this.prioritiesMarkup);
+            JsPacker.unpack_dictionary(prioritiesRawValue.get_child_value(i), this.prioritiesMarkup);
         };
         this.showDoneButton = this.settings.get_boolean("show-done-or-archive-button");
         this.showDeleteButton = this.settings.get_boolean("show-delete-button");
