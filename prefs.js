@@ -62,6 +62,28 @@ Prefs.prototype = {
         chooser.destroy();
     },
 
+    updatePriorityStyling: function(priority, color, bold, italic) {
+        if (priority == null) {
+            log("Priority can not be null");
+            return;
+        }
+        currentValue = this.prioritiesMarkup[priority];
+        if (currentValue == null) {
+            // create new tuple with default values
+            currentValue = ["rgb(255,255,255)", false, false];
+            this.prioritiesMarkup[priority] = currentValue;
+        }
+        if (color != null) {
+            currentValue[Shared.STYLE_COLOR] = color;
+        }
+        if (bold != null) {
+            currentValue[Shared.STYLE_BOLD] = bold;
+        }
+        if (bold != null) {
+            currentValue[Shared.STYLE_ITALIC] = italic;
+        }
+    },
+
     buildLocationSettings: function(parentContainer, text, setting, description) {
         let locationHbox = new Gtk.Box({
             orientation: Gtk.Orientation.HORIZONTAL
