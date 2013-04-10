@@ -79,7 +79,7 @@ Prefs.prototype = {
         if (bold != null) {
             currentValue[Shared.STYLE_BOLD] = bold;
         }
-        if (bold != null) {
+        if (italic != null) {
             currentValue[Shared.STYLE_ITALIC] = italic;
         }
     },
