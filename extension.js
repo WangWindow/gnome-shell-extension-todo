@@ -216,9 +216,7 @@ TodoTxtManager.prototype = {
         this.groupUngrouped = this.settings.get_boolean("group-ungrouped");
         let prioritiesRawValue = this.settings.get_value("priorities-markup");
         this.prioritiesMarkup = {};
-        for (let i = 0; i < prioritiesRawValue.n_children(); i++) {
-            JsPacker.unpack_dictionary(prioritiesRawValue.get_child_value(i), this.prioritiesMarkup);
-        };
+        JsPacker.unpack_priorities_dictionary(prioritiesRawValue, this.prioritiesMarkup);
         this.showDoneButton = this.settings.get_boolean("show-done-or-archive-button");
         this.showDeleteButton = this.settings.get_boolean("show-delete-button");
         this.showProjectsLabel = this.settings.get_boolean("show-projects-label");

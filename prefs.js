@@ -317,9 +317,7 @@ Prefs.prototype = {
     buildPrioritiesFromSettings: function(parentContainer, startRow) {
         let prioritiesRawValue = this.settings.get_value("priorities-markup");
         this.prioritiesMarkup = {};
-        for (let i = 0; i < prioritiesRawValue.n_children(); i++) {
-            JsPacker.unpack_dictionary(prioritiesRawValue.get_child_value(i), this.prioritiesMarkup);
-        };
+        JsPacker.unpack_priorities_dictionary(prioritiesRawValue, this.prioritiesMarkup);
         let i = 1;
         for (let markup in this.prioritiesMarkup) {
             this.buildPriorityStyleWidget(parentContainer, startRow + i, markup, this.prioritiesMarkup[markup][Shared.STYLE_COLOR], this.prioritiesMarkup[markup][Shared.STYLE_BOLD], this.prioritiesMarkup[markup][Shared.STYLE_ITALIC]);
