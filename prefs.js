@@ -28,8 +28,6 @@ function Prefs(schema) {
 
 Prefs.prototype = {
     settings: null,
-
-    vboxList: null,
     hboxsList: [],
 
     init: function(schema) {
@@ -301,14 +299,23 @@ Prefs.prototype = {
     },
 
     buildPriorityStyleWidget: function(parentContainer, row, priority, color, bold, italic) {
+        log(priority);
         let combo = new Gtk.ComboBoxText({
             margin_right: 10
         });
         let alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-        for (let i = 0; i < 26; i++) {
-            combo.append_text("Priority (" + alphabet.charAt(i) + ")");
-            if (alphabet.charAt(i) == priority) {
-                combo.set_active(i);
+        for (let i = 0; i < alphabet.length; i++) {
+            if(this.prioritiesMarkup[alphabet.charAt(i)] != null) {
+                // Priority is already configured, only show it in "own" combo box
+                if (alphabet.charAt(i) == priority) {
+                    log(alphabet.charAt(i));
+                    combo.append_text("Priority (" + alphabet.charAt(i) + ")");
+                    combo.set_active(0);
+                    combo.set_button_sensitivity(Gtk.SensitivityType.OFF);
+                }
+            }
+            else if(priority == '+') {
+                combo.append_text("Priority (" + alphabet.charAt(i) + ")");
             }
         }
         let rgbaColor = new Gdk.RGBA();
@@ -349,10 +356,16 @@ Prefs.prototype = {
             _this.updatePriorityStyling(_priority, null, null, object.get_active());
         }));
         italicButton.add(italicLabel);
+        let deleteButton = new Gtk.ToolButton({
+            stock_id: Gtk.STOCK_REMOVE,
+            label: _("Remove")
+        });
         parentContainer.attach(combo, 0, row, 1, 1);
         parentContainer.attach(colorButton, 1, row, 1, 1);
         parentContainer.attach(boldButton, 2, row, 1, 1);
         parentContainer.attach(italicButton, 3, row, 1, 1);
+        parentContainer.attach(deleteButton, 4, row, 1, 1);
+        parentContainer.show_all();
     },
 
     buildPrioritiesFromSettings: function(parentContainer, startRow) {
@@ -366,6 +379,7 @@ Prefs.prototype = {
                 i = i + 1;
             }
         }
+        return i;
     },
 
     buildPrioritiesStyleScroller: function(parentContainer) {
@@ -404,7 +418,16 @@ Prefs.prototype = {
         }), 3, 0, 1, 1);
         parentContainer.add(label);
         parentContainer.add(scroller);
-        this.buildPrioritiesFromSettings(box, 1);
+        let nextRow = this.buildPrioritiesFromSettings(box, 1);
+        let addButton = new Gtk.ToolButton({
+            stock_id: Gtk.STOCK_ADD,
+            label: _("Add")
+        });
+        addButton.connect("clicked", Lang.bind(this, function(object){
+            this.buildPriorityStyleWidget(box, nextRow + 1, "+", "rgb(255,255,255)", false, false);
+            nextRow++;
+        }));
+        parentContainer.add(addButton);
     },
 
     buildPrioritiesTab: function(notebook) {
