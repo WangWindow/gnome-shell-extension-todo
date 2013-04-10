@@ -128,13 +128,13 @@ TodoTxtManager.prototype = {
 
     _addProjectsLabel: function(task, item) {
         if (this.showProjectsLabel) {
-        this._addLabel(task, "projects", item);
+            this._addLabel(task, "projects", item);
         }
     },
 
     _addContextsLabel: function(task, item) {
         if (this.showContextsLabel) {
-        this._addLabel(task, "contexts", item);
+            this._addLabel(task, "contexts", item);
         }
     },
 
@@ -181,15 +181,15 @@ TodoTxtManager.prototype = {
 
     _addButtons: function(task, item) {
         if (this.showDoneButton) {
-        if (!task.complete) {
-            this._addDoneButton(task, item);
-        }
-        else {
-            this._addArchiveButton(task, item);
-        }
+            if (!task.complete) {
+                this._addDoneButton(task, item);
+            }
+            else {
+                this._addArchiveButton(task, item);
+            }
         }
         if (this.showDeleteButton) {
-        this._addDeleteButton(task, item);
+            this._addDeleteButton(task, item);
         }
     },
 

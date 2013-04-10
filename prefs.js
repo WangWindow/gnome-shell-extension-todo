@@ -134,27 +134,28 @@ Prefs.prototype = {
     },
 
     buildComboBox: function(parentContainer, labelText, setting, options) {
-        if(options == null) {
-        return;
+        if (options == null) {
+            return;
         }
         let comboHbox = new Gtk.Box({
             orientation: Gtk.Orientation.HORIZONTAL
         });
         let comboLabel = new Gtk.Label({
-label: labelText,
-xalign:0});
+            label: labelText,
+            xalign: 0
+        });
         let comboBox = new Gtk.ComboBoxText();
-        if (options.length == 0){
+        if (options.length == 0) {
             comboBox.sensitive = false;
         }
-        for(let i = 0; i < options.length; i++) {
+        for (let i = 0; i < options.length; i++) {
             comboBox.insert_text(i, options[i]);
-            if(i === this.settings.get_int(setting)) {
+            if (i === this.settings.get_int(setting)) {
                 comboBox.set_active(i);
             }
         }
         let _this = this;
-        comboBox.connect('changed', Lang.bind(this, function(object){
+        comboBox.connect('changed', Lang.bind(this, function(object) {
             log("changing " + setting + " to " + object.get_active() + " (" + options[object.get_active()] + ")");
             _this.settings.set_int(setting, object.get_active());
         }));
@@ -175,7 +176,7 @@ xalign:0});
         });
 
         this.buildSettingsSwitch(vbox, _("Auto-archive done tasks"), "auto-archive");
-        this.buildSettingsSwitch(vbox, _("Debug mode"), "debug-mode" );
+        this.buildSettingsSwitch(vbox, _("Debug mode"), "debug-mode");
 
         parentContainer.add(label);
         parentContainer.add(vbox);
@@ -203,7 +204,7 @@ xalign:0});
         parentContainer.add(vbox);
     },
 
- buildShowHideElementsSettings: function(parentContainer) {
+    buildShowHideElementsSettings: function(parentContainer) {
         let label = new Gtk.Label({
             label: _("<b>Show/hide elements</b>"),
             use_markup: true,
@@ -247,7 +248,9 @@ xalign:0});
             border_width: 10,
             vexpand: true
         });
-        let title = new Gtk.Label({label: _("General")});
+        let title = new Gtk.Label({
+            label: _("General")
+        });
         this.buildFilesSettings(page);
         this.buildGeneralSettings(page);
         notebook.append_page(page, title);
@@ -259,16 +262,20 @@ xalign:0});
             border_width: 10,
             vexpand: true
         });
-        let title = new Gtk.Label({label: _("Display")});
+        let title = new Gtk.Label({
+            label: _("Display")
+        });
         this.buildGroupingSettings(page);
         this.buildShowHideElementsSettings(page);
         notebook.append_page(page, title);
     },
 
     buildPriorityStyleWidget: function(parentContainer, row, priority, color, bold, italic) {
-        let combo = new Gtk.ComboBoxText({margin_right: 10});
+        let combo = new Gtk.ComboBoxText({
+            margin_right: 10
+        });
         let alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-        for (var i=0; i < 26; i++) {
+        for (var i = 0; i < 26; i++) {
             combo.append_text("Priority (" + alphabet.charAt(i) + ")");
             if (alphabet.charAt(i) == priority) {
                 combo.set_active(i);
@@ -276,12 +283,30 @@ xalign:0});
         };
         let rgbaColor = new Gdk.RGBA();
         rgbaColor.parse(color);
-        let colorButton = new Gtk.ColorButton({margin_right: 10, rgba: rgbaColor});
-        let boldButton = new Gtk.ToggleButton({margin_right: 10, active: bold});
-        let boldLabel = new Gtk.Label({label: "<b>B</b>", use_markup:true, margin_left: 10, margin_right: 10});
+        let colorButton = new Gtk.ColorButton({
+            margin_right: 10,
+            rgba: rgbaColor
+        });
+        let boldButton = new Gtk.ToggleButton({
+            margin_right: 10,
+            active: bold
+        });
+        let boldLabel = new Gtk.Label({
+            label: "<b>B</b>",
+            use_markup: true,
+            margin_left: 10,
+            margin_right: 10
+        });
         boldButton.add(boldLabel);
-        let italicButton = new Gtk.ToggleButton({active: italic});
-        let italicLabel = new Gtk.Label({label: "<i>I</i>", use_markup:true, margin_left: 10, margin_right: 10});
+        let italicButton = new Gtk.ToggleButton({
+            active: italic
+        });
+        let italicLabel = new Gtk.Label({
+            label: "<i>I</i>",
+            use_markup: true,
+            margin_left: 10,
+            margin_right: 10
+        });
         italicButton.add(italicLabel);
         parentContainer.attach(combo, 0, row, 1, 1);
         parentContainer.attach(colorButton, 1, row, 1, 1);
@@ -297,10 +322,7 @@ xalign:0});
         };
         let i = 1;
         for (let markup in this.prioritiesMarkup) {
-            this.buildPriorityStyleWidget(parentContainer, startRow+i, markup,
-                    this.prioritiesMarkup[markup][Shared.STYLE_COLOR],
-                    this.prioritiesMarkup[markup][Shared.STYLE_BOLD],
-                    this.prioritiesMarkup[markup][Shared.STYLE_ITALIC]);
+            this.buildPriorityStyleWidget(parentContainer, startRow + i, markup, this.prioritiesMarkup[markup][Shared.STYLE_COLOR], this.prioritiesMarkup[markup][Shared.STYLE_BOLD], this.prioritiesMarkup[markup][Shared.STYLE_ITALIC]);
             i = i + 1;
         };
     },
@@ -320,10 +342,25 @@ xalign:0});
         });
         scroller.add(viewport);
         viewport.add(box);
-        box.attach(new Gtk.Label({label: _("Priority"), xalign: 0}), 0, 0, 1, 1);
-        box.attach(new Gtk.Label({label: _("Color"), hexpand: true, xalign: 0}), 1, 0, 1, 1);
-        box.attach(new Gtk.Label({label: _("Bold"), hexpand: true, xalign: 0}), 2, 0, 1, 1);
-        box.attach(new Gtk.Label({label: _("Italic"), hexpand: true, xalign: 0}), 3, 0, 1, 1);
+        box.attach(new Gtk.Label({
+            label: _("Priority"),
+            xalign: 0
+        }), 0, 0, 1, 1);
+        box.attach(new Gtk.Label({
+            label: _("Color"),
+            hexpand: true,
+            xalign: 0
+        }), 1, 0, 1, 1);
+        box.attach(new Gtk.Label({
+            label: _("Bold"),
+            hexpand: true,
+            xalign: 0
+        }), 2, 0, 1, 1);
+        box.attach(new Gtk.Label({
+            label: _("Italic"),
+            hexpand: true,
+            xalign: 0
+        }), 3, 0, 1, 1);
         parentContainer.add(label);
         parentContainer.add(scroller);
         this.buildPrioritiesFromSettings(box, 1);
@@ -335,7 +372,9 @@ xalign:0});
             border_width: 10,
             vexpand: true
         });
-        let title = new Gtk.Label({label: _("Priorities")});
+        let title = new Gtk.Label({
+            label: _("Priorities")
+        });
         this.buildPrioritiesSettings(page);
         this.buildPrioritiesStyleScroller(page);
         notebook.append_page(page, title);
@@ -360,3 +399,4 @@ xalign:0});
 }
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
+
