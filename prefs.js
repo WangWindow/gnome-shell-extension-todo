@@ -82,6 +82,7 @@ Prefs.prototype = {
         if (italic != null) {
             currentValue[Shared.STYLE_ITALIC] = italic;
         }
+        this.settings.set_value("priorities-markup", JsPacker.pack_priorities_dictionary(this.prioritiesMarkup));
     },
 
     buildLocationSettings: function(parentContainer, text, setting, description) {
@@ -309,10 +310,18 @@ Prefs.prototype = {
             margin_right: 10,
             rgba: rgbaColor
         });
+        colorButton.connect('color-set', Lang.bind(this, function(object) {
+            _this.updatePriorityStyling(_priority, object.get_rgba().to_string(), null, null);
+        }));
         let boldButton = new Gtk.ToggleButton({
             margin_right: 10,
             active: bold
         });
+        let _priority = priority;
+        let _this = this;
+        boldButton.connect('toggled', Lang.bind(this, function(object) {
+            _this.updatePriorityStyling(_priority, null, object.get_active(), null);
+        }));
         let boldLabel = new Gtk.Label({
             label: "<b>B</b>",
             use_markup: true,
@@ -329,6 +338,9 @@ Prefs.prototype = {
             margin_left: 10,
             margin_right: 10
         });
+        italicButton.connect('toggled', Lang.bind(this, function(object) {
+            _this.updatePriorityStyling(_priority, null, null, object.get_active());
+        }));
         italicButton.add(italicLabel);
         parentContainer.attach(combo, 0, row, 1, 1);
         parentContainer.attach(colorButton, 1, row, 1, 1);
