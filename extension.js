@@ -106,11 +106,11 @@ TodoTxtManager.prototype = {
         if (markup == null) {
             return;
         }
-        let style = 'color:' + markup[0] + ';';
-        if (markup[1] == true) {
+        let style = 'color:' + markup[Shared.STYLE_COLOR] + ';';
+        if (markup[Shared.STYLE_BOLD] == true) {
             style = style + 'font-weight: bold;';
         }
-        if (markup[2] == true) {
+        if (markup[Shared.STYLE_ITALIC] == true) {
             style = style + 'font-style: italic;';
         }
         item.actor.set_style(style);
