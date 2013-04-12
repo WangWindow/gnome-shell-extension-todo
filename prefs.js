@@ -6,11 +6,17 @@ const Lib = Extension.imports.lib;
 const Shared = Extension.imports.sharedConstants;
 const JsPacker = Extension.imports.jsPacker;
 const Gdk = imports.gi.Gdk;
+const GObject = imports.gi.GObject;
 
 const Gettext = imports.gettext.domain('todotxt');
 const _ = Gettext.gettext;
 
 const schema = "org.gnome.shell.extensions.TodoTxt";
+
+const COL_PRIORITY = 0;
+const COL_COLOR = 1;
+const COL_BOLD = 2;
+const COL_ITALIC = 3;
 
 function init() {
 
@@ -60,7 +66,12 @@ Prefs.prototype = {
         chooser.destroy();
     },
 
-    updatePriorityStyling: function(priority, color, bold, italic) {
+    updatePriorityStylingFromModelRow: function(model, row, replace_prio) {
+        this.updatePriorityStyling(
+        model.get_value(row, COL_PRIORITY), model.get_value(row, COL_COLOR), model.get_value(row, COL_BOLD), model.get_value(row, COL_ITALIC), replace_prio);
+    },
+
+    updatePriorityStyling: function(priority, color, bold, italic, replace_prio) {
         if (priority === null) {
             log("Priority can not be null");
             return;
@@ -79,6 +90,9 @@ Prefs.prototype = {
         }
         if (italic !== null) {
             currentValue[Shared.STYLE_ITALIC] = italic;
+        }
+        if (replace_prio != null) {
+            delete this.prioritiesMarkup[replace_prio];
         }
         this.settings.set_value("priorities-markup", JsPacker.pack_priorities_dictionary(this.prioritiesMarkup));
     },
@@ -298,74 +312,9 @@ Prefs.prototype = {
         notebook.append_page(page, title);
     },
 
-    buildPriorityStyleWidget: function(parentContainer, row, priority, color, bold, italic) {
-        log(priority);
-        let combo = new Gtk.ComboBoxText({
-            margin_right: 10
-        });
-        let alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-        for (let i = 0; i < alphabet.length; i++) {
-            if(this.prioritiesMarkup[alphabet.charAt(i)] != null) {
-                // Priority is already configured, only show it in "own" combo box
-                if (alphabet.charAt(i) == priority) {
-                    log(alphabet.charAt(i));
-                    combo.append_text("Priority (" + alphabet.charAt(i) + ")");
-                    combo.set_active(0);
-                    combo.set_button_sensitivity(Gtk.SensitivityType.OFF);
-                }
-            }
-            else if(priority == '+') {
-                combo.append_text("Priority (" + alphabet.charAt(i) + ")");
-            }
-        }
-        let rgbaColor = new Gdk.RGBA();
-        rgbaColor.parse(color);
-        let colorButton = new Gtk.ColorButton({
-            margin_right: 10,
-            rgba: rgbaColor
-        });
-        colorButton.connect('color-set', Lang.bind(this, function(object) {
-            _this.updatePriorityStyling(_priority, object.get_rgba().to_string(), null, null);
-        }));
-        let boldButton = new Gtk.ToggleButton({
-            margin_right: 10,
-            active: bold
-        });
-        let _priority = priority;
-        let _this = this;
-        boldButton.connect('toggled', Lang.bind(this, function(object) {
-            _this.updatePriorityStyling(_priority, null, object.get_active(), null);
-        }));
-        let boldLabel = new Gtk.Label({
-            label: "<b>B</b>",
-            use_markup: true,
-            margin_left: 10,
-            margin_right: 10
-        });
-        boldButton.add(boldLabel);
-        let italicButton = new Gtk.ToggleButton({
-            active: italic
-        });
-        let italicLabel = new Gtk.Label({
-            label: "<i>I</i>",
-            use_markup: true,
-            margin_left: 10,
-            margin_right: 10
-        });
-        italicButton.connect('toggled', Lang.bind(this, function(object) {
-            _this.updatePriorityStyling(_priority, null, null, object.get_active());
-        }));
-        italicButton.add(italicLabel);
-        let deleteButton = new Gtk.ToolButton({
-            stock_id: Gtk.STOCK_REMOVE,
-            label: _("Remove")
-        });
-        parentContainer.attach(combo, 0, row, 1, 1);
-        parentContainer.attach(colorButton, 1, row, 1, 1);
-        parentContainer.attach(boldButton, 2, row, 1, 1);
-        parentContainer.attach(italicButton, 3, row, 1, 1);
-        parentContainer.attach(deleteButton, 4, row, 1, 1);
-        parentContainer.show_all();
+    buildPriorityStyleWidget: function(model, row, priority, color, bold, italic) {
+        let newRow = model.insert(row);
+        model.set(newRow, [COL_PRIORITY, COL_COLOR, COL_BOLD, COL_ITALIC], [priority, color, bold, italic]);
     },
 
     buildPrioritiesFromSettings: function(parentContainer, startRow) {
@@ -389,44 +338,117 @@ Prefs.prototype = {
             xalign: 0
         });
         let scroller = new Gtk.ScrolledWindow();
-        let viewport = new Gtk.Viewport();
-        let box = new Gtk.Grid({
-            margin_left: 20,
-            border_width: 10,
-            vexpand: true
+        let model = new Gtk.ListStore();
+        model.set_column_types([
+        GObject.TYPE_STRING, GObject.TYPE_STRING, GObject.TYPE_BOOLEAN, GObject.TYPE_BOOLEAN]);
+        let nextRow = this.buildPrioritiesFromSettings(model, 1);
+
+        let treeview = new Gtk.TreeView({
+            'expand': true,
+            'model': model
         });
-        scroller.add(viewport);
-        viewport.add(box);
-        box.attach(new Gtk.Label({
-            label: _("Priority"),
-            xalign: 0
-        }), 0, 0, 1, 1);
-        box.attach(new Gtk.Label({
-            label: _("Color"),
-            hexpand: true,
-            xalign: 0
-        }), 1, 0, 1, 1);
-        box.attach(new Gtk.Label({
-            label: _("Bold"),
-            hexpand: true,
-            xalign: 0
-        }), 2, 0, 1, 1);
-        box.attach(new Gtk.Label({
-            label: _("Italic"),
-            hexpand: true,
-            xalign: 0
-        }), 3, 0, 1, 1);
-        parentContainer.add(label);
+
+        let prioCol = new Gtk.TreeViewColumn({
+            'title': _('Priority'),
+            'expand': true
+        });
+
+        let prioRend = new Gtk.CellRendererText({
+            editable: true
+        });
+        let _this = this;
+        prioRend.connect('edited', function(rend, iter, newPrio) {
+            let [returnCode, row] = model.get_iter_from_string(iter);
+            if(!returnCode) {
+                throw new Error("Something is broken!");
+            }
+            let oldPrio = model.get_value(row, [COL_PRIORITY]);
+            model.set(row, [COL_PRIORITY], [newPrio]);
+            _this.updatePriorityStylingFromModelRow(model, row, oldPrio);
+        })
+        prioCol.pack_start(prioRend, true);
+        prioCol.add_attribute(prioRend, 'text', COL_PRIORITY);
+
+        treeview.append_column(prioCol);
+
+        let colorCol = new Gtk.TreeViewColumn({
+            'title': _('Color'),
+            'expand': true
+        });
+
+        let colorRend = new Gtk.CellRendererText({
+            editable: true
+        });
+        colorRend.connect('editing-started', function(rend, editable, iter) {
+            let [returnCode, row] = model.get_iter_from_string(iter);
+            if(!returnCode) {
+                throw new Error("Something is broken!");
+            }
+            let colorChooser = new Gtk.ColorChooserDialog({
+                modal: true
+            });
+            if(colorChooser.run() == Gtk.ResponseType.OK) {
+                let newColor = new Gdk.RGBA();
+                colorChooser.get_rgba(newColor);
+                model.set(row, [COL_COLOR], [newColor.to_string()]);
+                _this.updatePriorityStylingFromModelRow(model, row);
+            }
+            colorChooser.destroy();
+        });
+        colorCol.pack_start(colorRend, true);
+        colorCol.add_attribute(colorRend, 'cell-background', COL_COLOR);
+        treeview.append_column(colorCol);
+
+        let boldCol = new Gtk.TreeViewColumn({
+            'title': _('Bold'),
+            'expand': true
+        });
+
+        let boldRend = new Gtk.CellRendererToggle({
+            activatable: true
+        });
+        boldRend.connect('toggled', function(rend, iter) {
+            let newActiveState = ! rend.active;
+            let[returnCode, row] = model.get_iter_from_string(iter);
+            if (!returnCode) {
+                throw new Error("Something is broken!");
+            }
+            model.set(row, [COL_BOLD], [newActiveState]);
+            _this.updatePriorityStylingFromModelRow(model, row);
+        });
+        boldCol.pack_start(boldRend, true);
+        boldCol.add_attribute(boldRend, 'active', COL_BOLD);
+        treeview.append_column(boldCol);
+
+        let italicCol = new Gtk.TreeViewColumn({
+            'title': _('Italic'),
+            'expand': true
+        });
+
+        let italicRend = new Gtk.CellRendererToggle({
+            activatable: true
+        });
+        italicRend.connect('toggled', function(rend, iter) {
+            let newActiveState = ! rend.active;
+            let[returnCode, row] = model.get_iter_from_string(iter);
+            if (!returnCode) {
+                throw new Error("Something is broken!");
+            }
+            model.set(row, [COL_ITALIC], [newActiveState]);
+            _this.updatePriorityStylingFromModelRow(model, row);
+        });
+        italicCol.pack_start(italicRend, true);
+        italicCol.add_attribute(italicRend, 'active', COL_ITALIC);
+        treeview.append_column(italicCol);
+
+        scroller.add(treeview);
         parentContainer.add(scroller);
-        let nextRow = this.buildPrioritiesFromSettings(box, 1);
+        parentContainer.show_all();
+
         let addButton = new Gtk.ToolButton({
             stock_id: Gtk.STOCK_ADD,
             label: _("Add")
         });
-        addButton.connect("clicked", Lang.bind(this, function(object){
-            this.buildPriorityStyleWidget(box, nextRow + 1, "+", "rgb(255,255,255)", false, false);
-            nextRow++;
-        }));
         parentContainer.add(addButton);
     },
 
