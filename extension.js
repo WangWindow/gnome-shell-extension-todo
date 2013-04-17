@@ -1,4 +1,4 @@
-// This extension was developed by Bart Libert 
+// This extension was developed by Bart Libert
 //
 // Based on code by :
 // * Baptiste Saleil http://bsaleil.org/
@@ -189,7 +189,7 @@ TodoTxtManager.prototype = {
 		if (this.connectedSignals == null) {
 			this.connectedSignals = new Array();
 			this.connectedSignals.push(this.settings.connect("changed::auto-archive", Lang.bind(this, this.onParamChanged)));
-			this.connectedSignals.push(this.settings.connect("changed::todotxt-location", Lang.bind(this, this.onParamChanged)));
+			this.connectedSignals.push(this.settings.connect("changed::todotxt-location", Lang.bind(this, this.onTodoFileChanged)));
 			this.connectedSignals.push(this.settings.connect("changed::donetxt-location", Lang.bind(this, this.onParamChanged)));
 			this.connectedSignals.push(this.settings.connect("changed::debug-mode", Lang.bind(this, this.onParamChanged)));
 			this.connectedSignals.push(this.settings.connect("changed::group-by", Lang.bind(this, this.onParamChanged)));
@@ -303,13 +303,7 @@ TodoTxtManager.prototype = {
 		};
 	},
 
-	_enable: function() {
-		let menuManager = Main.panel._menus || Main.panel.menuManager;
-		menuManager.addMenu(this.menu);
-
-		this._connectSettingsSignals();
-
-		// Refresh menu
+	_monitorFile: function() {
 		let jsTextFile = new JsTextFile.JsTextFile(this.todofile);
 		if (jsTextFile.exists()) {
 			this.debug("File found: " + this.todofile);
@@ -322,6 +316,14 @@ TodoTxtManager.prototype = {
 			let errorItem = new PopupMenu.PopupMenuItem(_("No valid todo.txt file specified"));
 			this.menu.addMenuItem(errorItem);
 		}
+	},
+
+	_enable: function() {
+		let menuManager = Main.panel._menus || Main.panel.menuManager;
+		menuManager.addMenu(this.menu);
+
+		this._monitorFile();
+		this._connectSettingsSignals();
 	},
 
 	_disable: function() {
@@ -341,6 +343,13 @@ TodoTxtManager.prototype = {
 		}
 		this.connectedSignals = null;
 		this.monitor.cancel();
+	},
+
+	onTodoFileChanged: function() {
+		this._loadSettings();
+		this.monitor.cancel();
+		this._monitorFile();
+		this._refresh();
 	},
 
 	onParamChanged: function() {
