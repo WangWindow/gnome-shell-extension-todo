@@ -303,11 +303,30 @@ TodoTxtManager.prototype = {
 		};
 	},
 
+	_get_symlink_target_absolute: function(symlinkGFile) {
+		this.debug("Getting absolute path for symlink " + symlinkGFile.get_path());
+		let parentDir = symlinkGFile.get_parent();
+		if (parentDir == null) {
+			parentDir = Gio.file_new_for_path("/");
+		}
+		let symlinkTarget = symlinkGFile.query_info("standard::symlink-target", 0, null).get_symlink_target();
+		return parentDir.resolve_relative_path(symlinkTarget);
+	},
+
+	_get_g_file_for_path: function(path) {
+		let gFile = Gio.file_new_for_path(path);
+		if (gFile.query_info("standard::is-symlink", 0, null).get_is_symlink()) {
+			return this._get_symlink_target_absolute(gFile);
+		}
+		return gFile;
+	},
+
 	_monitorFile: function() {
 		let jsTextFile = new JsTextFile.JsTextFile(this.todofile);
 		if (jsTextFile.exists()) {
 			this.debug("File found: " + this.todofile);
-			let fileM = Gio.file_new_for_path(this.todofile);
+			let fileM = this._get_g_file_for_path(this.todofile);
+			this.debug("Monitoring " + fileM.get_path());
 			this.monitor = fileM.monitor(Gio.FileMonitorFlags.NONE, null);
 			this.monitor.connect('changed', Lang.bind(this, this._refresh));
 			return true;
