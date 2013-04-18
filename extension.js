@@ -360,11 +360,14 @@ TodoTxtManager.prototype = {
             let fileM = Gio.file_new_for_path(this.todofile);
             this.monitor = fileM.monitor(Gio.FileMonitorFlags.NONE, null);
             this.monitor.connect('changed', Lang.bind(this, this._refresh));
+			return true;
         }
         else {
             this.buttonText.set_text("[X]");
             let errorItem = new PopupMenu.PopupMenuItem(_("No valid todo.txt file specified"));
+			this.menu.removeAll();
             this.menu.addMenuItem(errorItem);
+			return false;
         }
     },
 
@@ -397,9 +400,16 @@ TodoTxtManager.prototype = {
 
     onTodoFileChanged: function() {
         this._loadSettings();
+		if (this.monitor != null) {
         this.monitor.cancel();
-        this._monitorFile();
+		}
+		if (this._monitorFile()) {
+			this.debug("Refresh");
         this._refresh();
+			return
+		}
+		// If the file is invalid, connect to the signals to cover change to valid one
+		this._connectSettingsSignals();
     },
 
     onParamChanged: function() {
