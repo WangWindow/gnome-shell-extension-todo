@@ -23,7 +23,7 @@ const JsPacker = Extension.imports.jsPacker;
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
 
-const schema = "org.gnome.shell.extensions.TodoTxt"
+const schema = "org.gnome.shell.extensions.TodoTxt";
 
 let todoTxt;
 let metaData;
@@ -51,8 +51,8 @@ TodoTxtManager.prototype = {
     _init: function() {
         PanelMenu.Button.prototype._init.call(this, St.Align.START);
 
-        this.tasks = new Array();
-        this.groupedTasksParameter = new Array();
+        this.tasks = [];
+        this.groupedTasksParameter = [];
         this.groupedTasksParameter[Shared.NO_GROUPING] = "";
         this.groupedTasksParameter[Shared.GROUP_BY_PROJECTS] = "projects";
         this.groupedTasksParameter[Shared.GROUP_BY_CONTEXTS] = "contexts";
@@ -92,7 +92,7 @@ TodoTxtManager.prototype = {
             if (symbol == Clutter.Return) {
                 tasksMenu.close();
                 buttonText.set_text(_("..."));
-                var newTask = new JsTodo.TodoTxtItem(o.get_text());
+                let newTask = new JsTodo.TodoTxtItem(o.get_text());
                 _this.addTask(newTask);
             }
         });
@@ -107,10 +107,10 @@ TodoTxtManager.prototype = {
             return;
         }
         let style = 'color:' + markup[Shared.STYLE_COLOR] + ';';
-        if (markup[Shared.STYLE_BOLD] == true) {
+        if (markup[Shared.STYLE_BOLD] === true) {
             style = style + 'font-weight: bold;';
         }
-        if (markup[Shared.STYLE_ITALIC] == true) {
+        if (markup[Shared.STYLE_ITALIC] === true) {
             style = style + 'font-style: italic;';
         }
         item.actor.set_style(style);
@@ -120,7 +120,7 @@ TodoTxtManager.prototype = {
         let label = new St.Label({
             text: ""
         });
-        if (task[labelSource] != null) {
+        if (task[labelSource] !== null) {
             label.set_text(task[labelSource].join());
         }
         item.addActor(label);
@@ -226,8 +226,8 @@ TodoTxtManager.prototype = {
     },
 
     _connectSettingsSignals: function() {
-        if (this.connectedSignals == null) {
-            this.connectedSignals = new Array();
+        if (this.connectedSignals === null) {
+            this.connectedSignals = [];
             this.connectedSignals.push(this.settings.connect("changed::auto-archive", Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect("changed::todotxt-location", Lang.bind(this, this.onTodoFileChanged)));
             this.connectedSignals.push(this.settings.connect("changed::donetxt-location", Lang.bind(this, this.onParamChanged)));
@@ -245,7 +245,7 @@ TodoTxtManager.prototype = {
     },
 
     _refresh: function() {
-        let varFile = this.todofile;
+        let letFile = this.todofile;
         let tasksMenu = this.menu;
         let buttonText = this.buttonText;
 
@@ -265,8 +265,12 @@ TodoTxtManager.prototype = {
         this._createTasksMenu();
 
         buttonText.set_text("[" + this.tasks.length + "]");
-        if (this.tasks.length < 10) buttonText.get_parent().add_style_class_name("panelButtonWidth");
-        else buttonText.get_parent().remove_style_class_name("panelButtonWidth");
+        if (this.tasks.length < 10) {
+         buttonText.get_parent().add_style_class_name("panelButtonWidth");
+        }
+        else {
+         buttonText.get_parent().remove_style_class_name("panelButtonWidth");
+        }
 
         // Separator
         this.Separator = new PopupMenu.PopupSeparatorMenuItem();
@@ -300,34 +304,38 @@ TodoTxtManager.prototype = {
             for (let i = 0; i < this.tasks.length; i++) {
                 let item = this._createTodoItem(this.tasks[i]);
                 this.menu.addMenuItem(item);
-            };
+            }
             return;
         }
         let groupedTasks = {};
-        for (var i = 0; i < this.tasks.length; i++) {
+        for (let i = 0; i < this.tasks.length; i++) {
             this._createGroupedTask(this.tasks[i], groupedTasks);
-        };
-        for (var groupArray in groupedTasks) {
-            groupedTasks[groupArray].sort(this.sortByPriority);
-        };
-        for (var group in groupedTasks) {
-            if (group == "__nogroup__") {
-                if (this.groupUngrouped) {
-                    var groupItem = new PopupMenu.PopupSubMenuMenuItem(_("Ungrouped"));
+        }
+        for (let groupArray in groupedTasks) {
+            if (groupedTasks.hasOwnProperty(groupArray)) {
+                groupedTasks[groupArray].sort(this.sortByPriority);
+            }
+        }
+        for (let group in groupedTasks) {
+            if (groupedTasks.hasOwnProperty(group)){
+                if (group == "__nogroup__") {
+                    if (this.groupUngrouped) {
+                        var groupItem = new PopupMenu.PopupSubMenuMenuItem(_("Ungrouped"));
+                    }
+                    else {
+                        var groupItem = this;
+                    }
                 }
                 else {
-                    var groupItem = this;
+                    var groupItem = new PopupMenu.PopupSubMenuMenuItem(group);
                 }
-            }
-            else {
-                var groupItem = new PopupMenu.PopupSubMenuMenuItem(group);
-            }
-            for (let i = 0; i < groupedTasks[group].length; i++) {
-                let item = this._createTodoItem(groupedTasks[group][i]);
-                groupItem.menu.addMenuItem(item);
-            };
-            if (groupItem != this) {
-                this.menu.addMenuItem(groupItem);
+                for (let i = 0; i < groupedTasks[group].length; i++) {
+                    let item = this._createTodoItem(groupedTasks[group][i]);
+                    groupItem.menu.addMenuItem(item);
+                }
+                if (groupItem != this) {
+                    this.menu.addMenuItem(groupItem);
+                }
             }
         }
     },
@@ -335,33 +343,33 @@ TodoTxtManager.prototype = {
     _createTasksFromFile: function(lines) {
         this.tasks.length = 0;
         for (let i = 0; i < lines.length; i++) {
-            if (lines[i] != '' && lines[i] != '\n') {
+            if (lines[i] !== '' && lines[i] != '\n') {
                 let task = new JsTodo.TodoTxtItem(lines[i]);
                 this.tasks.push(task);
             }
 
-        };
+        }
     },
 
     _createGroupedTask: function(task, groupedTasks) {
         let groups = task[this.groupedTasksParameter[this.groupBy]];
-        if (groups == null) {
+        if (groups === null) {
             groups = ['__nogroup__'];
         }
-        for (var group in groups) {
+        for (let group in groups) {
             if (typeof groupedTasks[groups[group]] == 'undefined') {
                 groupedTasks[groups[group]] = [task];
             }
             else {
                 groupedTasks[groups[group]].push(task);
             }
-        };
+        }
     },
 
     _get_symlink_target_absolute: function(symlinkGFile) {
         this.debug("Getting absolute path for symlink " + symlinkGFile.get_path());
         let parentDir = symlinkGFile.get_parent();
-        if (parentDir == null) {
+        if (parentDir === null) {
             parentDir = Gio.file_new_for_path("/");
         }
         let symlinkTarget = symlinkGFile.query_info("standard::symlink-target", 0, null).get_symlink_target();
@@ -425,12 +433,12 @@ TodoTxtManager.prototype = {
         let menuManager = Main.panel._menus || Main.panel.menuManager;
         menuManager.removeMenu(this.menu);
         this._cancel_monitors();
-        let varSettings = this.settings;
-        if (this.connectedSignals != null) {
+        let letSettings = this.settings;
+        if (this.connectedSignals !== null) {
             this.connectedSignals.forEach(
             function(signal) {
                 if (signal) {
-                    varSettings.disconnect(signal);
+                    letSettings.disconnect(signal);
                 }
             }
 
@@ -441,13 +449,13 @@ TodoTxtManager.prototype = {
 
     onTodoFileChanged: function() {
         this._loadSettings();
-        if (this.monitor != null) {
+        if (this.monitor !== null) {
             this.monitor.cancel();
         }
         if (this._monitorFile()) {
             this.debug("Refresh");
             this._refresh();
-            return
+            return;
         }
         // If the file is invalid, connect to the signals to cover change to valid one
         this._connectSettingsSignals();
@@ -504,7 +512,7 @@ TodoTxtManager.prototype = {
 
     archiveTask: function(task) {
         if (!task.complete) {
-            this.debug("archiveTask: trying to archive task that is not done")
+            this.debug("archiveTask: trying to archive task that is not done");
             return false;
         }
         let jsTextFile = new JsTextFile.JsTextFile(this.donefile);
@@ -519,7 +527,7 @@ TodoTxtManager.prototype = {
 
     saveTasksToFile: function() {
         let jsTextFile = new JsTextFile.JsTextFile(this.todofile);
-        let textArray = new Array();
+        let textArray = [];
         for (let i = 0; i < this.tasks.length; i++) {
             textArray[i] = this.tasks[i].toString();
         }
@@ -534,20 +542,20 @@ TodoTxtManager.prototype = {
     },
 
     sortByPriority: function(a, b) {
-        if (a.priority == null) {
-            if (b.priority == null) {
+        if (a.priority === null) {
+            if (b.priority === null) {
                 return 0;
             }
             // Convention: "null" has smaller priority then everything else
             return 1;
         }
-        if (b.priority == null) {
+        if (b.priority === null) {
             // Case a==null, b==null already covered
             return - 1;
         }
         return (a.priority.charCodeAt(0) - b.priority.charCodeAt(0));
     }
-}
+};
 
 // Init function
 function init(metadata) {

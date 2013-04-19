@@ -3,7 +3,7 @@ const Shell = imports.gi.Shell;
 const Gio = imports.gi.Gio;
 
 function JsTextFile(path) {
-	if (path == null) {
+	if (path === null) {
 		global.logError("JsTextFile: no path specified");
 		return false;
 	}
@@ -50,7 +50,7 @@ JsTextFile.prototype = {
 		if (!this.exists()) {
 			return false;
 		}
-		if (removeEmptyLines == true) {
+		if (removeEmptyLines === true) {
 			this._removeEmptyLines();
 		}
 		let file = Gio.file_new_for_path(this.path);
@@ -62,7 +62,7 @@ JsTextFile.prototype = {
 
 	_removeEmptyLines: function() {
 		this.lines = this.lines.filter(function(value) {
-			return (value != "")
+			return (value !== "");
 		});
 	},
 
@@ -100,7 +100,7 @@ JsTextFile.prototype = {
 	setLines: function(newlines) {
 		this.lines = newlines;
 	}
-}
+};
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
 

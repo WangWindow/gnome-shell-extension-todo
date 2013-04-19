@@ -10,7 +10,7 @@ function unpack_priorities_dictionary(prio_dict, target) {
         for (let i = 0; i < dict.n_children() - 1;) {
             target[dict.get_child_value(i).get_string()[0]] = unpack_priorities_tuple(dict.get_child_value(i + 1));
             i += 2;
-        };
+        }
     }
 }
 
@@ -22,9 +22,11 @@ function pack_priorities_tuple(tuple) {
 function pack_priorities_dictionary(dict) {
     let array = [];
     for (let key in dict) {
-        let key_pack = GLib.Variant.new_string(key);
-        let value_pack = pack_priorities_tuple(dict[key]);
-        array.push(GLib.Variant.new_dict_entry(key_pack, value_pack));
+        if(dict.hasOwnProperty(key)) {
+            let key_pack = GLib.Variant.new_string(key);
+            let value_pack = pack_priorities_tuple(dict[key]);
+            array.push(GLib.Variant.new_dict_entry(key_pack, value_pack));
+        }
     }
     return GLib.Variant.new_array(GLib.VariantType.new("{s(sbb)}"), array, array.length);
 }

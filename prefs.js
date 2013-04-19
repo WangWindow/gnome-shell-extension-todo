@@ -30,7 +30,7 @@ Prefs.prototype = {
     settings: null,
 
     vboxList: null,
-    hboxsList: new Array(),
+    hboxsList: [],
 
     init: function(schema) {
         let settings = new Lib.Settings(schema);
@@ -39,7 +39,7 @@ Prefs.prototype = {
 
     launchFileChooser: function(caller, entryTarget, title) {
         let dialogTitle = _("Select file");
-        if (title != null) {
+        if (title !== null) {
             dialogTitle = title;
         }
         let chooser = new Gtk.FileChooserDialog({
@@ -63,23 +63,23 @@ Prefs.prototype = {
     },
 
     updatePriorityStyling: function(priority, color, bold, italic) {
-        if (priority == null) {
+        if (priority === null) {
             log("Priority can not be null");
             return;
         }
         let currentValue = this.prioritiesMarkup[priority];
-        if (currentValue == null) {
+        if (currentValue === null) {
             // create new tuple with default values
             currentValue = ["rgb(255,255,255)", false, false];
             this.prioritiesMarkup[priority] = currentValue;
         }
-        if (color != null) {
+        if (color !== null) {
             currentValue[Shared.STYLE_COLOR] = color;
         }
-        if (bold != null) {
+        if (bold !== null) {
             currentValue[Shared.STYLE_BOLD] = bold;
         }
-        if (italic != null) {
+        if (italic !== null) {
             currentValue[Shared.STYLE_ITALIC] = italic;
         }
         this.settings.set_value("priorities-markup", JsPacker.pack_priorities_dictionary(this.prioritiesMarkup));
@@ -93,7 +93,7 @@ Prefs.prototype = {
             label: text,
             xalign: 0
         });
-        var locationValue = new Gtk.Entry({
+        let locationValue = new Gtk.Entry({
             hexpand: true
         });
         locationValue.set_text(this.settings.get_string(setting));
@@ -157,7 +157,7 @@ Prefs.prototype = {
     },
 
     buildComboBox: function(parentContainer, labelText, setting, options) {
-        if (options == null) {
+        if (options === null) {
             return;
         }
         let comboHbox = new Gtk.Box({
@@ -168,7 +168,7 @@ Prefs.prototype = {
             xalign: 0
         });
         let comboBox = new Gtk.ComboBoxText();
-        if (options.length == 0) {
+        if (options.length === 0) {
             comboBox.sensitive = false;
         }
         for (let i = 0; i < options.length; i++) {
@@ -216,7 +216,7 @@ Prefs.prototype = {
             margin_left: 20
         });
 
-        let options = new Array();
+        let options = [];
         options[Shared.NO_GROUPING] = _("No grouping");
         options[Shared.GROUP_BY_PROJECTS] = _("Projects");
         options[Shared.GROUP_BY_CONTEXTS] = _("Contexts");
@@ -298,12 +298,12 @@ Prefs.prototype = {
             margin_right: 10
         });
         let alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-        for (var i = 0; i < 26; i++) {
+        for (let i = 0; i < 26; i++) {
             combo.append_text("Priority (" + alphabet.charAt(i) + ")");
             if (alphabet.charAt(i) == priority) {
                 combo.set_active(i);
             }
-        };
+        }
         let rgbaColor = new Gdk.RGBA();
         rgbaColor.parse(color);
         let colorButton = new Gtk.ColorButton({
@@ -354,9 +354,11 @@ Prefs.prototype = {
         JsPacker.unpack_priorities_dictionary(prioritiesRawValue, this.prioritiesMarkup);
         let i = 1;
         for (let markup in this.prioritiesMarkup) {
-            this.buildPriorityStyleWidget(parentContainer, startRow + i, markup, this.prioritiesMarkup[markup][Shared.STYLE_COLOR], this.prioritiesMarkup[markup][Shared.STYLE_BOLD], this.prioritiesMarkup[markup][Shared.STYLE_ITALIC]);
-            i = i + 1;
-        };
+            if(this.prioritiesMarkup.hasOwnProperty(markup)){
+                this.buildPriorityStyleWidget(parentContainer, startRow + i, markup, this.prioritiesMarkup[markup][Shared.STYLE_COLOR], this.prioritiesMarkup[markup][Shared.STYLE_BOLD], this.prioritiesMarkup[markup][Shared.STYLE_ITALIC]);
+                i = i + 1;
+            }
+        }
     },
 
     buildPrioritiesStyleScroller: function(parentContainer) {
@@ -428,7 +430,7 @@ Prefs.prototype = {
 
         return frame;
     }
-}
+};
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
 
