@@ -363,9 +363,17 @@ TodoTxtManager.prototype = {
         return parentDir.resolve_relative_path(symlinkTarget);
     },
 
+    _linkChanged: function() {
+        if (this._monitorFile()) {
+            this._refresh();
+        }
+    },
+
     _get_g_file_for_path: function(path) {
         let gFile = Gio.file_new_for_path(path);
         if (gFile.query_info("standard::is-symlink", 0, null).get_is_symlink()) {
+            this.linkMonitor = gFile.monitor(Gio.FileMonitorFlags.NONE, null);
+            this.linkMonitor.connect('changed', Lang.bind(this, this._linkChanged));
             return this._get_symlink_target_absolute(gFile);
         }
         return gFile;
@@ -374,6 +382,7 @@ TodoTxtManager.prototype = {
     _monitorFile: function() {
         let jsTextFile = new JsTextFile.JsTextFile(this.todofile);
         if (jsTextFile.exists()) {
+            this._cancel_monitors();
             this.debug("File found: " + this.todofile);
             let fileM = this._get_g_file_for_path(this.todofile);
             this.debug("Monitoring " + fileM.get_path());
@@ -398,10 +407,19 @@ TodoTxtManager.prototype = {
         this._connectSettingsSignals();
     },
 
+    _cancel_monitors() {
+        if (this.monitor != null) {
+            this.monitor.cancel();
+        }
+        if (this.linkMonitor != null) {
+            this.linkMonitor.cancel();
+        }
+    },
+
     _disable: function() {
         let menuManager = Main.panel._menus || Main.panel.menuManager;
         menuManager.removeMenu(this.menu);
-        this.monitor.cancel();
+        this._cancel_monitors();
         let varSettings = this.settings;
         if (this.connectedSignals != null) {
             this.connectedSignals.forEach(
@@ -414,7 +432,6 @@ TodoTxtManager.prototype = {
             );
         }
         this.connectedSignals = null;
-        this.monitor.cancel();
     },
 
     onTodoFileChanged: function() {
