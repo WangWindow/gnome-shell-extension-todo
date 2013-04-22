@@ -285,6 +285,9 @@ TodoTxtManager.prototype = {
             if (isOpen) {
                 this.newTask.grab_key_focus();
             }
+            else {
+                this.newTask.get_stage().set_key_focus(null);
+            }
         }));
         return true;
     },
