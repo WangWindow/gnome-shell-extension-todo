@@ -407,7 +407,7 @@ TodoTxtManager.prototype = {
         this._connectSettingsSignals();
     },
 
-    _cancel_monitors() {
+    _cancel_monitors: function() {
         if (this.monitor != null) {
             this.monitor.cancel();
         }
