@@ -235,6 +235,9 @@ TodoTxtManager.prototype = {
 			if (isOpen) {
 				this.newTask.grab_key_focus();
 			}
+			else {
+				this.newTask.get_stage().set_key_focus(null);
+			}
 		}));
 		return true;
 	},
@@ -357,7 +360,7 @@ TodoTxtManager.prototype = {
 		this._connectSettingsSignals();
 	},
 
-    _cancel_monitors: function() {
+	_cancel_monitors: function() {
 		if (this.monitor != null) {
 			this.monitor.cancel();
 		}
