@@ -1,10 +1,10 @@
 {
-  "description": "todo.txt interface for gnome-shell", 
-  "name": "Todo.txt", 
+  "description": "todo.txt interface for gnome-shell",
+  "name": "Todo.txt",
   "shell-version": [
-    "3.4", "3.6"
-  ], 
-  "url": "https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com", 
+    "3.4", "3.6", "3.8"
+  ],
+  "url": "https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com",
   "uuid": "todo.txt@bart.libert.gmail.com",
-  "version": 4
+  "version": 7
 }
