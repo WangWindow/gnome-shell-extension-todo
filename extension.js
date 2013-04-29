@@ -19,6 +19,7 @@ const Lib = Extension.imports.lib;
 const Shared = Extension.imports.sharedConstants;
 const GLib = imports.gi.GLib;
 const JsPacker = Extension.imports.jsPacker;
+const EditDialog = Extension.imports.editDialog;
 
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
@@ -194,7 +195,15 @@ TodoTxtManager.prototype = {
     },
 
     _createTodoItem: function(task) {
+        let oldTask = task;
         let item = new PopupMenu.PopupMenuItem(task.text);
+        let _this = this;
+        item.connect('activate', function() {
+            let editDialog = new EditDialog.EditDialog(function(newTask) {
+                _this.modifyTask(oldTask, newTask, true);
+            });
+            editDialog.open(task.toString());
+        });
         this._addProjectsLabel(task, item);
         this._addContextsLabel(task, item);
         this._addButtons(task, item);
@@ -250,6 +259,7 @@ TodoTxtManager.prototype = {
         let buttonText = this.buttonText;
 
         this._createNewTaskEntry();
+
 
         // Clear
         tasksMenu.removeAll();
