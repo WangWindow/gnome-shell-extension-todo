@@ -92,6 +92,9 @@ TodoTxtManager.prototype = {
             let symbol = e.get_key_symbol();
             if (symbol == Clutter.Return) {
                 tasksMenu.close();
+                if (o.get_text() === "") {
+                    return;
+                }
                 buttonText.set_text(_("..."));
                 let newTask = new JsTodo.TodoTxtItem(o.get_text());
                 _this.addTask(newTask);
