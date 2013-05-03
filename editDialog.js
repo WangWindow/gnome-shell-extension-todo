@@ -64,7 +64,11 @@ const EditDialog = new Lang.Class({
     },
 
     _onOkButton: function() {
+        this.popModal();
         this.callback(this._entryText.get_text());
+        if (!this.pushModal()) {
+            this.close();
+        }
         this.close();
     },
 
