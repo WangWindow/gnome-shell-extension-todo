@@ -67,7 +67,7 @@ Prefs.prototype = {
             log("Priority can not be null");
             return;
         }
-        let currentValue = this.prioritiesMarkup[priority];
+        var currentValue = this.prioritiesMarkup[priority];
         if (currentValue === null) {
             // create new tuple with default values
             currentValue = ["rgb(255,255,255)", false, false];
