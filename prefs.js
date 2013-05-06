@@ -7,6 +7,7 @@ const Shared = Extension.imports.sharedConstants;
 const JsPacker = Extension.imports.jsPacker;
 const Gdk = imports.gi.Gdk;
 const GObject = imports.gi.GObject;
+const ButtonCellRenderer = Extension.imports.buttonCellRenderer;
 
 const Gettext = imports.gettext.domain('todotxt');
 const _ = Gettext.gettext;
@@ -400,19 +401,20 @@ Prefs.prototype = {
 
         let colorCol = new Gtk.TreeViewColumn({
             'title': _('Color'),
-            'expand': true
+            'expand': true,
+            'clickable': true
         });
 
-        let colorRend = new Gtk.CellRendererText({
-            editable: true
+        let colorRend = new ButtonCellRenderer.ButtonCellRenderer({
+            activatable: true
         });
-        colorRend.connect('editing-started', function(rend, editable, iter) {
+        colorRend.connect('clicked', function(rend, iter) {
             let [returnCode, row] = model.get_iter_from_string(iter);
             if(!returnCode) {
                 throw new Error("Something is broken!");
             }
             let oldColor = new Gdk.RGBA();
-            oldColor.parse(colorRend.text);
+            oldColor.parse(model.get_value(row, [COL_COLOR]));
             let colorChooser = new Gtk.ColorChooserDialog({
                 modal: true,
                 rgba: oldColor
@@ -426,8 +428,7 @@ Prefs.prototype = {
             colorChooser.destroy();
         });
         colorCol.pack_start(colorRend, true);
-        colorCol.add_attribute(colorRend, 'foreground', COL_COLOR);
-        colorCol.add_attribute(colorRend, 'text', COL_COLOR);
+        colorCol.add_attribute(colorRend, 'cell-background', COL_COLOR);
         colorCol.add_attribute(colorRend, 'sensitive', COL_CHANGE_COLOR);
         treeview.append_column(colorCol);
 
