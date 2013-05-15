@@ -199,6 +199,7 @@ Prefs.prototype = {
         });
 
         this.buildSettingsSwitch(vbox, _("Auto-archive done tasks"), "auto-archive");
+        this.buildSettingsSwitch(vbox, _("Auto-add creation date to new tasks"), "add-creation-date");
         this.buildSettingsSwitch(vbox, _("Debug mode"), "debug-mode");
 
         parentContainer.add(label);

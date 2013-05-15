@@ -235,6 +235,7 @@ TodoTxtManager.prototype = {
         this.showContextsLabel = this.settings.get_boolean("show-contexts-label");
         this.showNewTaskEntry = this.settings.get_boolean("show-new-task-entry");
         this.stylePriorities = this.settings.get_boolean("style-priorities");
+        this.addCreationDate = this.settings.get_boolean("add-creation-date");
     },
 
     _connectSettingsSignals: function() {
@@ -253,6 +254,7 @@ TodoTxtManager.prototype = {
             this.connectedSignals.push(this.settings.connect("changed::show-contexts-label", Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect("changed::show-new-task-entry", Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect("changed::style-priorities", Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect("changed::add-creation-date", Lang.bind(this, this.onParamChanged)));
         }
     },
 
@@ -490,6 +492,9 @@ TodoTxtManager.prototype = {
     },
 
     addTask: function(task) {
+        if(this.addCreationDate) {
+            task.date = new Date();
+        }
         this.tasks.push(task);
         return this.saveTasksToFile();
     },

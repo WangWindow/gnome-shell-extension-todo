@@ -55,5 +55,9 @@
 		<default>false</default>
 		<summary>Whether tasks should be styled according to their priority</summary>
 	</key>
+	<key name="add-creation-date" type="b">
+		<default>false</default>
+		<summary>Whether the creation date should be automatically added to new tasks</summary>
+	</key>
   </schema>
 </schemalist>
