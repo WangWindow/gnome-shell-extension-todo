@@ -6,3 +6,7 @@ const GROUP_BY_CONTEXTS = 2;
 const STYLE_COLOR = 0;
 const STYLE_BOLD = 1;
 const STYLE_ITALIC = 2;
+// Constant indicating possible actions when clicking on a task
+const CLICK_ACTION_EDIT = 0;
+const CLICK_ACTION_DONE = 1;
+const CLICK_ACTION_NONE = 2;

@@ -183,6 +183,15 @@ TodoTxtManager.prototype = {
         item.addActor(deleteButton);
     },
 
+    _addEditButton: function(task, item) {
+        let editButton = this._createButton('input-keyboard-symbolic');
+        let _this = this;
+        editButton.connect('clicked', function() {
+            _this._launchEditDialog(task);
+        });
+        item.addActor(editButton);
+    },
+
     _addButtons: function(task, item) {
         if (this.showDoneButton) {
             if (!task.complete) {
@@ -195,22 +204,40 @@ TodoTxtManager.prototype = {
         if (this.showDeleteButton) {
             this._addDeleteButton(task, item);
         }
+        if (this.showEditButton) {
+            this._addEditButton(task, item);
+        }
+    },
+
+    _launchEditDialog: function(task) {
+        let oldTask = task;
+        let _this = this;
+        let editDialog = new EditDialog.EditDialog(function(newTask) {
+            _this.modifyTask(oldTask, newTask, true);
+        });
+        editDialog.open(task.toString());
     },
 
     _createTodoItem: function(task) {
-        let oldTask = task;
         let item = new PopupMenu.PopupMenuItem(task.text);
-        let _this = this;
-        item.connect('activate', function() {
-            let editDialog = new EditDialog.EditDialog(function(newTask) {
-                _this.modifyTask(oldTask, newTask, true);
-            });
-            editDialog.open(task.toString());
-        });
         this._addProjectsLabel(task, item);
         this._addContextsLabel(task, item);
         this._addButtons(task, item);
         this._applyPriorityStyling(task, item);
+        if (this.clickAction == Shared.CLICK_ACTION_NONE) {
+            return item
+        }
+        let _this = this;
+        item.connect('activate', function() {
+            switch (_this.clickAction) {
+            case Shared.CLICK_ACTION_EDIT:
+                _this._launchEditDialog(task);
+                break;
+            case Shared.CLICK_ACTION_DONE:
+                _this.completeTask(task);
+                break;
+            }
+        });
         return item;
     },
 
@@ -236,6 +263,8 @@ TodoTxtManager.prototype = {
         this.showNewTaskEntry = this.settings.get_boolean("show-new-task-entry");
         this.stylePriorities = this.settings.get_boolean("style-priorities");
         this.addCreationDate = this.settings.get_boolean("add-creation-date");
+        this.showEditButton = this.settings.get_boolean("show-edit-button");
+        this.clickAction = this.settings.get_int("click-action");
     },
 
     _connectSettingsSignals: function() {
@@ -255,6 +284,8 @@ TodoTxtManager.prototype = {
             this.connectedSignals.push(this.settings.connect("changed::show-new-task-entry", Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect("changed::style-priorities", Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect("changed::add-creation-date", Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect("changed::show-edit-button", Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect("changed::click-action", Lang.bind(this, this.onParamChanged)));
         }
     },
 
@@ -264,7 +295,6 @@ TodoTxtManager.prototype = {
         let buttonText = this.buttonText;
 
         this._createNewTaskEntry();
-
 
         // Clear
         tasksMenu.removeAll();
@@ -281,10 +311,10 @@ TodoTxtManager.prototype = {
 
         buttonText.set_text("[" + this.tasks.length + "]");
         if (this.tasks.length < 10) {
-         buttonText.get_parent().add_style_class_name("panelButtonWidth");
+            buttonText.get_parent().add_style_class_name("panelButtonWidth");
         }
         else {
-         buttonText.get_parent().remove_style_class_name("panelButtonWidth");
+            buttonText.get_parent().remove_style_class_name("panelButtonWidth");
         }
 
         // Separator
@@ -305,7 +335,7 @@ TodoTxtManager.prototype = {
                 this.newTask.grab_key_focus();
             }
             else {
-                if(this.newTask.get_stage() !== null) {
+                if (this.newTask.get_stage() !== null) {
                     this.newTask.get_stage().set_key_focus(null);
                 }
             }
@@ -332,7 +362,7 @@ TodoTxtManager.prototype = {
             }
         }
         for (let group in groupedTasks) {
-            if (groupedTasks.hasOwnProperty(group)){
+            if (groupedTasks.hasOwnProperty(group)) {
                 if (group == "__nogroup__") {
                     if (this.groupUngrouped) {
                         var groupItem = new PopupMenu.PopupSubMenuMenuItem(_("Ungrouped"));
@@ -492,7 +522,7 @@ TodoTxtManager.prototype = {
     },
 
     addTask: function(task) {
-        if(this.addCreationDate) {
+        if (this.addCreationDate) {
             task.date = new Date();
         }
         this.tasks.push(task);

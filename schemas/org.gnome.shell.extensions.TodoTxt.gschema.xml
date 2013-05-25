@@ -39,6 +39,10 @@
 		<default>true</default>
 		<summary>Whether the "delete" button is visible</summary>
 	</key>
+	<key name="show-edit-button" type="b">
+		<default>false</default>
+		<summary>Whether the "edit" button is visible</summary>
+	</key>
 	<key name="show-projects-label" type="b">
 		<default>true</default>
 		<summary>Whether the project are visible</summary>
@@ -58,6 +62,10 @@
 	<key name="add-creation-date" type="b">
 		<default>false</default>
 		<summary>Whether the creation date should be automatically added to new tasks</summary>
+	</key>
+	<key name="click-action" type="i">
+	  <default>0</default>
+	  <summary>What to do when a task is clicked. Valid values: 0 (edit task), 1 (mark as done or edit), 2 (nothing)</summary>
 	</key>
   </schema>
 </schemalist>

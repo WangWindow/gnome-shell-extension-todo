@@ -200,6 +200,11 @@ Prefs.prototype = {
 
         this.buildSettingsSwitch(vbox, _("Auto-archive done tasks"), "auto-archive");
         this.buildSettingsSwitch(vbox, _("Auto-add creation date to new tasks"), "add-creation-date");
+        let options = [];
+        options[Shared.CLICK_ACTION_EDIT] = _("Edit task");
+        options[Shared.CLICK_ACTION_DONE] = _("Mark task as done or archive task");
+        options[Shared.CLICK_ACTION_NONE] = _("Nothing");
+        this.buildComboBox(vbox, _("Action on clicking task"), "click-action", options);
         this.buildSettingsSwitch(vbox, _("Debug mode"), "debug-mode");
 
         parentContainer.add(label);
@@ -241,6 +246,7 @@ Prefs.prototype = {
 
         this.buildSettingsSwitch(vbox, _("Show done/archive task button"), "show-done-or-archive-button");
         this.buildSettingsSwitch(vbox, _("Show delete task button"), "show-delete-button");
+        this.buildSettingsSwitch(vbox, _("Show edit task button"), "show-edit-button");
         this.buildSettingsSwitch(vbox, _("Show projects"), "show-projects-label");
         this.buildSettingsSwitch(vbox, _("Show contexts"), "show-contexts-label");
         this.buildSettingsSwitch(vbox, _("Show new task entry"), "show-new-task-entry");
@@ -355,7 +361,7 @@ Prefs.prototype = {
         JsPacker.unpack_priorities_dictionary(prioritiesRawValue, this.prioritiesMarkup);
         let i = 1;
         for (let markup in this.prioritiesMarkup) {
-            if(this.prioritiesMarkup.hasOwnProperty(markup)){
+            if (this.prioritiesMarkup.hasOwnProperty(markup)) {
                 this.buildPriorityStyleWidget(parentContainer, startRow + i, markup, this.prioritiesMarkup[markup][Shared.STYLE_COLOR], this.prioritiesMarkup[markup][Shared.STYLE_BOLD], this.prioritiesMarkup[markup][Shared.STYLE_ITALIC]);
                 i = i + 1;
             }
