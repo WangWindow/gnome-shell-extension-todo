@@ -110,7 +110,10 @@ TodoTxtManager.prototype = {
         if (markup == null) {
             return;
         }
-        let style = 'color:' + markup[Shared.STYLE_COLOR] + ';';
+        let style = "";
+        if (markup[Shared.STYLE_CHANGE_COLOR] === true) {
+            style = style + 'color:' + markup[Shared.STYLE_COLOR] + ';';
+        }
         if (markup[Shared.STYLE_BOLD] === true) {
             style = style + 'font-weight: bold;';
         }

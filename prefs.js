@@ -14,9 +14,10 @@ const _ = Gettext.gettext;
 const schema = "org.gnome.shell.extensions.TodoTxt";
 
 const COL_PRIORITY = 0;
-const COL_COLOR = 1;
-const COL_BOLD = 2;
-const COL_ITALIC = 3;
+const COL_CHANGE_COLOR = 1;
+const COL_COLOR = 2;
+const COL_BOLD = 3;
+const COL_ITALIC = 4;
 
 function init() {
 
@@ -24,7 +25,6 @@ function init() {
 
 function buildPrefsWidget() {
     let prefs = new Prefs(schema);
-
     return prefs.buildPrefsWidget();
 }
 
@@ -68,10 +68,11 @@ Prefs.prototype = {
 
     updatePriorityStylingFromModelRow: function(model, row, replace_prio) {
         this.updatePriorityStyling(
-        model.get_value(row, COL_PRIORITY), model.get_value(row, COL_COLOR), model.get_value(row, COL_BOLD), model.get_value(row, COL_ITALIC), replace_prio);
+        model.get_value(row, COL_PRIORITY), model.get_value(row, COL_CHANGE_COLOR), model.get_value(row, COL_COLOR), model.get_value(row, COL_BOLD), model.get_value(row, COL_ITALIC), replace_prio);
     },
 
-    updatePriorityStyling: function(priority, color, bold, italic, replace_prio) {
+    updatePriorityStyling: function(priority, change_color, color, bold, italic, replace_prio) {
+        log("updatePriorityStyling" + priority + change_color + color + bold + italic + replace_prio);
         if (priority === null) {
             log("Priority can not be null");
             return;
@@ -79,11 +80,16 @@ Prefs.prototype = {
         var currentValue = this.prioritiesMarkup[priority];
         if (currentValue === null) {
             // create new tuple with default values
-            currentValue = ["rgb(255,255,255)", false, false];
+            currentValue = [false, "rgb(255,255,255)", false, false];
             this.prioritiesMarkup[priority] = currentValue;
         }
-        if (color !== null) {
-            currentValue[Shared.STYLE_COLOR] = color;
+        if (change_color !== null) {
+            if (change_color === true) {
+                if (color !== null) {
+                    currentValue[Shared.STYLE_COLOR] = color;
+                }
+            }
+            currentValue[Shared.STYLE_CHANGE_COLOR] = change_color;
         }
         if (bold !== null) {
             currentValue[Shared.STYLE_BOLD] = bold;
@@ -312,9 +318,9 @@ Prefs.prototype = {
         notebook.append_page(page, title);
     },
 
-    buildPriorityStyleWidget: function(model, row, priority, color, bold, italic) {
+    buildPriorityStyleWidget: function(model, row, priority, change_color, color, bold, italic) {
         let newRow = model.insert(row);
-        model.set(newRow, [COL_PRIORITY, COL_COLOR, COL_BOLD, COL_ITALIC], [priority, color, bold, italic]);
+        model.set(newRow, [COL_PRIORITY, COL_CHANGE_COLOR, COL_COLOR, COL_BOLD, COL_ITALIC], [priority, change_color, color, bold, italic]);
     },
 
     buildPrioritiesFromSettings: function(parentContainer, startRow) {
@@ -324,7 +330,7 @@ Prefs.prototype = {
         let i = 1;
         for (let markup in this.prioritiesMarkup) {
             if (this.prioritiesMarkup.hasOwnProperty(markup)) {
-                this.buildPriorityStyleWidget(parentContainer, startRow + i, markup, this.prioritiesMarkup[markup][Shared.STYLE_COLOR], this.prioritiesMarkup[markup][Shared.STYLE_BOLD], this.prioritiesMarkup[markup][Shared.STYLE_ITALIC]);
+                this.buildPriorityStyleWidget(parentContainer, startRow + i, markup, this.prioritiesMarkup[markup][Shared.STYLE_CHANGE_COLOR], this.prioritiesMarkup[markup][Shared.STYLE_COLOR], this.prioritiesMarkup[markup][Shared.STYLE_BOLD], this.prioritiesMarkup[markup][Shared.STYLE_ITALIC]);
                 i = i + 1;
             }
         }
@@ -340,7 +346,7 @@ Prefs.prototype = {
         let scroller = new Gtk.ScrolledWindow();
         let model = new Gtk.ListStore();
         model.set_column_types([
-        GObject.TYPE_STRING, GObject.TYPE_STRING, GObject.TYPE_BOOLEAN, GObject.TYPE_BOOLEAN]);
+        GObject.TYPE_STRING, GObject.TYPE_BOOLEAN, GObject.TYPE_STRING, GObject.TYPE_BOOLEAN, GObject.TYPE_BOOLEAN]);
         let nextRow = this.buildPrioritiesFromSettings(model, 1);
 
         let treeview = new Gtk.TreeView({
@@ -371,6 +377,27 @@ Prefs.prototype = {
 
         treeview.append_column(prioCol);
 
+        let changeColorCol = new Gtk.TreeViewColumn({
+            'title': _('Change color'),
+            'expand': true
+        });
+
+        let changeColorColRend = new Gtk.CellRendererToggle({
+            activatable: true
+        });
+        changeColorColRend.connect('toggled', function(rend, iter) {
+            let newActiveState = ! rend.active;
+            let[returnCode, row] = model.get_iter_from_string(iter);
+            if (!returnCode) {
+                throw new Error("Something is broken!");
+            }
+            model.set(row, [COL_CHANGE_COLOR], [newActiveState]);
+            _this.updatePriorityStylingFromModelRow(model, row);
+        });
+        changeColorCol.pack_start(changeColorColRend, true);
+        changeColorCol.add_attribute(changeColorColRend, 'active', COL_CHANGE_COLOR);
+        treeview.append_column(changeColorCol);
+
         let colorCol = new Gtk.TreeViewColumn({
             'title': _('Color'),
             'expand': true
@@ -384,8 +411,11 @@ Prefs.prototype = {
             if(!returnCode) {
                 throw new Error("Something is broken!");
             }
+            let oldColor = new Gdk.RGBA();
+            oldColor.parse(colorRend.text);
             let colorChooser = new Gtk.ColorChooserDialog({
-                modal: true
+                modal: true,
+                rgba: oldColor
             });
             if(colorChooser.run() == Gtk.ResponseType.OK) {
                 let newColor = new Gdk.RGBA();
@@ -396,7 +426,9 @@ Prefs.prototype = {
             colorChooser.destroy();
         });
         colorCol.pack_start(colorRend, true);
-        colorCol.add_attribute(colorRend, 'cell-background', COL_COLOR);
+        colorCol.add_attribute(colorRend, 'foreground', COL_COLOR);
+        colorCol.add_attribute(colorRend, 'text', COL_COLOR);
+        colorCol.add_attribute(colorRend, 'sensitive', COL_CHANGE_COLOR);
         treeview.append_column(colorCol);
 
         let boldCol = new Gtk.TreeViewColumn({
