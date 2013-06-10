@@ -336,6 +336,30 @@ Prefs.prototype = {
         return i;
     },
 
+    buildToggleColumn: function(title, attribute_column, model) {
+        let column = new Gtk.TreeViewColumn({
+            'title': title,
+            'expand': true
+        });
+
+        let renderer = new Gtk.CellRendererToggle({
+            activatable: true
+        });
+        let _this = this;
+        renderer.connect('toggled', function(rend, iter) {
+            let newActiveState = ! rend.active;
+            let[returnCode, row] = model.get_iter_from_string(iter);
+            if (!returnCode) {
+                throw new Error("Something is broken!");
+            }
+            model.set(row, [attribute_column], [newActiveState]);
+            _this.updatePriorityStylingFromModelRow(model, row);
+        });
+        column.pack_start(renderer, true);
+        column.add_attribute(renderer, 'active', attribute_column);
+        return column;
+    },
+
     buildPrioritiesStyleScroller: function(parentContainer) {
         let label = new Gtk.Label({
             label: _("<b>Styles</b>"),
@@ -363,8 +387,8 @@ Prefs.prototype = {
         });
         let _this = this;
         prioRend.connect('edited', function(rend, iter, newPrio) {
-            let [returnCode, row] = model.get_iter_from_string(iter);
-            if(!returnCode) {
+            let[returnCode, row] = model.get_iter_from_string(iter);
+            if (!returnCode) {
                 throw new Error("Something is broken!");
             }
             let oldPrio = model.get_value(row, [COL_PRIORITY]);
@@ -376,26 +400,7 @@ Prefs.prototype = {
 
         treeview.append_column(prioCol);
 
-        let changeColorCol = new Gtk.TreeViewColumn({
-            'title': _('Change color'),
-            'expand': true
-        });
-
-        let changeColorColRend = new Gtk.CellRendererToggle({
-            activatable: true
-        });
-        changeColorColRend.connect('toggled', function(rend, iter) {
-            let newActiveState = ! rend.active;
-            let[returnCode, row] = model.get_iter_from_string(iter);
-            if (!returnCode) {
-                throw new Error("Something is broken!");
-            }
-            model.set(row, [COL_CHANGE_COLOR], [newActiveState]);
-            _this.updatePriorityStylingFromModelRow(model, row);
-        });
-        changeColorCol.pack_start(changeColorColRend, true);
-        changeColorCol.add_attribute(changeColorColRend, 'active', COL_CHANGE_COLOR);
-        treeview.append_column(changeColorCol);
+        treeview.append_column(this.buildToggleColumn('Change color', COL_CHANGE_COLOR, model));
 
         let colorCol = new Gtk.TreeViewColumn({
             'title': _('Color'),
@@ -407,8 +412,8 @@ Prefs.prototype = {
             activatable: true
         });
         colorRend.connect('clicked', function(rend, iter) {
-            let [returnCode, row] = model.get_iter_from_string(iter);
-            if(!returnCode) {
+            let[returnCode, row] = model.get_iter_from_string(iter);
+            if (!returnCode) {
                 throw new Error("Something is broken!");
             }
             let oldColor = new Gdk.RGBA();
@@ -417,7 +422,7 @@ Prefs.prototype = {
                 modal: true,
                 rgba: oldColor
             });
-            if(colorChooser.run() == Gtk.ResponseType.OK) {
+            if (colorChooser.run() == Gtk.ResponseType.OK) {
                 let newColor = new Gdk.RGBA();
                 colorChooser.get_rgba(newColor);
                 model.set(row, [COL_COLOR], [newColor.to_string()]);
@@ -430,47 +435,8 @@ Prefs.prototype = {
         colorCol.add_attribute(colorRend, 'sensitive', COL_CHANGE_COLOR);
         treeview.append_column(colorCol);
 
-        let boldCol = new Gtk.TreeViewColumn({
-            'title': _('Bold'),
-            'expand': true
-        });
-
-        let boldRend = new Gtk.CellRendererToggle({
-            activatable: true
-        });
-        boldRend.connect('toggled', function(rend, iter) {
-            let newActiveState = ! rend.active;
-            let[returnCode, row] = model.get_iter_from_string(iter);
-            if (!returnCode) {
-                throw new Error("Something is broken!");
-            }
-            model.set(row, [COL_BOLD], [newActiveState]);
-            _this.updatePriorityStylingFromModelRow(model, row);
-        });
-        boldCol.pack_start(boldRend, true);
-        boldCol.add_attribute(boldRend, 'active', COL_BOLD);
-        treeview.append_column(boldCol);
-
-        let italicCol = new Gtk.TreeViewColumn({
-            'title': _('Italic'),
-            'expand': true
-        });
-
-        let italicRend = new Gtk.CellRendererToggle({
-            activatable: true
-        });
-        italicRend.connect('toggled', function(rend, iter) {
-            let newActiveState = ! rend.active;
-            let[returnCode, row] = model.get_iter_from_string(iter);
-            if (!returnCode) {
-                throw new Error("Something is broken!");
-            }
-            model.set(row, [COL_ITALIC], [newActiveState]);
-            _this.updatePriorityStylingFromModelRow(model, row);
-        });
-        italicCol.pack_start(italicRend, true);
-        italicCol.add_attribute(italicRend, 'active', COL_ITALIC);
-        treeview.append_column(italicCol);
+        treeview.append_column(this.buildToggleColumn('Bold', COL_BOLD, model));
+        treeview.append_column(this.buildToggleColumn('Italic', COL_ITALIC, model));
 
         scroller.add(treeview);
         parentContainer.add(scroller);
