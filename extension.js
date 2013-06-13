@@ -333,16 +333,6 @@ TodoTxtManager.prototype = {
         bottomSection.actor.add_actor(this.newTask);
         bottomSection.actor.add_style_class_name("newTaskSection");
         tasksMenu.addMenuItem(bottomSection);
-        tasksMenu.connect('open-state-changed', Lang.bind(this, function(menu, isOpen) {
-            if (isOpen) {
-                this.newTask.grab_key_focus();
-            }
-            else {
-                if (this.newTask.get_stage() !== null) {
-                    this.newTask.get_stage().set_key_focus(null);
-                }
-            }
-        }));
         return true;
     },
 

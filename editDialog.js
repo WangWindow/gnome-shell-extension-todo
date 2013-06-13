@@ -59,12 +59,15 @@ const EditDialog = new Lang.Class({
         }));
     },
 
+    close: function() {
+        this.parent();
+    },
+
     _onCancelButton: function() {
         this.close();
     },
 
     _onOkButton: function() {
-        this.popModal();
         this.callback(this._entryText.get_text());
         this.close();
     },
