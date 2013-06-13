@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2013-05-02 09:46+0200\n"
-"PO-Revision-Date: 2013-05-02 09:50+0200\n"
+"POT-Creation-Date: 2013-06-13 09:31+0200\n"
+"PO-Revision-Date: 2013-06-13 09:39+0200\n"
 "Last-Translator: Bart Libert <lapino@gmail.com>\n"
 "Language-Team: Dutch\n"
 "Language: nl\n"
@@ -10,6 +10,10 @@ msgstr ""
 "Content-Type: text/plain; charset=ASCII\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: editDialog.js:24
+msgid "Edit task:"
+msgstr "Bewerk taak:"
 
 #: extension.js:62
 msgid "[...]"
@@ -19,150 +23,170 @@ msgstr "[...]"
 msgid "New task..."
 msgstr "Nieuwe taak..."
 
-#: extension.js:95
+#: extension.js:98
 msgid "..."
 msgstr "..."
 
-#: extension.js:334
+#: extension.js:361
 msgid "Ungrouped"
 msgstr "Niet gegroepeerd"
 
-#: extension.js:419
+#: extension.js:446
 msgid "No valid todo.txt file specified"
 msgstr "Geen geldig todo.txt bestand opgegeven"
 
-#: prefs.js:41
+#: prefs.js:46
 msgid "Select file"
 msgstr "Selecteer bestand"
 
-#: prefs.js:101
+#: prefs.js:120
 msgid "Browse"
 msgstr "Bladeren"
 
-#: prefs.js:105
+#: prefs.js:124
 msgid "Apply"
 msgstr "Toepassen"
 
-#: prefs.js:122
+#: prefs.js:141
 msgid "<b>Files</b>"
 msgstr "<b>Bestanden</b>"
 
-#: prefs.js:131
+#: prefs.js:150
 msgid "Todo.txt location"
 msgstr "Locatie van todo.txt"
 
-#: prefs.js:131
+#: prefs.js:150
 msgid "Select location of todo.txt file"
 msgstr "Selecteer de locatie van het todo.txt bestand"
 
-#: prefs.js:132
+#: prefs.js:151
 msgid "Done.txt location"
 msgstr "Locatie van done.txt"
 
-#: prefs.js:132
+#: prefs.js:151
 msgid "Select location of done.txt file"
 msgstr "Selecteer de locatie van het done.txt bestand"
 
-#: prefs.js:192
+#: prefs.js:211
 msgid "<b>General</b>"
 msgstr "<b>Algemeen</b>"
 
-#: prefs.js:201
+#: prefs.js:220
 msgid "Auto-archive done tasks"
 msgstr "Afgewerkte taken automatisch archiveren"
 
-#: prefs.js:202
+#: prefs.js:221
 msgid "Debug mode"
 msgstr "Debugmodus"
 
-#: prefs.js:210
+#: prefs.js:222
+msgid "Auto-add creation date to new tasks"
+msgstr "Aanmaakdatum automatisch toevoegen aan nieuwe taken"
+
+#: prefs.js:224
+msgid "Edit task"
+msgstr "Bewerk taak"
+
+#: prefs.js:225
+msgid "Mark task as done or archive task"
+msgstr "Taak markeren als gedaan of gearchiveerd"
+
+#: prefs.js:226
+msgid "Nothing"
+msgstr "Niets"
+
+#: prefs.js:227
+msgid "Action on clicking task"
+msgstr "Actie bij klikken op taak"
+
+#: prefs.js:235
 msgid "<b>Grouping</b>"
 msgstr "<b>Groeperen</b>"
 
-#: prefs.js:220
+#: prefs.js:245
 msgid "No grouping"
 msgstr "Niet groeperen"
 
-#: prefs.js:221
+#: prefs.js:246
 msgid "Projects"
 msgstr "Projecten"
 
-#: prefs.js:222
+#: prefs.js:247
 msgid "Contexts"
 msgstr "Contexten"
 
-#: prefs.js:223
+#: prefs.js:248
 msgid "Group tasks by"
 msgstr "Groupeer taken per"
 
-#: prefs.js:224
+#: prefs.js:249
 msgid "Put ungrouped tasks in seperate group"
 msgstr "Plaats niet gegroepeerde taken in een aparte groep"
 
-#: prefs.js:232
+#: prefs.js:257
 msgid "<b>Show/hide elements</b>"
 msgstr "<b>Elementen tonen/verbergen</b>"
 
-#: prefs.js:241
+#: prefs.js:266
 msgid "Show done/archive task button"
 msgstr "Toon taak afwerken/archiveren knop "
 
-#: prefs.js:242
+#: prefs.js:267
 msgid "Show delete task button"
 msgstr "Toon verwijder taak knop"
 
-#: prefs.js:243
+#: prefs.js:268
+msgid "Show edit task button"
+msgstr "Toon bewerk taak knop"
+
+#: prefs.js:269
 msgid "Show projects"
 msgstr "Toon projecten"
 
-#: prefs.js:244
+#: prefs.js:270
 msgid "Show contexts"
 msgstr "Toon contexten"
 
-#: prefs.js:245
+#: prefs.js:271
 msgid "Show new task entry"
 msgstr "Toon veld voor nieuwe taak"
 
-#: prefs.js:253
+#: prefs.js:279
 msgid "<b>Priorities display</b>"
 msgstr "<b>Weergave prioriteiten</b>"
 
-#: prefs.js:262
+#: prefs.js:288
 msgid "Style priorities"
 msgstr "Prioriteiten opmaken"
 
-#: prefs.js:275
+#: prefs.js:301
 msgid "General"
 msgstr "Algemeen"
 
-#: prefs.js:289
+#: prefs.js:315
 msgid "Display"
 msgstr "Weergave"
 
-#: prefs.js:366
+#: prefs.js:367
 msgid "<b>Styles</b>"
 msgstr "<b>Opmaakstijlen</b>"
 
-#: prefs.js:380
-msgid "Priority"
-msgstr "Prioriteit"
+#: prefs.js:451
+msgid "Add"
+msgstr "Toevoegen"
 
-#: prefs.js:384
-msgid "Color"
-msgstr "Kleur"
-
-#: prefs.js:389
-msgid "Bold"
-msgstr "Vet"
-
-#: prefs.js:394
-msgid "Italic"
-msgstr "Cursief"
-
-#: prefs.js:410
+#: prefs.js:463
 msgid "Priorities"
 msgstr "Prioriteiten"
 
-#: editDialog.js:24
-msgid "Edit task:"
-msgstr "Bewerk taak:"
+msgid "Priority"
+msgstr "Prioriteit"
+
+msgid "Color"
+msgstr "Kleur"
+
+msgid "Bold"
+msgstr "Vet"
+
+msgid "Italic"
+msgstr "Cursief"

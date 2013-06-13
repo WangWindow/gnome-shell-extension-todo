@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2013-05-02 09:46+0200\n"
-"PO-Revision-Date: 2013-05-02 09:48+0200\n"
+"POT-Creation-Date: 2013-06-13 09:31+0200\n"
+"PO-Revision-Date: 2013-06-13 09:35+0200\n"
 "Last-Translator: Bart Libert <bart.libert@gmail.com>\n"
 "Language-Team: English\n"
 "Language: en\n"
@@ -10,6 +10,10 @@ msgstr ""
 "Content-Type: text/plain; charset=ASCII\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: editDialog.js:24
+msgid "Edit task:"
+msgstr "Edit task:"
 
 #: extension.js:62
 msgid "[...]"
@@ -19,150 +23,173 @@ msgstr "[...]"
 msgid "New task..."
 msgstr "New task..."
 
-#: extension.js:95
+#: extension.js:98
 msgid "..."
 msgstr "..."
 
-#: extension.js:334
+#: extension.js:361
 msgid "Ungrouped"
 msgstr "Ungrouped"
 
-#: extension.js:419
+#: extension.js:446
 msgid "No valid todo.txt file specified"
 msgstr "No valid todo.txt file specified"
 
-#: prefs.js:41
+#: prefs.js:46
 msgid "Select file"
 msgstr "Select file"
 
-#: prefs.js:101
+#: prefs.js:120
 msgid "Browse"
 msgstr "Browse"
 
-#: prefs.js:105
+#: prefs.js:124
 msgid "Apply"
 msgstr "Apply"
 
-#: prefs.js:122
+#: prefs.js:141
 msgid "<b>Files</b>"
 msgstr "<b>Files</b>"
 
-#: prefs.js:131
+#: prefs.js:150
 msgid "Todo.txt location"
 msgstr "Todo.txt location"
 
-#: prefs.js:131
+#: prefs.js:150
 msgid "Select location of todo.txt file"
 msgstr "Select location of todo.txt file"
 
-#: prefs.js:132
+#: prefs.js:151
 msgid "Done.txt location"
 msgstr "Done.txt location"
 
-#: prefs.js:132
+#: prefs.js:151
 msgid "Select location of done.txt file"
 msgstr "Select location of done.txt file"
 
-#: prefs.js:192
+#: prefs.js:211
 msgid "<b>General</b>"
 msgstr "<b>General</b>"
 
-#: prefs.js:201
+#: prefs.js:220
 msgid "Auto-archive done tasks"
 msgstr "Auto-archive done tasks"
 
-#: prefs.js:202
+#: prefs.js:221
 msgid "Debug mode"
 msgstr "Debug mode"
 
-#: prefs.js:210
+#: prefs.js:222
+#, fuzzy
+msgid "Auto-add creation date to new tasks"
+msgstr "Auto-archive done tasks"
+
+#: prefs.js:224
+#, fuzzy
+msgid "Edit task"
+msgstr "Edit task:"
+
+#: prefs.js:225
+msgid "Mark task as done or archive task"
+msgstr "Mark task as done or archive task"
+
+#: prefs.js:226
+msgid "Nothing"
+msgstr "Nothing"
+
+#: prefs.js:227
+msgid "Action on clicking task"
+msgstr "Action on clicking task"
+
+#: prefs.js:235
 msgid "<b>Grouping</b>"
 msgstr "<b>Grouping</b>"
 
-#: prefs.js:220
+#: prefs.js:245
 msgid "No grouping"
 msgstr "No grouping"
 
-#: prefs.js:221
+#: prefs.js:246
 msgid "Projects"
 msgstr "Projects"
 
-#: prefs.js:222
+#: prefs.js:247
 msgid "Contexts"
 msgstr "Contexts"
 
-#: prefs.js:223
+#: prefs.js:248
 msgid "Group tasks by"
 msgstr "Group tasks by"
 
-#: prefs.js:224
+#: prefs.js:249
 msgid "Put ungrouped tasks in seperate group"
 msgstr "Put ungrouped tasks in seperate group"
 
-#: prefs.js:232
+#: prefs.js:257
 msgid "<b>Show/hide elements</b>"
 msgstr "<b>Show/hide elements</b>"
 
-#: prefs.js:241
+#: prefs.js:266
 msgid "Show done/archive task button"
 msgstr "Show done/archive task button"
 
-#: prefs.js:242
+#: prefs.js:267
 msgid "Show delete task button"
 msgstr "Show delete task button"
 
-#: prefs.js:243
+#: prefs.js:268
+#, fuzzy
+msgid "Show edit task button"
+msgstr "Show delete task button"
+
+#: prefs.js:269
 msgid "Show projects"
 msgstr "Show projects"
 
-#: prefs.js:244
+#: prefs.js:270
 msgid "Show contexts"
 msgstr "Show contexts"
 
-#: prefs.js:245
+#: prefs.js:271
 msgid "Show new task entry"
 msgstr "Show new task entry"
 
-#: prefs.js:253
+#: prefs.js:279
 msgid "<b>Priorities display</b>"
 msgstr "<b>Priorities display</b>"
 
-#: prefs.js:262
+#: prefs.js:288
 msgid "Style priorities"
 msgstr "Style priorities"
 
-#: prefs.js:275
+#: prefs.js:301
 msgid "General"
 msgstr "General"
 
-#: prefs.js:289
+#: prefs.js:315
 msgid "Display"
 msgstr "Display"
 
-#: prefs.js:366
+#: prefs.js:367
 msgid "<b>Styles</b>"
 msgstr "<b>Styles</b>"
 
-#: prefs.js:380
-msgid "Priority"
-msgstr "Priority"
+#: prefs.js:451
+msgid "Add"
+msgstr "Add"
 
-#: prefs.js:384
-msgid "Color"
-msgstr "Color"
-
-#: prefs.js:389
-msgid "Bold"
-msgstr "Bold"
-
-#: prefs.js:394
-msgid "Italic"
-msgstr "Italic"
-
-#: prefs.js:410
+#: prefs.js:463
 msgid "Priorities"
 msgstr "Priorities"
 
-#: editDialog.js:24
-msgid "Edit task:"
-msgstr "Edit task:"
+msgid "Priority"
+msgstr "Priority"
+
+msgid "Color"
+msgstr "Color"
+
+msgid "Bold"
+msgstr "Bold"
+
+msgid "Italic"
+msgstr "Italic"
