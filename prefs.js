@@ -20,6 +20,11 @@ const COL_COLOR = 2;
 const COL_BOLD = 3;
 const COL_ITALIC = 4;
 
+const shortcuts = {
+    "open-key": _("Open task list"),
+    "open-and-focus-key": _("Open task list and focus new task entry")
+};
+
 function init() {
 
 }
@@ -206,6 +211,86 @@ Prefs.prototype = {
         parentContainer.add(comboHbox);
     },
 
+    buildAcceleratorSettings: function(parentContainer) {
+        let label = new Gtk.Label({
+            label: _("<b>Shortcuts</b>"),
+            use_markup: true,
+            xalign: 0
+        });
+        parentContainer.add(label);
+        let model = new Gtk.ListStore();
+        model.set_column_types([
+        GObject.TYPE_STRING, GObject.TYPE_STRING, GObject.TYPE_INT, GObject.TYPE_INT]);
+
+        for (shortcut in shortcuts) {
+            let row = model.insert(10);
+            let[key, mods] = Gtk.accelerator_parse(this.settings.get_strv(shortcut)[0])
+            model.set(row, [0, 1, 2, 3], [shortcut, shortcuts[shortcut], mods, key]);
+        }
+
+        let treeview = new Gtk.TreeView({
+            'expand': true,
+            'model': model
+        });
+
+        let cellrend = new Gtk.CellRendererText();
+        let col = new Gtk.TreeViewColumn({
+            'title': _('Function'),
+            'expand': true
+        });
+
+        col.pack_start(cellrend, true);
+        col.add_attribute(cellrend, 'text', 1);
+
+        treeview.append_column(col);
+
+        cellrend = new Gtk.CellRendererAccel({
+            'editable': true,
+            'accel-mode': Gtk.CellRendererAccelMode.GTK
+        });
+        let _this = this;
+        cellrend.connect('accel-edited', function(rend, iter, key, mods) {
+            let value = Gtk.accelerator_name(key, mods);
+
+            let[succ, iterator] = model.get_iter_from_string(iter);
+
+            if (!succ) {
+                throw new Error("Something is broken!");
+            }
+
+            let name = model.get_value(iterator, 0);
+
+            model.set(iterator, [2, 3], [mods, key]);
+
+            _this.settings.set_strv(name, [value]);
+        });
+
+        cellrend.connect('accel-cleared', function(rend, iter) {
+            let[succ, iterator] = model.get_iter_from_string(iter);
+
+            if (!succ) {
+                throw new Error("Something is broken!");
+            }
+
+            model.set(iterator, [3], [0]);
+            let name = model.get_value(iterator, 0);
+            _this.settings.set_strv(name, ['']);
+        });
+
+        col = new Gtk.TreeViewColumn({
+            'title': _('Key')
+        });
+
+        col.pack_end(cellrend, false);
+        col.add_attribute(cellrend, 'accel-mods', 2);
+        col.add_attribute(cellrend, 'accel-key', 3);
+
+        treeview.append_column(col);
+
+        parentContainer.add(treeview);
+
+    },
+
     buildGeneralSettings: function(parentContainer) {
         let label = new Gtk.Label({
             label: _("<b>General</b>"),
@@ -302,6 +387,7 @@ Prefs.prototype = {
         });
         this.buildFilesSettings(page);
         this.buildGeneralSettings(page);
+        this.buildAcceleratorSettings(page);
         notebook.append_page(page, title);
     },
 

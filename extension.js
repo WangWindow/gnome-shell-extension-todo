@@ -26,7 +26,8 @@ const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
 
 const schema = "org.gnome.shell.extensions.TodoTxt";
-const shortcutKey = 'open-key';
+const openKey = 'open-key';
+const focusKey = 'open-and-focus-key';
 
 let todoTxt;
 let metaData;
@@ -72,7 +73,7 @@ TodoTxtManager.prototype = {
 
         this._loadSettings();
 
-        this._installShortcut();
+        this._installShortcuts();
 
         this._refresh();
     },
@@ -272,7 +273,8 @@ TodoTxtManager.prototype = {
         this.addCreationDate = this.settings.get_boolean("add-creation-date");
         this.showEditButton = this.settings.get_boolean("show-edit-button");
         this.clickAction = this.settings.get_int("click-action");
-        this.shortcutKey = this.settings.get_string("open-key");
+        this.openKey = this.settings.get_string("open-key");
+        this.focusKey = this.settings.get_string("open-and-focus-key");
     },
 
     _connectSettingsSignals: function() {
@@ -295,6 +297,7 @@ TodoTxtManager.prototype = {
             this.connectedSignals.push(this.settings.connect("changed::show-edit-button", Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect("changed::click-action", Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect("changed::open-key", Lang.bind(this, this.onShortcutChanged)));
+            this.connectedSignals.push(this.settings.connect("changed::open-and-focus-key", Lang.bind(this, this.onShortcutChanged)));
         }
     },
 
@@ -477,7 +480,8 @@ TodoTxtManager.prototype = {
         let menuManager = Main.panel._menus || Main.panel.menuManager;
         menuManager.removeMenu(this.menu);
         this._cancel_monitors();
-        global.display.remove_keybinding(shortcutKey);
+        global.display.remove_keybinding(openKey);
+        global.display.remove_keybinding(focusKey);
         let letSettings = this.settings;
         if (this.connectedSignals !== null) {
             this.connectedSignals.forEach(
@@ -511,10 +515,19 @@ TodoTxtManager.prototype = {
         this._refresh();
     },
 
-    _installShortcut: function() {
+    _installShortcuts: function() {
 		global.display.add_keybinding
 		(
-			shortcutKey,
+			openKey,
+			this.settings,
+			Meta.KeyBindingFlags.NONE,
+			Lang.bind(this, function() {
+                this.menu.open();
+            })
+		);
+		global.display.add_keybinding
+		(
+			focusKey,
 			this.settings,
 			Meta.KeyBindingFlags.NONE,
 			Lang.bind(this, function() {
@@ -525,10 +538,9 @@ TodoTxtManager.prototype = {
     },
 
     onShortcutChanged: function() {
-        this.log("Oldkey " + this.shortcutKey);
-        global.display.remove_keybinding(this.shortcutKey);
+        global.display.remove_keybinding(this.openKey);
+        global.display.remove_keybinding(this.focusKey);
         this._loadSettings();
-        this.log("Newkey " + this.shortcutKey);
     },
 
     removeTask: function(task) {
