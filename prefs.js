@@ -74,26 +74,69 @@ Prefs.prototype = {
     checkForDuplicatePriorities: function(model) {
         let seenPriorities = [];
         [validIterator, iter] = model.get_iter_first();
-        while(validIterator) {
+        while (validIterator) {
             let priority = model.get_value(iter, COL_PRIORITY);
             if (seenPriorities.indexOf(priority) == -1) {
                 seenPriorities.push(priority);
             }
             else {
-
+                let dialog = new Gtk.MessageDialog({
+                    buttons: Gtk.ButtonsType.OK,
+                    text: _("Duplicate priority: ") + priority,
+                    message_type: Gtk.MessageType.ERROR
+                });
+                dialog.run();
+                dialog.destroy();
+                return false;
             }
-            log(model.get_value(iter, COL_PRIORITY));
             validIterator = model.iter_next(iter);
         }
+        return true;
+    },
 
+    checkForInvalidPriorities: function(model) {
+        return this.checkPriorityCondition(model, function(priority) {
+            return (/^[A-Z]$/).test(priority);
+        },
+        _("Wrong priority"));
+    },
+
+    checkPriorityCondition: function(model, check_function, message) { [validIterator, iter] = model.get_iter_first();
+        let result = true;
+        let priority = "@";
+        while (validIterator && result) {
+            priority = model.get_value(iter, COL_PRIORITY);
+            result = check_function(priority);
+            validIterator = model.iter_next(iter);
+        }
+        if (!result) {
+            let dialog = new Gtk.MessageDialog({
+                buttons: Gtk.ButtonsType.OK,
+                text: message + ": " + priority,
+                message_type: Gtk.MessageType.ERROR
+            });
+            dialog.run();
+            dialog.destroy();
+            return false;
+        }
+        return true;
     },
 
     validateModel: function(model) {
-        this.checkForDuplicatePriorities(model);
+        if (!this.checkForDuplicatePriorities(model)) {
+            return false;
+        }
+        if (!this.checkForInvalidPriorities(model)) {
+            return false;
+        }
+        return true;
     },
 
     updatePriorityStylingFromModelRow: function(model, row, replace_prio) {
-        this.validateModel(model);
+        if (!this.validateModel(model)) {
+            model.remove(row);
+            return;
+        }
         this.updatePriorityStyling(
         model.get_value(row, COL_PRIORITY), model.get_value(row, COL_CHANGE_COLOR), model.get_value(row, COL_COLOR), model.get_value(row, COL_BOLD), model.get_value(row, COL_ITALIC), replace_prio);
     },
@@ -128,6 +171,15 @@ Prefs.prototype = {
                 delete this.prioritiesMarkup[replace_prio];
             }
         }
+        this.settings.set_value("priorities-markup", JsPacker.pack_priorities_dictionary(this.prioritiesMarkup));
+    },
+
+    removePriorityStyle: function(priority) {
+        if (priority === null) {
+            log("Priority can not be null");
+            return;
+        }
+        delete this.prioritiesMarkup[priority];
         this.settings.set_value("priorities-markup", JsPacker.pack_priorities_dictionary(this.prioritiesMarkup));
     },
 
@@ -553,11 +605,50 @@ Prefs.prototype = {
         scroller.add(treeview);
         parentContainer.add(scroller);
 
+        let toolbar = new Gtk.Toolbar();
+        toolbar.get_style_context().add_class(Gtk.STYLE_CLASS_INLINE_TOOLBAR);
+
         let addButton = new Gtk.ToolButton({
             stock_id: Gtk.STOCK_ADD,
-            label: _("Add")
+            label: _("Add style"),
+            is_important: true
         });
-        parentContainer.add(addButton);
+        toolbar.add(addButton);
+        addButton.connect("clicked", Lang.bind(this, function() {
+            let dialog = new Gtk.MessageDialog({
+                buttons: Gtk.ButtonsType.OK_CANCEL,
+                text: _("Please enter the priority"),
+                message_type: Gtk.MessageType.QUESTION,
+                title: _("New priority style"),
+            });
+            let dialogbox = dialog.get_content_area();
+            let userentry = new Gtk.Entry();
+            dialogbox.pack_end(userentry, false, false, 0);
+            dialog.show_all();
+            let response = dialog.run();
+            let priority = userentry.get_text();
+            if (response && (priority != '')) {
+                let newRow = model.insert(10);
+                model.set(newRow, [COL_PRIORITY, COL_CHANGE_COLOR, COL_COLOR, COL_BOLD, COL_ITALIC], [priority, false, 'rgb(255,255,255)', false, false]);
+                if (!this.validateModel(model)) {
+                    model.remove(newRow);
+                }
+            }
+            dialog.destroy();
+        }));
+        let deleteButton = new Gtk.ToolButton({
+            stock_id: Gtk.STOCK_DELETE,
+            label: _("Delete")
+        });
+        toolbar.add(deleteButton);
+        deleteButton.connect("clicked", Lang.bind(this, function() {
+            let[success, model, iter] = treeview.get_selection().get_selected();
+            this.removePriorityStyle(model.get_value(iter, COL_PRIORITY));
+            if (success) {
+                model.remove(iter);
+            }
+        }));
+        parentContainer.add(toolbar);
     },
 
     buildPrioritiesTab: function(notebook) {
