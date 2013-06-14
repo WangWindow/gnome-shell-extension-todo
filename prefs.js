@@ -71,7 +71,29 @@ Prefs.prototype = {
         chooser.destroy();
     },
 
+    checkForDuplicatePriorities: function(model) {
+        let seenPriorities = [];
+        [validIterator, iter] = model.get_iter_first();
+        while(validIterator) {
+            let priority = model.get_value(iter, COL_PRIORITY);
+            if (seenPriorities.indexOf(priority) == -1) {
+                seenPriorities.push(priority);
+            }
+            else {
+
+            }
+            log(model.get_value(iter, COL_PRIORITY));
+            validIterator = model.iter_next(iter);
+        }
+
+    },
+
+    validateModel: function(model) {
+        this.checkForDuplicatePriorities(model);
+    },
+
     updatePriorityStylingFromModelRow: function(model, row, replace_prio) {
+        this.validateModel(model);
         this.updatePriorityStyling(
         model.get_value(row, COL_PRIORITY), model.get_value(row, COL_CHANGE_COLOR), model.get_value(row, COL_COLOR), model.get_value(row, COL_BOLD), model.get_value(row, COL_ITALIC), replace_prio);
     },
