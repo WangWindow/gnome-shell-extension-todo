@@ -73,7 +73,7 @@ Prefs.prototype = {
 
     checkForDuplicatePriorities: function(model) {
         let seenPriorities = [];
-        [validIterator, iter] = model.get_iter_first();
+        let [validIterator, iter] = model.get_iter_first();
         while (validIterator) {
             let priority = model.get_value(iter, COL_PRIORITY);
             if (seenPriorities.indexOf(priority) == -1) {
@@ -101,7 +101,8 @@ Prefs.prototype = {
         _("Wrong priority"));
     },
 
-    checkPriorityCondition: function(model, check_function, message) { [validIterator, iter] = model.get_iter_first();
+    checkPriorityCondition: function(model, check_function, message) {
+        let [validIterator, iter] = model.get_iter_first();
         let result = true;
         let priority = "@";
         while (validIterator && result) {
@@ -296,10 +297,12 @@ Prefs.prototype = {
         model.set_column_types([
         GObject.TYPE_STRING, GObject.TYPE_STRING, GObject.TYPE_INT, GObject.TYPE_INT]);
 
-        for (shortcut in shortcuts) {
-            let row = model.insert(10);
-            let[key, mods] = Gtk.accelerator_parse(this.settings.get_strv(shortcut)[0])
-            model.set(row, [0, 1, 2, 3], [shortcut, shortcuts[shortcut], mods, key]);
+        for (let shortcut in shortcuts) {
+            if(shortcuts.hasOwnProperty(shortcut)) {
+                let row = model.insert(10);
+                let[key, mods] = Gtk.accelerator_parse(this.settings.get_strv(shortcut)[0]);
+                model.set(row, [0, 1, 2, 3], [shortcut, shortcuts[shortcut], mods, key]);
+            }
         }
 
         let treeview = new Gtk.TreeView({
@@ -558,7 +561,7 @@ Prefs.prototype = {
             let oldPrio = model.get_value(row, [COL_PRIORITY]);
             model.set(row, [COL_PRIORITY], [newPrio]);
             _this.updatePriorityStylingFromModelRow(model, row, oldPrio);
-        })
+        });
         prioCol.pack_start(prioRend, true);
         prioCol.add_attribute(prioRend, 'text', COL_PRIORITY);
 
@@ -627,7 +630,7 @@ Prefs.prototype = {
             dialog.show_all();
             let response = dialog.run();
             let priority = userentry.get_text();
-            if (response && (priority != '')) {
+            if (response && (priority !== '')) {
                 let newRow = model.insert(10);
                 model.set(newRow, [COL_PRIORITY, COL_CHANGE_COLOR, COL_COLOR, COL_BOLD, COL_ITALIC], [priority, false, 'rgb(255,255,255)', false, false]);
                 if (!this.validateModel(model)) {

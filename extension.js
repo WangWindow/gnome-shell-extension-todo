@@ -233,7 +233,7 @@ TodoTxtManager.prototype = {
         this._addButtons(task, item);
         this._applyPriorityStyling(task, item);
         if (this.clickAction == Shared.CLICK_ACTION_NONE) {
-            return item
+            return item;
         }
         let _this = this;
         item.connect('activate', function() {
