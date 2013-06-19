@@ -302,7 +302,6 @@ TodoTxtManager.prototype = {
     },
 
     _refresh: function() {
-        let letFile = this.todofile;
         let tasksMenu = this.menu;
         let buttonText = this.buttonText;
 
