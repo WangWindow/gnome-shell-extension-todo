@@ -60,7 +60,6 @@ Prefs.prototype = {
         if (chooser.run() == 1) {
             filename = chooser.get_filename();
             if (filename) {
-                log(filename);
                 entryTarget.set_text(filename);
             }
         }
@@ -73,7 +72,6 @@ Prefs.prototype = {
     },
 
     updatePriorityStyling: function(priority, change_color, color, bold, italic, replace_prio) {
-        log("updatePriorityStyling" + priority + change_color + color + bold + italic + replace_prio);
         if (priority === null) {
             log("Priority can not be null");
             return;
