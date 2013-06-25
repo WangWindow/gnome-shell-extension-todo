@@ -379,7 +379,9 @@ Prefs.prototype = {
 
         let prioCol = new Gtk.TreeViewColumn({
             'title': _('Priority'),
-            'expand': true
+            'expand': true,
+            'sort-indicator': true,
+            'sort-column-id': COL_PRIORITY,
         });
 
         let prioRend = new Gtk.CellRendererText({
@@ -405,7 +407,6 @@ Prefs.prototype = {
         let colorCol = new Gtk.TreeViewColumn({
             'title': _('Color'),
             'expand': true,
-            'clickable': true
         });
 
         let colorRend = new ButtonCellRenderer.ButtonCellRenderer({
@@ -438,6 +439,7 @@ Prefs.prototype = {
         treeview.append_column(this.buildToggleColumn('Bold', COL_BOLD, model));
         treeview.append_column(this.buildToggleColumn('Italic', COL_ITALIC, model));
 
+        model.set_sort_column_id(COL_PRIORITY, Gtk.SortType.ASCENDING);
         scroller.add(treeview);
         parentContainer.add(scroller);
         parentContainer.show_all();
