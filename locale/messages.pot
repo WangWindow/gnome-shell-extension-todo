@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2013-06-13 09:31+0200\n"
+"POT-Creation-Date: 2013-06-17 10:51+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,170 +17,182 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: editDialog.js:24
+#: ../editDialog.js:24
 msgid "Edit task:"
 msgstr ""
 
-#: extension.js:62
+#: ../extension.js:65
 msgid "[...]"
 msgstr ""
 
-#: extension.js:79
+#: ../extension.js:84
 msgid "New task..."
 msgstr ""
 
-#: extension.js:98
+#: ../extension.js:103
 msgid "..."
 msgstr ""
 
-#: extension.js:361
+#: ../extension.js:370
 msgid "Ungrouped"
 msgstr ""
 
-#: extension.js:446
+#: ../extension.js:455
 msgid "No valid todo.txt file specified"
 msgstr ""
 
-#: prefs.js:46
+#: ../prefs.js:24
+msgid "Open task list"
+msgstr ""
+
+#: ../prefs.js:25
+msgid "Open task list and focus new task entry"
+msgstr ""
+
+#: ../prefs.js:51
 msgid "Select file"
 msgstr ""
 
-#: prefs.js:120
+#: ../prefs.js:125
 msgid "Browse"
 msgstr ""
 
-#: prefs.js:124
+#: ../prefs.js:129
 msgid "Apply"
 msgstr ""
 
-#: prefs.js:141
+#: ../prefs.js:146
 msgid "<b>Files</b>"
 msgstr ""
 
-#: prefs.js:150
+#: ../prefs.js:155
 msgid "Todo.txt location"
 msgstr ""
 
-#: prefs.js:150
+#: ../prefs.js:155
 msgid "Select location of todo.txt file"
 msgstr ""
 
-#: prefs.js:151
+#: ../prefs.js:156
 msgid "Done.txt location"
 msgstr ""
 
-#: prefs.js:151
+#: ../prefs.js:156
 msgid "Select location of done.txt file"
 msgstr ""
 
-#: prefs.js:211
+#: ../prefs.js:216
+msgid "<b>Shortcuts</b>"
+msgstr ""
+
+#: ../prefs.js:296
 msgid "<b>General</b>"
 msgstr ""
 
-#: prefs.js:220
+#: ../prefs.js:305
 msgid "Auto-archive done tasks"
 msgstr ""
 
-#: prefs.js:221
+#: ../prefs.js:306
 msgid "Debug mode"
 msgstr ""
 
-#: prefs.js:222
+#: ../prefs.js:307
 msgid "Auto-add creation date to new tasks"
 msgstr ""
 
-#: prefs.js:224
+#: ../prefs.js:309
 msgid "Edit task"
 msgstr ""
 
-#: prefs.js:225
+#: ../prefs.js:310
 msgid "Mark task as done or archive task"
 msgstr ""
 
-#: prefs.js:226
+#: ../prefs.js:311
 msgid "Nothing"
 msgstr ""
 
-#: prefs.js:227
+#: ../prefs.js:312
 msgid "Action on clicking task"
 msgstr ""
 
-#: prefs.js:235
+#: ../prefs.js:320
 msgid "<b>Grouping</b>"
 msgstr ""
 
-#: prefs.js:245
+#: ../prefs.js:330
 msgid "No grouping"
 msgstr ""
 
-#: prefs.js:246
+#: ../prefs.js:331
 msgid "Projects"
 msgstr ""
 
-#: prefs.js:247
+#: ../prefs.js:332
 msgid "Contexts"
 msgstr ""
 
-#: prefs.js:248
+#: ../prefs.js:333
 msgid "Group tasks by"
 msgstr ""
 
-#: prefs.js:249
+#: ../prefs.js:334
 msgid "Put ungrouped tasks in seperate group"
 msgstr ""
 
-#: prefs.js:257
+#: ../prefs.js:342
 msgid "<b>Show/hide elements</b>"
 msgstr ""
 
-#: prefs.js:266
+#: ../prefs.js:351
 msgid "Show done/archive task button"
 msgstr ""
 
-#: prefs.js:267
+#: ../prefs.js:352
 msgid "Show delete task button"
 msgstr ""
 
-#: prefs.js:268
+#: ../prefs.js:353
 msgid "Show edit task button"
 msgstr ""
 
-#: prefs.js:269
+#: ../prefs.js:354
 msgid "Show projects"
 msgstr ""
 
-#: prefs.js:270
+#: ../prefs.js:355
 msgid "Show contexts"
 msgstr ""
 
-#: prefs.js:271
+#: ../prefs.js:356
 msgid "Show new task entry"
 msgstr ""
 
-#: prefs.js:279
+#: ../prefs.js:364
 msgid "<b>Priorities display</b>"
 msgstr ""
 
-#: prefs.js:288
+#: ../prefs.js:373
 msgid "Style priorities"
 msgstr ""
 
-#: prefs.js:301
+#: ../prefs.js:386
 msgid "General"
 msgstr ""
 
-#: prefs.js:315
+#: ../prefs.js:401
 msgid "Display"
 msgstr ""
 
-#: prefs.js:367
+#: ../prefs.js:453
 msgid "<b>Styles</b>"
 msgstr ""
 
-#: prefs.js:451
+#: ../prefs.js:537
 msgid "Add"
 msgstr ""
 
-#: prefs.js:463
+#: ../prefs.js:549
 msgid "Priorities"
 msgstr ""
