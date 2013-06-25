@@ -77,7 +77,7 @@ Prefs.prototype = {
             return;
         }
         var currentValue = this.prioritiesMarkup[priority];
-        if (currentValue === null) {
+        if (currentValue === undefined) {
             // create new tuple with default values
             currentValue = [false, "rgb(255,255,255)", false, false];
             this.prioritiesMarkup[priority] = currentValue;
@@ -96,8 +96,10 @@ Prefs.prototype = {
         if (italic !== null) {
             currentValue[Shared.STYLE_ITALIC] = italic;
         }
-        if (replace_prio != null) {
-            delete this.prioritiesMarkup[replace_prio];
+        if (replace_prio != priority) {
+            if (replace_prio != null) {
+                delete this.prioritiesMarkup[replace_prio];
+            }
         }
         this.settings.set_value("priorities-markup", JsPacker.pack_priorities_dictionary(this.prioritiesMarkup));
     },
