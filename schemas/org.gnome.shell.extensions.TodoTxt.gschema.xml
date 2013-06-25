@@ -67,5 +67,9 @@
 	  <default>0</default>
 	  <summary>What to do when a task is clicked. Valid values: 0 (edit task), 1 (mark as done or edit), 2 (nothing)</summary>
 	</key>
+	<key name="open-key" type="as">
+		<default><![CDATA[['<Super>space']]]></default>
+		<summary>Shortcut key to open the todo.txt extension and focus the new task entry field</summary>
+	</key>
   </schema>
 </schemalist>
