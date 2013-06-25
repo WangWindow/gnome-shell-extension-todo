@@ -530,7 +530,6 @@ Prefs.prototype = {
         model.set_sort_column_id(COL_PRIORITY, Gtk.SortType.ASCENDING);
         scroller.add(treeview);
         parentContainer.add(scroller);
-        parentContainer.show_all();
 
         let addButton = new Gtk.ToolButton({
             stock_id: Gtk.STOCK_ADD,
