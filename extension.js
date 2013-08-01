@@ -390,8 +390,13 @@ TodoTxtManager.prototype = {
         this.tasks.length = 0;
         for (let i = 0; i < lines.length; i++) {
             if (lines[i] !== '' && lines[i] != '\n') {
-                let task = new JsTodo.TodoTxtItem(lines[i]);
-                this.tasks.push(task);
+                try {
+                    let task = new JsTodo.TodoTxtItem(lines[i]);
+                    this.tasks.push(task);
+                }
+                catch(exception) {
+                    this.debug("Error while reading task: " + exception.message);
+                }
             }
 
         }
