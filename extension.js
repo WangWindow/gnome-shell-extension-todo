@@ -467,8 +467,8 @@ TodoTxtManager.prototype = {
             let createItem = new PopupMenu.PopupMenuItem("> " + _("Create todo.txt and done.txt file in ") + createPath);
             createItem.connect('activate', Lang.bind(this, function() {
                 GLib.mkdir_with_parents(createPath, 493);
-                todoPath = GLib.build_filenamev([createPath, 'todo.txt']);
-                donePath = GLib.build_filenamev([createPath, 'done.txt']);
+                let todoPath = GLib.build_filenamev([createPath, 'todo.txt']);
+                let donePath = GLib.build_filenamev([createPath, 'done.txt']);
                 GLib.file_set_contents(todoPath, '');
                 GLib.file_set_contents(donePath, '');
                 this.settings.set_string("todotxt-location", todoPath);
