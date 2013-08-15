@@ -462,9 +462,21 @@ TodoTxtManager.prototype = {
                 var runPrefs = 'gnome-shell-extension-prefs ' + Extension.metadata.uuid;
                 Main.Util.trySpawnCommandLine(runPrefs);
             }));
+            let createPath = GLib.build_pathv('/', [GLib.get_user_data_dir(), 'todo.txt']);
+            let createItem = new PopupMenu.PopupMenuItem("> " + _("Create todo.txt and done.txt file in ") + createPath);
+            createItem.connect('activate', Lang.bind(this, function() {
+                GLib.mkdir_with_parents(createPath, 493);
+                todoPath = GLib.build_filenamev([createPath, 'todo.txt']);
+                donePath = GLib.build_filenamev([createPath, 'done.txt']);
+                GLib.file_set_contents(todoPath, '');
+                GLib.file_set_contents(donePath, '');
+                this.settings.set_string("todotxt-location", todoPath);
+                this.settings.set_string("donetxt-location", donePath);
+            }));
             this.menu.removeAll();
             this.menu.addMenuItem(errorItem);
             this.menu.addMenuItem(chooseItem);
+            this.menu.addMenuItem(createItem);
             return false;
         }
     },
