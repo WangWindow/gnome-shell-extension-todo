@@ -457,8 +457,14 @@ TodoTxtManager.prototype = {
         else {
             this.buttonText.set_text("[X]");
             let errorItem = new PopupMenu.PopupMenuItem(_("No valid todo.txt file specified"));
+            let chooseItem = new PopupMenu.PopupMenuItem("> " + _("Select location in settings"));
+            chooseItem.connect('activate', Lang.bind(this, function() {
+                var runPrefs = 'gnome-shell-extension-prefs ' + Extension.metadata.uuid;
+                Main.Util.trySpawnCommandLine(runPrefs);
+            }));
             this.menu.removeAll();
             this.menu.addMenuItem(errorItem);
+            this.menu.addMenuItem(chooseItem);
             return false;
         }
     },
