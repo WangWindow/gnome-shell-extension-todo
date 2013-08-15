@@ -51,6 +51,7 @@ TodoTxtManager.prototype = {
     debugMode: false,
     groupBy: null,
     groupUngrouped: false,
+    monitor: null,
 
     _init: function() {
         PanelMenu.Button.prototype._init.call(this, St.Align.START);
@@ -490,7 +491,7 @@ TodoTxtManager.prototype = {
     },
 
     _cancel_monitors: function() {
-        if (this.monitor != null) {
+        if (this.monitor !== null) {
             this.monitor.cancel();
         }
         if (this.linkMonitor != null) {
