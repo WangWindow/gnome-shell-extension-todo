@@ -589,8 +589,11 @@ Prefs.prototype = {
                 rgba: oldColor
             });
             if (colorChooser.run() == Gtk.ResponseType.OK) {
-                let newColor = new Gdk.RGBA();
-                colorChooser.get_rgba(newColor);
+                let newColor_reference = new Gdk.RGBA();
+                let newColor = colorChooser.get_rgba(newColor_reference);
+                if (! (newColor instanceof Gdk.RGBA)) {
+                    newcolor = newColor_reference;
+                }
                 model.set(row, [COL_COLOR], [newColor.to_string()]);
                 _this.updatePriorityStylingFromModelRow(model, row);
             }
