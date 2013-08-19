@@ -47,7 +47,7 @@ Prefs.prototype = {
         this.settings = settings.getSettings();
     },
 
-    launchFileChooser: function(caller, entryTarget, title) {
+    launchFileChooser: function(caller, entryTarget, title, setting) {
         let dialogTitle = _("Select file");
         if (title !== null) {
             dialogTitle = title;
@@ -62,10 +62,13 @@ Prefs.prototype = {
         chooser.add_button(Gtk.STOCK_OPEN, 1);
         chooser.set_default_response(1);
         let filename = null;
+        let _this = this;
         if (chooser.run() == 1) {
             filename = chooser.get_filename();
             if (filename) {
                 entryTarget.set_text(filename);
+                log("Setting " + setting + " to " + filename);
+                _this.settings.set_string(setting, filename);
             }
         }
         chooser.destroy();
@@ -199,19 +202,20 @@ Prefs.prototype = {
         let locationBrowse = new Gtk.Button({
             label: _("Browse")
         });
-        locationBrowse.connect("clicked", Lang.bind(this, this.launchFileChooser, locationValue, description));
-        let locationApply = new Gtk.Button({
-            label: _("Apply")
-        });
-        let _this = this;
-        locationApply.connect("clicked", Lang.bind(this, function(object) {
+        locationBrowse.connect("clicked", Lang.bind(this, this.launchFileChooser, locationValue, description, setting));
+        locationValue.connect("focus-out-event", Lang.bind(this, function(object) {
             log("Setting " + setting + " to " + locationValue.get_text());
             _this.settings.set_string(setting, locationValue.get_text());
         }));
+        locationValue.connect("activate", Lang.bind(this, function(object) {
+            log("Setting " + setting + " to " + locationValue.get_text());
+            _this.settings.set_string(setting, locationValue.get_text());
+        }));
+
+        let _this = this;
         locationHbox.pack_start(locationLabel, true, true, 0);
         locationHbox.add(locationValue);
         locationHbox.add(locationBrowse);
-        locationHbox.add(locationApply);
 
         parentContainer.add(locationHbox);
     },
