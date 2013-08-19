@@ -73,10 +73,10 @@ Prefs.prototype = {
 
     checkForDuplicatePriorities: function(model) {
         let seenPriorities = [];
-        let [validIterator, iter] = model.get_iter_first();
+        let[validIterator, iter] = model.get_iter_first();
         while (validIterator) {
             let priority = model.get_value(iter, COL_PRIORITY);
-            if (seenPriorities.indexOf(priority) == -1) {
+            if (seenPriorities.indexOf(priority) == - 1) {
                 seenPriorities.push(priority);
             }
             else {
@@ -102,7 +102,7 @@ Prefs.prototype = {
     },
 
     checkPriorityCondition: function(model, check_function, message) {
-        let [validIterator, iter] = model.get_iter_first();
+        let[validIterator, iter] = model.get_iter_first();
         let result = true;
         let priority = "@";
         while (validIterator && result) {
@@ -298,7 +298,7 @@ Prefs.prototype = {
         GObject.TYPE_STRING, GObject.TYPE_STRING, GObject.TYPE_INT, GObject.TYPE_INT]);
 
         for (let shortcut in shortcuts) {
-            if(shortcuts.hasOwnProperty(shortcut)) {
+            if (shortcuts.hasOwnProperty(shortcut)) {
                 let row = model.insert(10);
                 let[key, mods] = Gtk.accelerator_parse(this.settings.get_strv(shortcut)[0]);
                 model.set(row, [0, 1, 2, 3], [shortcut, shortcuts[shortcut], mods, key]);
