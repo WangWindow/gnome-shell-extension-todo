@@ -1,10 +1,11 @@
 {
   "description": "todo.txt interface for gnome-shell",
-  "name": "Todo.txt",
+  "name": "lists",
+  "settings-schema": "org.gnome.shell.extensions.lists", 
   "shell-version": [
-    "3.4", "3.6", "3.8"
+    "3.10"
   ],
-  "url": "https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com",
-  "uuid": "todo.txt@bart.libert.gmail.com",
-  "version": 10
+  "url": "https://bitbucket.org/nneko/lists-nneko.b-gmail.com",
+  "uuid": "lists@nneko.b@gmail.com",
+  "version": 11
 }

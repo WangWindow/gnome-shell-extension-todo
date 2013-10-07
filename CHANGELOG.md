@@ -1,5 +1,9 @@
 # Changelog
 
+## v11
+* Updated for gnome-shell 3.10 compatibility.
+* Removed deprecated addActor PopupMenuItem calls
+
 ## v10
 * Bugfix: Setting colors for priorities did not work with newer gnome versions (thanks to Jayme)
 * Remove apply button for file selection for consistency with other settings

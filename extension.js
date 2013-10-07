@@ -48,10 +48,12 @@ TodoTxtManager.prototype = {
     __proto__: PanelMenu.Button.prototype,
     connectedSignals: null,
     tasks: null,
-    debugMode: false,
+    debugMode: true,
     groupBy: null,
     groupUngrouped: false,
     monitor: null,
+    startDelimiter: "(",
+    endDelimiter: ")",
 
     _init: function() {
         PanelMenu.Button.prototype._init.call(this, St.Align.START);
@@ -63,7 +65,9 @@ TodoTxtManager.prototype = {
         this.groupedTasksParameter[Shared.GROUP_BY_CONTEXTS] = "contexts";
 
         this.buttonText = new St.Label({
-            text: _("[...]")
+            text: this.startDelimiter+"..."+this.endDelimiter,
+            y_expand: true,
+            y_align: Clutter.ActorAlign.CENTER
         });
         this.buttonText.set_style("text-align:center;");
         this.actor.add_actor(this.buttonText);
@@ -101,7 +105,7 @@ TodoTxtManager.prototype = {
                 if (o.get_text() === "") {
                     return;
                 }
-                buttonText.set_text(_("..."));
+                buttonText.set_text(this.startDelimiter+"..."+this.endDelimiter);
                 let newTask = new JsTodo.TodoTxtItem(o.get_text());
                 _this.addTask(newTask);
             }
@@ -136,7 +140,7 @@ TodoTxtManager.prototype = {
         if (task[labelSource] !== null) {
             label.set_text(task[labelSource].join());
         }
-        item.addActor(label);
+        item.actor.add(label);
     },
 
     _addProjectsLabel: function(task, item) {
@@ -165,31 +169,31 @@ TodoTxtManager.prototype = {
         let doneButton = this._createButton('object-select-symbolic');
         let _this = this;
         doneButton.connect('clicked', function() {
-            _this.buttonText.set_text("[...]");
+            _this.buttonText.set_text(this.startDelimiter+"..."+this.endDelimiter);
             _this.completeTask(task);
         });
-        item.addActor(doneButton);
+        item.actor.add(doneButton);
     },
 
     _addArchiveButton: function(task, item) {
         let archiveButton = this._createButton('document-save-symbolic');
         let _this = this;
         archiveButton.connect('clicked', function() {
-            _this.buttonText.set_text("[...]");
+            _this.buttonText.set_text(this.startDelimiter+"..."+this.endDelimiter);
             _this.archiveTask(task);
         });
         item.actor.add_style_class_name("doneTaskItem");
-        item.addActor(archiveButton);
+        item.actor.add(archiveButton);
     },
 
     _addDeleteButton: function(task, item) {
         let deleteButton = this._createButton('edit-delete-symbolic');
         let _this = this;
         deleteButton.connect('clicked', function() {
-            _this.buttonText.set_text("[...]");
+            _this.buttonText.set_text(this.startDelimiter+"..."+this.endDelimiter);
             _this.removeTask(task);
         });
-        item.addActor(deleteButton);
+        item.actor.add(deleteButton);
     },
 
     _addEditButton: function(task, item) {
@@ -198,7 +202,7 @@ TodoTxtManager.prototype = {
         editButton.connect('clicked', function() {
             _this._launchEditDialog(task);
         });
-        item.addActor(editButton);
+        item.actor.add(editButton);
     },
 
     _addButtons: function(task, item) {
@@ -321,7 +325,7 @@ TodoTxtManager.prototype = {
 
         this._createTasksMenu();
 
-        buttonText.set_text("[" + this.tasks.length + "]");
+        buttonText.set_text(this.startDelimiter + this.tasks.length + this.endDelimiter);
         if (this.tasks.length < 10) {
             buttonText.get_parent().add_style_class_name("panelButtonWidth");
         }
@@ -456,7 +460,7 @@ TodoTxtManager.prototype = {
             return true;
         }
         else {
-            this.buttonText.set_text("[X]");
+            this.buttonText.set_text(this.startDelimiter+"X"+this.endDelimiter);
             let errorItem = new PopupMenu.PopupMenuItem(_("No valid todo.txt file specified"));
             let chooseItem = new PopupMenu.PopupMenuItem("> " + _("Select location in settings"));
             chooseItem.connect('activate', Lang.bind(this, function() {
