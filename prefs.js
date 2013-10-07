@@ -9,10 +9,10 @@ const Gdk = imports.gi.Gdk;
 const GObject = imports.gi.GObject;
 const ButtonCellRenderer = Extension.imports.buttonCellRenderer;
 
-const Gettext = imports.gettext.domain('todotxt');
+const Gettext = imports.gettext.domain('lists');
 const _ = Gettext.gettext;
 
-const schema = "org.gnome.shell.extensions.TodoTxt";
+const schema = "org.gnome.shell.extensions.lists";
 
 const COL_PRIORITY = 0;
 const COL_CHANGE_COLOR = 1;

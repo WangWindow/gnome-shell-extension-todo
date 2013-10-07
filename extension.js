@@ -14,6 +14,7 @@ const Clutter = imports.gi.Clutter;
 const Gio = imports.gi.Gio;
 const GLib = imports.gi.GLib;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
+const Meta = imports.gi.Meta;
 const JsTodo = Extension.imports.jsTodoTxt;
 const JsTextFile = Extension.imports.jsTextFile;
 const Lib = Extension.imports.lib;
@@ -22,9 +23,9 @@ const JsPacker = Extension.imports.jsPacker;
 const EditDialog = Extension.imports.editDialog;
 
 const Gettext = imports.gettext;
-const _ = Gettext.domain('todotxt').gettext;
+const _ = Gettext.domain('lists').gettext;
 
-const schema = "org.gnome.shell.extensions.TodoTxt";
+const schema = "org.gnome.shell.extensions.lists";
 const openKey = 'open-key';
 const focusKey = 'open-and-focus-key';
 
@@ -34,7 +35,7 @@ let metaData;
 // TodoTxtManager function
 function TodoTxtManager(metadata) {
     let locales = metadata.path + "/locale";
-    Gettext.bindtextdomain('todotxt', locales);
+    Gettext.bindtextdomain('lists', locales);
 
     this._init();
 }
@@ -671,7 +672,7 @@ function init(metadata) {
 function enable() {
     todoTxt = new TodoTxtManager(metaData);
     todoTxt._enable();
-    Main.panel.addToStatusArea('todoTxt', todoTxt);
+    Main.panel.addToStatusArea('lists', todoTxt);
 }
 
 function disable() {
