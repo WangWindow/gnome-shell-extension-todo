@@ -1,5 +1,5 @@
 {
-  "description": "todo.txt interface for gnome-shell",
+  "description": "Manage todo.txt, tasks, and lists from gnome-shell",
   "name": "lists",
   "settings-schema": "org.gnome.shell.extensions.lists", 
   "shell-version": [
