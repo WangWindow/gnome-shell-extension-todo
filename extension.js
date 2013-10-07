@@ -12,15 +12,14 @@ const Main = imports.ui.main;
 const Lang = imports.lang;
 const Clutter = imports.gi.Clutter;
 const Gio = imports.gi.Gio;
+const GLib = imports.gi.GLib;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const JsTodo = Extension.imports.jsTodoTxt;
 const JsTextFile = Extension.imports.jsTextFile;
 const Lib = Extension.imports.lib;
 const Shared = Extension.imports.sharedConstants;
-const GLib = imports.gi.GLib;
 const JsPacker = Extension.imports.jsPacker;
 const EditDialog = Extension.imports.editDialog;
-const Meta = imports.gi.Meta;
 
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
