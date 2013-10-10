@@ -169,7 +169,7 @@ TodoTxtManager.prototype = {
         let doneButton = this._createButton('object-select-symbolic');
         let _this = this;
         doneButton.connect('clicked', function() {
-            _this.buttonText.set_text(this.startDelimiter+"..."+this.endDelimiter);
+            _this.buttonText.set_text(_this.startDelimiter+"..."+_this.endDelimiter);
             _this.completeTask(task);
         });
         item.actor.add(doneButton);
@@ -179,7 +179,7 @@ TodoTxtManager.prototype = {
         let archiveButton = this._createButton('document-save-symbolic');
         let _this = this;
         archiveButton.connect('clicked', function() {
-            _this.buttonText.set_text(this.startDelimiter+"..."+this.endDelimiter);
+            _this.buttonText.set_text(_this.startDelimiter+"..."+_this.endDelimiter);
             _this.archiveTask(task);
         });
         item.actor.add_style_class_name("doneTaskItem");
@@ -190,7 +190,7 @@ TodoTxtManager.prototype = {
         let deleteButton = this._createButton('edit-delete-symbolic');
         let _this = this;
         deleteButton.connect('clicked', function() {
-            _this.buttonText.set_text(this.startDelimiter+"..."+this.endDelimiter);
+            _this.buttonText.set_text(_this.startDelimiter+"..."+_this.endDelimiter);
             _this.removeTask(task);
         });
         item.actor.add(deleteButton);
