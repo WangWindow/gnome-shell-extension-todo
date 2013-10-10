@@ -1,6 +1,6 @@
-# todo.txt gnome-shell extension
+# lists gnome-shell extension
 
-This extension enables you to manage your [todo.txt](http://todotxt.com/ "Todo.txt homepage") file from gnome-shell.
+This extension extends todo.txt and allows you to manage your [todo.txt](http://todotxt.com/ "Todo.txt homepage") file from as well as others general lists using the same syntax from the gnome-shell.
 
 ##Supported features
 * Adding new tasks

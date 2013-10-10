@@ -86,7 +86,7 @@ TodoTxtManager.prototype = {
     _createNewTaskEntry: function() {
         this.newTask = new St.Entry({
             name: "newTaskEntry",
-            hint_text: _("New task..."),
+            hint_text: _("+"),
             track_hover: true,
             can_focus: true
         });
@@ -105,7 +105,7 @@ TodoTxtManager.prototype = {
                 if (o.get_text() === "") {
                     return;
                 }
-                buttonText.set_text(this.startDelimiter+"..."+this.endDelimiter);
+                buttonText.set_text(_this.startDelimiter+"..."+_this.endDelimiter);
                 let newTask = new JsTodo.TodoTxtItem(o.get_text());
                 _this.addTask(newTask);
             }
