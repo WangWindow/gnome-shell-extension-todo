@@ -3,17 +3,21 @@
 This expands on the todo.txt extension and allows you to manage general purpose lists in addition to a simple [todo.txt](http://todotxt.com/ "Todo.txt homepage") file all from the gnome-shell.
 
 ##Screenshots
-Ungrouped mode, some tasks with projects and/or contexts, one task with high priority:
+Lists extension in gnome-shell panel
 
-![Ungrouped todo.txt screenshot](http://lapino.be/media/todotxt.png "Todo.txt in ungrouped mode")
+![Panel Screenshot](https://bitbucket.org/nneko/lists-nneko.b-gmail.com/src/ "Lists extension in gnome-shell panel")
 
-Grouped by projects, ungrouped tasks not in a seperate group:
+Viewing list items
 
-![Grouped todo.txt screenshot](http://lapino.be/media/todotxt_groups.png "Todo.txt in grouped mode")
+![Item view screenshot](https://bitbucket.org/nneko/lists-nneko.b-gmail.com/src/ "Viewing lists items")
+
+Editing grouped and contextualized list items
+
+![Edit screenshot](https://bitbucket.org/nneko/lists-nneko.b-gmail.com/src/ "Editing lists items")
 
 Preferences:
 
-![Preferences screenshot](http://lapino.be/media/todotxt_prefs.png "Todo.txt preferences")
+![Preferences screenshot](https://bitbucket.org/nneko/lists-nneko.b-gmail.com/src/ "Lists preferences")
 
 ##Supported features
 * Adding new tasks
@@ -35,10 +39,12 @@ Preferences:
 * Configure the extension with gnome-shell-extension-preferences
 
 ##Credits
-This extension uses [jsTodoTxt](https://github.com/jmhobbs/jsTodoTxt "jsTodoTxt homepage") by John Hobbs
 
-Parts of this extension are based on:
+Based on:
 
+* [Gnome3 Project](http://www.gnome3.org "Gnome 3 Home") by Gnome Project Contributors
+* [todo.txt](http://todotxt.com/ "Todo.txt homepage") by Gina Trapani and others
+* [jsTodoTxt](https://github.com/jmhobbs/jsTodoTxt "jsTodoTxt homepage") by John Hobbs
 * [Todo list](https://extensions.gnome.org/extension/162/todo-list/) by bsaleil
 * [SettingsCenter](https://extensions.gnome.org/extension/341/settingscenter/) by Xes
 * [todo.txt](https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com) by Bart Libert 
