@@ -1,8 +1,9 @@
-// This extension was developed by Bart Libert
+// This extension was developed by Nneko Branche
 //
 // Based on code by :
 // * Baptiste Saleil http://bsaleil.org/
 // * Arnaud Bonatti https://github.com/Obsidien
+// * Bart Libert https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com
 //
 // Licence: GPLv2+
 const St = imports.gi.St;

@@ -6,19 +6,19 @@ This expands on the todo.txt extension and allows you to manage general purpose 
 
 Lists extension in gnome-shell panel
 
-![Panel Screenshot](https://bitbucket.org/nneko/lists-nneko.b-gmail.com/raw/4cba24fe54a2238d773235378fd5825b9044e077/screenshots/lists-extension-in-panel.png "Lists extension in gnome-shell panel")
+![Panel Screenshot](https://bitbucket.org/nneko/lists-shell-extensions/raw/4cba24fe54a2238d773235378fd5825b9044e077/screenshots/lists-extension-in-panel.png "Lists extension in gnome-shell panel")
 
 Viewing list items
 
-![Item view screenshot](https://bitbucket.org/nneko/lists-nneko.b-gmail.com/raw/ddf34b9a793b9a54cff80e8a552c5a8c6494081f/screenshots/lists-extension-expanded.png "Viewing lists items")
+![Item view screenshot](https://bitbucket.org/nneko/lists-shell-extensions/raw/ddf34b9a793b9a54cff80e8a552c5a8c6494081f/screenshots/lists-extension-expanded.png "Viewing lists items")
 
 Editing grouped and contextualized list items
 
-![Edit screenshot](https://bitbucket.org/nneko/lists-nneko.b-gmail.com/raw/4cba24fe54a2238d773235378fd5825b9044e077/screenshots/lists-extension-edit-grouped-contexted-items.png "Editing lists items")
+![Edit screenshot](https://bitbucket.org/nneko/lists-shell-extensions/raw/4cba24fe54a2238d773235378fd5825b9044e077/screenshots/lists-extension-edit-grouped-contexted-items.png "Editing lists items")
 
 Preferences:
 
-![Preferences screenshot](https://bitbucket.org/nneko/lists-nneko.b-gmail.com/raw/ddf34b9a793b9a54cff80e8a552c5a8c6494081f/screenshots/lists-extension-preferences.png "Lists preferences")
+![Preferences screenshot](https://bitbucket.org/nneko/lists-shell-extensions/raw/ddf34b9a793b9a54cff80e8a552c5a8c6494081f/screenshots/lists-extension-preferences.png "Lists preferences")
 
 ##Features
 
@@ -35,8 +35,8 @@ Preferences:
 
 ##Installation
 
-* Put the code in ~/.local/share/gnome-shell/extensions/lists\@nneko.b\@gmail.com/
-* Execute glib-compile-schemas ~/.local/share/gnome-shell/extensions/lists\@nneko.b\@gmail.com/schemas
+* Put the code in ~/.local/share/gnome-shell/extensions/lists\@shell-extensions/
+* Execute glib-compile-schemas ~/.local/share/gnome-shell/extensions/lists\@shell-extensions/schemas
 * Enable the extension with gnome-tweak-tool
 * Configure the extension with gnome-shell-extension-preferences
 
