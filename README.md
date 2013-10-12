@@ -9,7 +9,7 @@ Lists extension in gnome-shell panel
 
 Viewing list items
 
-![Item view screenshot](https://bitbucket.org/nneko/lists-nneko.b-gmail.com/src/4cba24fe54a2238d773235378fd5825b9044e077/screenshots/lists-extension-expanded.png "Viewing lists items")
+![Item view screenshot](https://bitbucket.org/nneko/lists-nneko.b-gmail.com/raw/ddf34b9a793b9a54cff80e8a552c5a8c6494081f/screenshots/lists-extension-expanded.png "Viewing lists items")
 
 Editing grouped and contextualized list items
 
@@ -17,7 +17,7 @@ Editing grouped and contextualized list items
 
 Preferences:
 
-![Preferences screenshot](https://bitbucket.org/nneko/lists-nneko.b-gmail.com/src/4cba24fe54a2238d773235378fd5825b9044e077/screenshots/lists-extension-preferences.png "Lists preferences")
+![Preferences screenshot](https://bitbucket.org/nneko/lists-nneko.b-gmail.com/raw/ddf34b9a793b9a54cff80e8a552c5a8c6494081f/screenshots/lists-extension-preferences.png "Lists preferences")
 
 ##Supported features
 * Adding new tasks
