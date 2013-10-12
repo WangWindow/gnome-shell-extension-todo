@@ -5,19 +5,19 @@ This expands on the todo.txt extension and allows you to manage general purpose 
 ##Screenshots
 Lists extension in gnome-shell panel
 
-![Panel Screenshot](https://bitbucket.org/nneko/lists-nneko.b-gmail.com/src/ "Lists extension in gnome-shell panel")
+![Panel Screenshot](https://bitbucket.org/nneko/lists-nneko.b-gmail.com/raw/4cba24fe54a2238d773235378fd5825b9044e077/screenshots/lists-extension-in-panel.png "Lists extension in gnome-shell panel")
 
 Viewing list items
 
-![Item view screenshot](https://bitbucket.org/nneko/lists-nneko.b-gmail.com/src/ "Viewing lists items")
+![Item view screenshot](https://bitbucket.org/nneko/lists-nneko.b-gmail.com/src/4cba24fe54a2238d773235378fd5825b9044e077/screenshots/lists-extension-expanded.png "Viewing lists items")
 
 Editing grouped and contextualized list items
 
-![Edit screenshot](https://bitbucket.org/nneko/lists-nneko.b-gmail.com/src/ "Editing lists items")
+![Edit screenshot](https://bitbucket.org/nneko/lists-nneko.b-gmail.com/raw/4cba24fe54a2238d773235378fd5825b9044e077/screenshots/lists-extension-edit-grouped-contexted-items.png "Editing lists items")
 
 Preferences:
 
-![Preferences screenshot](https://bitbucket.org/nneko/lists-nneko.b-gmail.com/src/ "Lists preferences")
+![Preferences screenshot](https://bitbucket.org/nneko/lists-nneko.b-gmail.com/src/4cba24fe54a2238d773235378fd5825b9044e077/screenshots/lists-extension-preferences.png "Lists preferences")
 
 ##Supported features
 * Adding new tasks
