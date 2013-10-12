@@ -1,24 +1,6 @@
 # lists gnome-shell extension
 
-This extension extends todo.txt and allows you to manage your [todo.txt](http://todotxt.com/ "Todo.txt homepage") file from as well as others general lists using the same syntax from the gnome-shell.
-
-##Supported features
-* Adding new tasks
-* Marking tasks as completed
-* Deleting tasks
-* Show tasks grouped by projects or contexts
-* Auto-achive of done tasks to done.txt
-* Tasks are sorted by priority
-* Done but not archived tasks are shown in italic text and include "archive" button
-* Editing tasks
-* Changes in todo.txt file via other ways are reflected in the extension
-* Tasks can be shown in a specific style, based on the priority
-
-##Known issues/missing features
-* Task priority is not shown (but is considered for sorting)
-* No confirmation is asked before deleting a task
-* There is no possibility to show archived tasks
-* ...
+This expands on the todo.txt extension and allows you to manage general purpose lists in addition to a simple [todo.txt](http://todotxt.com/ "Todo.txt homepage") file all from the gnome-shell.
 
 ##Screenshots
 Ungrouped mode, some tasks with projects and/or contexts, one task with high priority:
@@ -33,11 +15,22 @@ Preferences:
 
 ![Preferences screenshot](http://lapino.be/media/todotxt_prefs.png "Todo.txt preferences")
 
-##Installation
-You can either use [the Gnome extensions webpage](http://extensions.gnome.org) or do it yourself:
+##Supported features
+* Adding new tasks
+* Marking tasks as completed
+* Deleting tasks
+* Show tasks grouped by projects or contexts
+* Auto-achive of done tasks to done.txt
+* Tasks are sorted by priority
+* Done but not archived tasks are shown in italic text and include "archive" button
+* Editing tasks
+* Changes in todo.txt file via other ways are reflected in the extension
+* Tasks can be shown in a specific style, based on the priority
 
-* Put the code in ~/.local/share/gnome-shell/extensions/todo.txt@bart.libert.gmail.com
-* Execute glib-compile-schemas ~/.local/share/gnome-shell/extensions/todo.txt@bart.libert.gmail.com/schemas
+##Installation
+
+* Put the code in ~/.local/share/gnome-shell/extensions/lists\@nneko.b\@gmail.com/
+* Execute glib-compile-schemas ~/.local/share/gnome-shell/extensions/lists\@nneko.b\@gmail.com/schemas
 * Enable the extension with gnome-tweak-tool
 * Configure the extension with gnome-shell-extension-preferences
 
@@ -48,9 +41,8 @@ Parts of this extension are based on:
 
 * [Todo list](https://extensions.gnome.org/extension/162/todo-list/) by bsaleil
 * [SettingsCenter](https://extensions.gnome.org/extension/341/settingscenter/) by Xes
-
-Thank you!
+* [todo.txt](https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com) by Bart Libert 
 
 ##Licence
-This code is released under GPLv2+
+Code released under GPLv2+
 
