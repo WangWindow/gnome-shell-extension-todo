@@ -242,8 +242,9 @@ TodoTxtManager.prototype = {
 
     _launchDeleteDialog: function(task) {
         let _this = this;
-        let confirmDialog = new ConfirmDialog(
-            "Delete the selected item?",
+        let confirmDialog = new ConfirmDialog.ConfirmDialog(
+            "Confirm Deletion",
+            "Select OK to delete item or CANCEL to abort",
             function() {
                     _this.buttonText.set_text(_this.startDelimiter+"..."+
                         _this.endDelimiter);

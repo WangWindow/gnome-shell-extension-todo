@@ -13,20 +13,29 @@ const ConfirmDialog = new Lang.Class({
     Name: 'ConfirmDialog',
     Extends: ModalDialog.ModalDialog,
 
-    _init: function(question,callback) {
+    _init: function(title,question,callback) {
         this.callback = callback;
         this.question = question;
+        this.title = title;
         this.parent({
-            styleClass: 'prompt-dialog'
+            styleClass: 'confirm-dialog'
+        });
+
+        let tlabel = new St.Label({
+            style_class: 'confirm-dialog-title',
+            text: this.title
+        });
+        this.contentLayout.add(tlabel, {
+            x_align: St.Align.MIDDLE,
+            y_align: St.Align.START
         });
 
         let label = new St.Label({
             style_class: 'confirm-dialog-label',
-            text: this.question.to_string()
+            text: this.question
         });
-
         this.contentLayout.add(label, {
-            y_align: St.Align.START
+            y_align: St.Align.MIDDLE
         });
 
         let buttons = [{
