@@ -391,6 +391,7 @@ Prefs.prototype = {
         options[Shared.CLICK_ACTION_NONE] = _("Nothing");
         this.buildComboBox(vbox, _("Action on clicking task"), "click-action", options);
         this.buildSettingsSwitch(vbox, _("Debug mode"), "debug-mode");
+        this.buildSettingsSwitch(vbox, _("Delete confirmation"), "confirm-delete");
 
         parentContainer.add(label);
         parentContainer.add(vbox);

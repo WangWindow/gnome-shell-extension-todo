@@ -22,6 +22,7 @@ const Lib = Extension.imports.lib;
 const Shared = Extension.imports.sharedConstants;
 const JsPacker = Extension.imports.jsPacker;
 const EditDialog = Extension.imports.editDialog;
+const ConfirmDialog = Extension.imports.confirmDialog;
 
 const Gettext = imports.gettext;
 const _ = Gettext.domain('lists').gettext;
@@ -49,12 +50,13 @@ TodoTxtManager.prototype = {
     __proto__: PanelMenu.Button.prototype,
     connectedSignals: null,
     tasks: null,
-    debugMode: true,
+    debugMode: false,
     groupBy: null,
     groupUngrouped: false,
     monitor: null,
     startDelimiter: "(",
     endDelimiter: ")",
+    confirmDelete: true,
 
     _init: function() {
         PanelMenu.Button.prototype._init.call(this, St.Align.START);
@@ -191,8 +193,14 @@ TodoTxtManager.prototype = {
         let deleteButton = this._createButton('edit-delete-symbolic');
         let _this = this;
         deleteButton.connect('clicked', function() {
-            _this.buttonText.set_text(_this.startDelimiter+"..."+_this.endDelimiter);
-            _this.removeTask(task);
+            if(_this.confirmDelete) {
+                _this._launchDeleteDialog(task);
+            }
+            else {
+                _this.buttonText.set_text(_this.startDelimiter+"..."+
+                    _this.endDelimiter);
+                _this.removeTask(task);                
+            }
         });
         item.actor.add(deleteButton);
     },
@@ -230,6 +238,19 @@ TodoTxtManager.prototype = {
             _this.modifyTask(oldTask, newTask, true);
         });
         editDialog.open(task.toString());
+    },
+
+    _launchDeleteDialog: function(task) {
+        let _this = this;
+        let confirmDialog = new ConfirmDialog.ConfirmDialog(
+            "Confirm Deletion",
+            "Select OK to delete item or CANCEL to abort",
+            function() {
+                    _this.buttonText.set_text(_this.startDelimiter+"..."+
+                        _this.endDelimiter);
+                    _this.removeTask(task);
+            });
+        confirmDialog.open();      
     },
 
     _createTodoItem: function(task) {
@@ -281,6 +302,9 @@ TodoTxtManager.prototype = {
         this.clickAction = this.settings.get_int("click-action");
         this.openKey = this.settings.get_string("open-key");
         this.focusKey = this.settings.get_string("open-and-focus-key");
+        this.confirmDelete = this.settings.get_boolean("confirm-delete");
+        this.startDelimiter = this.settings.get_string("start-delimiter");
+        this.endDelimiter = this.settings.get_string("end-delimiter");
     },
 
     _connectSettingsSignals: function() {
@@ -304,6 +328,9 @@ TodoTxtManager.prototype = {
             this.connectedSignals.push(this.settings.connect("changed::click-action", Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect("changed::open-key", Lang.bind(this, this.onShortcutChanged)));
             this.connectedSignals.push(this.settings.connect("changed::open-and-focus-key", Lang.bind(this, this.onShortcutChanged)));
+            this.connectedSignals.push(this.settings.connect("changed::confirm-delete", Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect("changed::start-delimiter", Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect("changed::end-delimiter", Lang.bind(this, this.onParamChanged)));
         }
     },
 

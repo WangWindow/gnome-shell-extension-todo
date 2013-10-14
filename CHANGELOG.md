@@ -3,6 +3,7 @@
 ## v11
 * Updated for gnome-shell 3.10 compatibility.
 * Removed deprecated addActor PopupMenuItem calls
+* Added option to confirm on delete
 
 ## v10
 * Bugfix: Setting colors for priorities did not work with newer gnome versions (thanks to Jayme)

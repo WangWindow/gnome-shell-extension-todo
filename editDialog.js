@@ -7,7 +7,7 @@ const ModalDialog = imports.ui.modalDialog;
 const ShellEntry = imports.ui.shellEntry;
 
 const Gettext = imports.gettext;
-const _ = Gettext.domain('todotxt').gettext;
+const _ = Gettext.domain('lists').gettext;
 
 const EditDialog = new Lang.Class({
     Name: 'EditDialog',
