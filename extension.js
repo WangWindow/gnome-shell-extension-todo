@@ -1,9 +1,8 @@
-// This extension was developed by Nneko Branche
+// This extension was developed by Bart Libert
 //
 // Based on code by :
 // * Baptiste Saleil http://bsaleil.org/
 // * Arnaud Bonatti https://github.com/Obsidien
-// * Bart Libert https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com
 //
 // Licence: GPLv2+
 const St = imports.gi.St;
@@ -13,21 +12,20 @@ const Main = imports.ui.main;
 const Lang = imports.lang;
 const Clutter = imports.gi.Clutter;
 const Gio = imports.gi.Gio;
-const GLib = imports.gi.GLib;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const Meta = imports.gi.Meta;
 const JsTodo = Extension.imports.jsTodoTxt;
 const JsTextFile = Extension.imports.jsTextFile;
 const Lib = Extension.imports.lib;
 const Shared = Extension.imports.sharedConstants;
+const GLib = imports.gi.GLib;
 const JsPacker = Extension.imports.jsPacker;
 const EditDialog = Extension.imports.editDialog;
-const ConfirmDialog = Extension.imports.confirmDialog;
+const Meta = imports.gi.Meta;
 
 const Gettext = imports.gettext;
-const _ = Gettext.domain('lists').gettext;
+const _ = Gettext.domain('todotxt').gettext;
 
-const schema = "org.gnome.shell.extensions.lists";
+const schema = "org.gnome.shell.extensions.TodoTxt";
 const openKey = 'open-key';
 const focusKey = 'open-and-focus-key';
 
@@ -37,7 +35,7 @@ let metaData;
 // TodoTxtManager function
 function TodoTxtManager(metadata) {
     let locales = metadata.path + "/locale";
-    Gettext.bindtextdomain('lists', locales);
+    Gettext.bindtextdomain('todotxt', locales);
 
     this._init();
 }
@@ -54,9 +52,6 @@ TodoTxtManager.prototype = {
     groupBy: null,
     groupUngrouped: false,
     monitor: null,
-    startDelimiter: "(",
-    endDelimiter: ")",
-    confirmDelete: true,
 
     _init: function() {
         PanelMenu.Button.prototype._init.call(this, St.Align.START);
@@ -68,9 +63,7 @@ TodoTxtManager.prototype = {
         this.groupedTasksParameter[Shared.GROUP_BY_CONTEXTS] = "contexts";
 
         this.buttonText = new St.Label({
-            text: this.startDelimiter+"..."+this.endDelimiter,
-            y_expand: true,
-            y_align: Clutter.ActorAlign.CENTER
+            text: _("[...]")
         });
         this.buttonText.set_style("text-align:center;");
         this.actor.add_actor(this.buttonText);
@@ -89,7 +82,7 @@ TodoTxtManager.prototype = {
     _createNewTaskEntry: function() {
         this.newTask = new St.Entry({
             name: "newTaskEntry",
-            hint_text: _("+"),
+            hint_text: _("New task..."),
             track_hover: true,
             can_focus: true
         });
@@ -108,7 +101,7 @@ TodoTxtManager.prototype = {
                 if (o.get_text() === "") {
                     return;
                 }
-                buttonText.set_text(_this.startDelimiter+"..."+_this.endDelimiter);
+                buttonText.set_text(_("..."));
                 let newTask = new JsTodo.TodoTxtItem(o.get_text());
                 _this.addTask(newTask);
             }
@@ -143,7 +136,7 @@ TodoTxtManager.prototype = {
         if (task[labelSource] !== null) {
             label.set_text(task[labelSource].join());
         }
-        item.actor.add(label);
+        item.addActor(label);
     },
 
     _addProjectsLabel: function(task, item) {
@@ -172,37 +165,31 @@ TodoTxtManager.prototype = {
         let doneButton = this._createButton('object-select-symbolic');
         let _this = this;
         doneButton.connect('clicked', function() {
-            _this.buttonText.set_text(_this.startDelimiter+"..."+_this.endDelimiter);
+            _this.buttonText.set_text("[...]");
             _this.completeTask(task);
         });
-        item.actor.add(doneButton);
+        item.addActor(doneButton);
     },
 
     _addArchiveButton: function(task, item) {
         let archiveButton = this._createButton('document-save-symbolic');
         let _this = this;
         archiveButton.connect('clicked', function() {
-            _this.buttonText.set_text(_this.startDelimiter+"..."+_this.endDelimiter);
+            _this.buttonText.set_text("[...]");
             _this.archiveTask(task);
         });
         item.actor.add_style_class_name("doneTaskItem");
-        item.actor.add(archiveButton);
+        item.addActor(archiveButton);
     },
 
     _addDeleteButton: function(task, item) {
         let deleteButton = this._createButton('edit-delete-symbolic');
         let _this = this;
         deleteButton.connect('clicked', function() {
-            if(_this.confirmDelete) {
-                _this._launchDeleteDialog(task);
-            }
-            else {
-                _this.buttonText.set_text(_this.startDelimiter+"..."+
-                    _this.endDelimiter);
-                _this.removeTask(task);                
-            }
+            _this.buttonText.set_text("[...]");
+            _this.removeTask(task);
         });
-        item.actor.add(deleteButton);
+        item.addActor(deleteButton);
     },
 
     _addEditButton: function(task, item) {
@@ -211,7 +198,7 @@ TodoTxtManager.prototype = {
         editButton.connect('clicked', function() {
             _this._launchEditDialog(task);
         });
-        item.actor.add(editButton);
+        item.addActor(editButton);
     },
 
     _addButtons: function(task, item) {
@@ -238,19 +225,6 @@ TodoTxtManager.prototype = {
             _this.modifyTask(oldTask, newTask, true);
         });
         editDialog.open(task.toString());
-    },
-
-    _launchDeleteDialog: function(task) {
-        let _this = this;
-        let confirmDialog = new ConfirmDialog.ConfirmDialog(
-            "Confirm Deletion",
-            "Select OK to delete item or CANCEL to abort",
-            function() {
-                    _this.buttonText.set_text(_this.startDelimiter+"..."+
-                        _this.endDelimiter);
-                    _this.removeTask(task);
-            });
-        confirmDialog.open();      
     },
 
     _createTodoItem: function(task) {
@@ -302,9 +276,6 @@ TodoTxtManager.prototype = {
         this.clickAction = this.settings.get_int("click-action");
         this.openKey = this.settings.get_string("open-key");
         this.focusKey = this.settings.get_string("open-and-focus-key");
-        this.confirmDelete = this.settings.get_boolean("confirm-delete");
-        this.startDelimiter = this.settings.get_string("start-delimiter");
-        this.endDelimiter = this.settings.get_string("end-delimiter");
     },
 
     _connectSettingsSignals: function() {
@@ -328,9 +299,6 @@ TodoTxtManager.prototype = {
             this.connectedSignals.push(this.settings.connect("changed::click-action", Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect("changed::open-key", Lang.bind(this, this.onShortcutChanged)));
             this.connectedSignals.push(this.settings.connect("changed::open-and-focus-key", Lang.bind(this, this.onShortcutChanged)));
-            this.connectedSignals.push(this.settings.connect("changed::confirm-delete", Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect("changed::start-delimiter", Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect("changed::end-delimiter", Lang.bind(this, this.onParamChanged)));
         }
     },
 
@@ -353,7 +321,7 @@ TodoTxtManager.prototype = {
 
         this._createTasksMenu();
 
-        buttonText.set_text(this.startDelimiter + this.tasks.length + this.endDelimiter);
+        buttonText.set_text("[" + this.tasks.length + "]");
         if (this.tasks.length < 10) {
             buttonText.get_parent().add_style_class_name("panelButtonWidth");
         }
@@ -488,7 +456,7 @@ TodoTxtManager.prototype = {
             return true;
         }
         else {
-            this.buttonText.set_text(this.startDelimiter+"X"+this.endDelimiter);
+            this.buttonText.set_text("[X]");
             let errorItem = new PopupMenu.PopupMenuItem(_("No valid todo.txt file specified"));
             let chooseItem = new PopupMenu.PopupMenuItem("> " + _("Select location in settings"));
             chooseItem.connect('activate', Lang.bind(this, function() {
@@ -700,7 +668,7 @@ function init(metadata) {
 function enable() {
     todoTxt = new TodoTxtManager(metaData);
     todoTxt._enable();
-    Main.panel.addToStatusArea('lists', todoTxt);
+    Main.panel.addToStatusArea('todoTxt', todoTxt);
 }
 
 function disable() {

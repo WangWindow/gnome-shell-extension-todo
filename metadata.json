@@ -1,11 +1,10 @@
 {
-  "description": "Manage todo.txt, tasks, and lists",
-  "name": "lists",
-  "settings-schema": "org.gnome.shell.extensions.lists", 
+  "description": "todo.txt interface for gnome-shell",
+  "name": "Todo.txt",
   "shell-version": [
-    "3.10"
+    "3.4", "3.6", "3.8"
   ],
-  "url": "https://bitbucket.org/nneko/lists-shell-extensions",
-  "uuid": "lists@shell-extensions",
-  "version": 11
+  "url": "https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com",
+  "uuid": "todo.txt@bart.libert.gmail.com",
+  "version": 10
 }

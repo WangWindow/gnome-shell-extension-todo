@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<schemalist gettext-domain="gnome-shell-extensions-lists">
-  <schema path="/org/gnome/shell/extensions/lists/" id="org.gnome.shell.extensions.lists">
+<schemalist gettext-domain="gnome-shell-extensions-TodoTxt">
+  <schema path="/org/gnome/shell/extensions/TodoTxt/" id="org.gnome.shell.extensions.TodoTxt">
     <key name="todotxt-location" type="s">
       <default>'~/todo.txt'</default>
       <summary>Location of the todo.txt file</summary>
@@ -15,21 +15,9 @@
       <default>false</default>
 	  <summary>Auto-archive done tasks to the done.txt file or not</summary>
 	</key>
-	<key name="start-delimiter" type="s">
-	  <default>'('</default>
-	  <summary>Leftmost delimiter shown on panel button</summary>
-	</key>
-	<key name="end-delimiter" type="s">
-	  <default>')'</default>
-	  <summary>Rightmost delimiter shown on panel button</summary>
-	</key>
 	<key name="debug-mode" type="b">
 	  <default>false</default>
 	  <summary>Enable debug traces</summary>
-	</key>
-	<key name="confirm-delete" type="b">
-	  <default>true</default>
-	  <summary>Show confirmation dialog before deleting item</summary>
 	</key>
 	<key name="group-by" type="i">
 	  <default>0</default>

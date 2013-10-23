@@ -9,10 +9,10 @@ const Gdk = imports.gi.Gdk;
 const GObject = imports.gi.GObject;
 const ButtonCellRenderer = Extension.imports.buttonCellRenderer;
 
-const Gettext = imports.gettext.domain('lists');
+const Gettext = imports.gettext.domain('todotxt');
 const _ = Gettext.gettext;
 
-const schema = "org.gnome.shell.extensions.lists";
+const schema = "org.gnome.shell.extensions.TodoTxt";
 
 const COL_PRIORITY = 0;
 const COL_CHANGE_COLOR = 1;
@@ -391,7 +391,6 @@ Prefs.prototype = {
         options[Shared.CLICK_ACTION_NONE] = _("Nothing");
         this.buildComboBox(vbox, _("Action on clicking task"), "click-action", options);
         this.buildSettingsSwitch(vbox, _("Debug mode"), "debug-mode");
-        this.buildSettingsSwitch(vbox, _("Delete confirmation"), "confirm-delete");
 
         parentContainer.add(label);
         parentContainer.add(vbox);
