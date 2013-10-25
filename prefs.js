@@ -390,6 +390,7 @@ Prefs.prototype = {
         options[Shared.CLICK_ACTION_DONE] = _("Mark task as done or archive task");
         options[Shared.CLICK_ACTION_NONE] = _("Nothing");
         this.buildComboBox(vbox, _("Action on clicking task"), "click-action", options);
+        this.buildSettingsSwitch(vbox, _("Confirm task deletion"), "confirm-delete");
         this.buildSettingsSwitch(vbox, _("Debug mode"), "debug-mode");
 
         parentContainer.add(label);

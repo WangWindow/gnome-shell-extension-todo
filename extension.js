@@ -20,6 +20,7 @@ const Shared = Extension.imports.sharedConstants;
 const GLib = imports.gi.GLib;
 const JsPacker = Extension.imports.jsPacker;
 const EditDialog = Extension.imports.editDialog;
+const ConfirmDialog = Extension.imports.confirmDialog;
 const Meta = imports.gi.Meta;
 
 const Gettext = imports.gettext;
@@ -33,6 +34,7 @@ let todoTxt;
 let metaData;
 
 // TodoTxtManager function
+
 function TodoTxtManager(metadata) {
     let locales = metadata.path + "/locale";
     Gettext.bindtextdomain('todotxt', locales);
@@ -52,6 +54,7 @@ TodoTxtManager.prototype = {
     groupBy: null,
     groupUngrouped: false,
     monitor: null,
+    confirmDelete: true,
 
     _init: function() {
         PanelMenu.Button.prototype._init.call(this, St.Align.START);
@@ -186,8 +189,14 @@ TodoTxtManager.prototype = {
         let deleteButton = this._createButton('edit-delete-symbolic');
         let _this = this;
         deleteButton.connect('clicked', function() {
-            _this.buttonText.set_text("[...]");
-            _this.removeTask(task);
+            if (_this.confirmDelete) {
+                _this._launchDeleteDialog(task);
+            }
+            else {
+                _this.buttonText.set_text("[...]");
+                _this.removeTask(task);
+
+            }
         });
         item.addActor(deleteButton);
     },
@@ -227,6 +236,17 @@ TodoTxtManager.prototype = {
         editDialog.open(task.toString());
     },
 
+    _launchDeleteDialog: function(task) {
+        let _this = this;
+        this.debug("confirmDelete " + task);
+        let confirmDialog = new ConfirmDialog.ConfirmDialog(_("Confirm removal"), _("Select OK to delete item or CANCEL to abort"), function() {
+            _this.buttonText.set_text("[...]");
+            _this.removeTask(task);
+        });
+        this.debug("confirmDelete " + task);
+        confirmDialog.open();
+    },
+
     _createTodoItem: function(task) {
         let item = new PopupMenu.PopupMenuItem(task.text);
         if (!('addActor' in PopupMenu.PopupMenuItem.prototype)) {
@@ -244,12 +264,12 @@ TodoTxtManager.prototype = {
         let _this = this;
         item.connect('activate', function() {
             switch (_this.clickAction) {
-            case Shared.CLICK_ACTION_EDIT:
-                _this._launchEditDialog(task);
-                break;
-            case Shared.CLICK_ACTION_DONE:
-                _this.completeTask(task);
-                break;
+                case Shared.CLICK_ACTION_EDIT:
+                    _this._launchEditDialog(task);
+                    break;
+                case Shared.CLICK_ACTION_DONE:
+                    _this.completeTask(task);
+                    break;
             }
         });
         return item;
@@ -281,6 +301,7 @@ TodoTxtManager.prototype = {
         this.clickAction = this.settings.get_int("click-action");
         this.openKey = this.settings.get_string("open-key");
         this.focusKey = this.settings.get_string("open-and-focus-key");
+        this.confirmDelete = this.settings.get_boolean("confirm-delete");
     },
 
     _connectSettingsSignals: function() {
@@ -304,6 +325,7 @@ TodoTxtManager.prototype = {
             this.connectedSignals.push(this.settings.connect("changed::click-action", Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect("changed::open-key", Lang.bind(this, this.onShortcutChanged)));
             this.connectedSignals.push(this.settings.connect("changed::open-and-focus-key", Lang.bind(this, this.onShortcutChanged)));
+            this.connectedSignals.push(this.settings.connect("changed::confirm-delete", Lang.bind(this, this.onParamChanged)));
         }
     },
 
@@ -400,7 +422,7 @@ TodoTxtManager.prototype = {
                     let task = new JsTodo.TodoTxtItem(lines[i]);
                     this.tasks.push(task);
                 }
-                catch(exception) {
+                catch (exception) {
                     this.debug("Error while reading task: " + exception.message);
                 }
             }
@@ -512,8 +534,7 @@ TodoTxtManager.prototype = {
         global.display.remove_keybinding(focusKey);
         let letSettings = this.settings;
         if (this.connectedSignals !== null) {
-            this.connectedSignals.forEach(
-            function(signal) {
+            this.connectedSignals.forEach(function(signal) {
                 if (signal) {
                     letSettings.disconnect(signal);
                 }
@@ -544,25 +565,15 @@ TodoTxtManager.prototype = {
     },
 
     _installShortcuts: function() {
-		global.display.add_keybinding
-		(
-			openKey,
-			this.settings,
-			Meta.KeyBindingFlags.NONE,
-			Lang.bind(this, function() {
-                this.menu.open();
-            })
-		);
-		global.display.add_keybinding
-		(
-			focusKey,
-			this.settings,
-			Meta.KeyBindingFlags.NONE,
-			Lang.bind(this, function() {
-                this.menu.open();
-                this.newTask.grab_key_focus();
-            })
-		);
+        global.display.add_keybinding(
+            openKey, this.settings, Meta.KeyBindingFlags.NONE, Lang.bind(this, function() {
+            this.menu.open();
+        }));
+        global.display.add_keybinding(
+            focusKey, this.settings, Meta.KeyBindingFlags.NONE, Lang.bind(this, function() {
+            this.menu.open();
+            this.newTask.grab_key_focus();
+        }));
     },
 
     onShortcutChanged: function() {
@@ -573,7 +584,7 @@ TodoTxtManager.prototype = {
 
     removeTask: function(task) {
         let index = this.tasks.indexOf(task);
-        if (index == - 1) {
+        if (index == -1) {
             this.debug("Task not found");
             return false;
         }
@@ -591,7 +602,7 @@ TodoTxtManager.prototype = {
 
     modifyTask: function(oldTask, newTask, save) {
         let index = this.tasks.indexOf(oldTask);
-        if (index == - 1) {
+        if (index == -1) {
             this.debug("Task not found");
             return false;
         }
@@ -659,13 +670,14 @@ TodoTxtManager.prototype = {
         }
         if (b.priority === null) {
             // Case a==null, b==null already covered
-            return - 1;
+            return -1;
         }
         return (a.priority.charCodeAt(0) - b.priority.charCodeAt(0));
     }
 };
 
 // Init function
+
 function init(metadata) {
     metaData = metadata;
 }
@@ -683,4 +695,3 @@ function disable() {
 }
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
-

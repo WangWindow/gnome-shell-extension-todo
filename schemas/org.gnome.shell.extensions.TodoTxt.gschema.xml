@@ -19,6 +19,10 @@
 	  <default>false</default>
 	  <summary>Enable debug traces</summary>
 	</key>
+	<key name="confirm-delete" type="b">
+	  <default>true</default>
+	  <summary>Show confirmation dialog before deleting item</summary>
+	</key>
 	<key name="group-by" type="i">
 	  <default>0</default>
 	  <summary>Parameter to group the tasks by. Valid values: 0 (no grouping), 1 (group by project), 2 (group by context)</summary>
