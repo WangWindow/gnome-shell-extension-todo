@@ -12,7 +12,7 @@ const ButtonCellRenderer = Extension.imports.buttonCellRenderer;
 const Gettext = imports.gettext.domain('todotxt');
 const _ = Gettext.gettext;
 
-const schema = "org.gnome.shell.extensions.TodoTxt";
+const schema = 'org.gnome.shell.extensions.TodoTxt';
 
 const COL_PRIORITY = 0;
 const COL_CHANGE_COLOR = 1;
@@ -21,8 +21,8 @@ const COL_BOLD = 3;
 const COL_ITALIC = 4;
 
 const shortcuts = {
-    "open-key": _("Open task list"),
-    "open-and-focus-key": _("Open task list and focus new task entry")
+    'open-key': _('Open task list'),
+    'open-and-focus-key': _('Open task list and focus new task entry')
 };
 
 function init() {
@@ -48,7 +48,7 @@ Prefs.prototype = {
     },
 
     launchFileChooser: function(caller, entryTarget, title, setting) {
-        let dialogTitle = _("Select file");
+        let dialogTitle = _('Select file');
         if (title !== null) {
             dialogTitle = title;
         }
@@ -67,7 +67,7 @@ Prefs.prototype = {
             filename = chooser.get_filename();
             if (filename) {
                 entryTarget.set_text(filename);
-                log("Setting " + setting + " to " + filename);
+                log('Setting ' + setting + ' to ' + filename);
                 _this.settings.set_string(setting, filename);
             }
         }
@@ -76,7 +76,7 @@ Prefs.prototype = {
 
     checkForDuplicatePriorities: function(model) {
         let seenPriorities = [];
-        let[validIterator, iter] = model.get_iter_first();
+        let [validIterator, iter] = model.get_iter_first();
         while (validIterator) {
             let priority = model.get_value(iter, COL_PRIORITY);
             if (seenPriorities.indexOf(priority) == - 1) {
@@ -85,7 +85,7 @@ Prefs.prototype = {
             else {
                 let dialog = new Gtk.MessageDialog({
                     buttons: Gtk.ButtonsType.OK,
-                    text: _("Duplicate priority: ") + priority,
+                    text: _('Duplicate priority: ') + priority,
                     message_type: Gtk.MessageType.ERROR
                 });
                 dialog.run();
@@ -101,13 +101,13 @@ Prefs.prototype = {
         return this.checkPriorityCondition(model, function(priority) {
             return (/^[A-Z]$/).test(priority);
         },
-        _("Wrong priority"));
+        _('Wrong priority'));
     },
 
     checkPriorityCondition: function(model, check_function, message) {
         let[validIterator, iter] = model.get_iter_first();
         let result = true;
-        let priority = "@";
+        let priority = '@';
         while (validIterator && result) {
             priority = model.get_value(iter, COL_PRIORITY);
             result = check_function(priority);
@@ -116,7 +116,7 @@ Prefs.prototype = {
         if (!result) {
             let dialog = new Gtk.MessageDialog({
                 buttons: Gtk.ButtonsType.OK,
-                text: message + ": " + priority,
+                text: message + ': ' + priority,
                 message_type: Gtk.MessageType.ERROR
             });
             dialog.run();
@@ -147,13 +147,13 @@ Prefs.prototype = {
 
     updatePriorityStyling: function(priority, change_color, color, bold, italic, replace_prio) {
         if (priority === null) {
-            log("Priority can not be null");
+            log('Priority can not be null');
             return;
         }
         var currentValue = this.prioritiesMarkup[priority];
         if (currentValue === undefined) {
             // create new tuple with default values
-            currentValue = [false, "rgb(255,255,255)", false, false];
+            currentValue = [false, 'rgb(255,255,255)', false, false];
             this.prioritiesMarkup[priority] = currentValue;
         }
         if (change_color !== null) {
@@ -175,16 +175,16 @@ Prefs.prototype = {
                 delete this.prioritiesMarkup[replace_prio];
             }
         }
-        this.settings.set_value("priorities-markup", JsPacker.pack_priorities_dictionary(this.prioritiesMarkup));
+        this.settings.set_value('priorities-markup', JsPacker.pack_priorities_dictionary(this.prioritiesMarkup));
     },
 
     removePriorityStyle: function(priority) {
         if (priority === null) {
-            log("Priority can not be null");
+            log('Priority can not be null');
             return;
         }
         delete this.prioritiesMarkup[priority];
-        this.settings.set_value("priorities-markup", JsPacker.pack_priorities_dictionary(this.prioritiesMarkup));
+        this.settings.set_value('priorities-markup', JsPacker.pack_priorities_dictionary(this.prioritiesMarkup));
     },
 
     buildLocationSettings: function(parentContainer, text, setting, description) {
@@ -200,15 +200,15 @@ Prefs.prototype = {
         });
         locationValue.set_text(this.settings.get_string(setting));
         let locationBrowse = new Gtk.Button({
-            label: _("Browse")
+            label: _('Browse')
         });
-        locationBrowse.connect("clicked", Lang.bind(this, this.launchFileChooser, locationValue, description, setting));
-        locationValue.connect("focus-out-event", Lang.bind(this, function(object) {
-            log("Setting " + setting + " to " + locationValue.get_text());
+        locationBrowse.connect('clicked', Lang.bind(this, this.launchFileChooser, locationValue, description, setting));
+        locationValue.connect('focus-out-event', Lang.bind(this, function(object) {
+            log('Setting ' + setting + ' to ' + locationValue.get_text());
             _this.settings.set_string(setting, locationValue.get_text());
         }));
-        locationValue.connect("activate", Lang.bind(this, function(object) {
-            log("Setting " + setting + " to " + locationValue.get_text());
+        locationValue.connect('activate', Lang.bind(this, function(object) {
+            log('Setting ' + setting + ' to ' + locationValue.get_text());
             _this.settings.set_string(setting, locationValue.get_text());
         }));
 
@@ -222,7 +222,7 @@ Prefs.prototype = {
 
     buildFilesSettings: function(parentContainer) {
         let label = new Gtk.Label({
-            label: _("<b>Files</b>"),
+            label: _('<b>Files</b>'),
             use_markup: true,
             xalign: 0
         });
@@ -231,8 +231,8 @@ Prefs.prototype = {
             margin_left: 20
         });
 
-        this.buildLocationSettings(vbox, _("Todo.txt location"), "todotxt-location", _("Select location of todo.txt file"));
-        this.buildLocationSettings(vbox, _("Done.txt location"), "donetxt-location", _("Select location of done.txt file"));
+        this.buildLocationSettings(vbox, _('Todo.txt location'), 'todotxt-location', _('Select location of todo.txt file'));
+        this.buildLocationSettings(vbox, _('Done.txt location'), 'donetxt-location', _('Select location of done.txt file'));
 
         parentContainer.add(label);
         parentContainer.add(vbox);
@@ -251,7 +251,7 @@ Prefs.prototype = {
         });
         let _this = this;
         settingsSwitch.connect('notify::active', Lang.bind(this, function(object) {
-            log("changing boolean " + setting + " to " + object.active);
+            log('changing boolean ' + setting + ' to ' + object.active);
             _this.settings.set_boolean(setting, object.active);
         }));
         switchHbox.pack_start(switchLabel, true, true, 0);
@@ -282,7 +282,7 @@ Prefs.prototype = {
         }
         let _this = this;
         comboBox.connect('changed', Lang.bind(this, function(object) {
-            log("changing " + setting + " to " + object.get_active() + " (" + options[object.get_active()] + ")");
+            log('changing ' + setting + ' to ' + object.get_active() + ' (' + options[object.get_active()] + ')');
             _this.settings.set_int(setting, object.get_active());
         }));
         comboHbox.pack_start(comboLabel, true, true, 0);
@@ -292,7 +292,7 @@ Prefs.prototype = {
 
     buildAcceleratorSettings: function(parentContainer) {
         let label = new Gtk.Label({
-            label: _("<b>Shortcuts</b>"),
+            label: _('<b>Shortcuts</b>'),
             use_markup: true,
             xalign: 0
         });
@@ -336,7 +336,7 @@ Prefs.prototype = {
             let[succ, iterator] = model.get_iter_from_string(iter);
 
             if (!succ) {
-                throw new Error("Something is broken!");
+                throw new Error('Something is broken!');
             }
 
             let name = model.get_value(iterator, 0);
@@ -350,7 +350,7 @@ Prefs.prototype = {
             let[succ, iterator] = model.get_iter_from_string(iter);
 
             if (!succ) {
-                throw new Error("Something is broken!");
+                throw new Error('Something is broken!');
             }
 
             model.set(iterator, [3], [0]);
@@ -374,7 +374,7 @@ Prefs.prototype = {
 
     buildGeneralSettings: function(parentContainer) {
         let label = new Gtk.Label({
-            label: _("<b>General</b>"),
+            label: _('<b>General</b>'),
             use_markup: true,
             xalign: 0
         });
@@ -383,15 +383,15 @@ Prefs.prototype = {
             margin_left: 20
         });
 
-        this.buildSettingsSwitch(vbox, _("Auto-archive done tasks"), "auto-archive");
-        this.buildSettingsSwitch(vbox, _("Auto-add creation date to new tasks"), "add-creation-date");
+        this.buildSettingsSwitch(vbox, _('Auto-archive done tasks'), 'auto-archive');
+        this.buildSettingsSwitch(vbox, _('Auto-add creation date to new tasks'), 'add-creation-date');
         let options = [];
-        options[Shared.CLICK_ACTION_EDIT] = _("Edit task");
-        options[Shared.CLICK_ACTION_DONE] = _("Mark task as done or archive task");
-        options[Shared.CLICK_ACTION_NONE] = _("Nothing");
-        this.buildComboBox(vbox, _("Action on clicking task"), "click-action", options);
-        this.buildSettingsSwitch(vbox, _("Confirm task deletion"), "confirm-delete");
-        this.buildSettingsSwitch(vbox, _("Debug mode"), "debug-mode");
+        options[Shared.CLICK_ACTION_EDIT] = _('Edit task');
+        options[Shared.CLICK_ACTION_DONE] = _('Mark task as done or archive task');
+        options[Shared.CLICK_ACTION_NONE] = _('Nothing');
+        this.buildComboBox(vbox, _('Action on clicking task'), 'click-action', options);
+        this.buildSettingsSwitch(vbox, _('Confirm task deletion'), 'confirm-delete');
+        this.buildSettingsSwitch(vbox, _('Debug mode'), 'debug-mode');
 
         parentContainer.add(label);
         parentContainer.add(vbox);
@@ -399,7 +399,7 @@ Prefs.prototype = {
 
     buildGroupingSettings: function(parentContainer) {
         let label = new Gtk.Label({
-            label: _("<b>Grouping</b>"),
+            label: _('<b>Grouping</b>'),
             use_markup: true,
             xalign: 0
         });
@@ -409,11 +409,11 @@ Prefs.prototype = {
         });
 
         let options = [];
-        options[Shared.NO_GROUPING] = _("No grouping");
-        options[Shared.GROUP_BY_PROJECTS] = _("Projects");
-        options[Shared.GROUP_BY_CONTEXTS] = _("Contexts");
-        this.buildComboBox(vbox, _("Group tasks by"), "group-by", options);
-        this.buildSettingsSwitch(vbox, _("Put ungrouped tasks in seperate group"), "group-ungrouped");
+        options[Shared.NO_GROUPING] = _('No grouping');
+        options[Shared.GROUP_BY_PROJECTS] = _('Projects');
+        options[Shared.GROUP_BY_CONTEXTS] = _('Contexts');
+        this.buildComboBox(vbox, _('Group tasks by'), 'group-by', options);
+        this.buildSettingsSwitch(vbox, _('Put ungrouped tasks in seperate group'), 'group-ungrouped');
 
         parentContainer.add(label);
         parentContainer.add(vbox);
@@ -421,7 +421,7 @@ Prefs.prototype = {
 
     buildShowHideElementsSettings: function(parentContainer) {
         let label = new Gtk.Label({
-            label: _("<b>Show/hide elements</b>"),
+            label: _('<b>Show/hide elements</b>'),
             use_markup: true,
             xalign: 0
         });
@@ -430,12 +430,12 @@ Prefs.prototype = {
             margin_left: 20
         });
 
-        this.buildSettingsSwitch(vbox, _("Show done/archive task button"), "show-done-or-archive-button");
-        this.buildSettingsSwitch(vbox, _("Show delete task button"), "show-delete-button");
-        this.buildSettingsSwitch(vbox, _("Show edit task button"), "show-edit-button");
-        this.buildSettingsSwitch(vbox, _("Show projects"), "show-projects-label");
-        this.buildSettingsSwitch(vbox, _("Show contexts"), "show-contexts-label");
-        this.buildSettingsSwitch(vbox, _("Show new task entry"), "show-new-task-entry");
+        this.buildSettingsSwitch(vbox, _('Show done/archive task button'), 'show-done-or-archive-button');
+        this.buildSettingsSwitch(vbox, _('Show delete task button'), 'show-delete-button');
+        this.buildSettingsSwitch(vbox, _('Show edit task button'), 'show-edit-button');
+        this.buildSettingsSwitch(vbox, _('Show projects'), 'show-projects-label');
+        this.buildSettingsSwitch(vbox, _('Show contexts'), 'show-contexts-label');
+        this.buildSettingsSwitch(vbox, _('Show new task entry'), 'show-new-task-entry');
 
         parentContainer.add(label);
         parentContainer.add(vbox);
@@ -443,7 +443,7 @@ Prefs.prototype = {
 
     buildPrioritiesSettings: function(parentContainer) {
         let label = new Gtk.Label({
-            label: _("<b>Priorities display</b>"),
+            label: _('<b>Priorities display</b>'),
             use_markup: true,
             xalign: 0
         });
@@ -452,7 +452,7 @@ Prefs.prototype = {
             margin_left: 20
         });
 
-        this.buildSettingsSwitch(vbox, _("Style priorities"), "style-priorities");
+        this.buildSettingsSwitch(vbox, _('Style priorities'), 'style-priorities');
 
         parentContainer.add(label);
         parentContainer.add(vbox);
@@ -465,7 +465,7 @@ Prefs.prototype = {
             vexpand: true
         });
         let title = new Gtk.Label({
-            label: _("General")
+            label: _('General')
         });
         this.buildFilesSettings(page);
         this.buildGeneralSettings(page);
@@ -480,7 +480,7 @@ Prefs.prototype = {
             vexpand: true
         });
         let title = new Gtk.Label({
-            label: _("Display")
+            label: _('Display')
         });
         this.buildGroupingSettings(page);
         this.buildShowHideElementsSettings(page);
@@ -493,7 +493,7 @@ Prefs.prototype = {
     },
 
     buildPrioritiesFromSettings: function(parentContainer, startRow) {
-        let prioritiesRawValue = this.settings.get_value("priorities-markup");
+        let prioritiesRawValue = this.settings.get_value('priorities-markup');
         this.prioritiesMarkup = {};
         JsPacker.unpack_priorities_dictionary(prioritiesRawValue, this.prioritiesMarkup);
         let i = 1;
@@ -520,7 +520,7 @@ Prefs.prototype = {
             let newActiveState = ! rend.active;
             let[returnCode, row] = model.get_iter_from_string(iter);
             if (!returnCode) {
-                throw new Error("Something is broken!");
+                throw new Error('Something is broken!');
             }
             model.set(row, [attribute_column], [newActiveState]);
             _this.updatePriorityStylingFromModelRow(model, row);
@@ -532,7 +532,7 @@ Prefs.prototype = {
 
     buildPrioritiesStyleScroller: function(parentContainer) {
         let label = new Gtk.Label({
-            label: _("<b>Styles</b>"),
+            label: _('<b>Styles</b>'),
             use_markup: true,
             xalign: 0
         });
@@ -561,7 +561,7 @@ Prefs.prototype = {
         prioRend.connect('edited', function(rend, iter, newPrio) {
             let[returnCode, row] = model.get_iter_from_string(iter);
             if (!returnCode) {
-                throw new Error("Something is broken!");
+                throw new Error('Something is broken!');
             }
             let oldPrio = model.get_value(row, [COL_PRIORITY]);
             model.set(row, [COL_PRIORITY], [newPrio]);
@@ -585,7 +585,7 @@ Prefs.prototype = {
         colorRend.connect('clicked', function(rend, iter) {
             let[returnCode, row] = model.get_iter_from_string(iter);
             if (!returnCode) {
-                throw new Error("Something is broken!");
+                throw new Error('Something is broken!');
             }
             let oldColor = new Gdk.RGBA();
             oldColor.parse(model.get_value(row, [COL_COLOR]));
@@ -621,16 +621,16 @@ Prefs.prototype = {
 
         let addButton = new Gtk.ToolButton({
             stock_id: Gtk.STOCK_ADD,
-            label: _("Add style"),
+            label: _('Add style'),
             is_important: true
         });
         toolbar.add(addButton);
-        addButton.connect("clicked", Lang.bind(this, function() {
+        addButton.connect('clicked', Lang.bind(this, function() {
             let dialog = new Gtk.MessageDialog({
                 buttons: Gtk.ButtonsType.OK_CANCEL,
-                text: _("Please enter the priority"),
+                text: _('Please enter the priority'),
                 message_type: Gtk.MessageType.QUESTION,
-                title: _("New priority style"),
+                title: _('New priority style'),
             });
             let dialogbox = dialog.get_content_area();
             let userentry = new Gtk.Entry();
@@ -649,10 +649,10 @@ Prefs.prototype = {
         }));
         let deleteButton = new Gtk.ToolButton({
             stock_id: Gtk.STOCK_DELETE,
-            label: _("Delete")
+            label: _('Delete')
         });
         toolbar.add(deleteButton);
-        deleteButton.connect("clicked", Lang.bind(this, function() {
+        deleteButton.connect('clicked', Lang.bind(this, function() {
             let[success, model, iter] = treeview.get_selection().get_selected();
             this.removePriorityStyle(model.get_value(iter, COL_PRIORITY));
             if (success) {
@@ -669,7 +669,7 @@ Prefs.prototype = {
             vexpand: true
         });
         let title = new Gtk.Label({
-            label: _("Priorities")
+            label: _('Priorities')
         });
         this.buildPrioritiesSettings(page);
         this.buildPrioritiesStyleScroller(page);
