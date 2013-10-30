@@ -54,6 +54,7 @@ TodoTxtManager.prototype = {
     groupBy: null,
     groupUngrouped: false,
     monitor: null,
+    linkMonitor: null,
     confirmDelete: true,
 
     _init: function() {
@@ -521,7 +522,7 @@ TodoTxtManager.prototype = {
         if (this.monitor !== null) {
             this.monitor.cancel();
         }
-        if (this.linkMonitor != null) {
+        if (this.linkMonitor !== null) {
             this.linkMonitor.cancel();
         }
     },

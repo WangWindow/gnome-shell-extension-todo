@@ -3,6 +3,7 @@
 ## v11
 * Gnome 3.10 compatibility (thanks to Nneko Branche)
 * Confirm on delete added (thanks to Nneko Branche)
+* Some fixes in style and syntax
 
 ## v10
 * Bugfix: Setting colors for priorities did not work with newer gnome versions (thanks to Jayme)
