@@ -229,6 +229,11 @@ TodoTxtManager.prototype = {
 
     _createTodoItem: function(task) {
         let item = new PopupMenu.PopupMenuItem(task.text);
+        if (!('addActor' in PopupMenu.PopupMenuItem.prototype)) {
+            PopupMenu.PopupMenuItem.prototype.addActor = function(element) {
+                this.actor.add(element);
+            }
+        }
         this._addProjectsLabel(task, item);
         this._addContextsLabel(task, item);
         this._addButtons(task, item);
