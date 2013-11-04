@@ -1,5 +1,8 @@
 # Changelog
 
+## v11
+* Gnome 3.10 compatibility (thanks to Nneko Branche)
+
 ## v10
 * Bugfix: Setting colors for priorities did not work with newer gnome versions (thanks to Jayme)
 * Remove apply button for file selection for consistency with other settings
