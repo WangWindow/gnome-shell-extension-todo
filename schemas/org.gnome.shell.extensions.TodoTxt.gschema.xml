@@ -79,5 +79,9 @@
 		<default><![CDATA[['<Super>t']]]></default>
 		<summary>Shortcut key to open the todo.txt extension and focus the new task entry field</summary>
 	</key>
+	<key name="show-priority-buttons" type="b">
+		<default>false</default>
+		<summary>Wether the "priority up" and "priority down" buttons are visible</summary>
+	</key>
   </schema>
 </schemalist>

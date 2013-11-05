@@ -211,6 +211,21 @@ TodoTxtManager.prototype = {
         item.addActor(editButton);
     },
 
+    _addPriorityButton: function(task, item, up) {
+        let prioButton = this._createButton('go-' + ((up == true) ? 'up': 'down') + '-symbolic');
+        let _this = this;
+        prioButton.connect('clicked', function() {
+            _this.buttonText.set_text('[...]');
+            _this.modifyTaskPriority(task, up);
+        });
+        item.addActor(prioButton);
+    },
+
+    _addPriorityButtons: function(task, item) {
+        this._addPriorityButton(task, item, true);
+        this._addPriorityButton(task, item, false);
+    },
+
     _addButtons: function(task, item) {
         if (this.showDoneButton) {
             if (!task.complete) {
@@ -225,6 +240,9 @@ TodoTxtManager.prototype = {
         }
         if (this.showEditButton) {
             this._addEditButton(task, item);
+        }
+        if (this.showPriorityButtons) {
+            this._addPriorityButtons(task, item);
         }
     },
 
@@ -299,6 +317,7 @@ TodoTxtManager.prototype = {
         this.stylePriorities = this.settings.get_boolean('style-priorities');
         this.addCreationDate = this.settings.get_boolean('add-creation-date');
         this.showEditButton = this.settings.get_boolean('show-edit-button');
+        this.showPriorityButtons = this.settings.get_boolean('show-priority-buttons');
         this.clickAction = this.settings.get_int('click-action');
         this.openKey = this.settings.get_string('open-key');
         this.focusKey = this.settings.get_string('open-and-focus-key');
@@ -323,6 +342,7 @@ TodoTxtManager.prototype = {
             this.connectedSignals.push(this.settings.connect('changed::style-priorities', Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::add-creation-date', Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::show-edit-button', Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::show-priority-buttons', Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::click-action', Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::open-key', Lang.bind(this, this.onShortcutChanged)));
             this.connectedSignals.push(this.settings.connect('changed::open-and-focus-key', Lang.bind(this, this.onShortcutChanged)));
@@ -643,6 +663,34 @@ TodoTxtManager.prototype = {
             this.debug('Could not save done file');
         }
         return this.removeTask(task);
+    },
+
+    _traverseChars: function(char, prev) {
+        let chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        if (char == chars.charAt(0) && prev) {
+            return char;
+        }
+        if (char == chars.charAt(chars.length - 1) && !prev) {
+            return char;
+        }
+        if (char == null && prev) {
+            return chars.charAt(0);
+        }
+        if (char == null && !prev) {
+            return chars.charAt(chars.length - 1);
+        }
+        return chars.charAt(chars.indexOf(char) + ((prev == true) ? - 1: 1));
+    },
+
+    modifyTaskPriority: function(task, higher) {
+        let newTask = new JsTodo.TodoTxtItem(task.toString());
+        this.debug('Modify' + task.toString() + ', higher:' + higher);
+        if (task.priority === null) {
+            this.debug('Prio null');
+            newTask.priority = 'Z';
+        }
+        newTask.priority = this._traverseChars(task.priority, higher);
+        return this.modifyTask(task, newTask, true);
     },
 
     saveTasksToFile: function() {

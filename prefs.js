@@ -433,6 +433,7 @@ Prefs.prototype = {
         this.buildSettingsSwitch(vbox, _('Show done/archive task button'), 'show-done-or-archive-button');
         this.buildSettingsSwitch(vbox, _('Show delete task button'), 'show-delete-button');
         this.buildSettingsSwitch(vbox, _('Show edit task button'), 'show-edit-button');
+        this.buildSettingsSwitch(vbox, _('Show change task priority buttons'), 'show-priority-buttons');
         this.buildSettingsSwitch(vbox, _('Show projects'), 'show-projects-label');
         this.buildSettingsSwitch(vbox, _('Show contexts'), 'show-contexts-label');
         this.buildSettingsSwitch(vbox, _('Show new task entry'), 'show-new-task-entry');

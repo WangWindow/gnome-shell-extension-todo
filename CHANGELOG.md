@@ -3,6 +3,7 @@
 ## v11
 * Gnome 3.10 compatibility (thanks to Nneko Branche)
 * Confirm on delete added (thanks to Nneko Branche)
+* Add buttons for increasing and decreasing priority
 * Some fixes in style and syntax
 
 ## v10
