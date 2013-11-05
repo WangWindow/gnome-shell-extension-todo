@@ -5,7 +5,7 @@ This extension enables you to manage your [todo.txt](http://todotxt.com/ "Todo.t
 ##Supported features
 * Adding new tasks
 * Marking tasks as completed
-* Deleting tasks
+* Deleting tasks (optionally with confirmation dialog)
 * Show tasks grouped by projects or contexts
 * Auto-achive of done tasks to done.txt
 * Tasks are sorted by priority
@@ -16,7 +16,6 @@ This extension enables you to manage your [todo.txt](http://todotxt.com/ "Todo.t
 
 ##Known issues/missing features
 * Task priority is not shown (but is considered for sorting)
-* No confirmation is asked before deleting a task
 * There is no possibility to show archived tasks
 * ...
 
