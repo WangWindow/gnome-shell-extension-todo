@@ -191,6 +191,7 @@ TodoTxtManager.prototype = {
         let _this = this;
         deleteButton.connect('clicked', function() {
             if (_this.confirmDelete) {
+                _this.menu.close();
                 _this._launchDeleteDialog(task);
             }
             else {
@@ -206,6 +207,7 @@ TodoTxtManager.prototype = {
         let editButton = this._createButton('input-keyboard-symbolic');
         let _this = this;
         editButton.connect('clicked', function() {
+            _this.menu.close();
             _this._launchEditDialog(task);
         });
         item.addActor(editButton);
@@ -257,12 +259,10 @@ TodoTxtManager.prototype = {
 
     _launchDeleteDialog: function(task) {
         let _this = this;
-        this.debug('confirmDelete ' + task);
-        let confirmDialog = new ConfirmDialog.ConfirmDialog(_('Confirm removal'), _('Select OK to delete item or CANCEL to abort'), function() {
-            _this.buttonText.set_text('[...]');
+        let confirmDialog = new ConfirmDialog.ConfirmDialog(_('Confirm removal'), _('Select OK to delete item or cancel to abort'), function() {
+            //_this.buttonText.set_text('[...]');
             _this.removeTask(task);
         });
-        this.debug('confirmDelete ' + task);
         confirmDialog.open();
     },
 

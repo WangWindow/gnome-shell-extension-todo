@@ -14,7 +14,6 @@ const ConfirmDialog = new Lang.Class({
     Extends: ModalDialog.ModalDialog,
 
     _init: function(title, question, callback) {
-        global.log("TELSDFKJLSFJ");
         this.callback = callback;
         this.question = question;
         this.title = title;
