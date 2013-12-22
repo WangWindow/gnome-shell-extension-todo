@@ -22,6 +22,7 @@ const JsPacker = Extension.imports.jsPacker;
 const EditDialog = Extension.imports.editDialog;
 const ConfirmDialog = Extension.imports.confirmDialog;
 const Meta = imports.gi.Meta;
+const Shell = imports.gi.Shell;
 
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
@@ -319,8 +320,6 @@ TodoTxtManager.prototype = {
         this.showEditButton = this.settings.get_boolean('show-edit-button');
         this.showPriorityButtons = this.settings.get_boolean('show-priority-buttons');
         this.clickAction = this.settings.get_int('click-action');
-        this.openKey = this.settings.get_string('open-key');
-        this.focusKey = this.settings.get_string('open-and-focus-key');
         this.confirmDelete = this.settings.get_boolean('confirm-delete');
     },
 
@@ -585,21 +584,38 @@ TodoTxtManager.prototype = {
         this._refresh();
     },
 
+    _addKeyBinding: function(key, keyFunction){
+        if (Main.wm.addKeybinding) {
+            Main.wm.addKeybinding(key, this.settings, Meta.KeyBindingFlags.NONE,
+                    Shell.KeyBindingMode.ALL, keyFunction);
+        }
+        else {
+            global.display.add_keybinding(key, Meta.KeyBindingFlags.NONE, keyFunction);
+        }
+    },
+
+    _removeKeyBinding: function(key) {
+        if (Main.wm.removeKeybinding) {
+            Main.wm.removeKeybinding(key);
+        }
+        else {
+            global.display.remove_keybinding(key);
+        }
+    },
+
     _installShortcuts: function() {
-        global.display.add_keybinding(
-            openKey, this.settings, Meta.KeyBindingFlags.NONE, Lang.bind(this, function() {
+        this._addKeyBinding(openKey, Lang.bind(this, function() {
             this.menu.open();
         }));
-        global.display.add_keybinding(
-            focusKey, this.settings, Meta.KeyBindingFlags.NONE, Lang.bind(this, function() {
+        this._addKeyBinding(focusKey, Lang.bind(this, function() {
             this.menu.open();
             this.newTask.grab_key_focus();
         }));
     },
 
     onShortcutChanged: function() {
-        global.display.remove_keybinding(this.openKey);
-        global.display.remove_keybinding(this.focusKey);
+        this._removeKeyBinding(openkey);
+        this._removeKeyBinding(focusKey);
         this._loadSettings();
     },
 
