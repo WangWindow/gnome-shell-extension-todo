@@ -1,5 +1,8 @@
 # Changelog
 
+## v12
+* Bugfix: keyboard shortcuts not working on gnome 3.8+
+
 ## v11
 * Gnome 3.10 compatibility (thanks to Nneko Branche)
 * Confirm on delete added (thanks to Nneko Branche)
