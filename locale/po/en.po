@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2013-11-05 11:56+0100\n"
-"PO-Revision-Date: 2013-11-05 11:59+0100\n"
+"POT-Creation-Date: 2014-01-04 17:21+0100\n"
+"PO-Revision-Date: 2014-01-04 17:24+0100\n"
 "Last-Translator: Bart Libert <bart.libert@gmail.com>\n"
 "Language-Team: English\n"
 "Language: en\n"
@@ -23,39 +23,39 @@ msgstr "Ok"
 msgid "Edit task:"
 msgstr "Edit task:"
 
-#: ../extension.js:70
+#: ../extension.js:71
 msgid "[...]"
 msgstr "[...]"
 
-#: ../extension.js:89
+#: ../extension.js:90
 msgid "New task..."
 msgstr "New task..."
 
-#: ../extension.js:108
+#: ../extension.js:109
 msgid "..."
 msgstr "..."
 
-#: ../extension.js:262
+#: ../extension.js:263
 msgid "Confirm removal"
 msgstr "Confirm removal"
 
-#: ../extension.js:262
+#: ../extension.js:263
 msgid "Select OK to delete item or cancel to abort"
 msgstr "Select OK to delete item or cancel to abort"
 
-#: ../extension.js:418
+#: ../extension.js:417
 msgid "Ungrouped"
 msgstr "Ungrouped"
 
-#: ../extension.js:508
+#: ../extension.js:507
 msgid "No valid todo.txt file specified"
 msgstr "No valid todo.txt file specified"
 
-#: ../extension.js:509
+#: ../extension.js:508
 msgid "Select location in settings"
 msgstr "Select location in settings"
 
-#: ../extension.js:515
+#: ../extension.js:514
 msgid "Create todo.txt and done.txt file in "
 msgstr "Create todo.txt and done.txt file in "
 
@@ -83,175 +83,259 @@ msgstr "Wrong priority"
 msgid "Browse"
 msgstr "Browse"
 
-#: ../prefs.js:225
+#: ../prefs.js:229
 msgid "<b>Files</b>"
 msgstr "<b>Files</b>"
 
-#: ../prefs.js:234
+#: ../prefs.js:238
 msgid "Todo.txt location"
 msgstr "Todo.txt location"
 
-#: ../prefs.js:234
+#: ../prefs.js:238
 msgid "Select location of todo.txt file"
 msgstr "Select location of todo.txt file"
 
-#: ../prefs.js:235
+#: ../prefs.js:239
+msgid "Location of the text file that contains the tasks in todo.txt syntax"
+msgstr "Location of the text file that contains the tasks in todo.txt syntax"
+
+#: ../prefs.js:240
 msgid "Done.txt location"
 msgstr "Done.txt location"
 
-#: ../prefs.js:235
+#: ../prefs.js:240
 msgid "Select location of done.txt file"
 msgstr "Select location of done.txt file"
 
-#: ../prefs.js:295
+#: ../prefs.js:241
+msgid "Location of the text file that contains completed (archived) tasks"
+msgstr "Location of the text file that contains completed (archived) tasks"
+
+#: ../prefs.js:311
 msgid "<b>Shortcuts</b>"
 msgstr "<b>Shortcuts</b>"
 
-#: ../prefs.js:319
+#: ../prefs.js:335
 msgid "Function"
 msgstr "Function"
 
-#: ../prefs.js:362
+#: ../prefs.js:378
 msgid "Key"
 msgstr "Key"
 
-#: ../prefs.js:377
+#: ../prefs.js:393
 msgid "<b>General</b>"
 msgstr "<b>General</b>"
 
-#: ../prefs.js:386
+#: ../prefs.js:402
 msgid "Auto-archive done tasks"
 msgstr "Auto-archive done tasks"
 
-#: ../prefs.js:387
+#: ../prefs.js:403
+msgid ""
+"Whether completed tasks will be automatically archived (i.e. moved to the "
+"done.txt file)"
+msgstr ""
+"Whether completed tasks will be automatically archived (i.e. moved to the "
+"done.txt file)"
+
+#: ../prefs.js:404
 msgid "Auto-add creation date to new tasks"
 msgstr "Auto-add creation date to new tasks"
 
-#: ../prefs.js:389
+#: ../prefs.js:405
+msgid "Whether a creation date is automatically added to newly created tasks"
+msgstr "Whether a creation date is automatically added to newly created tasks"
+
+#: ../prefs.js:407
 msgid "Edit task"
 msgstr "Edit task"
 
-#: ../prefs.js:390
+#: ../prefs.js:408
 msgid "Mark task as done or archive task"
 msgstr "Mark task as done or archive task"
 
-#: ../prefs.js:391
+#: ../prefs.js:409
 msgid "Nothing"
 msgstr "Nothing"
 
-#: ../prefs.js:392
+#: ../prefs.js:410
 msgid "Action on clicking task"
 msgstr "Action on clicking task"
 
-#: ../prefs.js:393
+#: ../prefs.js:410
+msgid "What to do when a task is clicked"
+msgstr "What to do when a task is clicked"
+
+#: ../prefs.js:411
 msgid "Confirm task deletion"
 msgstr "Confirm task deletion"
 
-#: ../prefs.js:394
+#: ../prefs.js:412
+msgid "Whether a confirmation dialog is shown before deleting a task"
+msgstr "Whether a confirmation dialog is shown before deleting a task"
+
+#: ../prefs.js:413
 msgid "Debug mode"
 msgstr "Debug mode"
 
-#: ../prefs.js:402
+#: ../prefs.js:413
+msgid "Whether debugging information is shown in the logs"
+msgstr "Whether debugging information is shown in the logs"
+
+#: ../prefs.js:421
 msgid "<b>Grouping</b>"
 msgstr "<b>Grouping</b>"
 
-#: ../prefs.js:412
+#: ../prefs.js:431
 msgid "No grouping"
 msgstr "No grouping"
 
-#: ../prefs.js:413
+#: ../prefs.js:432
 msgid "Projects"
 msgstr "Projects"
 
-#: ../prefs.js:414
+#: ../prefs.js:433
 msgid "Contexts"
 msgstr "Contexts"
 
-#: ../prefs.js:415
+#: ../prefs.js:434
 msgid "Group tasks by"
 msgstr "Group tasks by"
 
-#: ../prefs.js:416
+#: ../prefs.js:435
+msgid "Task can be grouped together based on the selected property"
+msgstr "Task can be grouped together based on the selected property"
+
+#: ../prefs.js:436
 msgid "Put ungrouped tasks in seperate group"
 msgstr "Put ungrouped tasks in seperate group"
 
-#: ../prefs.js:424
+#: ../prefs.js:437
+msgid ""
+"Tasks that don't have the grouping priority can be put in a special "
+"'ungrouped' group, or shown outside any groups"
+msgstr ""
+"Tasks that don't have the grouping priority can be put in a special "
+"'ungrouped' group, or shown outside any groups"
+
+#: ../prefs.js:445
 msgid "<b>Show/hide elements</b>"
 msgstr "<b>Show/hide elements</b>"
 
-#: ../prefs.js:433
+#: ../prefs.js:454
 msgid "Show done/archive task button"
 msgstr "Show done/archive task button"
 
-#: ../prefs.js:434
+#: ../prefs.js:455
+msgid ""
+"Whether a button is shown to mark active tasks as completed or to archive "
+"completed tasks, if auto-archive is off"
+msgstr ""
+"Whether a button is shown to mark active tasks as completed or to archive "
+"completed tasks, if auto-archive is off"
+
+#: ../prefs.js:456
 msgid "Show delete task button"
 msgstr "Show delete task button"
 
-#: ../prefs.js:435
+#: ../prefs.js:456
+msgid "Whether a button is shown to delete a task"
+msgstr "Whether a button is shown to delete a task"
+
+#: ../prefs.js:457
 msgid "Show edit task button"
 msgstr "Show edit task button"
 
-#: ../prefs.js:436
+#: ../prefs.js:457
+msgid "Whether a button is shown to edit a task"
+msgstr "Whether a button is shown to edit a task"
+
+#: ../prefs.js:458
 msgid "Show change task priority buttons"
 msgstr "Show change task priority buttons"
 
-#: ../prefs.js:437
+#: ../prefs.js:459
+msgid "Whether arrows are shown to increase or decrease the task priority"
+msgstr "Whether arrows are shown to increase or decrease the task priority"
+
+#: ../prefs.js:460
 msgid "Show projects"
 msgstr "Show projects"
 
-#: ../prefs.js:438
+#: ../prefs.js:461
+msgid "Whether projects are shown in the interface (does not affect grouping)"
+msgstr "Whether projects are shown in the interface (does not affect grouping)"
+
+#: ../prefs.js:462
 msgid "Show contexts"
 msgstr "Show contexts"
 
-#: ../prefs.js:439
+#: ../prefs.js:463
+msgid "Whether contexts are shown in the interace (does not affect grouping)"
+msgstr "Whether contexts are shown in the interace (does not affect grouping)"
+
+#: ../prefs.js:464
 msgid "Show new task entry"
 msgstr "Show new task entry"
 
-#: ../prefs.js:447
+#: ../prefs.js:465
+msgid ""
+"Whether an entry field is shown to create new tasks (new tasks can also be "
+"added by modifying the todo.txt file)"
+msgstr ""
+"Whether an entry field is shown to create new tasks (new tasks can also be "
+"added by modifying the todo.txt file)"
+
+#: ../prefs.js:473
 msgid "<b>Priorities display</b>"
 msgstr "<b>Priorities display</b>"
 
-#: ../prefs.js:456
+#: ../prefs.js:482
 msgid "Style priorities"
 msgstr "Style priorities"
 
-#: ../prefs.js:469
+#: ../prefs.js:483
+msgid "Whether tasks with a certain priority are shown in a specific style"
+msgstr "Whether tasks with a certain priority are shown in a specific style"
+
+#: ../prefs.js:496
 msgid "General"
 msgstr "General"
 
-#: ../prefs.js:484
+#: ../prefs.js:511
 msgid "Display"
 msgstr "Display"
 
-#: ../prefs.js:536
+#: ../prefs.js:563
 msgid "<b>Styles</b>"
 msgstr "<b>Styles</b>"
 
-#: ../prefs.js:552
+#: ../prefs.js:579
 msgid "Priority"
 msgstr "Priority"
 
-#: ../prefs.js:579
+#: ../prefs.js:606
 msgid "Color"
 msgstr "Color"
 
-#: ../prefs.js:625
+#: ../prefs.js:652
 msgid "Add style"
 msgstr "Add style"
 
-#: ../prefs.js:632
+#: ../prefs.js:659
 msgid "Please enter the priority"
 msgstr "Please enter the priority"
 
-#: ../prefs.js:634
+#: ../prefs.js:661
 msgid "New priority style"
 msgstr "New priority style"
 
-#: ../prefs.js:653
+#: ../prefs.js:680
 msgid "Delete"
 msgstr "Delete"
 
-#: ../prefs.js:673
+#: ../prefs.js:700
 msgid "Priorities"
 msgstr "Priorities"
 

@@ -187,7 +187,7 @@ Prefs.prototype = {
         this.settings.set_value('priorities-markup', JsPacker.pack_priorities_dictionary(this.prioritiesMarkup));
     },
 
-    buildLocationSettings: function(parentContainer, text, setting, description) {
+    buildLocationSettings: function(parentContainer, text, setting, description, help) {
         let locationHbox = new Gtk.Box({
             orientation: Gtk.Orientation.HORIZONTAL
         });
@@ -212,7 +212,11 @@ Prefs.prototype = {
             _this.settings.set_string(setting, locationValue.get_text());
         }));
 
-        let _this = this;
+        if (help !== undefined) {
+            locationLabel.set_tooltip_text(help);
+            locationValue.set_tooltip_text(help);
+        }
+
         locationHbox.pack_start(locationLabel, true, true, 0);
         locationHbox.add(locationValue);
         locationHbox.add(locationBrowse);
@@ -231,14 +235,16 @@ Prefs.prototype = {
             margin_left: 20
         });
 
-        this.buildLocationSettings(vbox, _('Todo.txt location'), 'todotxt-location', _('Select location of todo.txt file'));
-        this.buildLocationSettings(vbox, _('Done.txt location'), 'donetxt-location', _('Select location of done.txt file'));
+        this.buildLocationSettings(vbox, _('Todo.txt location'), 'todotxt-location', _('Select location of todo.txt file'),
+            _('Location of the text file that contains the tasks in todo.txt syntax'));
+        this.buildLocationSettings(vbox, _('Done.txt location'), 'donetxt-location', _('Select location of done.txt file'),
+            _('Location of the text file that contains completed (archived) tasks'));
 
         parentContainer.add(label);
         parentContainer.add(vbox);
     },
 
-    buildSettingsSwitch: function(parentContainer, labelText, setting) {
+    buildSettingsSwitch: function(parentContainer, labelText, setting, help) {
         let switchHbox = new Gtk.Box({
             orientation: Gtk.Orientation.HORIZONTAL
         });
@@ -249,6 +255,10 @@ Prefs.prototype = {
         let settingsSwitch = new Gtk.Switch({
             active: this.settings.get_boolean(setting)
         });
+        if (help !== undefined) {
+            switchLabel.set_tooltip_text(help);
+            settingsSwitch.set_tooltip_text(help);
+        }
         let _this = this;
         settingsSwitch.connect('notify::active', Lang.bind(this, function(object) {
             log('changing boolean ' + setting + ' to ' + object.active);
@@ -259,7 +269,7 @@ Prefs.prototype = {
         parentContainer.add(switchHbox);
     },
 
-    buildComboBox: function(parentContainer, labelText, setting, options) {
+    buildComboBox: function(parentContainer, labelText, setting, options, help) {
         if (options === null) {
             return;
         }
@@ -285,6 +295,12 @@ Prefs.prototype = {
             log('changing ' + setting + ' to ' + object.get_active() + ' (' + options[object.get_active()] + ')');
             _this.settings.set_int(setting, object.get_active());
         }));
+
+        if (help !== undefined) {
+            comboLabel.set_tooltip_text(help);
+            comboBox.set_tooltip_text(help);
+        }
+
         comboHbox.pack_start(comboLabel, true, true, 0);
         comboHbox.add(comboBox);
         parentContainer.add(comboHbox);
@@ -383,15 +399,18 @@ Prefs.prototype = {
             margin_left: 20
         });
 
-        this.buildSettingsSwitch(vbox, _('Auto-archive done tasks'), 'auto-archive');
-        this.buildSettingsSwitch(vbox, _('Auto-add creation date to new tasks'), 'add-creation-date');
+        this.buildSettingsSwitch(vbox, _('Auto-archive done tasks'), 'auto-archive',
+            _('Whether completed tasks will be automatically archived (i.e. moved to the done.txt file)'));
+        this.buildSettingsSwitch(vbox, _('Auto-add creation date to new tasks'), 'add-creation-date',
+            _('Whether a creation date is automatically added to newly created tasks'));
         let options = [];
         options[Shared.CLICK_ACTION_EDIT] = _('Edit task');
         options[Shared.CLICK_ACTION_DONE] = _('Mark task as done or archive task');
         options[Shared.CLICK_ACTION_NONE] = _('Nothing');
-        this.buildComboBox(vbox, _('Action on clicking task'), 'click-action', options);
-        this.buildSettingsSwitch(vbox, _('Confirm task deletion'), 'confirm-delete');
-        this.buildSettingsSwitch(vbox, _('Debug mode'), 'debug-mode');
+        this.buildComboBox(vbox, _('Action on clicking task'), 'click-action', options, _('What to do when a task is clicked'));
+        this.buildSettingsSwitch(vbox, _('Confirm task deletion'), 'confirm-delete',
+            _('Whether a confirmation dialog is shown before deleting a task'));
+        this.buildSettingsSwitch(vbox, _('Debug mode'), 'debug-mode', _('Whether debugging information is shown in the logs'));
 
         parentContainer.add(label);
         parentContainer.add(vbox);
@@ -412,8 +431,10 @@ Prefs.prototype = {
         options[Shared.NO_GROUPING] = _('No grouping');
         options[Shared.GROUP_BY_PROJECTS] = _('Projects');
         options[Shared.GROUP_BY_CONTEXTS] = _('Contexts');
-        this.buildComboBox(vbox, _('Group tasks by'), 'group-by', options);
-        this.buildSettingsSwitch(vbox, _('Put ungrouped tasks in seperate group'), 'group-ungrouped');
+        this.buildComboBox(vbox, _('Group tasks by'), 'group-by', options,
+            _('Task can be grouped together based on the selected property'));
+        this.buildSettingsSwitch(vbox, _('Put ungrouped tasks in seperate group'), 'group-ungrouped',
+            _('Tasks that don\'t have the grouping priority can be put in a special \'ungrouped\' group, or shown outside any groups'));
 
         parentContainer.add(label);
         parentContainer.add(vbox);
@@ -430,13 +451,18 @@ Prefs.prototype = {
             margin_left: 20
         });
 
-        this.buildSettingsSwitch(vbox, _('Show done/archive task button'), 'show-done-or-archive-button');
-        this.buildSettingsSwitch(vbox, _('Show delete task button'), 'show-delete-button');
-        this.buildSettingsSwitch(vbox, _('Show edit task button'), 'show-edit-button');
-        this.buildSettingsSwitch(vbox, _('Show change task priority buttons'), 'show-priority-buttons');
-        this.buildSettingsSwitch(vbox, _('Show projects'), 'show-projects-label');
-        this.buildSettingsSwitch(vbox, _('Show contexts'), 'show-contexts-label');
-        this.buildSettingsSwitch(vbox, _('Show new task entry'), 'show-new-task-entry');
+        this.buildSettingsSwitch(vbox, _('Show done/archive task button'), 'show-done-or-archive-button',
+            _('Whether a button is shown to mark active tasks as completed or to archive completed tasks, if auto-archive is off'));
+        this.buildSettingsSwitch(vbox, _('Show delete task button'), 'show-delete-button', _('Whether a button is shown to delete a task'));
+        this.buildSettingsSwitch(vbox, _('Show edit task button'), 'show-edit-button', _('Whether a button is shown to edit a task'));
+        this.buildSettingsSwitch(vbox, _('Show change task priority buttons'), 'show-priority-buttons',
+            _('Whether arrows are shown to increase or decrease the task priority'));
+        this.buildSettingsSwitch(vbox, _('Show projects'), 'show-projects-label',
+            _('Whether projects are shown in the interface (does not affect grouping)'));
+        this.buildSettingsSwitch(vbox, _('Show contexts'), 'show-contexts-label',
+            _('Whether contexts are shown in the interace (does not affect grouping)'));
+        this.buildSettingsSwitch(vbox, _('Show new task entry'), 'show-new-task-entry',
+                _('Whether an entry field is shown to create new tasks (new tasks can also be added by modifying the todo.txt file)'));
 
         parentContainer.add(label);
         parentContainer.add(vbox);
@@ -453,7 +479,8 @@ Prefs.prototype = {
             margin_left: 20
         });
 
-        this.buildSettingsSwitch(vbox, _('Style priorities'), 'style-priorities');
+        this.buildSettingsSwitch(vbox, _('Style priorities'), 'style-priorities',
+                _('Whether tasks with a certain priority are shown in a specific style'));
 
         parentContainer.add(label);
         parentContainer.add(vbox);
