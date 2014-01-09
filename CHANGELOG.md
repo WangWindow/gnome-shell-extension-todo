@@ -2,6 +2,7 @@
 
 ## v12
 * Bugfix: keyboard shortcuts not working on gnome 3.8+
+* Bugfix: when a project or context name was also a reserved javascript keyword (e.g. "watch"), grouping was broken
 
 ## v11
 * Gnome 3.10 compatibility (thanks to Nneko Branche)

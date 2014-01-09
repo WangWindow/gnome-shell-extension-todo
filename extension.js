@@ -421,7 +421,7 @@ TodoTxtManager.prototype = {
                     }
                 }
                 else {
-                    var groupItem = new PopupMenu.PopupSubMenuMenuItem(group);
+                    var groupItem = new PopupMenu.PopupSubMenuMenuItem(group.replace(/^"/, '').replace(/"$/, ''));
                 }
                 for (let i = 0; i < groupedTasks[group].length; i++) {
                     let item = this._createTodoItem(groupedTasks[group][i]);
@@ -456,11 +456,12 @@ TodoTxtManager.prototype = {
             groups = ['__nogroup__'];
         }
         for (let group in groups) {
-            if (typeof groupedTasks[groups[group]] == 'undefined') {
-                groupedTasks[groups[group]] = [task];
+            let groupName = '"' + groups[group] + '"';
+            if (typeof groupedTasks[groupName] == 'undefined') {
+                groupedTasks[groupName] = [task];
             }
             else {
-                groupedTasks[groups[group]].push(task);
+                groupedTasks[groupName].push(task);
             }
         }
     },
