@@ -32,7 +32,7 @@
 	  <summary>When using grouping, should parameters without a group be put in a seperate group or not?</summary>
 	</key>
 	<key name="priorities-markup" type="a{s(bsbb)}">
-	  <default>{"A":(true, "rgb(255,0,0)", true, false), "B":(true, "rgb(0,255,0)", false, true)}</default>
+	  <default>{"A":(true, "rgb(237,212,0)", true, false), "B":(true, "rgb(115,210,22)", false, false), "C":(true, "rgb(0,153,204)", true, false)}</default>
 	  <summary>How to display different priorities. Format: "(priority: change_color, color, bold, italic)"</summary>
 	</key>
 	<key name="show-done-or-archive-button" type="b">
