@@ -79,7 +79,7 @@ Prefs.prototype = {
         let [validIterator, iter] = model.get_iter_first();
         while (validIterator) {
             let priority = model.get_value(iter, COL_PRIORITY);
-            if (seenPriorities.indexOf(priority) == - 1) {
+            if (seenPriorities.indexOf(priority) == -1) {
                 seenPriorities.push(priority);
             }
             else {
@@ -99,9 +99,9 @@ Prefs.prototype = {
 
     checkForInvalidPriorities: function(model) {
         return this.checkPriorityCondition(model, function(priority) {
-            return (/^[A-Z]$/).test(priority);
-        },
-        _('Wrong priority'));
+                return (/^[A-Z]$/).test(priority);
+            },
+            _('Wrong priority'));
     },
 
     checkPriorityCondition: function(model, check_function, message) {
@@ -142,7 +142,7 @@ Prefs.prototype = {
             return;
         }
         this.updatePriorityStyling(
-        model.get_value(row, COL_PRIORITY), model.get_value(row, COL_CHANGE_COLOR), model.get_value(row, COL_COLOR), model.get_value(row, COL_BOLD), model.get_value(row, COL_ITALIC), replace_prio);
+            model.get_value(row, COL_PRIORITY), model.get_value(row, COL_CHANGE_COLOR), model.get_value(row, COL_COLOR), model.get_value(row, COL_BOLD), model.get_value(row, COL_ITALIC), replace_prio);
     },
 
     updatePriorityStyling: function(priority, change_color, color, bold, italic, replace_prio) {
@@ -547,7 +547,7 @@ Prefs.prototype = {
         });
         let _this = this;
         renderer.connect('toggled', function(rend, iter) {
-            let newActiveState = ! rend.active;
+            let newActiveState = !rend.active;
             let[returnCode, row] = model.get_iter_from_string(iter);
             if (!returnCode) {
                 throw new Error('Something is broken!');
@@ -628,7 +628,7 @@ Prefs.prototype = {
             if (colorChooser.run() == Gtk.ResponseType.OK) {
                 let newColor_reference = new Gdk.RGBA();
                 let newColor = colorChooser.get_rgba(newColor_reference);
-                if (! (newColor instanceof Gdk.RGBA)) {
+                if (!(newColor instanceof Gdk.RGBA)) {
                     newcolor = newColor_reference;
                 }
                 model.set(row, [COL_COLOR], [newColor.to_string()]);
@@ -727,4 +727,3 @@ Prefs.prototype = {
 };
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
-
