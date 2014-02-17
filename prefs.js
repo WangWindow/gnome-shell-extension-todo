@@ -171,7 +171,7 @@ Prefs.prototype = {
             currentValue[Shared.STYLE_ITALIC] = italic;
         }
         if (replace_prio != priority) {
-            if (replace_prio != null) {
+            if ((replace_prio !== null) && (replace_prio !== undefined)) {
                 delete this.prioritiesMarkup[replace_prio];
             }
         }
@@ -203,6 +203,7 @@ Prefs.prototype = {
             label: _('Browse')
         });
         locationBrowse.connect('clicked', Lang.bind(this, this.launchFileChooser, locationValue, description, setting));
+        let _this = this;
         locationValue.connect('focus-out-event', Lang.bind(this, function(object) {
             log('Setting ' + setting + ' to ' + locationValue.get_text());
             _this.settings.set_string(setting, locationValue.get_text());
@@ -250,7 +251,7 @@ Prefs.prototype = {
         });
         let switchLabel = new Gtk.Label({
             label: labelText,
-            xalign: 0
+            xalign: 0,
         });
         let settingsSwitch = new Gtk.Switch({
             active: this.settings.get_boolean(setting)
@@ -315,7 +316,8 @@ Prefs.prototype = {
         parentContainer.add(label);
         let model = new Gtk.ListStore();
         model.set_column_types([
-        GObject.TYPE_STRING, GObject.TYPE_STRING, GObject.TYPE_INT, GObject.TYPE_INT]);
+            GObject.TYPE_STRING, GObject.TYPE_STRING, GObject.TYPE_INT, GObject.TYPE_INT
+        ]);
 
         for (let shortcut in shortcuts) {
             if (shortcuts.hasOwnProperty(shortcut)) {
@@ -564,11 +566,13 @@ Prefs.prototype = {
             use_markup: true,
             xalign: 0
         });
+        parentContainer.add(label);
         let scroller = new Gtk.ScrolledWindow();
         let model = new Gtk.ListStore();
         model.set_column_types([
-        GObject.TYPE_STRING, GObject.TYPE_BOOLEAN, GObject.TYPE_STRING, GObject.TYPE_BOOLEAN, GObject.TYPE_BOOLEAN]);
-        let nextRow = this.buildPrioritiesFromSettings(model, 1);
+            GObject.TYPE_STRING, GObject.TYPE_BOOLEAN, GObject.TYPE_STRING, GObject.TYPE_BOOLEAN, GObject.TYPE_BOOLEAN
+        ]);
+        this.buildPrioritiesFromSettings(model, 1);
 
         let treeview = new Gtk.TreeView({
             'expand': true,
