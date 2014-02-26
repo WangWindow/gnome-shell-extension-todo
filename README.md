@@ -35,8 +35,13 @@ Preferences:
 ##Installation
 You can either use [the Gnome extensions webpage](http://extensions.gnome.org) or do it yourself:
 
-* Put the code in ~/.local/share/gnome-shell/extensions/todo.txt@bart.libert.gmail.com
-* Execute glib-compile-schemas ~/.local/share/gnome-shell/extensions/todo.txt@bart.libert.gmail.com/schemas
+* Obtain the source code, either by cloning the repository or by downloading a tarball from ["Downloads/Tags" on the
+  Bitbucket page](https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com/downloads#tag-downloads)
+* Extract, copy or move the code to the directory ~/.local/share/gnome-shell/extensions/todo.txt@bart.libert.gmail.com
+*Note: only this directory name will work, so pay attention*
+* Execute the command glib-compile-schemas ~/.local/share/gnome-shell/extensions/todo.txt@bart.libert.gmail.com/schemas
+*Note: if this command is not available, you should install it. In Debian, it's provided by the package libglib2.0-bin,
+check your distro's documentation for the correct package for your case*
 * Enable the extension with gnome-tweak-tool
 * Configure the extension with gnome-shell-extension-preferences
 
