@@ -412,7 +412,7 @@ TodoTxtManager.prototype = {
         }
         for (let group in groupedTasks) {
             if (groupedTasks.hasOwnProperty(group)) {
-                if (group == '__nogroup__') {
+                if (group == '"__nogroup__"') {
                     if (this.groupUngrouped) {
                         var groupItem = new PopupMenu.PopupSubMenuMenuItem(_('Ungrouped'));
                     }
