@@ -1,8 +1,13 @@
 # Changelog
 
 ## v12
+* Bugfix: Some dates where interpreted wrong (fixed in upstream jsTodoTxt project)
 * Bugfix: keyboard shortcuts not working on gnome 3.8+
 * Bugfix: when a project or context name was also a reserved javascript keyword (e.g. "watch"), grouping was broken
+* Help text added to preferences dialog
+* Default task priority colours changed to ressemble original todo.sh settings
+* Some style and syntax fixes
+* Updated documentation
 
 ## v11
 * Gnome 3.10 compatibility (thanks to Nneko Branche)
