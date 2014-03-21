@@ -11,6 +11,11 @@ const STYLE_ITALIC = 3;
 const CLICK_ACTION_EDIT = 0;
 const CLICK_ACTION_DONE = 1;
 const CLICK_ACTION_NONE = 2;
+// Log levels
+const LOG_DEBUG = 0;
+const LOG_DETAIL = 50;
+const LOG_INFO = 100;
+const LOG_ERROR = 250;
 // Constant indicating the color source of an url
 const URL_COLOR_TASK = 0;
 const URL_COLOR_THEME = 1;
