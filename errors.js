@@ -58,4 +58,10 @@ const UndefinedTokenError = new Lang.Class({
     name: 'UndefinedTokenError'
 });
 
+const IoError = new Lang.Class({
+    Name: 'IoError',
+    Extends: TodoTxtError,
+    name: 'IoError'
+});
+
 /* vi: set expandtab tabstop=4 shiftwidth=4: */

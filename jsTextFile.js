@@ -1,23 +1,23 @@
 const GLib = imports.gi.GLib;
 const Shell = imports.gi.Shell;
 const Gio = imports.gi.Gio;
+const Lang = imports.lang;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Errors = Extension.imports.errors;
 const Logger = Extension.imports.logger;
 
-function JsTextFile(path) {
-    if (path === null) {
-        Logger.error('JsTextFile: no path specified');
-        return false;
-    }
-    this.path = path;
-    this._loadLines();
-    return true;
-}
+const JsTextFile = new Lang.Class({
+    Name: 'JsTextFile',
 
-JsTextFile.prototype = {
-    path: null,
-    lines: null,
+    _init: function(path) {
+        if (path === undefined) {
+            throw new Errors.IoError('JsTextFile: no path specified');
+        }
+        Logger.debug('Creating JsTextFile for path ' + path);
+        this.path = path;
+        this.lines = null;
+        this._loadLines();
+    },
 
     // Returns true if file exists, false if not
     exists: function() {
@@ -31,12 +31,13 @@ JsTextFile.prototype = {
     // Loads all lines from the text file
     _loadLines: function() {
         if (!this.exists()) {
-            Logger.error('JsTextFile: trying to load non-existing file');
-            return false;
+            throw new Errors.IoError('JsTextFile: trying to load non-existing file ' + this.path);
         }
-        let content = Shell.get_file_contents_utf8_sync(this.path);
-        this.lines = content.toString().split('\n');
-        return true;
+        let content = Shell.get_file_contents_utf8_sync(this.path).toString();
+        if (content.slice(-1) == '\n') {
+            content = content.slice(0, -1);
+        }
+        this.lines = content.split('\n');
     },
 
     // Returns the number in the lines-array that contains the matching string
@@ -59,7 +60,9 @@ JsTextFile.prototype = {
         let file = Gio.file_new_for_path(this.path);
         try {
             let out = file.replace(null, false, Gio.FileCreateFlags.NONE, null);
-            Shell.write_string_to_stream(out, this.lines.join('\n') + '\n');
+            let lines = this.lines.join('\n');
+            // make sure file ends with a newline
+            Shell.write_string_to_stream(out, lines + '\n');
             out.close(null);
         }
         catch (exception) {
@@ -112,6 +115,6 @@ JsTextFile.prototype = {
     setLines: function(newlines) {
         this.lines = newlines;
     }
-};
+});
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */

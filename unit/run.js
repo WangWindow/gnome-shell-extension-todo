@@ -5,6 +5,7 @@ const GjsUnit = imports.unit.lib.gjsunit;
 imports.unit.tests.logger;
 imports.unit.tests.logDecorator;
 imports.unit.tests.formatter;
+imports.unit.tests.jsTextFile;
 
 // Get the runner
 if (GjsUnit.instance.run() != 0) {

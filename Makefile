@@ -11,7 +11,7 @@ FILES=$(shell find -iname '*.js' -and -not \( -name 'run.js' -or -name 'optparse
 
 .PHONY: test
 test:
-	@GJS_PATH=.:./unit/jsOverride:./unit/lib/:$(GJS_PATH) GI_TYPELIB_PATH=/usr/lib/gnome-shell:/usr/lib/mutter:$(GI_TYPELIB_PATH) LD_LIBRARY_PATH=/usr/lib/gnome-shell:$(LD_LIBRARY_PATH) ./unit/run.js --gjsunit_filter $(FILTER) $(STOP_ON_FAIL)
+	@GJS_PATH=.:./unit/jsOverride:/usr/share/gnome-shell/js:./unit/lib/:$(GJS_PATH) GI_TYPELIB_PATH=/usr/lib/gnome-shell:/usr/lib/mutter:$(GI_TYPELIB_PATH) LD_LIBRARY_PATH=/usr/lib/gnome-shell:$(LD_LIBRARY_PATH) ./unit/run.js --gjsunit_filter $(FILTER) $(STOP_ON_FAIL)
 
 clean:
 	@find \( -name '*.rej' -or -name '*.orig' -or -name '*.porig' \) -exec rm -v '{}' \;
