@@ -8,6 +8,7 @@
 * Default task priority colours changed to ressemble original todo.sh settings
 * Some style and syntax fixes
 * Updated documentation
+* Updated metadata for gnome 3.12
 
 ## v11
 * Gnome 3.10 compatibility (thanks to Nneko Branche)
