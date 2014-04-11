@@ -105,7 +105,7 @@ Prefs.prototype = {
     },
 
     checkPriorityCondition: function(model, check_function, message) {
-        let[validIterator, iter] = model.get_iter_first();
+        let [validIterator, iter] = model.get_iter_first();
         let result = true;
         let priority = '@';
         while (validIterator && result) {
@@ -142,7 +142,8 @@ Prefs.prototype = {
             return;
         }
         this.updatePriorityStyling(
-            model.get_value(row, COL_PRIORITY), model.get_value(row, COL_CHANGE_COLOR), model.get_value(row, COL_COLOR), model.get_value(row, COL_BOLD), model.get_value(row, COL_ITALIC), replace_prio);
+            model.get_value(row, COL_PRIORITY), model.get_value(row, COL_CHANGE_COLOR), model.get_value(row,
+                COL_COLOR), model.get_value(row, COL_BOLD), model.get_value(row, COL_ITALIC), replace_prio);
     },
 
     updatePriorityStyling: function(priority, change_color, color, bold, italic, replace_prio) {
@@ -202,7 +203,8 @@ Prefs.prototype = {
         let locationBrowse = new Gtk.Button({
             label: _('Browse')
         });
-        locationBrowse.connect('clicked', Lang.bind(this, this.launchFileChooser, locationValue, description, setting));
+        locationBrowse.connect('clicked', Lang.bind(this, this.launchFileChooser, locationValue, description,
+            setting));
         let _this = this;
         locationValue.connect('focus-out-event', Lang.bind(this, function(object) {
             log('Setting ' + setting + ' to ' + locationValue.get_text());
@@ -236,9 +238,11 @@ Prefs.prototype = {
             margin_left: 20
         });
 
-        this.buildLocationSettings(vbox, _('Todo.txt location'), 'todotxt-location', _('Select location of todo.txt file'),
+        this.buildLocationSettings(vbox, _('Todo.txt location'), 'todotxt-location', _(
+                'Select location of todo.txt file'),
             _('Location of the text file that contains the tasks in todo.txt syntax'));
-        this.buildLocationSettings(vbox, _('Done.txt location'), 'donetxt-location', _('Select location of done.txt file'),
+        this.buildLocationSettings(vbox, _('Done.txt location'), 'donetxt-location', _(
+                'Select location of done.txt file'),
             _('Location of the text file that contains completed (archived) tasks'));
 
         parentContainer.add(label);
@@ -293,7 +297,8 @@ Prefs.prototype = {
         }
         let _this = this;
         comboBox.connect('changed', Lang.bind(this, function(object) {
-            log('changing ' + setting + ' to ' + object.get_active() + ' (' + options[object.get_active()] + ')');
+            log('changing ' + setting + ' to ' + object.get_active() + ' (' + options[object.get_active()] +
+                ')');
             _this.settings.set_int(setting, object.get_active());
             if ((typeof extraFunctionOnChange !== 'undefined') && (extraFunctionOnChange !== null)) {
                 extraFunctionOnChange(object.get_active());
@@ -358,7 +363,7 @@ Prefs.prototype = {
         for (let shortcut in shortcuts) {
             if (shortcuts.hasOwnProperty(shortcut)) {
                 let row = model.insert(10);
-                let[key, mods] = Gtk.accelerator_parse(this.settings.get_strv(shortcut)[0]);
+                let [key, mods] = Gtk.accelerator_parse(this.settings.get_strv(shortcut)[0]);
                 model.set(row, [0, 1, 2, 3], [shortcut, shortcuts[shortcut], mods, key]);
             }
         }
@@ -387,7 +392,7 @@ Prefs.prototype = {
         cellrend.connect('accel-edited', function(rend, iter, key, mods) {
             let value = Gtk.accelerator_name(key, mods);
 
-            let[succ, iterator] = model.get_iter_from_string(iter);
+            let [succ, iterator] = model.get_iter_from_string(iter);
 
             if (!succ) {
                 throw new Error('Something is broken!');
@@ -401,7 +406,7 @@ Prefs.prototype = {
         });
 
         cellrend.connect('accel-cleared', function(rend, iter) {
-            let[succ, iterator] = model.get_iter_from_string(iter);
+            let [succ, iterator] = model.get_iter_from_string(iter);
 
             if (!succ) {
                 throw new Error('Something is broken!');
@@ -445,10 +450,12 @@ Prefs.prototype = {
         options[Shared.CLICK_ACTION_EDIT] = _('Edit task');
         options[Shared.CLICK_ACTION_DONE] = _('Mark task as done or archive task');
         options[Shared.CLICK_ACTION_NONE] = _('Nothing');
-        this.buildComboBox(vbox, _('Action on clicking task'), 'click-action', options, _('What to do when a task is clicked'));
+        this.buildComboBox(vbox, _('Action on clicking task'), 'click-action', options, _(
+            'What to do when a task is clicked'));
         this.buildSettingsSwitch(vbox, _('Confirm task deletion'), 'confirm-delete',
             _('Whether a confirmation dialog is shown before deleting a task'));
-        this.buildSettingsSwitch(vbox, _('Debug mode'), 'debug-mode', _('Whether debugging information is shown in the logs'));
+        this.buildSettingsSwitch(vbox, _('Debug mode'), 'debug-mode', _(
+            'Whether debugging information is shown in the logs'));
 
         parentContainer.add(label);
         parentContainer.add(vbox);
@@ -472,7 +479,9 @@ Prefs.prototype = {
         this.buildComboBox(vbox, _('Group tasks by'), 'group-by', options,
             _('Task can be grouped together based on the selected property'));
         this.buildSettingsSwitch(vbox, _('Put ungrouped tasks in seperate group'), 'group-ungrouped',
-            _('Tasks that don\'t have the grouping priority can be put in a special \'ungrouped\' group, or shown outside any groups'));
+            _(
+                'Tasks that don\'t have the grouping priority can be put in a special \'ungrouped\' group, or shown outside any groups'
+            ));
 
         parentContainer.add(label);
         parentContainer.add(vbox);
@@ -490,9 +499,13 @@ Prefs.prototype = {
         });
 
         this.buildSettingsSwitch(vbox, _('Show done/archive task button'), 'show-done-or-archive-button',
-            _('Whether a button is shown to mark active tasks as completed or to archive completed tasks, if auto-archive is off'));
-        this.buildSettingsSwitch(vbox, _('Show delete task button'), 'show-delete-button', _('Whether a button is shown to delete a task'));
-        this.buildSettingsSwitch(vbox, _('Show edit task button'), 'show-edit-button', _('Whether a button is shown to edit a task'));
+            _(
+                'Whether a button is shown to mark active tasks as completed or to archive completed tasks, if auto-archive is off'
+            ));
+        this.buildSettingsSwitch(vbox, _('Show delete task button'), 'show-delete-button', _(
+            'Whether a button is shown to delete a task'));
+        this.buildSettingsSwitch(vbox, _('Show edit task button'), 'show-edit-button', _(
+            'Whether a button is shown to edit a task'));
         this.buildSettingsSwitch(vbox, _('Show change task priority buttons'), 'show-priority-buttons',
             _('Whether arrows are shown to increase or decrease the task priority'));
         this.buildSettingsSwitch(vbox, _('Show projects'), 'show-projects-label',
@@ -500,9 +513,11 @@ Prefs.prototype = {
         this.buildSettingsSwitch(vbox, _('Show contexts'), 'show-contexts-label',
             _('Whether contexts are shown in the interace (does not affect grouping)'));
         this.buildSettingsSwitch(vbox, _('Show new task entry'), 'show-new-task-entry',
-                _('Whether an entry field is shown to create new tasks (new tasks can also be added by modifying the todo.txt file)'));
+            _(
+                'Whether an entry field is shown to create new tasks (new tasks can also be added by modifying the todo.txt file)'
+            ));
         this.buildSettingsSwitch(vbox, _('Show \'open in text editor\''), 'show-open-in-text-editor',
-                _('Whether a menu element is shown to open the todo.txt file in the default text editor'));
+            _('Whether a menu element is shown to open the todo.txt file in the default text editor'));
 
         parentContainer.add(label);
         parentContainer.add(vbox);
@@ -519,21 +534,25 @@ Prefs.prototype = {
             margin_left: 20
         });
 
-        this.buildSettingsSwitch(vbox, _('Truncate long tasks'), 'truncate-long-tasks', _('Whether long tasks are truncated if they exceed a specified width'));
+        this.buildSettingsSwitch(vbox, _('Truncate long tasks'), 'truncate-long-tasks', _(
+            'Whether long tasks are truncated if they exceed a specified width'));
 
-        this.buildSpinButton(vbox, _('Maximum task width in pixels'), 'long-tasks-max-width', _('The maximum width of tasks that is displayed. Longer tasks will be truncated'));
+        this.buildSpinButton(vbox, _('Maximum task width in pixels'), 'long-tasks-max-width', _(
+            'The maximum width of tasks that is displayed. Longer tasks will be truncated'));
 
         let options = [];
         options[Shared.TASK_EXPAND_SCROLL] = _('Scroll up/down to contract/expand');
         options[Shared.TASK_EXPAND_BUTTON] = _('Dedicated button');
         options[Shared.TASK_EXPAND_BOTH] = _('Both');
-        this.buildComboBox(vbox, _('Method to expand/contract truncated tasks'), 'long-tasks-expansion-mode', options, _('The action that will initiate expansion and contraction of tasks'));
+        this.buildComboBox(vbox, _('Method to expand/contract truncated tasks'), 'long-tasks-expansion-mode',
+            options, _('The action that will initiate expansion and contraction of tasks'));
 
         let ellipsizeOptions = [];
         ellipsizeOptions[Shared.TASK_ELLIPSIZE_START] = _('Start');
         ellipsizeOptions[Shared.TASK_ELLIPSIZE_MIDDLE] = _('Middle');
         ellipsizeOptions[Shared.TASK_ELLIPSIZE_END] = _('End');
-        this.buildComboBox(vbox, _('Location to truncate long tasks'), 'long-tasks-ellipsize-mode', ellipsizeOptions, _('The location in the task text where the ellipsization will occur'));
+        this.buildComboBox(vbox, _('Location to truncate long tasks'), 'long-tasks-ellipsize-mode',
+            ellipsizeOptions, _('The location in the task text where the ellipsization will occur'));
 
         parentContainer.add(label);
         parentContainer.add(vbox);
@@ -567,8 +586,10 @@ Prefs.prototype = {
             'sensitive': (this.settings.get_int('url-color') == Shared.URL_COLOR_CUSTOM),
             'rgba': oldColor
         });
-        customColorButtonLabel.set_tooltip_text(_('This color will be used for URLs if \'Custom color\' was selected above'));
-        customColorButton.set_tooltip_text(_('This color will be used for URLs if \'Custom color\' was selected above'));
+        customColorButtonLabel.set_tooltip_text(_(
+            'This color will be used for URLs if \'Custom color\' was selected above'));
+        customColorButton.set_tooltip_text(_(
+            'This color will be used for URLs if \'Custom color\' was selected above'));
         let _this = this;
         customColorButton.connect('color-set', Lang.bind(this, function(object) {
             let color = customColorButton.get_rgba().to_string();
@@ -576,9 +597,11 @@ Prefs.prototype = {
             _this.settings.set_string('custom-url-color', color);
         }));
 
-        this.buildComboBox(vbox, _('Color for detected URLs'), 'url-color', options, _('When URLs are detected in a task, they will be displayed in this color'), Lang.bind(this, function(comboValue) {
-            customColorButton.set_sensitive(comboValue == Shared.URL_COLOR_CUSTOM);
-        }));
+        this.buildComboBox(vbox, _('Color for detected URLs'), 'url-color', options, _(
+            'When URLs are detected in a task, they will be displayed in this color'), Lang.bind(this,
+            function(comboValue) {
+                customColorButton.set_sensitive(comboValue == Shared.URL_COLOR_CUSTOM);
+            }));
 
         customColorButtonHbox.pack_start(customColorButtonLabel, true, true, 0);
         customColorButtonHbox.add(customColorButton);
@@ -600,7 +623,7 @@ Prefs.prototype = {
         });
 
         this.buildSettingsSwitch(vbox, _('Style priorities'), 'style-priorities',
-                _('Whether tasks with a certain priority are shown in a specific style'));
+            _('Whether tasks with a certain priority are shown in a specific style'));
 
         parentContainer.add(label);
         parentContainer.add(vbox);
@@ -641,7 +664,8 @@ Prefs.prototype = {
 
     buildPriorityStyleWidget: function(model, row, priority, change_color, color, bold, italic) {
         let newRow = model.insert(row);
-        model.set(newRow, [COL_PRIORITY, COL_CHANGE_COLOR, COL_COLOR, COL_BOLD, COL_ITALIC], [priority, change_color, color, bold, italic]);
+        model.set(newRow, [COL_PRIORITY, COL_CHANGE_COLOR, COL_COLOR, COL_BOLD, COL_ITALIC], [priority,
+            change_color, color, bold, italic]);
     },
 
     buildPrioritiesFromSettings: function(parentContainer, startRow) {
@@ -651,7 +675,10 @@ Prefs.prototype = {
         let i = 1;
         for (let markup in this.prioritiesMarkup) {
             if (this.prioritiesMarkup.hasOwnProperty(markup)) {
-                this.buildPriorityStyleWidget(parentContainer, startRow + i, markup, this.prioritiesMarkup[markup][Shared.STYLE_CHANGE_COLOR], this.prioritiesMarkup[markup][Shared.STYLE_COLOR], this.prioritiesMarkup[markup][Shared.STYLE_BOLD], this.prioritiesMarkup[markup][Shared.STYLE_ITALIC]);
+                this.buildPriorityStyleWidget(parentContainer, startRow + i, markup, this.prioritiesMarkup[
+                        markup][Shared.STYLE_CHANGE_COLOR], this.prioritiesMarkup[markup][Shared.STYLE_COLOR],
+                    this.prioritiesMarkup[markup][Shared.STYLE_BOLD], this.prioritiesMarkup[markup][Shared.STYLE_ITALIC]
+                );
                 i = i + 1;
             }
         }
@@ -670,7 +697,7 @@ Prefs.prototype = {
         let _this = this;
         renderer.connect('toggled', function(rend, iter) {
             let newActiveState = !rend.active;
-            let[returnCode, row] = model.get_iter_from_string(iter);
+            let [returnCode, row] = model.get_iter_from_string(iter);
             if (!returnCode) {
                 throw new Error('Something is broken!');
             }
@@ -713,7 +740,7 @@ Prefs.prototype = {
         });
         let _this = this;
         prioRend.connect('edited', function(rend, iter, newPrio) {
-            let[returnCode, row] = model.get_iter_from_string(iter);
+            let [returnCode, row] = model.get_iter_from_string(iter);
             if (!returnCode) {
                 throw new Error('Something is broken!');
             }
@@ -737,7 +764,7 @@ Prefs.prototype = {
             activatable: true
         });
         colorRend.connect('clicked', function(rend, iter) {
-            let[returnCode, row] = model.get_iter_from_string(iter);
+            let [returnCode, row] = model.get_iter_from_string(iter);
             if (!returnCode) {
                 throw new Error('Something is broken!');
             }
@@ -794,7 +821,8 @@ Prefs.prototype = {
             let priority = userentry.get_text();
             if (response && (priority !== '')) {
                 let newRow = model.insert(10);
-                model.set(newRow, [COL_PRIORITY, COL_CHANGE_COLOR, COL_COLOR, COL_BOLD, COL_ITALIC], [priority, false, 'rgb(255,255,255)', false, false]);
+                model.set(newRow, [COL_PRIORITY, COL_CHANGE_COLOR, COL_COLOR, COL_BOLD, COL_ITALIC], [
+                    priority, false, 'rgb(255,255,255)', false, false]);
                 if (!this.validateModel(model)) {
                     model.remove(newRow);
                 }
@@ -807,7 +835,7 @@ Prefs.prototype = {
         });
         toolbar.add(deleteButton);
         deleteButton.connect('clicked', Lang.bind(this, function() {
-            let[success, model, iter] = treeview.get_selection().get_selected();
+            let [success, model, iter] = treeview.get_selection().get_selected();
             this.removePriorityStyle(model.get_value(iter, COL_PRIORITY));
             if (success) {
                 model.remove(iter);

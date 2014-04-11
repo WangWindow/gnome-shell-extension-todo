@@ -167,9 +167,9 @@ function assertUndefined(o1) {
 }
 
 function fail(message) {
-    _assert(false, message);
-}
-/// [End] Adapted from JsUnit
+        _assert(false, message);
+    }
+    /// [End] Adapted from JsUnit
 
 // A suite is a child of this class
 const Suite = new imports.lang.Class({
@@ -273,14 +273,19 @@ const Runner = new imports.lang.Class({
         }
 
         let nbSuites = this._suites.length;
-        let gFailed = 0, gErrors = 0, gRun = 0, gSkipped = 0;
+        let gFailed = 0,
+            gErrors = 0,
+            gRun = 0,
+            gSkipped = 0;
         let failedTests = [];
         let erroredTests = [];
 
         for (let i = 0; i < nbSuites; i++) {
             let aSuite = this._suites[i];
             let nb = aSuite.nbTests;
-            let failed = 0, errors = 0, skipped = 0;
+            let failed = 0,
+                errors = 0,
+                skipped = 0;
             let suitePrinted = false;
             gRun += nb;
 
@@ -343,7 +348,8 @@ const Runner = new imports.lang.Class({
                         stack += '\n' + _parseStackTrace(e).join('\n');
                         erroredTests.push(aSuite.title + '.' + aSuite.getTestDescription(j));
                         errors++;
-                        test = error_prefix + bold_prefix + '[  ERROR ] ' + test + bold_suffix + reset_suffix;
+                        test = error_prefix + bold_prefix + '[  ERROR ] ' + test + bold_suffix +
+                            reset_suffix;
                     }
                     aSuite.teardown();
                 }
@@ -370,7 +376,8 @@ const Runner = new imports.lang.Class({
                 // no tests run
                 continue;
             }
-            let trace = 'Suite(' + rate + '%) - Run: ' + (nb - skipped) + ' - OK: ' + passed + ' - Failed: ' + failed + ' - Errors: ' + errors;
+            let trace = 'Suite(' + rate + '%) - Run: ' + (nb - skipped) + ' - OK: ' + passed +
+                ' - Failed: ' + failed + ' - Errors: ' + errors;
             let sep = this._createSep(trace.length);
             if (failed > 0) {
                 trace = error_prefix + trace + reset_suffix;
@@ -391,7 +398,8 @@ const Runner = new imports.lang.Class({
             return 0;
         }
         let gRate = (gPassed / (gRun - gSkipped) * 100).toPrecision(4);
-        let trace = 'GLOBAL(' + gRate + '%) - Suites: ' + nbSuites + ' - Tests: ' + (gRun - gSkipped) + ' - OK: ' + gPassed + ' - Failed: ' + gFailed + ' - Errors: ' + gErrors;
+        let trace = 'GLOBAL(' + gRate + '%) - Suites: ' + nbSuites + ' - Tests: ' + (gRun - gSkipped) +
+            ' - OK: ' + gPassed + ' - Failed: ' + gFailed + ' - Errors: ' + gErrors;
         let sep = this._createSep(trace.length);
         if (gFailed > 0) {
             trace = error_prefix + trace + reset_suffix;

@@ -13,11 +13,10 @@ const ButtonCellRenderer = new Lang.Class({
         this.mode = Gtk.CellRendererMode.ACTIVATABLE;
     },
 
-    vfunc_activate: function(event, widget, path, background_area, cell_area, flags){
+    vfunc_activate: function(event, widget, path, background_area, cell_area, flags) {
         this.emit('clicked', path);
-    },
+    }
 });
 Signals.addSignalMethods(ButtonCellRenderer.prototype);
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
-

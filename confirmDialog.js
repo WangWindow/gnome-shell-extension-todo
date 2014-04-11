@@ -39,14 +39,14 @@ const ConfirmDialog = new Lang.Class({
         });
 
         let buttons = [{
-            label: _('No'),
-            action: Lang.bind(this, this._onCancelButton),
-            key: Clutter.Escape
+                label: _('No'),
+                action: Lang.bind(this, this._onCancelButton),
+                key: Clutter.Escape
         },
-        {
-            label: _('Yes'),
-            action: Lang.bind(this, this._onOkButton),
-            key: Clutter.Return
+            {
+                label: _('Yes'),
+                action: Lang.bind(this, this._onOkButton),
+                key: Clutter.Return
         }];
         this.setButtons(buttons);
     },
@@ -71,4 +71,3 @@ const ConfirmDialog = new Lang.Class({
 Signals.addSignalMethods(ConfirmDialog.prototype);
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
-

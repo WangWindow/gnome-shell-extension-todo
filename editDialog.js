@@ -21,7 +21,7 @@ const EditDialog = new Lang.Class({
 
         let label = new St.Label({
             style_class: 'edit-dialog-label',
-            text: _("Edit task:")
+            text: _('Edit task:')
         });
 
         this.contentLayout.add(label, {
@@ -40,13 +40,13 @@ const EditDialog = new Lang.Class({
         this.setInitialKeyFocus(this._entryText);
 
         let buttons = [{
-            label: _('Cancel'),
-            action: Lang.bind(this, this._onCancelButton),
-            key: Clutter.Escape
+                label: _('Cancel'),
+                action: Lang.bind(this, this._onCancelButton),
+                key: Clutter.Escape
         },
-        {
-            label: _('Ok'),
-            action: Lang.bind(this, this._onOkButton),
+            {
+                label: _('Ok'),
+                action: Lang.bind(this, this._onOkButton)
         }];
 
         this.setButtons(buttons);
@@ -81,9 +81,8 @@ const EditDialog = new Lang.Class({
         }
 
         this.parent();
-    },
+    }
 });
 Signals.addSignalMethods(EditDialog.prototype);
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
-

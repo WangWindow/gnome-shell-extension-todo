@@ -93,7 +93,8 @@ const PopupUrlMenuItem = new Lang.Class({
         }
     },
 
-    _init: function(text, urlColor, customUrlColor, truncateLongTasks, expansionMode, maxWidth, ellipsizeMode, params) {
+    _init: function(text, urlColor, customUrlColor, truncateLongTasks, expansionMode, maxWidth, ellipsizeMode,
+        params) {
         this.parent(params);
         this.ellipsizeMode = ellipsizeMode;
         this.maxWidth = maxWidth;
@@ -310,8 +311,8 @@ TodoTxtManager.prototype = {
             else {
                 item.expandLabel();
             }
-       });
-       item.addActor(expandButton);
+        });
+        item.addActor(expandButton);
     },
 
     _addArchiveButton: function(task, item) {
@@ -400,14 +401,16 @@ TodoTxtManager.prototype = {
 
     _launchDeleteDialog: function(task) {
         let _this = this;
-        let confirmDialog = new ConfirmDialog.ConfirmDialog(_('Confirm removal'), _('Really delete the following task?') + '\n' + task.text, function() {
+        let confirmDialog = new ConfirmDialog.ConfirmDialog(_('Confirm removal'), _(
+            'Really delete the following task?') + '\n' + task.text, function() {
             _this.removeTask(task);
         });
         confirmDialog.open();
     },
 
     _createTodoItem: function(task) {
-        let item = new PopupUrlMenuItem(task.text, this.urlColor, this.customUrlColor, this.truncateLongTasks, this.expansionMode, this.longTasksMaxWidth, this.ellipsizeMode);
+        let item = new PopupUrlMenuItem(task.text, this.urlColor, this.customUrlColor, this.truncateLongTasks,
+            this.expansionMode, this.longTasksMaxWidth, this.ellipsizeMode);
         this._addProjectsLabel(task, item);
         this._addContextsLabel(task, item);
         this._addButtons(task, item);
@@ -435,8 +438,10 @@ TodoTxtManager.prototype = {
     },
 
     _loadSettings: function() {
-        this.todofile = this.settings.get_string('todotxt-location').replace('$HOME', GLib.get_home_dir()).replace('~', GLib.get_home_dir());
-        this.donefile = this.settings.get_string('donetxt-location').replace('$HOME', GLib.get_home_dir()).replace('~', GLib.get_home_dir());
+        this.todofile = this.settings.get_string('todotxt-location').replace('$HOME', GLib.get_home_dir()).replace(
+            '~', GLib.get_home_dir());
+        this.donefile = this.settings.get_string('donetxt-location').replace('$HOME', GLib.get_home_dir()).replace(
+            '~', GLib.get_home_dir());
         this.autoarchive = this.settings.get_boolean('auto-archive');
         this.debugMode = this.settings.get_boolean('debug-mode');
         this.groupBy = this.settings.get_int('group-by');
@@ -473,27 +478,41 @@ TodoTxtManager.prototype = {
             this.connectedSignals.push(this.settings.connect('changed::debug-mode', Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::group-by', Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::group-ungrouped', Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::priorities-markup', Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::show-done-or-archive-button', Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::show-delete-button', Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::show-projects-label', Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::show-contexts-label', Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::show-new-task-entry', Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::show-open-in-text-editor', Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::priorities-markup', Lang.bind(this, this
+                .onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::show-done-or-archive-button', Lang.bind(
+                this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::show-delete-button', Lang.bind(this,
+                this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::show-projects-label', Lang.bind(this,
+                this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::show-contexts-label', Lang.bind(this,
+                this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::show-new-task-entry', Lang.bind(this,
+                this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::show-open-in-text-editor', Lang.bind(
+                this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::style-priorities', Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::add-creation-date', Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::add-creation-date', Lang.bind(this, this
+                .onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::show-edit-button', Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::show-priority-buttons', Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::show-priority-buttons', Lang.bind(this,
+                this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::click-action', Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::open-key', Lang.bind(this, this.onShortcutChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::open-and-focus-key', Lang.bind(this, this.onShortcutChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::open-and-focus-key', Lang.bind(this,
+                this.onShortcutChanged)));
             this.connectedSignals.push(this.settings.connect('changed::confirm-delete', Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::url-color', Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::custom-url-color', Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::long-tasks-expansion-mode', Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::truncate-long-tasks', Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::long-tasks-max-width', Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::long-tasks-ellipsize-mode', Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::long-tasks-expansion-mode', Lang.bind(
+                this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::truncate-long-tasks', Lang.bind(this,
+                this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::long-tasks-max-width', Lang.bind(this,
+                this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::long-tasks-ellipsize-mode', Lang.bind(
+                this, this.onParamChanged)));
         }
     },
 
@@ -543,7 +562,8 @@ TodoTxtManager.prototype = {
             let editorButton = new PopupMenu.PopupMenuItem(_('Open todo.txt file in text editor'));
             let _this = this;
             editorButton.connect('activate', function(object, event) {
-                Gio.AppInfo.launch_default_for_uri(GLib.filename_to_uri(_this.todofile, null), global.create_app_launch_context(event.get_time(), 0));
+                Gio.AppInfo.launch_default_for_uri(GLib.filename_to_uri(_this.todofile, null), global.create_app_launch_context(
+                    event.get_time(), 0));
             });
             editorSection.addMenuItem(editorButton);
             tasksMenu.addMenuItem(editorSection);
@@ -672,7 +692,8 @@ TodoTxtManager.prototype = {
                 Main.Util.trySpawnCommandLine(runPrefs);
             }));
             let createPath = GLib.build_pathv('/', [GLib.get_user_data_dir(), 'todo.txt']);
-            let createItem = new PopupMenu.PopupMenuItem('> ' + _('Create todo.txt and done.txt file in ') + createPath);
+            let createItem = new PopupMenu.PopupMenuItem('> ' + _('Create todo.txt and done.txt file in ') +
+                createPath);
             createItem.connect('activate', Lang.bind(this, function() {
                 GLib.mkdir_with_parents(createPath, 493);
                 let todoPath = GLib.build_filenamev([createPath, 'todo.txt']);
@@ -716,10 +737,10 @@ TodoTxtManager.prototype = {
         let letSettings = this.settings;
         if (this.connectedSignals !== null) {
             this.connectedSignals.forEach(function(signal) {
-                if (signal) {
-                    letSettings.disconnect(signal);
+                    if (signal) {
+                        letSettings.disconnect(signal);
+                    }
                 }
-            }
 
             );
         }
