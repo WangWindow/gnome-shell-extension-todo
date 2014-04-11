@@ -11,5 +11,8 @@ endif
 test:
 	@GJS_PATH=.:./unit/jsOverride:./unit/lib/:$(GJS_PATH) GI_TYPELIB_PATH=/usr/lib/gnome-shell:/usr/lib/mutter:$(GI_TYPELIB_PATH) LD_LIBRARY_PATH=/usr/lib/gnome-shell:$(LD_LIBRARY_PATH) ./unit/run.js --gjsunit_filter $(FILTER) $(STOP_ON_FAIL)
 
+clean:
+	@find \( -name '*.rej' -or -name '*.orig' -or -name '*.porig' \) -exec rm -v '{}' \;
+
 beautify:
 	@find \( -name '*.js' -and -not \( -name 'run.js' -or -name 'optparse.js' \) \) -exec js-beautify -r --indent-size 4 --brace-style end-expand --indent-char ' ' --keep-array-indentation --wrap-line-length 120 --end-with-newline  '{}' \;
