@@ -591,7 +591,7 @@ TodoTxtManager.prototype = {
                     Shell.KeyBindingMode.ALL, keyFunction);
         }
         else {
-            global.display.add_keybinding(key, Meta.KeyBindingFlags.NONE, keyFunction);
+            global.display.add_keybinding(key, this.settings, Meta.KeyBindingFlags.NONE, keyFunction);
         }
     },
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## v13
+* Bugfix: Extension was broken on gnome-shell < 3.8 because of the keybinding changes (thanks Cristian Beskid for
+  reporting)
+
 ## v12
 * Bugfix: Some dates where interpreted wrong (fixed in upstream jsTodoTxt project)
 * Bugfix: keyboard shortcuts not working on gnome 3.8+
