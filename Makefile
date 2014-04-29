@@ -21,3 +21,6 @@ check:
 
 beautify:
 	@find \( -name '*.js' -and -not \( -name 'run.js' -or -name 'optparse.js' \) \) -exec js-beautify -r --indent-size 4 --brace-style end-expand --indent-char ' ' --keep-array-indentation --wrap-line-length 120 --end-with-newline  '{}' \;
+
+release:
+	@./make_release.sh
