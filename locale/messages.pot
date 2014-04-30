@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2014-05-04 14:00+0200\n"
+"POT-Creation-Date: 2014-05-04 14:09+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,16 +17,24 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../confirmDialog.js:42 ../editDialog.js:43
-msgid "Cancel"
+#: ../confirmDialog.js:42
+msgid "No"
 msgstr ""
 
-#: ../confirmDialog.js:47 ../editDialog.js:48
-msgid "Ok"
+#: ../confirmDialog.js:47
+msgid "Yes"
 msgstr ""
 
 #: ../editDialog.js:24
 msgid "Edit task:"
+msgstr ""
+
+#: ../editDialog.js:43
+msgid "Cancel"
+msgstr ""
+
+#: ../editDialog.js:48
+msgid "Ok"
 msgstr ""
 
 #: ../extension.js:114
@@ -46,22 +54,22 @@ msgid "Confirm removal"
 msgstr ""
 
 #: ../extension.js:306
-msgid "Select OK to delete item or cancel to abort"
+msgid "Really delete the following task?"
 msgstr ""
 
-#: ../extension.js:464
+#: ../extension.js:463
 msgid "Ungrouped"
 msgstr ""
 
-#: ../extension.js:555
+#: ../extension.js:554
 msgid "No valid todo.txt file specified"
 msgstr ""
 
-#: ../extension.js:556
+#: ../extension.js:555
 msgid "Select location in settings"
 msgstr ""
 
-#: ../extension.js:562
+#: ../extension.js:561
 msgid "Create todo.txt and done.txt file in "
 msgstr ""
 
@@ -333,38 +341,38 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: ../prefs.js:565
+#: ../prefs.js:566
 msgid "Display"
 msgstr ""
 
-#: ../prefs.js:618
+#: ../prefs.js:620
 msgid "<b>Styles</b>"
 msgstr ""
 
-#: ../prefs.js:636
+#: ../prefs.js:638
 msgid "Priority"
 msgstr ""
 
-#: ../prefs.js:663
+#: ../prefs.js:665
 msgid "Color"
 msgstr ""
 
-#: ../prefs.js:709
+#: ../prefs.js:711
 msgid "Add style"
 msgstr ""
 
-#: ../prefs.js:716
+#: ../prefs.js:718
 msgid "Please enter the priority"
 msgstr ""
 
-#: ../prefs.js:718
+#: ../prefs.js:720
 msgid "New priority style"
 msgstr ""
 
-#: ../prefs.js:737
+#: ../prefs.js:739
 msgid "Delete"
 msgstr ""
 
-#: ../prefs.js:757
+#: ../prefs.js:759
 msgid "Priorities"
 msgstr ""

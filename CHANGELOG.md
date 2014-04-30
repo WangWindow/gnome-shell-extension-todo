@@ -4,6 +4,7 @@
 * URLs in tasks are detected and can be clicked on to open them in default browser
 * URL color is customizable
 * Tabs are on the left in the preferences dialog
+* Confirmation dialog for task deletion now contains description of task
 
 ## v13
 * Bugfix: Extension was broken on gnome-shell < 3.8 because of the keybinding changes (thanks Cristian Beskid for

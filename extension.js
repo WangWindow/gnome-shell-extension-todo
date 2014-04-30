@@ -303,8 +303,7 @@ TodoTxtManager.prototype = {
 
     _launchDeleteDialog: function(task) {
         let _this = this;
-        let confirmDialog = new ConfirmDialog.ConfirmDialog(_('Confirm removal'), _('Select OK to delete item or cancel to abort'), function() {
-            //_this.buttonText.set_text('[...]');
+        let confirmDialog = new ConfirmDialog.ConfirmDialog(_('Confirm removal'), _('Really delete the following task?') + '\n' + task.text, function() {
             _this.removeTask(task);
         });
         confirmDialog.open();

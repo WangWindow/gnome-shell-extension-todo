@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2014-05-04 14:00+0200\n"
-"PO-Revision-Date: 2014-05-04 14:02+0200\n"
+"POT-Creation-Date: 2014-05-04 14:09+0200\n"
+"PO-Revision-Date: 2014-05-04 14:11+0200\n"
 "Last-Translator: Bart Libert <bart.libert@gmail.com>\n"
 "Language-Team: English\n"
 "Language: en\n"
@@ -11,17 +11,25 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ../confirmDialog.js:42 ../editDialog.js:43
-msgid "Cancel"
-msgstr "Cancel"
+#: ../confirmDialog.js:42
+msgid "No"
+msgstr "No"
 
-#: ../confirmDialog.js:47 ../editDialog.js:48
-msgid "Ok"
-msgstr "Ok"
+#: ../confirmDialog.js:47
+msgid "Yes"
+msgstr "Yes"
 
 #: ../editDialog.js:24
 msgid "Edit task:"
 msgstr "Edit task:"
+
+#: ../editDialog.js:43
+msgid "Cancel"
+msgstr "Cancel"
+
+#: ../editDialog.js:48
+msgid "Ok"
+msgstr "Ok"
 
 #: ../extension.js:114
 msgid "[...]"
@@ -40,22 +48,22 @@ msgid "Confirm removal"
 msgstr "Confirm removal"
 
 #: ../extension.js:306
-msgid "Select OK to delete item or cancel to abort"
-msgstr "Select OK to delete item or cancel to abort"
+msgid "Really delete the following task?"
+msgstr "Really delete the following task?"
 
-#: ../extension.js:464
+#: ../extension.js:463
 msgid "Ungrouped"
 msgstr "Ungrouped"
 
-#: ../extension.js:555
+#: ../extension.js:554
 msgid "No valid todo.txt file specified"
 msgstr "No valid todo.txt file specified"
 
-#: ../extension.js:556
+#: ../extension.js:555
 msgid "Select location in settings"
 msgstr "Select location in settings"
 
-#: ../extension.js:562
+#: ../extension.js:561
 msgid "Create todo.txt and done.txt file in "
 msgstr "Create todo.txt and done.txt file in "
 
@@ -335,41 +343,44 @@ msgstr "Whether tasks with a certain priority are shown in a specific style"
 msgid "General"
 msgstr "General"
 
-#: ../prefs.js:565
+#: ../prefs.js:566
 msgid "Display"
 msgstr "Display"
 
-#: ../prefs.js:618
+#: ../prefs.js:620
 msgid "<b>Styles</b>"
 msgstr "<b>Styles</b>"
 
-#: ../prefs.js:636
+#: ../prefs.js:638
 msgid "Priority"
 msgstr "Priority"
 
-#: ../prefs.js:663
+#: ../prefs.js:665
 msgid "Color"
 msgstr "Color"
 
-#: ../prefs.js:709
+#: ../prefs.js:711
 msgid "Add style"
 msgstr "Add style"
 
-#: ../prefs.js:716
+#: ../prefs.js:718
 msgid "Please enter the priority"
 msgstr "Please enter the priority"
 
-#: ../prefs.js:718
+#: ../prefs.js:720
 msgid "New priority style"
 msgstr "New priority style"
 
-#: ../prefs.js:737
+#: ../prefs.js:739
 msgid "Delete"
 msgstr "Delete"
 
-#: ../prefs.js:757
+#: ../prefs.js:759
 msgid "Priorities"
 msgstr "Priorities"
+
+msgid "Select OK to delete item or cancel to abort"
+msgstr "Select OK to delete item or cancel to abort"
 
 msgid "Apply"
 msgstr "Apply"

@@ -39,12 +39,12 @@ const ConfirmDialog = new Lang.Class({
         });
 
         let buttons = [{
-            label: _('Cancel'),
+            label: _('No'),
             action: Lang.bind(this, this._onCancelButton),
             key: Clutter.Escape
         },
         {
-            label: _('Ok'),
+            label: _('Yes'),
             action: Lang.bind(this, this._onOkButton),
             key: Clutter.Return
         }];
