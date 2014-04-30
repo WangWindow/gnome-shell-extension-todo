@@ -7,7 +7,7 @@ This extension enables you to manage your [todo.txt](http://todotxt.com/ "Todo.t
 * Marking tasks as completed
 * Deleting tasks (optionally with confirmation dialog)
 * Show tasks grouped by projects or contexts
-* Auto-achive of done tasks to done.txt
+* Auto-archive of done tasks to done.txt
 * Tasks are sorted by priority
 * Done but not archived tasks are shown in italic text and include "archive" button
 * Editing tasks
@@ -25,7 +25,7 @@ Ungrouped mode, some tasks with projects and/or contexts, one task with high pri
 
 ![Ungrouped todo.txt screenshot](http://lapino.be/media/todotxt.png "Todo.txt in ungrouped mode")
 
-Grouped by projects, ungrouped tasks not in a seperate group:
+Grouped by projects, ungrouped tasks not in a separate group:
 
 ![Grouped todo.txt screenshot](http://lapino.be/media/todotxt_groups.png "Todo.txt in grouped mode")
 
@@ -34,7 +34,7 @@ Preferences:
 ![Preferences screenshot](http://lapino.be/media/todotxt_prefs.png "Todo.txt preferences")
 
 ##Installation
-You can either use [the Gnome extensions webpage](http://extensions.gnome.org) or do it yourself:
+You can either use [the Gnome extensions web page](http://extensions.gnome.org) or do it yourself:
 
 * Obtain the source code, either by cloning the repository or by downloading a tarball from ["Downloads/Tags" on the
   Bitbucket page](https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com/downloads#tag-downloads)
