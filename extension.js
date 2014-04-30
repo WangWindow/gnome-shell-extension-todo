@@ -23,6 +23,10 @@ const EditDialog = Extension.imports.editDialog;
 const ConfirmDialog = Extension.imports.confirmDialog;
 const Meta = imports.gi.Meta;
 const Shell = imports.gi.Shell;
+const MessageTray = imports.ui.messageTray;
+const Util = imports.misc.util;
+const Gdk = imports.gi.Gdk;
+const UrlHighlighter = Extension.imports.urlHighlighter;
 
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
@@ -33,6 +37,45 @@ const focusKey = 'open-and-focus-key';
 
 let todoTxt;
 let metaData;
+
+const PopupUrlMenuItem = new Lang.Class({
+    Name: 'PopupUrlMenuItem',
+    Extends: PopupMenu.PopupBaseMenuItem,
+
+    _RGBAColorToHex: function(rgbaColor) {
+        return ((0 + Math.round(rgbaColor * 255)).toString(16)).slice(-2);
+    },
+
+    _RGBAStringtoHexString: function(rgbaColorSting) {
+        let rgbaColor = new Gdk.RGBA();
+        rgbaColor.parse(rgbaColorSting);
+        return '#' + this._RGBAColorToHex(rgbaColor.red) + '' +
+            this._RGBAColorToHex(rgbaColor.green) + ''
+            this._RGBAColorToHex(rgbaColor.blue);
+    },
+
+    _init: function(text, urlColor, customUrlColor, params) {
+        this.parent(params);
+
+        let markupFunction = function(url, color) {
+            return '<span foreground="' + color + '"><u>' + url + '</u></span>';
+        };
+        if (urlColor == Shared.URL_COLOR_TASK) {
+            markupFunction = function(url, color) {
+                return '<u>' + url + '</u>';
+            };
+        }
+        if (urlColor == Shared.URL_COLOR_CUSTOM) {
+            markupFunction = function(url, color) {
+                return '<span foreground="' + this._RGBAStringtoHexString(color) + '"><u>' + url + '</u></span>';
+            };
+        }
+
+        let highlighter = new UrlHighlighter.TaskURLHighlighter(text, false, true, markupFunction);
+        this.label = highlighter.actor;
+        this.addActor(this.label);
+    }
+});
 
 // TodoTxtManager function
 
@@ -215,7 +258,7 @@ TodoTxtManager.prototype = {
     },
 
     _addPriorityButton: function(task, item, up) {
-        let prioButton = this._createButton('go-' + ((up == true) ? 'up': 'down') + '-symbolic');
+        let prioButton = this._createButton('go-' + ((up == true) ? 'up' : 'down') + '-symbolic');
         let _this = this;
         prioButton.connect('clicked', function() {
             _this.buttonText.set_text('[...]');
@@ -268,11 +311,11 @@ TodoTxtManager.prototype = {
     },
 
     _createTodoItem: function(task) {
-        let item = new PopupMenu.PopupMenuItem(task.text);
-        if (!('addActor' in PopupMenu.PopupMenuItem.prototype)) {
-            PopupMenu.PopupMenuItem.prototype.addActor = function(element) {
+        let item = new PopupUrlMenuItem(task.text, this.urlColor, this.customUrlColor);
+        if (!('addActor' in PopupUrlMenuItem.prototype)) {
+            PopupUrlMenuItem.prototype.addActor = function(element) {
                 this.actor.add(element);
-            }
+            };
         }
         this._addProjectsLabel(task, item);
         this._addContextsLabel(task, item);
@@ -321,6 +364,8 @@ TodoTxtManager.prototype = {
         this.showPriorityButtons = this.settings.get_boolean('show-priority-buttons');
         this.clickAction = this.settings.get_int('click-action');
         this.confirmDelete = this.settings.get_boolean('confirm-delete');
+        this.urlColor = this.settings.get_int('url-color');
+        this.customUrlColor = this.settings.get_string('custom-url-color');
     },
 
     _connectSettingsSignals: function() {
@@ -346,6 +391,8 @@ TodoTxtManager.prototype = {
             this.connectedSignals.push(this.settings.connect('changed::open-key', Lang.bind(this, this.onShortcutChanged)));
             this.connectedSignals.push(this.settings.connect('changed::open-and-focus-key', Lang.bind(this, this.onShortcutChanged)));
             this.connectedSignals.push(this.settings.connect('changed::confirm-delete', Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::url-color', Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::custom-url-color', Lang.bind(this, this.onParamChanged)));
         }
     },
 
@@ -585,10 +632,10 @@ TodoTxtManager.prototype = {
         this._refresh();
     },
 
-    _addKeyBinding: function(key, keyFunction){
+    _addKeyBinding: function(key, keyFunction) {
         if (Main.wm.addKeybinding) {
             Main.wm.addKeybinding(key, this.settings, Meta.KeyBindingFlags.NONE,
-                    Shell.KeyBindingMode.ALL, keyFunction);
+                Shell.KeyBindingMode.ALL, keyFunction);
         }
         else {
             global.display.add_keybinding(key, this.settings, Meta.KeyBindingFlags.NONE, keyFunction);
@@ -696,7 +743,7 @@ TodoTxtManager.prototype = {
         if (char == null && !prev) {
             return chars.charAt(chars.length - 1);
         }
-        return chars.charAt(chars.indexOf(char) + ((prev == true) ? - 1: 1));
+        return chars.charAt(chars.indexOf(char) + ((prev == true) ? -1 : 1));
     },
 
     modifyTaskPriority: function(task, higher) {

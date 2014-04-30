@@ -1,9 +1,9 @@
 // Constant indicating grouping options
-const NO_GROUPING  = 0;
+const NO_GROUPING = 0;
 const GROUP_BY_PROJECTS = 1;
 const GROUP_BY_CONTEXTS = 2;
 // Constant indicating location of style settings in the tuple
-const STYLE_CHANGE_COLOR =0;
+const STYLE_CHANGE_COLOR = 0;
 const STYLE_COLOR = 1;
 const STYLE_BOLD = 2;
 const STYLE_ITALIC = 3;
@@ -11,3 +11,7 @@ const STYLE_ITALIC = 3;
 const CLICK_ACTION_EDIT = 0;
 const CLICK_ACTION_DONE = 1;
 const CLICK_ACTION_NONE = 2;
+// Constant indicating the color source of an url
+const URL_COLOR_TASK = 0;
+const URL_COLOR_THEME = 1;
+const URL_COLOR_CUSTOM = 2;

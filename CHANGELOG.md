@@ -1,5 +1,9 @@
 # Changelog
 
+## v14 "Manny"
+* URLs in tasks are detected and can be clicked on to open them in default browser
+* URL color is customizable
+
 ## v13
 * Bugfix: Extension was broken on gnome-shell < 3.8 because of the keybinding changes (thanks Cristian Beskid for
   reporting)

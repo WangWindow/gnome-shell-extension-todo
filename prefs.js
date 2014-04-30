@@ -270,7 +270,7 @@ Prefs.prototype = {
         parentContainer.add(switchHbox);
     },
 
-    buildComboBox: function(parentContainer, labelText, setting, options, help) {
+    buildComboBox: function(parentContainer, labelText, setting, options, help, extraFunctionOnChange) {
         if (options === null) {
             return;
         }
@@ -295,6 +295,9 @@ Prefs.prototype = {
         comboBox.connect('changed', Lang.bind(this, function(object) {
             log('changing ' + setting + ' to ' + object.get_active() + ' (' + options[object.get_active()] + ')');
             _this.settings.set_int(setting, object.get_active());
+            if ((typeof extraFunctionOnChange !== 'undefined') && (extraFunctionOnChange !== null)) {
+                extraFunctionOnChange(object.get_active());
+            }
         }));
 
         if (help !== undefined) {
@@ -470,6 +473,55 @@ Prefs.prototype = {
         parentContainer.add(vbox);
     },
 
+    buildLinkColorSettings: function(parentContainer) {
+        let label = new Gtk.Label({
+            label: _('<b>Color for URLs</b>'),
+            use_markup: true,
+            xalign: 0
+        });
+        let vbox = new Gtk.Box({
+            orientation: Gtk.Orientation.VERTICAL,
+            margin_left: 20
+        });
+        let options = [];
+        options[Shared.URL_COLOR_TASK] = _('Same as task');
+        options[Shared.URL_COLOR_THEME] = _('Get color from theme');
+        options[Shared.URL_COLOR_CUSTOM] = _('Custom color');
+
+        let customColorButtonHbox = new Gtk.Box({
+            orientation: Gtk.Orientation.HORIZONTAL
+        });
+        let customColorButtonLabel = new Gtk.Label({
+            label: _('Custom color for URLs'),
+            xalign: 0,
+        });
+        let oldColor = new Gdk.RGBA();
+        oldColor.parse(this.settings.get_string('custom-url-color'));
+        let customColorButton = new Gtk.ColorButton({
+            'sensitive': (this.settings.get_int('url-color') == Shared.URL_COLOR_CUSTOM),
+            'rgba': oldColor
+        });
+        customColorButtonLabel.set_tooltip_text(_('This color will be used for URLs if \'Custom color\' was selected above'));
+        customColorButton.set_tooltip_text(_('This color will be used for URLs if \'Custom color\' was selected above'));
+        let _this = this;
+        customColorButton.connect('color-set', Lang.bind(this, function(object) {
+            let color = customColorButton.get_rgba().to_string();
+            log('Setting custom-url-color to ' + color);
+            _this.settings.set_string('custom-url-color', color);
+        }));
+
+        this.buildComboBox(vbox, _('Color for detected URLs'), 'url-color', options, _('When URLs are detected in a task, they will be displayed in this color'), Lang.bind(this, function(comboValue) {
+            customColorButton.set_sensitive(comboValue == Shared.URL_COLOR_CUSTOM);
+        }));
+
+        customColorButtonHbox.pack_start(customColorButtonLabel, true, true, 0);
+        customColorButtonHbox.add(customColorButton);
+        vbox.add(customColorButtonHbox);
+
+        parentContainer.add(label);
+        parentContainer.add(vbox);
+    },
+
     buildPrioritiesSettings: function(parentContainer) {
         let label = new Gtk.Label({
             label: _('<b>Priorities display</b>'),
@@ -514,6 +566,7 @@ Prefs.prototype = {
         });
         this.buildGroupingSettings(page);
         this.buildShowHideElementsSettings(page);
+        this.buildLinkColorSettings(page);
         notebook.append_page(page, title);
     },
 

@@ -13,6 +13,7 @@ This extension enables you to manage your [todo.txt](http://todotxt.com/ "Todo.t
 * Editing tasks
 * Changes in todo.txt file via other ways are reflected in the extension
 * Tasks can be shown in a specific style, based on the priority
+* URLs in tasks can be opened in the default browser by clicking on them
 
 ##Known issues/missing features
 * Task priority is not shown (but is considered for sorting)

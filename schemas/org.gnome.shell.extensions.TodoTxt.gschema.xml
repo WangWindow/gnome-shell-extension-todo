@@ -83,5 +83,13 @@
 		<default>false</default>
 		<summary>Wether the "priority up" and "priority down" buttons are visible</summary>
 	</key>
+	<key name="url-color" type="i">
+		<default>1</default>
+		<summary>Color to display URLs in tasks. Valid values: 0 (task color), 1 (theme color), 2 (custom color)</summary>
+	</key>
+	<key name ="custom-url-color" type="s">
+		<default>"rgb(0,0,0)"</default>
+		<summary>Custom color to use for URLs if that option is selected</summary>
+	</key>
   </schema>
 </schemalist>
