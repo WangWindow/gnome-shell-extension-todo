@@ -547,7 +547,8 @@ Prefs.prototype = {
             vexpand: true
         });
         let title = new Gtk.Label({
-            label: _('General')
+            label: _('General'),
+            margin_top: 0
         });
         this.buildFilesSettings(page);
         this.buildGeneralSettings(page);
@@ -562,7 +563,8 @@ Prefs.prototype = {
             vexpand: true
         });
         let title = new Gtk.Label({
-            label: _('Display')
+            label: _('Display'),
+            margin_top: 0
         });
         this.buildGroupingSettings(page);
         this.buildShowHideElementsSettings(page);
@@ -754,7 +756,8 @@ Prefs.prototype = {
             vexpand: true
         });
         let title = new Gtk.Label({
-            label: _('Priorities')
+            label: _('Priorities'),
+            margin_top: 0
         });
         this.buildPrioritiesSettings(page);
         this.buildPrioritiesStyleScroller(page);
@@ -763,6 +766,7 @@ Prefs.prototype = {
 
     buildPrefsWidget: function() {
         let notebook = new Gtk.Notebook();
+        notebook.set_tab_pos(Gtk.PositionType.LEFT);
         this.buildGeneralTab(notebook);
         this.buildDisplayTab(notebook);
         this.buildPrioritiesTab(notebook);
