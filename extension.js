@@ -43,7 +43,7 @@ const PopupUrlMenuItem = new Lang.Class({
     Extends: PopupMenu.PopupBaseMenuItem,
 
     _RGBAColorToHex: function(rgbaColor) {
-        return ((0 + Math.round(rgbaColor * 255)).toString(16)).slice(-2);
+        return (0 + (Math.round(rgbaColor * 255)).toString(16)).slice(-2);
     },
 
     _RGBAStringtoHexString: function(rgbaColorSting) {
