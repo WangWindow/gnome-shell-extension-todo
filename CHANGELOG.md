@@ -1,5 +1,10 @@
 # Changelog
 
+## v15
+* Bugfix release:
+	* "Manny" release was unfinished and not properly tested.
+	* Custom URL color broke everything
+
 ## v14 "Manny"
 * URLs in tasks are detected and can be clicked on to open them in default browser
 * URL color is customizable
