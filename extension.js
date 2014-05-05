@@ -50,7 +50,7 @@ const PopupUrlMenuItem = new Lang.Class({
         let rgbaColor = new Gdk.RGBA();
         rgbaColor.parse(rgbaColorSting);
         return '#' + this._RGBAColorToHex(rgbaColor.red) + '' +
-            this._RGBAColorToHex(rgbaColor.green) + ''
+            this._RGBAColorToHex(rgbaColor.green) + '' +
             this._RGBAColorToHex(rgbaColor.blue);
     },
 
@@ -66,8 +66,9 @@ const PopupUrlMenuItem = new Lang.Class({
             };
         }
         if (urlColor == Shared.URL_COLOR_CUSTOM) {
+            let hexColor = this._RGBAStringtoHexString(customUrlColor);
             markupFunction = function(url, color) {
-                return '<span foreground="' + this._RGBAStringtoHexString(color) + '"><u>' + url + '</u></span>';
+                return '<span foreground="' + hexColor + '"><u>' + url + '</u></span>';
             };
         }
 
