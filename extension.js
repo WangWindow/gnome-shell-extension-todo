@@ -56,6 +56,11 @@ const PopupUrlMenuItem = new Lang.Class({
 
     _init: function(text, urlColor, customUrlColor, params) {
         this.parent(params);
+        if (!('addActor' in PopupUrlMenuItem.prototype)) {
+            PopupUrlMenuItem.prototype.addActor = function(element) {
+                this.actor.add(element);
+            };
+        }
 
         let markupFunction = function(url, color) {
             return '<span foreground="' + color + '"><u>' + url + '</u></span>';
@@ -312,11 +317,6 @@ TodoTxtManager.prototype = {
 
     _createTodoItem: function(task) {
         let item = new PopupUrlMenuItem(task.text, this.urlColor, this.customUrlColor);
-        if (!('addActor' in PopupUrlMenuItem.prototype)) {
-            PopupUrlMenuItem.prototype.addActor = function(element) {
-                this.actor.add(element);
-            };
-        }
         this._addProjectsLabel(task, item);
         this._addContextsLabel(task, item);
         this._addButtons(task, item);

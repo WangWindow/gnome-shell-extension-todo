@@ -1,5 +1,10 @@
 # Changelog
 
+## v16
+* Bugfix release:
+	* Bugfix release for "Manny" was rushed and again not properly tested.
+	* Was not working on gnome 3.12
+
 ## v15
 * Bugfix release:
 	* "Manny" release was unfinished and not properly tested.
