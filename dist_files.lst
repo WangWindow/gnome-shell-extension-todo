@@ -6,7 +6,6 @@ editDialog.js
 errors.js
 extension.js
 formatter.js
-jsPacker.js
 jsTextFile.js
 locale/
 locale/en/
@@ -23,11 +22,12 @@ schemas/
 schemas/gschemas.compiled
 schemas/org.gnome.shell.extensions.TodoTxt.gschema.xml
 scrollablePopupMenu.js
+settings.js
+settings.json
 sharedConstants.js
 stylesheet.css
 third_party/jsTodoTxt/jsTodoTxt.js
 third_party/js_expression_eval/parser.js
-third_party/lib.js
 third_party/logDecorator/logDecorator.js
 third_party/logger/logger.js
 urlHighlighter.js

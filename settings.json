@@ -1,0 +1,184 @@
+{
+	"todotxt-location":
+	{
+		"type": "path",
+		"default_value": "~/todo.txt",
+		"summary": "Location of the todo.txt file"
+	},
+	"donetxt-location":
+	{
+		"type": "path",
+		"default_value": "~/done.txt",
+		"summary": "Location of the done.txt file"
+	},
+	"auto-archive":
+	{
+		"type": "boolean",
+		"default_value": "false",
+		"summary": "Auto-archive done tasks to the done.txt file or not"
+	},
+	"debug-level":
+	{
+		"type": "integer",
+		"default_value": "50",
+		"summary": "Debug level. The lower this is, the more information will be shown. Valid values: 0 (flow), 50 (debug), 100 (detail), 150 (info), 250 (error)"
+	},
+	"confirm-delete":
+	{
+		"type": "boolean",
+		"default_value": "true",
+		"summary": "Show confirmation dialog before deleting item"
+	},
+	"group-by":
+	{
+		"type": "integer",
+		"default_value": "0",
+		"summary": "Parameter to group the tasks by. Valid values: 0 (no grouping), 1 (group by project), 2 (group by context)"
+	},
+	"group-ungrouped":
+	{
+		"type": "boolean",
+		"default_value": "false",
+		"summary": "When using grouping, should parameters without a group be put in a seperate group or not?"
+	},
+	"priorities-markup":
+	{
+		"type": "dictionary",
+		"signature" : "a{s(bsbb)}",
+		"value_object" : "markup.Markup",
+		"default_value": "{'A':(true, 'rgb(237,212,0)', true, false), 'B':(true, 'rgb(115,210,22)', false, false), 'C':(true, 'rgb(0,153,204)', true, false)}",
+		"summary": "How to display different priorities. Format: '(priority: change_color, color, bold, italic)'"
+	},
+	"show-done-or-archive-button":
+	{
+		"type": "boolean",
+		"default_value": "true",
+		"summary": "Whether the 'mark as done' or 'archive' button is visible"
+	},
+	"show-delete-button":
+	{
+		"type": "boolean",
+		"default_value": "true",
+		"summary": "Whether the 'delete' button is visible"
+	},
+	"show-edit-button":
+	{
+		"type": "boolean",
+		"default_value": "false",
+		"summary": "Whether the 'edit' button is visible"
+	},
+	"show-projects-label":
+	{
+		"type": "boolean",
+		"default_value": "true",
+		"summary": "Whether the projects are visible"
+	},
+	"show-contexts-label":
+	{
+		"type": "boolean",
+		"default_value": "true",
+		"summary": "Whether the contexts are visible"
+	},
+	"show-new-task-entry":
+	{
+		"type": "boolean",
+		"default_value": "true",
+		"summary": "Whether the 'new task' entry is visible"
+	},
+	"style-priorities":
+	{
+		"type": "boolean",
+		"default_value": "false",
+		"summary": "Whether tasks should be styled according to their priority"
+	},
+	"add-creation-date":
+	{
+		"type": "boolean",
+		"default_value": "false",
+		"summary": "Whether the creation date should be automatically added to new tasks"
+	},
+	"click-action":
+	{
+		"type": "integer",
+		"default_value": "0",
+		"summary": "What to do when a task is clicked. Valid values: 0 (edit task), 1 (mark as done or edit), 2 (nothing)"
+	},
+	"show-priority-buttons":
+	{
+		"type": "boolean",
+		"default_value": "false",
+		"summary": "Wether the 'priority up' and 'priority down' buttons are visible"
+	},
+	"url-color":
+	{
+		"type": "integer",
+		"default_value": "1",
+		"summary": "Color to display URLs in tasks. Valid values: 0 (task color), 1 (theme color), 2 (custom color)"
+	},
+	"custom-url-color":
+	{
+		"type": "string",
+		"default_value":"rgb(0,0,0)",
+		"summary": "Custom color to use for URLs if that option is selected"
+	},
+	"show-open-in-text-editor":
+	{
+		"type": "boolean",
+		"default_value": "false",
+		"summary": "Whether 'open todo.txt file in text editor' is shown"
+	},
+	"open-key":
+	{
+		"type": "shortcut",
+		"default_value": "['']",
+		"summary":"Shortcut key to open the todo.txt extension"
+	},
+	"open-and-focus-key":
+	{
+		"type": "shortcut",
+		"default_value": "['<Super>t']",
+		"summary":"Shortcut key to open the todo.txt extension"
+	},
+	"truncate-long-tasks":
+	{
+		"type": "boolean",
+		"default_value": "false",
+		"summary": "Whether long tasks are shown truncated instead of full width"
+	},
+	"long-tasks-max-width":
+	{
+		"type": "integer",
+		"default": "300",
+		"summary": "Max width in pixels for tasks labels"
+	},
+	"long-tasks-expansion-mode":
+	{
+		"type": "integer",
+		"default": "0",
+		"summary": "Mode to expand ellipsized tasks. Valid values: 0 (scroll on label), 1 (expansion button), 2 (both)"
+	},
+	"long-tasks-ellipsize-mode":
+	{
+		"type": "integer",
+		"default": "1",
+		"summary": "How truncated tasks are ellipsized. Valid values: 0 (omit start characters), 1 (omit middle characters), 2 (omit end characters)"
+	},
+	"display-format-string":
+	{
+		"type": "string",
+		"default": "{unarchived}",
+		"summary": "Format string that specifies what is displayed in the top bar. Supported tokens: {unarchived} to show the number of tasks that were not yet archived and {undone} to show the number of tasks that are not yet completed."
+	},
+	"hide-if-pattern-zero":
+	{
+		"type" :"boolean",
+		"default": "false",
+		"summary": "Whether the number in the top bar should be hidden if the specified pattern equals zero"
+	},
+	"hide-pattern":
+	{
+		"type": "string",
+		"default": "{unarchived}",
+		"summary": "Pattern that is evaluated when 'hide-if-pattern-zero' is true. If this pattern evaluates to zero, the top bar number will be hidden"
+	}
+}

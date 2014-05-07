@@ -4,9 +4,5 @@ gschemas.compiled
 .lvimrc
 .ropeproject
 .qissues
-third_party/gjsunit/*
 .tern-project
-third_party/optparse/*
-third_party/logDecorator/*
-third_party/jsTodoTxt/*
-third_party/js_expression_eval/*
+third_party/*

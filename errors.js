@@ -63,4 +63,20 @@ const IoError = new Lang.Class({
     name: 'IoError'
 });
 
+const JsonError = new Lang.Class({
+    Name: 'JsonError',
+    Extends: TodoTxtError,
+    name: 'JsonError'
+});
+
+const SettingsTypeError = new Lang.Class({
+    Name: 'SettingsTypeError',
+    Extends: TodoTxtError,
+    name: 'SettingsTypeError',
+    _init: function(setting, expectedType, value) {
+        this.parent('Expected value of type ' + expectedType + ', but got ' + typeof value +
+            ' while setting ' + setting);
+    }
+});
+
 /* vi: set expandtab tabstop=4 shiftwidth=4: */

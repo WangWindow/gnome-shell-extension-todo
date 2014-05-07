@@ -5,10 +5,9 @@ const Lang = imports.lang;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const ButtonCellRenderer = Extension.imports.buttonCellRenderer;
-const JsPacker = Extension.imports.jsPacker;
+const Markup = Extension.imports.markup.Markup;
+const Settings = Extension.imports.settings.Settings;
 const Shared = Extension.imports.sharedConstants;
-
-const Lib = Extension.imports.third_party.lib;
 
 const Gettext = imports.gettext.domain('todotxt');
 const _ = Gettext.gettext;
@@ -47,8 +46,11 @@ Prefs.prototype = {
     hboxsList: [],
 
     init: function(schema) {
-        let settings = new Lib.Settings(schema);
-        this.settings = settings.getSettings();
+        let params = {
+            settingsFile: Extension.path + '/settings.json',
+            schema: schema
+        };
+        this.settings = new Settings(params);
     },
 
     launchFileChooser: function(caller, entryTarget, title, setting) {
@@ -72,7 +74,7 @@ Prefs.prototype = {
             if (filename) {
                 entryTarget.set_text(filename);
                 log('Setting ' + setting + ' to ' + filename);
-                _this.settings.set_string(setting, filename);
+                _this.settings.set(setting, filename);
             }
         }
         chooser.destroy();
@@ -156,31 +158,31 @@ Prefs.prototype = {
             return;
         }
         var currentValue = this.prioritiesMarkup[priority];
-        if (currentValue === undefined) {
+        if (typeof currentValue == 'undefined') {
             // create new tuple with default values
-            currentValue = [false, 'rgb(255,255,255)', false, false];
-            this.prioritiesMarkup[priority] = currentValue;
+            this.prioritiesMarkup[priority] = new Markup();
+            currentValue = this.prioritiesMarkup[priority];
         }
         if (change_color !== null) {
             if (change_color === true) {
                 if (color !== null) {
-                    currentValue[Shared.STYLE_COLOR] = color;
+                    currentValue.setColorFromString(color);
                 }
             }
-            currentValue[Shared.STYLE_CHANGE_COLOR] = change_color;
+            currentValue.changeColor = change_color;
         }
         if (bold !== null) {
-            currentValue[Shared.STYLE_BOLD] = bold;
+            currentValue.bold = bold;
         }
         if (italic !== null) {
-            currentValue[Shared.STYLE_ITALIC] = italic;
+            currentValue.italic = italic;
         }
         if (replace_prio != priority) {
             if ((replace_prio !== null) && (replace_prio !== undefined)) {
                 delete this.prioritiesMarkup[replace_prio];
             }
         }
-        this.settings.set_value('priorities-markup', JsPacker.pack_priorities_dictionary(this.prioritiesMarkup));
+        this.settings.set('priorities-markup', this.prioritiesMarkup);
     },
 
     removePriorityStyle: function(priority) {
@@ -189,7 +191,7 @@ Prefs.prototype = {
             return;
         }
         delete this.prioritiesMarkup[priority];
-        this.settings.set_value('priorities-markup', JsPacker.pack_priorities_dictionary(this.prioritiesMarkup));
+        this.settings.set('priorities-markup', this.prioritiesMarkup);
     },
 
     buildLocationSettings: function(parentContainer, text, setting, description, help) {
@@ -204,7 +206,7 @@ Prefs.prototype = {
         let locationValue = new Gtk.Entry({
             hexpand: true
         });
-        locationValue.set_text(this.settings.get_string(setting));
+        locationValue.set_text(this.settings.get(setting));
         let locationBrowse = new Gtk.Button({
             label: _('Browse')
         });
@@ -213,11 +215,11 @@ Prefs.prototype = {
         let _this = this;
         locationValue.connect('focus-out-event', Lang.bind(this, function(object) {
             log('Setting ' + setting + ' to ' + locationValue.get_text());
-            _this.settings.set_string(setting, locationValue.get_text());
+            _this.settings.set(setting, locationValue.get_text());
         }));
         locationValue.connect('activate', Lang.bind(this, function(object) {
             log('Setting ' + setting + ' to ' + locationValue.get_text());
-            _this.settings.set_string(setting, locationValue.get_text());
+            _this.settings.set(setting, locationValue.get_text());
         }));
 
         if (help !== undefined) {
@@ -265,7 +267,7 @@ Prefs.prototype = {
             xalign: 0,
         });
         let settingsSwitch = new Gtk.Switch({
-            active: this.settings.get_boolean(setting)
+            active: this.settings.get(setting)
         });
         if (help !== undefined) {
             switchLabel.set_tooltip_text(help);
@@ -274,7 +276,7 @@ Prefs.prototype = {
         let _this = this;
         settingsSwitch.connect('notify::active', Lang.bind(this, function(object) {
             log('changing boolean ' + setting + ' to ' + object.active);
-            _this.settings.set_boolean(setting, object.active);
+            _this.settings.set(setting, object.active);
         }));
         switchHbox.pack_start(switchLabel, true, true, 0);
         switchHbox.add(settingsSwitch);
@@ -308,7 +310,7 @@ Prefs.prototype = {
             }
             let row = model.insert(i);
             model.set(row, [COL_COMBO_VALUE, COL_COMBO_TEXT], [i, options[i]]);
-            if (model.get_value(row, COL_COMBO_VALUE) === this.settings.get_int(setting)) {
+            if (model.get_value(row, COL_COMBO_VALUE) === this.settings.get(setting)) {
                 comboBox.set_active_iter(row);
             }
         }
@@ -326,7 +328,7 @@ Prefs.prototype = {
             let activeValue = model.get_value(iter, COL_COMBO_VALUE);
             let activeText = model.get_value(iter, COL_COMBO_TEXT);
             log('changing ' + setting + ' to ' + activeValue + ' (' + activeText + ')');
-            _this.settings.set_int(setting, activeValue);
+            _this.settings.set(setting, activeValue);
             if ((typeof extraFunctionOnChange !== 'undefined') && (extraFunctionOnChange !== null)) {
                 extraFunctionOnChange(activeValue);
             }
@@ -360,10 +362,10 @@ Prefs.prototype = {
             adjustment: adjustment,
             snap_to_ticks: true
         });
-        spinButton.set_value(this.settings.get_int(setting));
+        spinButton.set_value(this.settings.get(setting));
         let _this = this;
         spinButton.connect('value-changed', function(entry) {
-            _this.settings.set_int(setting, entry.get_value_as_int());
+            _this.settings.set(setting, entry.get_value_as_int());
         });
 
         if (help !== undefined) {
@@ -391,7 +393,7 @@ Prefs.prototype = {
         for (let shortcut in shortcuts) {
             if (shortcuts.hasOwnProperty(shortcut)) {
                 let row = model.insert(10);
-                let [key, mods] = Gtk.accelerator_parse(this.settings.get_strv(shortcut)[0]);
+                let [key, mods] = Gtk.accelerator_parse(this.settings.getGioSettings().get_strv(shortcut)[0]);
                 model.set(row, [0, 1, 2, 3], [shortcut, shortcuts[shortcut], mods, key]);
             }
         }
@@ -430,7 +432,7 @@ Prefs.prototype = {
 
             model.set(iterator, [2, 3], [mods, key]);
 
-            _this.settings.set_strv(name, [value]);
+            _this.settings.getGioSettings().set_strv(name, [value]);
         });
 
         cellrend.connect('accel-cleared', function(rend, iter) {
@@ -442,7 +444,7 @@ Prefs.prototype = {
 
             model.set(iterator, [3], [0]);
             let name = model.get_value(iterator, 0);
-            _this.settings.set_strv(name, ['']);
+            _this.settings.getGioSettings().set_strv(name, ['']);
         });
 
         col = new Gtk.TreeViewColumn({
@@ -628,15 +630,15 @@ Prefs.prototype = {
         let textFieldValue = new Gtk.Entry({
             hexpand: true
         });
-        textFieldValue.set_text(this.settings.get_string(setting));
+        textFieldValue.set_text(this.settings.get(setting));
         let _this = this;
         textFieldValue.connect('focus-out-event', Lang.bind(this, function(object) {
             log('Setting ' + setting + ' to ' + textFieldValue.get_text());
-            _this.settings.set_string(setting, textFieldValue.get_text());
+            _this.settings.set(setting, textFieldValue.get_text());
         }));
         textFieldValue.connect('activate', Lang.bind(this, function(object) {
             log('Setting ' + setting + ' to ' + textFieldValue.get_text());
-            _this.settings.set_string(setting, textFieldValue.get_text());
+            _this.settings.set(setting, textFieldValue.get_text());
         }));
 
         if (help !== undefined) {
@@ -728,9 +730,9 @@ Prefs.prototype = {
             xalign: 0,
         });
         let oldColor = new Gdk.RGBA();
-        oldColor.parse(this.settings.get_string('custom-url-color'));
+        oldColor.parse(this.settings.get('custom-url-color'));
         let customColorButton = new Gtk.ColorButton({
-            'sensitive': (this.settings.get_int('url-color') == Shared.URL_COLOR_CUSTOM),
+            'sensitive': (this.settings.get('url-color') == Shared.URL_COLOR_CUSTOM),
             'rgba': oldColor
         });
         customColorButtonLabel.set_tooltip_text(_(
@@ -741,7 +743,7 @@ Prefs.prototype = {
         customColorButton.connect('color-set', Lang.bind(this, function(object) {
             let color = customColorButton.get_rgba().to_string();
             log('Setting custom-url-color to ' + color);
-            _this.settings.set_string('custom-url-color', color);
+            _this.settings.set('custom-url-color', color);
         }));
 
         this.buildComboBox(vbox, _('Color for detected URLs'), 'url-color', options, _(
@@ -819,16 +821,17 @@ Prefs.prototype = {
     },
 
     buildPrioritiesFromSettings: function(parentContainer, startRow) {
-        let prioritiesRawValue = this.settings.get_value('priorities-markup');
-        this.prioritiesMarkup = {};
-        JsPacker.unpack_priorities_dictionary(prioritiesRawValue, this.prioritiesMarkup);
+        this.prioritiesMarkup = this.settings.get('priorities-markup');
         let i = 1;
         for (let markup in this.prioritiesMarkup) {
             if (this.prioritiesMarkup.hasOwnProperty(markup)) {
-                this.buildPriorityStyleWidget(parentContainer, startRow + i, markup, this.prioritiesMarkup[
-                        markup][Shared.STYLE_CHANGE_COLOR], this.prioritiesMarkup[markup][Shared.STYLE_COLOR],
-                    this.prioritiesMarkup[markup][Shared.STYLE_BOLD], this.prioritiesMarkup[markup][Shared.STYLE_ITALIC]
-                );
+                this.buildPriorityStyleWidget(parentContainer,
+                    startRow + i,
+                    markup,
+                    this.prioritiesMarkup[markup].changeColor,
+                    this.prioritiesMarkup[markup].color.to_string(),
+                    this.prioritiesMarkup[markup].bold,
+                    this.prioritiesMarkup[markup].italic);
                 i = i + 1;
             }
         }

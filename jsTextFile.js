@@ -1,7 +1,6 @@
 const GLib = imports.gi.GLib;
 const Gio = imports.gi.Gio;
 const Lang = imports.lang;
-const Shell = imports.gi.Shell;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Errors = Extension.imports.errors;
@@ -41,7 +40,12 @@ const JsTextFile = new Lang.Class({
             throw new Errors.IoError('JsTextFile: trying to load non-existing file ' + this.path,
                 this.logger.error);
         }
-        let content = Shell.get_file_contents_utf8_sync(this.path).toString();
+        let file = Gio.file_new_for_path(this.path);
+        let [result, contents] = file.load_contents(null);
+        if (!result) {
+            this.logger.error('Could not read file: ' + this.path);
+        }
+        let content = contents.toString();
         if (content.slice(-1) == '\n') {
             content = content.slice(0, -1);
         }
@@ -65,20 +69,12 @@ const JsTextFile = new Lang.Class({
         if (removeEmptyLines === true) {
             this._removeEmptyLines();
         }
-        let file = Gio.file_new_for_path(this.path);
         try {
-            let out = file.replace(null, false, Gio.FileCreateFlags.NONE, null);
             let lines = this.lines.join('\n');
             // make sure file ends with a newline
-            Shell.write_string_to_stream(out, lines + '\n');
-            out.close(null);
+            GLib.file_set_contents(this.path, lines + '\n');
         }
         catch (exception) {
-            if (exception.domain == Gio.io_error_quark()) {
-                if (exception.code == Gio.IOErrorEnum.PERMISSION_DENIED) {
-                    throw new Errors.FileWritePermissionError(this.path, this.logger.error);
-                }
-            }
             throw new Errors.FileWriteError(exception.toString(), this.path, this.logger.error);
         }
     },

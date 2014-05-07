@@ -58,7 +58,7 @@ const Markup = new Lang.Class({
         tuple[Shared.STYLE_ITALIC] = GLib.Variant.new_boolean(this.italic);
         tuple[Shared.STYLE_CHANGE_COLOR] = GLib.Variant.new_boolean(this.changeColor);
         tuple[Shared.STYLE_COLOR] = GLib.Variant.new_string(this.color.to_string());
-        return GLib.Variant.new_tuple(tuple, tuple.length);
+        return GLib.Variant.new_tuple(tuple);
     },
 
     toString: function() {

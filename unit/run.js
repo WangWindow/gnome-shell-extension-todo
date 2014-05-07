@@ -52,6 +52,7 @@ imports.misc.extensionUtils = Override;
 imports.unit.tests.formatter;
 imports.unit.tests.jsTextFile;
 imports.unit.tests.markup;
+imports.unit.tests.settings;
 
 // Get the runner
 if (GjsUnit.instance.run() != 0) {

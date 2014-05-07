@@ -21,10 +21,10 @@ const ConfirmDialog = Extension.imports.confirmDialog;
 const EditDialog = Extension.imports.editDialog;
 const Errors = Extension.imports.errors;
 const Formatter = Extension.imports.formatter.Formatter;
-const JsPacker = Extension.imports.jsPacker;
 const JsTextFile = Extension.imports.jsTextFile;
 const Message = Extension.imports.messageDialog.MessageDialog;
 const ScrollablePopupMenu = Extension.imports.scrollablePopupMenu.ScrollablePopupMenu;
+const Settings = Extension.imports.settings.Settings;
 const Shared = Extension.imports.sharedConstants;
 const TodoMenuItem = Extension.imports.todoMenuItem.TodoMenuItem;
 const Utils = Extension.imports.utils;
@@ -32,7 +32,6 @@ const Utils = Extension.imports.utils;
 const Third = Extension.imports.third_party;
 const Decorator = Third.logDecorator.logDecorator.LogDecorator;
 const JsTodo = Third.jsTodoTxt.jsTodoTxt;
-const Lib = Third.lib;
 const Parser = Third.js_expression_eval.parser.Parser;
 
 const Gettext = imports.gettext;
@@ -181,17 +180,17 @@ const TodoTxtManager = new Lang.Class({
             return;
         }
         let markup = this.prioritiesMarkup[task.priority];
-        if (typeof markup == 'undefined') {
+        if (typeof markup == 'undefined' || markup === null) {
             return;
         }
         let style = '';
-        if (markup[Shared.STYLE_CHANGE_COLOR] === true) {
-            style = style + 'color:' + markup[Shared.STYLE_COLOR] + ';';
+        if (markup.changeColor === true) {
+            style = style + 'color:' + markup.color.to_string() + ';';
         }
-        if (markup[Shared.STYLE_BOLD] === true) {
+        if (markup.bold === true) {
             style = style + 'font-weight: bold;';
         }
-        if (markup[Shared.STYLE_ITALIC] === true) {
+        if (markup.italic === true) {
             style = style + 'font-style: italic;';
         }
         item.actor.set_style(style);
@@ -375,113 +374,77 @@ const TodoTxtManager = new Lang.Class({
     },
 
     _initSettings: function() {
-        let settings = new Lib.Settings(this.schema);
-        this.settings = settings.getSettings();
+        let params = {
+            settingsFile: Extension.path + '/settings.json',
+            schema: this.schema,
+            logger: this.logger
+        };
+        this.settings = new Settings(params);
     },
 
     _loadSettings: function() {
-        this.todofile = this.settings.get_string('todotxt-location').replace('$HOME', GLib.get_home_dir()).replace(
-            '~', GLib.get_home_dir());
-        this.donefile = this.settings.get_string('donetxt-location').replace('$HOME', GLib.get_home_dir()).replace(
-            '~', GLib.get_home_dir());
-        this.autoarchive = this.settings.get_boolean('auto-archive');
-        this.debugLevel = this.settings.get_int('debug-level');
-        this.groupBy = this.settings.get_int('group-by');
-        this.groupUngrouped = this.settings.get_boolean('group-ungrouped');
-        let prioritiesRawValue = this.settings.get_value('priorities-markup');
-        this.prioritiesMarkup = {};
-        JsPacker.unpack_priorities_dictionary(prioritiesRawValue, this.prioritiesMarkup);
-        this.showDoneButton = this.settings.get_boolean('show-done-or-archive-button');
-        this.showDeleteButton = this.settings.get_boolean('show-delete-button');
-        this.showProjectsLabel = this.settings.get_boolean('show-projects-label');
-        this.showContextsLabel = this.settings.get_boolean('show-contexts-label');
-        this.showNewTaskEntry = this.settings.get_boolean('show-new-task-entry');
-        this.stylePriorities = this.settings.get_boolean('style-priorities');
-        this.addCreationDate = this.settings.get_boolean('add-creation-date');
-        this.showEditButton = this.settings.get_boolean('show-edit-button');
-        this.showPriorityButtons = this.settings.get_boolean('show-priority-buttons');
-        this.showOpenInTextEditor = this.settings.get_boolean('show-open-in-text-editor');
-        this.clickAction = this.settings.get_int('click-action');
-        this.confirmDelete = this.settings.get_boolean('confirm-delete');
-        this.urlColor = this.settings.get_int('url-color');
-        this.customUrlColor = this.settings.get_string('custom-url-color');
-        this.expansionMode = this.settings.get_int('long-tasks-expansion-mode');
-        this.truncateLongTasks = this.settings.get_boolean('truncate-long-tasks');
-        this.longTasksMaxWidth = this.settings.get_int('long-tasks-max-width');
-        this.ellipsizeMode = this.settings.get_int('long-tasks-ellipsize-mode');
-        this.formatString = this.settings.get_string('display-format-string');
-        this.hidePattern = this.settings.get_string('hide-pattern');
-        this.hideIfPatternZero = this.settings.get_boolean('hide-if-pattern-zero');
+        this.todofile = this.settings.get('todotxt-location');
+        this.donefile = this.settings.get('donetxt-location');
+        this.autoarchive = this.settings.get('auto-archive');
+        this.debugMode = this.settings.get('debug-mode');
+        this.groupBy = this.settings.get('group-by');
+        this.groupUngrouped = this.settings.get('group-ungrouped');
+        this.prioritiesMarkup = this.settings.get('priorities-markup');
+        this.showDoneButton = this.settings.get('show-done-or-archive-button');
+        this.showDeleteButton = this.settings.get('show-delete-button');
+        this.showProjectsLabel = this.settings.get('show-projects-label');
+        this.showContextsLabel = this.settings.get('show-contexts-label');
+        this.showNewTaskEntry = this.settings.get('show-new-task-entry');
+        this.stylePriorities = this.settings.get('style-priorities');
+        this.addCreationDate = this.settings.get('add-creation-date');
+        this.showEditButton = this.settings.get('show-edit-button');
+        this.showPriorityButtons = this.settings.get('show-priority-buttons');
+        this.showOpenInTextEditor = this.settings.get('show-open-in-text-editor');
+        this.clickAction = this.settings.get('click-action');
+        this.confirmDelete = this.settings.get('confirm-delete');
+        this.urlColor = this.settings.get('url-color');
+        this.customUrlColor = this.settings.get('custom-url-color');
+        this.expansionMode = this.settings.get('long-tasks-expansion-mode');
+        this.truncateLongTasks = this.settings.get('truncate-long-tasks');
+        this.longTasksMaxWidth = this.settings.get('long-tasks-max-width');
+        this.ellipsizeMode = this.settings.get('long-tasks-ellipsize-mode');
+        this.formatString = this.settings.get('display-format-string');
+        this.hidePattern = this.settings.get('hide-pattern');
+        this.hideIfPatternZero = this.settings.get('hide-if-pattern-zero');
+
     },
 
     _connectSettingsSignals: function() {
-        if (this.connectedSignals === null) {
-            this.connectedSignals = [];
-            this.connectedSignals.push(this.settings.connect('changed::auto-archive',
-                Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::todotxt-location',
-                Lang.bind(this, this.onTodoFileChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::donetxt-location',
-                Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::debug-level',
-                Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::group-by',
-                Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::group-ungrouped',
-                Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::priorities-markup', Lang.bind(this,
-                this
-                .onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::show-done-or-archive-button', Lang.bind(
-                this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::show-delete-button', Lang.bind(this,
-                this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::show-projects-label', Lang.bind(this,
-                this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::show-contexts-label', Lang.bind(this,
-                this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::show-new-task-entry', Lang.bind(this,
-                this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::show-open-in-text-editor', Lang.bind(
-                this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::style-priorities',
-                Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::add-creation-date', Lang.bind(this,
-                this
-                .onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::show-edit-button',
-                Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::show-priority-buttons', Lang.bind(
-                this,
-                this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::click-action',
-                Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::open-key',
-                Lang.bind(this, this.onShortcutChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::open-and-focus-key', Lang.bind(this,
-                this.onShortcutChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::confirm-delete',
-                Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::url-color',
-                Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::custom-url-color',
-                Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::long-tasks-expansion-mode', Lang.bind(
-                this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::truncate-long-tasks', Lang.bind(this,
-                this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::long-tasks-max-width', Lang.bind(
-                this,
-                this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::long-tasks-ellipsize-mode', Lang.bind(
-                this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::display-format-string', Lang.bind(
-                this, this.onFormatStringChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::hide-pattern', Lang.bind(
-                this, this.onFormatStringChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::hide-if-pattern-zero', Lang.bind(
-                this, this.onFormatStringChanged)));
-        }
+        this.settings.registerForChange('auto-archive', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('todotxt-location', Lang.bind(this, this.onTodoFileChanged));
+        this.settings.registerForChange('donetxt-location', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('debug-mode', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('group-by', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('group-ungrouped', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('priorities-markup', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('show-done-or-archive-button', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('show-delete-button', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('show-projects-label', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('show-contexts-label', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('show-new-task-entry', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('show-open-in-text-editor', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('style-priorities', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('add-creation-date', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('show-edit-button', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('show-priority-buttons', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('click-action', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('open-key', Lang.bind(this, this.onShortcutChanged));
+        this.settings.registerForChange('open-and-focus-key', Lang.bind(this, this.onShortcutChanged));
+        this.settings.registerForChange('confirm-delete', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('url-color', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('custom-url-color', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('long-tasks-expansion-mode', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('truncate-long-tasks', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('long-tasks-max-width', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('long-tasks-ellipsize-mode', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('display-format-string', Lang.bind(this, this.onFormatStringChanged));
+        this.settings.registerForChange('hide-pattern', Lang.bind(this, this.onFormatStringChanged));
+        this.settings.registerForChange('hide-if-pattern-zero', Lang.bind(this, this.onFormatStringChanged));
     },
 
     _updateButtonText: function(special_case) {
@@ -723,8 +686,8 @@ const TodoTxtManager = new Lang.Class({
                 let donePath = GLib.build_filenamev([createPath, 'done.txt']);
                 GLib.file_set_contents(todoPath, '');
                 GLib.file_set_contents(donePath, '');
-                this.settings.set_string('todotxt-location', todoPath);
-                this.settings.set_string('donetxt-location', donePath);
+                this.settings.set('todotxt-location', todoPath);
+                this.settings.set('donetxt-location', donePath);
             }));
             this.menu.removeAll();
             this.menu.addMenuItem(errorItem);
@@ -757,7 +720,7 @@ const TodoTxtManager = new Lang.Class({
         this._cancel_monitors();
         global.display.remove_keybinding(openKey);
         global.display.remove_keybinding(focusKey);
-        let letSettings = this.settings;
+        let letSettings = this.settings.getGioSettings();
         if (this.connectedSignals !== null) {
             this.connectedSignals.forEach(function(signal) {
                     if (signal) {
@@ -785,7 +748,7 @@ const TodoTxtManager = new Lang.Class({
     },
 
     onFormatStringChanged: function() {
-        this.formatString = this.settings.get_string('display-format-string');
+        this.formatString = this.settings.get('display-format-string');
         this.hidePattern = this.settings.get_string('hide-pattern');
         this.hideIfPatternZero = this.settings.get_boolean('hide-if-pattern-zero');
         this.formatter.setFormatString(this.formatString);
@@ -804,10 +767,11 @@ const TodoTxtManager = new Lang.Class({
             if (typeof mode == 'undefined') {
                 mode = Shell.KeyBindingMode;
             }
-            Main.wm.addKeybinding(key, this.settings, Meta.KeyBindingFlags.NONE, mode.ALL, keyFunction);
+            Main.wm.addKeybinding(key, this.settings.getGioSettings(), Meta.KeyBindingFlags.NONE,
+                    mode.ALL, keyFunction);
             return;
         }
-        global.display.add_keybinding(key, this.settings, Meta.KeyBindingFlags.NONE, keyFunction);
+        global.display.add_keybinding(key, this.settings.getGioSettings(), Meta.KeyBindingFlags.NONE, keyFunction);
     },
 
     _removeKeyBinding: function(key) {
