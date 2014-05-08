@@ -51,6 +51,7 @@ imports.misc.extensionUtils = Override;
 // By importing here the suites, we automatically create the tests and add them to the runner
 imports.unit.tests.formatter;
 imports.unit.tests.jsTextFile;
+imports.unit.tests.markup;
 
 // Get the runner
 if (GjsUnit.instance.run() != 0) {
