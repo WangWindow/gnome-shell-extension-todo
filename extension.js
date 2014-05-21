@@ -150,7 +150,7 @@ TodoTxtManager.prototype = {
 
         entryNewTask.connect('key-press-event', function(o, e) {
             let symbol = e.get_key_symbol();
-            if (symbol == Clutter.Return) {
+            if ((symbol == Clutter.Return) || (symbol == Clutter.KP_Enter)) {
                 tasksMenu.close();
                 if (o.get_text() === '') {
                     return;

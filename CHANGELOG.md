@@ -1,5 +1,8 @@
 # Changelog
 
+## vxx "Sal"
+* Enable use of 'Keypad Enter' to confirm entry of a new task
+
 ## v16
 * Bugfix release:
 	* Bugfix release for "Manny" was rushed and again not properly tested.
