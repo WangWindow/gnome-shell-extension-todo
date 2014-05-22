@@ -468,6 +468,8 @@ Prefs.prototype = {
             _('Whether contexts are shown in the interace (does not affect grouping)'));
         this.buildSettingsSwitch(vbox, _('Show new task entry'), 'show-new-task-entry',
                 _('Whether an entry field is shown to create new tasks (new tasks can also be added by modifying the todo.txt file)'));
+        this.buildSettingsSwitch(vbox, _('Show \'open in text editor\''), 'show-open-in-text-editor',
+                _('Whether a menu element is shown to open the todo.txt file in the default text editor'));
 
         parentContainer.add(label);
         parentContainer.add(vbox);

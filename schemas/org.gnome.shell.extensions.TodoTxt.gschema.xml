@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist gettext-domain="gnome-shell-extensions-TodoTxt">
   <schema path="/org/gnome/shell/extensions/TodoTxt/" id="org.gnome.shell.extensions.TodoTxt">
-    <key name="todotxt-location" type="s">
-      <default>'~/todo.txt'</default>
-      <summary>Location of the todo.txt file</summary>
-      <description/>
-    </key>
-    <key name="donetxt-location" type="s">
-      <default>'~/done.txt'</default>
-      <summary>Location of the done.txt file</summary>
-      <description/>
-    </key>
+	<key name="todotxt-location" type="s">
+	  <default>'~/todo.txt'</default>
+	  <summary>Location of the todo.txt file</summary>
+	  <description/>
+	</key>
+	<key name="donetxt-location" type="s">
+	  <default>'~/done.txt'</default>
+	  <summary>Location of the done.txt file</summary>
+	  <description/>
+	</key>
 	<key name="auto-archive" type="b">
-      <default>false</default>
+	  <default>false</default>
 	  <summary>Auto-archive done tasks to the done.txt file or not</summary>
 	</key>
 	<key name="debug-mode" type="b">
@@ -90,6 +90,10 @@
 	<key name ="custom-url-color" type="s">
 		<default>"rgb(0,0,0)"</default>
 		<summary>Custom color to use for URLs if that option is selected</summary>
+	</key>
+	<key name="show-open-in-text-editor" type="b">
+		<default>false</default>
+		<summary>Whether 'open todo.txt file in text editor' is shown</summary>
 	</key>
   </schema>
 </schemalist>

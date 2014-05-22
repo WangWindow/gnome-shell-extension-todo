@@ -2,6 +2,7 @@
 
 ## vxx "Sal"
 * Enable use of 'Keypad Enter' to confirm entry of a new task
+* Add 'open todo.txt file in text editor' button
 
 ## v16
 * Bugfix release:

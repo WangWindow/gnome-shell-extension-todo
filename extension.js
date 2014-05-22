@@ -362,6 +362,7 @@ TodoTxtManager.prototype = {
         this.addCreationDate = this.settings.get_boolean('add-creation-date');
         this.showEditButton = this.settings.get_boolean('show-edit-button');
         this.showPriorityButtons = this.settings.get_boolean('show-priority-buttons');
+        this.showOpenInTextEditor = this.settings.get_boolean('show-open-in-text-editor');
         this.clickAction = this.settings.get_int('click-action');
         this.confirmDelete = this.settings.get_boolean('confirm-delete');
         this.urlColor = this.settings.get_int('url-color');
@@ -383,6 +384,7 @@ TodoTxtManager.prototype = {
             this.connectedSignals.push(this.settings.connect('changed::show-projects-label', Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::show-contexts-label', Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::show-new-task-entry', Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::show-open-in-text-editor', Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::style-priorities', Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::add-creation-date', Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::show-edit-button', Lang.bind(this, this.onParamChanged)));
@@ -400,7 +402,6 @@ TodoTxtManager.prototype = {
         let tasksMenu = this.menu;
         let buttonText = this.buttonText;
 
-        this._createNewTaskEntry();
 
         // Clear
         tasksMenu.removeAll();
@@ -423,18 +424,33 @@ TodoTxtManager.prototype = {
             buttonText.get_parent().remove_style_class_name('panelButtonWidth');
         }
 
-        // Separator
-        this.Separator = new PopupMenu.PopupSeparatorMenuItem();
-        tasksMenu.addMenuItem(this.Separator);
 
-        if (!this.showNewTaskEntry) {
+        if (!this.showNewTaskEntry && !this.showOpenInTextEditor) {
             return true;
         }
+
+        // Separator
+        let separator = new PopupMenu.PopupSeparatorMenuItem();
+        tasksMenu.addMenuItem(separator);
+
         // Bottom section
         let bottomSection = new PopupMenu.PopupMenuSection();
 
-        bottomSection.actor.add_actor(this.newTask);
-        bottomSection.actor.add_style_class_name('newTaskSection');
+        if (this.showNewTaskEntry) {
+            this._createNewTaskEntry();
+            bottomSection.actor.add_actor(this.newTask);
+            bottomSection.actor.add_style_class_name('newTaskSection');
+        }
+
+        if (this.showOpenInTextEditor) {
+            let editorButton = new PopupMenu.PopupMenuItem(_('Open todo.txt file in text editor'));
+            let _this = this;
+            editorButton.connect('activate', function() {
+                Gio.app_info_launch_default_for_uri(GLib.filename_to_uri(_this.todofile, null), global.create_app_launch_context());
+            });
+            bottomSection.addMenuItem(editorButton);
+        }
+
         tasksMenu.addMenuItem(bottomSection);
         return true;
     },
