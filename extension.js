@@ -431,27 +431,28 @@ TodoTxtManager.prototype = {
 
         // Separator
         let separator = new PopupMenu.PopupSeparatorMenuItem();
-        tasksMenu.addMenuItem(separator);
-
-        // Bottom section
-        let bottomSection = new PopupMenu.PopupMenuSection();
 
         if (this.showNewTaskEntry) {
+            tasksMenu.addMenuItem(separator);
+            let newTaskSection = new PopupMenu.PopupMenuSection();
             this._createNewTaskEntry();
-            bottomSection.actor.add_actor(this.newTask);
-            bottomSection.actor.add_style_class_name('newTaskSection');
+            newTaskSection.actor.add_actor(this.newTask);
+            newTaskSection.actor.add_style_class_name('newTaskSection');
+            tasksMenu.addMenuItem(newTaskSection);
         }
 
         if (this.showOpenInTextEditor) {
+            tasksMenu.addMenuItem(separator);
+            let editorSection = new PopupMenu.PopupMenuSection();
             let editorButton = new PopupMenu.PopupMenuItem(_('Open todo.txt file in text editor'));
             let _this = this;
             editorButton.connect('activate', function() {
                 Gio.app_info_launch_default_for_uri(GLib.filename_to_uri(_this.todofile, null), global.create_app_launch_context());
             });
-            bottomSection.addMenuItem(editorButton);
+            editorSection.addMenuItem(editorButton);
+            tasksMenu.addMenuItem(editorSection);
         }
 
-        tasksMenu.addMenuItem(bottomSection);
         return true;
     },
 
