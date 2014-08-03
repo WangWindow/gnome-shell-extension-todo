@@ -1,5 +1,5 @@
 /*!
-	Shared members and static functions.
+    Shared members and static functions.
 */
 var TodoTxt = {
 
@@ -15,19 +15,19 @@ var TodoTxt = {
     _priority_re: /^\(([A-Z])\)/,
     _priority_replace_re: /^\([A-Z]\)\s*/,
 
-    _context_re: /@(\S+)/g,
+    _context_re: /\s@(\S+)/g,
     _context_replace_re: /\s*@\S+\s*/g,
 
-    _project_re: /\+(\S+)/g,
+    _project_re: /\s\+(\S+)/g,
     _project_replace_re: /\s*\+\S+\s*/g,
 
     /*!
-		Parse a string of lines.
+        Parse a string of lines.
 
-		\param contents A string
+        \param contents A string
 
-		\returns An array of TodoTxtItem objects.
-	*/
+        \returns An array of TodoTxtItem objects.
+    */
     parse: function(contents) {
         var items = [],
             lines = contents.split('\n'),
@@ -42,23 +42,23 @@ var TodoTxt = {
     },
 
     /*!
-		Parses a single line into a TodoTxtItem object.
+        Parses a single line into a TodoTxtItem object.
 
-		\param line A string.
+        \param line A string.
 
-		\returns A TodoTxtItem object representing that line.
-	*/
+        \returns A TodoTxtItem object representing that line.
+    */
     parseLine: function(line) {
         return new TodoTxtItem(line);
     },
 
     /*!
-		Render an array of items into string.
+        Render an array of items into string.
 
-		\param items An array of valid TodoTxtItem objects.
+        \param items An array of valid TodoTxtItem objects.
 
-		\returns A string representation of the items.
-	*/
+        \returns A string representation of the items.
+    */
     render: function(items) {
         var lines = [],
             i;
@@ -71,12 +71,12 @@ var TodoTxt = {
     },
 
     /*
-		Render a single item to a single line. No newline.
+        Render a single item to a single line. No newline.
 
-		\param item A valid TodoTxtItem object
+        \param item A valid TodoTxtItem object
 
-		\returns A string representation of the item.
-	*/
+        \returns A string representation of the item.
+    */
     renderItem: function(item) {
         return item.toString();
     }
@@ -115,10 +115,10 @@ function TodoTxtItem(line) {
     };
 
     /*!
-		Render this object to a string.
+        Render this object to a string.
 
-		\returns A string representation of this object.
-	*/
+        \returns A string representation of this object.
+    */
     this.toString = function() {
         var line = this.text;
         if (null !== this.date) {
@@ -140,12 +140,12 @@ function TodoTxtItem(line) {
     };
 
     /*!
-		Parse a string into this object.
+        Parse a string into this object.
 
-		\param line A string in todo.txt format to parse.
+        \param line A string in todo.txt format to parse.
 
-		\throws Exception On an empty task.
-	*/
+        \throws Exception On an empty task.
+    */
     this.parse = function(line) {
         var date_pieces;
 
@@ -186,7 +186,7 @@ function TodoTxtItem(line) {
         if (null !== contexts) {
             this.contexts = [];
             for (let i = 0; i < contexts.length; i++) {
-                this.contexts.push(contexts[i].substr(1));
+                this.contexts.push(contexts[i].substr(2));
             }
             line = line.replace(TodoTxt._context_replace_re, ' ');
         }
@@ -196,7 +196,7 @@ function TodoTxtItem(line) {
         if (null !== projects) {
             this.projects = [];
             for (let i = 0; i < projects.length; i++) {
-                this.projects.push(projects[i].substr(1));
+                this.projects.push(projects[i].substr(2));
             }
             line = line.replace(TodoTxt._project_replace_re, ' ');
         }
