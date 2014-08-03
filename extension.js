@@ -117,7 +117,9 @@ TodoTxtManager.prototype = {
         this.groupedTasksParameter[Shared.GROUP_BY_CONTEXTS] = 'contexts';
 
         this.buttonText = new St.Label({
-            text: _('[...]')
+            text: _('[...]'),
+            y_expand: true,
+            y_align: Clutter.ActorAlign.CENTER
         });
         this.buttonText.set_style('text-align:center;');
         this.actor.add_actor(this.buttonText);
