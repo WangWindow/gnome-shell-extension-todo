@@ -5,6 +5,7 @@
 * Add 'open todo.txt file in text editor' button
 * Fix vertical alignment of button in top bar on gnome 3.12
 * Update jsTodoTxt version to 0.5.1 (fixes parsing of tasks with + and @)
+* Fix horizontal alignment of buttons on gnome 3.10+
 
 ## v16
 * Bugfix release:

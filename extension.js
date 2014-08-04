@@ -80,6 +80,7 @@ const PopupUrlMenuItem = new Lang.Class({
         let highlighter = new UrlHighlighter.TaskURLHighlighter(text, false, true, markupFunction);
         this.label = highlighter.actor;
         this.addActor(this.label);
+        this.label.x_expand = true;
     }
 });
 
