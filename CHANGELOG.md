@@ -3,6 +3,8 @@
 ## vxx "Sal"
 * Enable use of 'Keypad Enter' to confirm entry of a new task
 * Add 'open todo.txt file in text editor' button
+* Fix vertical alignment of button in top bar on gnome 3.12
+* Update jsTodoTxt version to 0.5.1 (fixes parsing of tasks with + and @)
 
 ## v16
 * Bugfix release:
