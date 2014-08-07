@@ -449,8 +449,8 @@ TodoTxtManager.prototype = {
             let editorSection = new PopupMenu.PopupMenuSection();
             let editorButton = new PopupMenu.PopupMenuItem(_('Open todo.txt file in text editor'));
             let _this = this;
-            editorButton.connect('activate', function() {
-                Gio.app_info_launch_default_for_uri(GLib.filename_to_uri(_this.todofile, null), global.create_app_launch_context());
+            editorButton.connect('activate', function(object, event) {
+                Gio.AppInfo.launch_default_for_uri(GLib.filename_to_uri(_this.todofile, null), global.create_app_launch_context(event.get_time(), 0));
             });
             editorSection.addMenuItem(editorButton);
             tasksMenu.addMenuItem(editorSection);
