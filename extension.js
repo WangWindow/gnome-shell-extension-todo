@@ -247,7 +247,8 @@ TodoTxtManager.prototype = {
             child: new St.Icon({
                 icon_name: icon,
                 icon_size: 16
-            })
+            }),
+            y_align: St.Align.START
         });
         return button;
     },
