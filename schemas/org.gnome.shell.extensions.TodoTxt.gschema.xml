@@ -87,7 +87,7 @@
 		<default>1</default>
 		<summary>Color to display URLs in tasks. Valid values: 0 (task color), 1 (theme color), 2 (custom color)</summary>
 	</key>
-	<key name ="custom-url-color" type="s">
+	<key name="custom-url-color" type="s">
 		<default>"rgb(0,0,0)"</default>
 		<summary>Custom color to use for URLs if that option is selected</summary>
 	</key>
