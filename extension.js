@@ -262,6 +262,19 @@ TodoTxtManager.prototype = {
         item.addActor(doneButton);
     },
 
+    _addExpandButton: function(task, item) {
+        let expandButton = this._createButton('content-loading-symbolic');
+        expandButton.connect('clicked', function() {
+            if (item.labelExpanded) {
+                item.contractLabel();
+            }
+            else {
+                item.expandLabel();
+            }
+       });
+       item.addActor(expandButton);
+    },
+
     _addArchiveButton: function(task, item) {
         let archiveButton = this._createButton('document-save-symbolic');
         let _this = this;
@@ -315,6 +328,7 @@ TodoTxtManager.prototype = {
     },
 
     _addButtons: function(task, item) {
+        this._addExpandButton(task, item);
         if (this.showDoneButton) {
             if (!task.complete) {
                 this._addDoneButton(task, item);
