@@ -41,6 +41,7 @@ let metaData;
 const PopupUrlMenuItem = new Lang.Class({
     Name: 'PopupUrlMenuItem',
     Extends: PopupMenu.PopupBaseMenuItem,
+    labelExpanded: false,
 
     _RGBAColorToHex: function(rgbaColor) {
         return (0 + (Math.round(rgbaColor * 255)).toString(16)).slice(-2);
@@ -52,6 +53,26 @@ const PopupUrlMenuItem = new Lang.Class({
         return '#' + this._RGBAColorToHex(rgbaColor.red) + '' +
             this._RGBAColorToHex(rgbaColor.green) + '' +
             this._RGBAColorToHex(rgbaColor.blue);
+    },
+
+    expandLabel: function() {
+        if (!this.labelExpanded) {
+            this.label.clutter_text.set_ellipsize(imports.gi.Pango.EllipsizeMode.NONE);
+            this.label.clutter_text.set_line_wrap(true);
+            this.label.clutter_text.set_line_wrap_mode(imports.gi.Pango.WrapMode.WORD_CHAR);
+            this.label.set_height(this.label.clutter_text.get_height());
+            this.labelExpanded = true;
+        }
+    },
+
+    contractLabel: function() {
+        if (this.labelExpanded) {
+            this.label.clutter_text.set_ellipsize(imports.gi.Pango.EllipsizeMode.MIDDLE);
+            this.label.clutter_text.set_line_wrap(false);
+            this.label.clutter_text.set_line_wrap_mode(imports.gi.Pango.WrapMode.WORD_CHAR);
+            this.label.set_height(-1);
+            this.labelExpanded = false;
+        }
     },
 
     _init: function(text, urlColor, customUrlColor, params) {
@@ -80,6 +101,17 @@ const PopupUrlMenuItem = new Lang.Class({
         let highlighter = new UrlHighlighter.TaskURLHighlighter(text, false, true, markupFunction);
         this.label = highlighter.actor;
         this.label.clutter_text.set_ellipsize(imports.gi.Pango.EllipsizeMode.MIDDLE);
+        this.label.set_reactive(true);
+        this.label.connect('scroll-event', Lang.bind(this, function(o, e) {
+            if (e.get_scroll_direction() == Clutter.ScrollDirection.UP) {
+                this.contractLabel();
+                return;
+            }
+            if (e.get_scroll_direction() == Clutter.ScrollDirection.DOWN) {
+                this.expandLabel();
+                return;
+            }
+        }));
         this.label.clutter_text.set_width(200);
         this.addActor(this.label);
         this.label.x_expand = true;
@@ -252,7 +284,6 @@ TodoTxtManager.prototype = {
             else {
                 _this.buttonText.set_text('[...]');
                 _this.removeTask(task);
-
             }
         });
         item.addActor(deleteButton);
