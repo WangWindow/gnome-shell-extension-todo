@@ -15,3 +15,7 @@ const CLICK_ACTION_NONE = 2;
 const URL_COLOR_TASK = 0;
 const URL_COLOR_THEME = 1;
 const URL_COLOR_CUSTOM = 2;
+// Constant indicating the mode to expand ellipsized tasks
+const TASK_EXPAND_SCROLL = 0;
+const TASK_EXPAND_BUTTON = 1;
+const TASK_EXPAND_BOTH = 2;

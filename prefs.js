@@ -475,6 +475,28 @@ Prefs.prototype = {
         parentContainer.add(vbox);
     },
 
+    buildTaskTruncationSettings: function(parentContainer) {
+        let label = new Gtk.Label({
+            label: _('<b>Truncating</b>'),
+            use_markup: true,
+            xalign: 0
+        });
+        let vbox = new Gtk.Box({
+            orientation: Gtk.Orientation.VERTICAL,
+            margin_left: 20
+        });
+
+        let options = [];
+        options[Shared.TASK_EXPAND_SCROLL] = _('Scroll up/down to contract/expand');
+        options[Shared.TASK_EXPAND_BUTTON] = _('Dedicated button');
+        options[Shared.TASK_EXPAND_BOTH] = _('Both');
+
+        this.buildComboBox(vbox, _('Method to expand/contract truncated tasks'), 'long-tasks-expansion-mode', options, _('The action that will initiate expansion and contraction of tasks'));
+
+        parentContainer.add(label);
+        parentContainer.add(vbox);
+    },
+
     buildLinkColorSettings: function(parentContainer) {
         let label = new Gtk.Label({
             label: _('<b>Color for URLs</b>'),
@@ -571,6 +593,7 @@ Prefs.prototype = {
         this.buildGroupingSettings(page);
         this.buildShowHideElementsSettings(page);
         this.buildLinkColorSettings(page);
+        this.buildTaskTruncationSettings(page);
         notebook.append_page(page, title);
     },
 

@@ -75,7 +75,7 @@ const PopupUrlMenuItem = new Lang.Class({
         }
     },
 
-    _init: function(text, urlColor, customUrlColor, params) {
+    _init: function(text, urlColor, customUrlColor, expansionMode, params) {
         this.parent(params);
         if (!('addActor' in PopupUrlMenuItem.prototype)) {
             PopupUrlMenuItem.prototype.addActor = function(element) {
@@ -102,16 +102,18 @@ const PopupUrlMenuItem = new Lang.Class({
         this.label = highlighter.actor;
         this.label.clutter_text.set_ellipsize(imports.gi.Pango.EllipsizeMode.MIDDLE);
         this.label.set_reactive(true);
-        this.label.connect('scroll-event', Lang.bind(this, function(o, e) {
-            if (e.get_scroll_direction() == Clutter.ScrollDirection.UP) {
-                this.contractLabel();
-                return;
-            }
-            if (e.get_scroll_direction() == Clutter.ScrollDirection.DOWN) {
-                this.expandLabel();
-                return;
-            }
-        }));
+        if (expansionMode == Shared.TASK_EXPAND_SCROLL || expansionMode == Shared.TASK_EXPAND_BOTH) {
+            this.label.connect('scroll-event', Lang.bind(this, function(o, e) {
+                if (e.get_scroll_direction() == Clutter.ScrollDirection.UP) {
+                    this.contractLabel();
+                    return;
+                }
+                if (e.get_scroll_direction() == Clutter.ScrollDirection.DOWN) {
+                    this.expandLabel();
+                    return;
+                }
+            }));
+        }
         this.label.clutter_text.set_width(200);
         this.addActor(this.label);
         this.label.x_expand = true;
@@ -141,6 +143,7 @@ TodoTxtManager.prototype = {
     monitor: null,
     linkMonitor: null,
     confirmDelete: true,
+    expansionMode: Shared.TASK_EXPAND_SCROLL,
 
     _init: function() {
         PanelMenu.Button.prototype._init.call(this, St.Align.START);
@@ -329,7 +332,9 @@ TodoTxtManager.prototype = {
     },
 
     _addButtons: function(task, item) {
-        this._addExpandButton(task, item);
+        if (this.expansionMode == Shared.TASK_EXPAND_BUTTON || this.expansionMode == Shared.TASK_EXPAND_BOTH) {
+            this._addExpandButton(task, item);
+        }
         if (this.showDoneButton) {
             if (!task.complete) {
                 this._addDoneButton(task, item);
@@ -367,7 +372,7 @@ TodoTxtManager.prototype = {
     },
 
     _createTodoItem: function(task) {
-        let item = new PopupUrlMenuItem(task.text, this.urlColor, this.customUrlColor);
+        let item = new PopupUrlMenuItem(task.text, this.urlColor, this.customUrlColor, this.expansionMode);
         this._addProjectsLabel(task, item);
         this._addContextsLabel(task, item);
         this._addButtons(task, item);
@@ -418,6 +423,7 @@ TodoTxtManager.prototype = {
         this.confirmDelete = this.settings.get_boolean('confirm-delete');
         this.urlColor = this.settings.get_int('url-color');
         this.customUrlColor = this.settings.get_string('custom-url-color');
+        this.expansionMode = this.settings.get_int('long-tasks-expansion-mode');
     },
 
     _connectSettingsSignals: function() {
@@ -446,6 +452,7 @@ TodoTxtManager.prototype = {
             this.connectedSignals.push(this.settings.connect('changed::confirm-delete', Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::url-color', Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::custom-url-color', Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::long-tasks-expansion-mode', Lang.bind(this, this.onParamChanged)));
         }
     },
 
