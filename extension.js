@@ -79,6 +79,8 @@ const PopupUrlMenuItem = new Lang.Class({
 
         let highlighter = new UrlHighlighter.TaskURLHighlighter(text, false, true, markupFunction);
         this.label = highlighter.actor;
+        this.label.clutter_text.set_ellipsize(imports.gi.Pango.EllipsizeMode.MIDDLE);
+        this.label.clutter_text.set_width(200);
         this.addActor(this.label);
         this.label.x_expand = true;
     }
