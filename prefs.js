@@ -486,6 +486,7 @@ Prefs.prototype = {
             margin_left: 20
         });
 
+        this.buildSettingsSwitch(vbox, _('Truncate long tasks'), 'truncate-long-tasks', _('Whether long tasks are truncated if they exceed a specified width'));
         let options = [];
         options[Shared.TASK_EXPAND_SCROLL] = _('Scroll up/down to contract/expand');
         options[Shared.TASK_EXPAND_BUTTON] = _('Dedicated button');

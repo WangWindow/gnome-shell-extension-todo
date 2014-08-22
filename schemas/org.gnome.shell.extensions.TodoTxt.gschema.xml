@@ -95,6 +95,10 @@
 		<default>false</default>
 		<summary>Whether 'open todo.txt file in text editor' is shown</summary>
 	</key>
+	<key name="truncate-long-tasks" type="b">
+		<default>false</default>
+		<summary>Whether long tasks are shown truncated instead of full width</summary>
+	</key>
 	<key name="long-tasks-expansion-mode" type="i">
 		<default>0</default>
 		<summary>Mode to expand ellipsized tasks. Valid values: 0 (scroll on label), 1 (expansion button), 2 (both)</summary>
