@@ -6,6 +6,8 @@
 * Fix vertical alignment of button in top bar on gnome 3.12
 * Update jsTodoTxt version to 0.5.1 (fixes parsing of tasks with + and @)
 * Fix horizontal alignment of buttons on gnome 3.10+
+* Allow truncation of long tasks
+* Fix a clutter warning
 
 ## v16
 * Bugfix release:
