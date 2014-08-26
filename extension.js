@@ -514,11 +514,8 @@ TodoTxtManager.prototype = {
             return true;
         }
 
-        // Separator
-        let separator = new PopupMenu.PopupSeparatorMenuItem();
-
         if (this.showNewTaskEntry) {
-            tasksMenu.addMenuItem(separator);
+            tasksMenu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
             let newTaskSection = new PopupMenu.PopupMenuSection();
             this._createNewTaskEntry();
             newTaskSection.actor.add_actor(this.newTask);
@@ -527,7 +524,7 @@ TodoTxtManager.prototype = {
         }
 
         if (this.showOpenInTextEditor) {
-            tasksMenu.addMenuItem(separator);
+            tasksMenu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
             let editorSection = new PopupMenu.PopupMenuSection();
             let editorButton = new PopupMenu.PopupMenuItem(_('Open todo.txt file in text editor'));
             let _this = this;
