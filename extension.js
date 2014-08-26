@@ -75,7 +75,7 @@ const PopupUrlMenuItem = new Lang.Class({
         }
     },
 
-    _init: function(text, urlColor, customUrlColor, truncateLongTasks, expansionMode, params) {
+    _init: function(text, urlColor, customUrlColor, truncateLongTasks, expansionMode, maxWidth, params) {
         this.parent(params);
         if (!('addActor' in PopupUrlMenuItem.prototype)) {
             PopupUrlMenuItem.prototype.addActor = function(element) {
@@ -121,7 +121,7 @@ const PopupUrlMenuItem = new Lang.Class({
                 }
             }));
         }
-        this.label.set_style('max-width: 400px');
+        this.label.set_style('max-width: ' + maxWidth + 'px');
     }
 });
 
@@ -150,6 +150,7 @@ TodoTxtManager.prototype = {
     confirmDelete: true,
     expansionMode: Shared.TASK_EXPAND_SCROLL,
     truncateLongTasks: false,
+    longTasksMaxWidth: 300,
 
     _init: function() {
         PanelMenu.Button.prototype._init.call(this, St.Align.START);
@@ -378,7 +379,7 @@ TodoTxtManager.prototype = {
     },
 
     _createTodoItem: function(task) {
-        let item = new PopupUrlMenuItem(task.text, this.urlColor, this.customUrlColor, this.truncateLongTasks, this.expansionMode);
+        let item = new PopupUrlMenuItem(task.text, this.urlColor, this.customUrlColor, this.truncateLongTasks, this.expansionMode, this.longTasksMaxWidth);
         this._addProjectsLabel(task, item);
         this._addContextsLabel(task, item);
         this._addButtons(task, item);
@@ -431,6 +432,7 @@ TodoTxtManager.prototype = {
         this.customUrlColor = this.settings.get_string('custom-url-color');
         this.expansionMode = this.settings.get_int('long-tasks-expansion-mode');
         this.truncateLongTasks = this.settings.get_boolean('truncate-long-tasks');
+        this.longTasksMaxWidth = this.settings.get_int('long-tasks-max-width');
     },
 
     _connectSettingsSignals: function() {
@@ -461,6 +463,7 @@ TodoTxtManager.prototype = {
             this.connectedSignals.push(this.settings.connect('changed::custom-url-color', Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::long-tasks-expansion-mode', Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::truncate-long-tasks', Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::long-tasks-max-width', Lang.bind(this, this.onParamChanged)));
         }
     },
 

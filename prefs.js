@@ -310,6 +310,39 @@ Prefs.prototype = {
         parentContainer.add(comboHbox);
     },
 
+    buildSpinButton: function(parentContainer, labelText, setting, help) {
+        let spinHbox = new Gtk.Box({
+            orientation: Gtk.Orientation.HORIZONTAL
+        });
+        let spinLabel = new Gtk.Label({
+            label: labelText,
+            xalign: 0
+        });
+        let adjustment = new Gtk.Adjustment({
+            lower: 1,
+            upper: 65535,
+            step_increment: 1
+        });
+        let spinButton = new Gtk.SpinButton({
+            adjustment: adjustment,
+            snap_to_ticks: true
+        });
+        spinButton.set_value(this.settings.get_int(setting));
+        let _this = this;
+        spinButton.connect('value-changed', function(entry) {
+            _this.settings.set_int(setting, entry.get_value_as_int());
+        });
+
+        if (help !== undefined) {
+            spinLabel.set_tooltip_text(help);
+            spinButton.set_tooltip_text(help);
+        }
+
+        spinHbox.pack_start(spinLabel, true, true, 0);
+        spinHbox.add(spinButton);
+        parentContainer.add(spinHbox);
+    },
+
     buildAcceleratorSettings: function(parentContainer) {
         let label = new Gtk.Label({
             label: _('<b>Shortcuts</b>'),
@@ -491,6 +524,8 @@ Prefs.prototype = {
         options[Shared.TASK_EXPAND_SCROLL] = _('Scroll up/down to contract/expand');
         options[Shared.TASK_EXPAND_BUTTON] = _('Dedicated button');
         options[Shared.TASK_EXPAND_BOTH] = _('Both');
+
+        this.buildSpinButton(vbox, _('Maximum task width in pixels'), 'long-tasks-max-width', _('The maximum width of tasks that is displayed. Longer tasks will be truncated'));
 
         this.buildComboBox(vbox, _('Method to expand/contract truncated tasks'), 'long-tasks-expansion-mode', options, _('The action that will initiate expansion and contraction of tasks'));
 
