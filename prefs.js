@@ -520,14 +520,20 @@ Prefs.prototype = {
         });
 
         this.buildSettingsSwitch(vbox, _('Truncate long tasks'), 'truncate-long-tasks', _('Whether long tasks are truncated if they exceed a specified width'));
+
+        this.buildSpinButton(vbox, _('Maximum task width in pixels'), 'long-tasks-max-width', _('The maximum width of tasks that is displayed. Longer tasks will be truncated'));
+
         let options = [];
         options[Shared.TASK_EXPAND_SCROLL] = _('Scroll up/down to contract/expand');
         options[Shared.TASK_EXPAND_BUTTON] = _('Dedicated button');
         options[Shared.TASK_EXPAND_BOTH] = _('Both');
-
-        this.buildSpinButton(vbox, _('Maximum task width in pixels'), 'long-tasks-max-width', _('The maximum width of tasks that is displayed. Longer tasks will be truncated'));
-
         this.buildComboBox(vbox, _('Method to expand/contract truncated tasks'), 'long-tasks-expansion-mode', options, _('The action that will initiate expansion and contraction of tasks'));
+
+        let ellipsizeOptions = [];
+        ellipsizeOptions[Shared.TASK_ELLIPSIZE_START] = _('Start');
+        ellipsizeOptions[Shared.TASK_ELLIPSIZE_MIDDLE] = _('Middle');
+        ellipsizeOptions[Shared.TASK_ELLIPSIZE_END] = _('End');
+        this.buildComboBox(vbox, _('Location to truncate long tasks'), 'long-tasks-ellipsize-mode', ellipsizeOptions, _('The location in the task text where the ellipsization will occur'));
 
         parentContainer.add(label);
         parentContainer.add(vbox);
