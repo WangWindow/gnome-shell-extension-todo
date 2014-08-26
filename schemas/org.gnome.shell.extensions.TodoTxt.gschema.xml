@@ -107,5 +107,10 @@
 		<default>0</default>
 		<summary>Mode to expand ellipsized tasks. Valid values: 0 (scroll on label), 1 (expansion button), 2 (both)</summary>
 	</key>
+	<key name="long-tasks-ellipsize-mode" type="i">
+		<default>1</default>
+		<summary>How truncated tasks are ellipsized. Valid values: 0 (omit start characters), 1
+		(omit middle characters), 2 (omit end characters)</summary>
+	</key>
   </schema>
 </schemalist>

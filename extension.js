@@ -27,6 +27,7 @@ const MessageTray = imports.ui.messageTray;
 const Util = imports.misc.util;
 const Gdk = imports.gi.Gdk;
 const UrlHighlighter = Extension.imports.urlHighlighter;
+const Ellipsize = imports.gi.Pango.EllipsizeMode;
 
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
@@ -42,6 +43,7 @@ const PopupUrlMenuItem = new Lang.Class({
     Name: 'PopupUrlMenuItem',
     Extends: PopupMenu.PopupBaseMenuItem,
     labelExpanded: false,
+    ellipsizeMode: Shared.TASK_ELLIPSIZE_MIDDLE,
 
     _RGBAColorToHex: function(rgbaColor) {
         return (0 + (Math.round(rgbaColor * 255)).toString(16)).slice(-2);
@@ -57,7 +59,7 @@ const PopupUrlMenuItem = new Lang.Class({
 
     expandLabel: function() {
         if (!this.labelExpanded) {
-            this.label.clutter_text.set_ellipsize(imports.gi.Pango.EllipsizeMode.NONE);
+            this.label.clutter_text.set_ellipsize(Ellipsize.NONE);
             this.label.clutter_text.set_line_wrap(true);
             this.label.clutter_text.set_line_wrap_mode(imports.gi.Pango.WrapMode.WORD_CHAR);
             this.label.set_height(this.label.clutter_text.get_preferred_height(1));
@@ -65,9 +67,19 @@ const PopupUrlMenuItem = new Lang.Class({
         }
     },
 
+    _convertEllipsizeMode: function(configEllipsizeMode) {
+        if (this.ellipsizeMode == Shared.TASK_ELLIPSIZE_START) {
+            return Ellipsize.START;
+        }
+        if (this.ellipsizeMode == Shared.TASK_ELLIPSIZE_MIDDLE) {
+            return Ellipsize.MIDDLE;
+        }
+        return Ellipsize.END;
+    },
+
     contractLabel: function() {
         if (this.labelExpanded) {
-            this.label.clutter_text.set_ellipsize(imports.gi.Pango.EllipsizeMode.MIDDLE);
+            this.label.clutter_text.set_ellipsize(this._convertEllipsizeMode(this.ellipsizeMode));
             this.label.clutter_text.set_line_wrap(false);
             this.label.clutter_text.set_line_wrap_mode(imports.gi.Pango.WrapMode.WORD_CHAR);
             this.label.set_height(-1);
@@ -75,8 +87,9 @@ const PopupUrlMenuItem = new Lang.Class({
         }
     },
 
-    _init: function(text, urlColor, customUrlColor, truncateLongTasks, expansionMode, maxWidth, params) {
+    _init: function(text, urlColor, customUrlColor, truncateLongTasks, expansionMode, maxWidth, ellipsizeMode, params) {
         this.parent(params);
+        this.ellipsizeMode = ellipsizeMode;
         if (!('addActor' in PopupUrlMenuItem.prototype)) {
             PopupUrlMenuItem.prototype.addActor = function(element) {
                 this.actor.add(element);
@@ -107,7 +120,7 @@ const PopupUrlMenuItem = new Lang.Class({
             return;
         }
 
-        this.label.clutter_text.set_ellipsize(imports.gi.Pango.EllipsizeMode.MIDDLE);
+        this.label.clutter_text.set_ellipsize(this._convertEllipsizeMode(this.ellipsizeMode));
         this.label.set_reactive(true);
         if (expansionMode == Shared.TASK_EXPAND_SCROLL || expansionMode == Shared.TASK_EXPAND_BOTH) {
             this.label.connect('scroll-event', Lang.bind(this, function(o, e) {
@@ -151,6 +164,7 @@ TodoTxtManager.prototype = {
     expansionMode: Shared.TASK_EXPAND_SCROLL,
     truncateLongTasks: false,
     longTasksMaxWidth: 300,
+    ellipsizeMode: Shared.TASK_ELLIPSIZE_MIDDLE,
 
     _init: function() {
         PanelMenu.Button.prototype._init.call(this, St.Align.START);
@@ -379,7 +393,7 @@ TodoTxtManager.prototype = {
     },
 
     _createTodoItem: function(task) {
-        let item = new PopupUrlMenuItem(task.text, this.urlColor, this.customUrlColor, this.truncateLongTasks, this.expansionMode, this.longTasksMaxWidth);
+        let item = new PopupUrlMenuItem(task.text, this.urlColor, this.customUrlColor, this.truncateLongTasks, this.expansionMode, this.longTasksMaxWidth, this.ellipsizeMode);
         this._addProjectsLabel(task, item);
         this._addContextsLabel(task, item);
         this._addButtons(task, item);
@@ -433,6 +447,7 @@ TodoTxtManager.prototype = {
         this.expansionMode = this.settings.get_int('long-tasks-expansion-mode');
         this.truncateLongTasks = this.settings.get_boolean('truncate-long-tasks');
         this.longTasksMaxWidth = this.settings.get_int('long-tasks-max-width');
+        this.ellipsizeMode = this.settings.get_int('long-tasks-ellipsize-mode');
     },
 
     _connectSettingsSignals: function() {
@@ -464,6 +479,7 @@ TodoTxtManager.prototype = {
             this.connectedSignals.push(this.settings.connect('changed::long-tasks-expansion-mode', Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::truncate-long-tasks', Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::long-tasks-max-width', Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::long-tasks-ellipsize-mode', Lang.bind(this, this.onParamChanged)));
         }
     },
 
