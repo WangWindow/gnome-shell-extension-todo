@@ -15,4 +15,8 @@ function assertThrows(testFunction, expectedError) {
     return '';
 }
 
+function deleteFile(file) {
+    return file['delete'](null);
+}
+
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
