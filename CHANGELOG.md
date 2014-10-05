@@ -1,6 +1,6 @@
 # Changelog
 
-## vxx "Sal"
+## v17 "Sal"
 * Enable use of 'Keypad Enter' to confirm entry of a new task
 * Add 'open todo.txt file in text editor' button
 * Fix vertical alignment of button in top bar on gnome 3.12
