@@ -44,6 +44,7 @@ const PopupUrlMenuItem = new Lang.Class({
     Extends: PopupMenu.PopupBaseMenuItem,
     labelExpanded: false,
     ellipsizeMode: Shared.TASK_ELLIPSIZE_MIDDLE,
+    maxWidth: undefined,
 
     _RGBAColorToHex: function(rgbaColor) {
         return (0 + (Math.round(rgbaColor * 255)).toString(16)).slice(-2);
@@ -59,10 +60,15 @@ const PopupUrlMenuItem = new Lang.Class({
 
     expandLabel: function() {
         if (!this.labelExpanded) {
+            let singleLineWidth = this.label.clutter_text.get_preferred_width(-1)[1];
+            let singleLineHeight = this.label.clutter_text.get_preferred_height(-1)[1];
+            let numberOfLinesNeeded = Math.round((singleLineWidth / this.maxWidth) + 1);
+
             this.label.clutter_text.set_ellipsize(Ellipsize.NONE);
             this.label.clutter_text.set_line_wrap(true);
             this.label.clutter_text.set_line_wrap_mode(imports.gi.Pango.WrapMode.WORD_CHAR);
-            this.label.set_height(this.label.clutter_text.get_preferred_height(1));
+            this.label.set_height(numberOfLinesNeeded * singleLineHeight);
+
             this.labelExpanded = true;
         }
     },
@@ -90,6 +96,7 @@ const PopupUrlMenuItem = new Lang.Class({
     _init: function(text, urlColor, customUrlColor, truncateLongTasks, expansionMode, maxWidth, ellipsizeMode, params) {
         this.parent(params);
         this.ellipsizeMode = ellipsizeMode;
+        this.maxWidth = maxWidth;
         if (!('addActor' in PopupUrlMenuItem.prototype)) {
             PopupUrlMenuItem.prototype.addActor = function(element) {
                 this.actor.add(element);
