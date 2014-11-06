@@ -16,12 +16,17 @@
 	background-gradient-start: rgba(5,5,6,0.1);
 	background-gradient-end: rgba(254,254,254,0.1);
 	background-gradient-direction: vertical;
-	selected-color: black;
-	caret-color: rgb(128, 128, 128);
+	selected-color: white;
+	caret-color: rgb(64, 64, 64);
 	caret-size: 1px;
 	width: 250px;
 	transition-duration: 300;
 	box-shadow: inset 0px 2px 4px rgba(0,0,0,0.6);
+}
+
+#newTaskEntry:indeterminate {
+	color: rgb(128, 128, 128) !important;
+	font-weight: normal !important;
 }
 
 #newTaskEntry:focus,
@@ -30,6 +35,8 @@
 	background-gradient-start: rgb(200,200,200);
 	background-gradient-end: white;
 	background-gradient-direction: vertical;
+	color: rgb(64, 64, 64);
+	font-weight: bold;
 }
 
 #newTaskEntry:hover {
@@ -37,8 +44,6 @@
 }
 
 #newTaskEntry:focus {
-	color: rgb(64, 64, 64);
-	font-weight: bold;
 	transition-duration: 0;
 }
 
