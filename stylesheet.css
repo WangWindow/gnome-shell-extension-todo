@@ -20,7 +20,7 @@
 	caret-color: rgb(64, 64, 64);
 	caret-size: 1px;
 	width: 250px;
-	transition-duration: 300;
+	transition-duration: 300ms;
 	box-shadow: inset 0px 2px 4px rgba(0,0,0,0.6);
 }
 
@@ -40,11 +40,11 @@
 }
 
 #newTaskEntry:hover {
-	transition-duration: 300;
+	transition-duration: 300ms;
 }
 
 #newTaskEntry:focus {
-	transition-duration: 0;
+	transition-duration: 0ms;
 }
 
 .doneTaskItem {
