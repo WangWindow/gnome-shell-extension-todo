@@ -1,5 +1,8 @@
 # Changelog
 
+## v18 "Eva"
+* Improved design for the new task entry (thank you Larissa Reis)
+
 ## v17 "Sal"
 * Enable use of 'Keypad Enter' to confirm entry of a new task
 * Add 'open todo.txt file in text editor' button
