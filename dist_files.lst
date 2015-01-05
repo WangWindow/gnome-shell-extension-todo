@@ -5,6 +5,7 @@ confirmDialog.js
 editDialog.js
 errors.js
 extension.js
+formatter.js
 jsPacker.js
 jsTextFile.js
 jsTodoTxt.js

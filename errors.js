@@ -46,4 +46,16 @@ const FileWriteError = new Lang.Class({
     }
 });
 
+const ConfigurationError = new Lang.Class({
+    Name: 'ConfigurationError',
+    Extends: TodoTxtError,
+    name: 'ConfigurationError'
+});
+
+const UndefinedTokenError = new Lang.Class({
+    Name: 'UndefinedTokenError',
+    Extends: TodoTxtError,
+    name: 'UndefinedTokenError'
+});
+
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
