@@ -751,7 +751,7 @@ Prefs.prototype = {
                 let newColor_reference = new Gdk.RGBA();
                 let newColor = colorChooser.get_rgba(newColor_reference);
                 if (!(newColor instanceof Gdk.RGBA)) {
-                    newcolor = newColor_reference;
+                    newColor = newColor_reference;
                 }
                 model.set(row, [COL_COLOR], [newColor.to_string()]);
                 _this.updatePriorityStylingFromModelRow(model, row);
