@@ -146,21 +146,12 @@ const PopupUrlMenuItem = new Lang.Class({
     }
 });
 
-// TodoTxtManager function
-
-function TodoTxtManager(metadata) {
-    let locales = metadata.path + '/locale';
-    Gettext.bindtextdomain('todotxt', locales);
-
-    this._init();
-}
-
-// Prototype
-TodoTxtManager.prototype = {
+const TodoTxtManager = new Lang.Class({
+    Name: 'TodoTxtManager',
+    Extends: PanelMenu.Button,
     schema: null,
     settings: null,
     autoarchive: false,
-    __proto__: PanelMenu.Button.prototype,
     connectedSignals: null,
     tasks: null,
     debugMode: false,
@@ -243,7 +234,7 @@ TodoTxtManager.prototype = {
             return;
         }
         let markup = this.prioritiesMarkup[task.priority];
-        if (markup == null) {
+        if (typeof markup == 'undefined') {
             return;
         }
         let style = '';
@@ -353,7 +344,7 @@ TodoTxtManager.prototype = {
     },
 
     _addPriorityButton: function(task, item, up) {
-        let prioButton = this._createButton('go-' + ((up == true) ? 'up' : 'down') + '-symbolic');
+        let prioButton = this._createButton('go-' + ((up === true) ? 'up' : 'down') + '-symbolic');
         let _this = this;
         prioButton.connect('clicked', function() {
             _this.buttonText.set_text('[...]');
@@ -472,13 +463,20 @@ TodoTxtManager.prototype = {
     _connectSettingsSignals: function() {
         if (this.connectedSignals === null) {
             this.connectedSignals = [];
-            this.connectedSignals.push(this.settings.connect('changed::auto-archive', Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::todotxt-location', Lang.bind(this, this.onTodoFileChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::donetxt-location', Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::debug-mode', Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::group-by', Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::group-ungrouped', Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::priorities-markup', Lang.bind(this, this
+            this.connectedSignals.push(this.settings.connect('changed::auto-archive',
+                Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::todotxt-location',
+                Lang.bind(this, this.onTodoFileChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::donetxt-location',
+                Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::debug-mode',
+                Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::group-by',
+                Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::group-ungrouped',
+                Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::priorities-markup', Lang.bind(this,
+                this
                 .onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::show-done-or-archive-button', Lang.bind(
                 this, this.onParamChanged)));
@@ -492,24 +490,34 @@ TodoTxtManager.prototype = {
                 this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::show-open-in-text-editor', Lang.bind(
                 this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::style-priorities', Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::add-creation-date', Lang.bind(this, this
+            this.connectedSignals.push(this.settings.connect('changed::style-priorities',
+                Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::add-creation-date', Lang.bind(this,
+                this
                 .onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::show-edit-button', Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::show-priority-buttons', Lang.bind(this,
+            this.connectedSignals.push(this.settings.connect('changed::show-edit-button',
+                Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::show-priority-buttons', Lang.bind(
+                this,
                 this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::click-action', Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::open-key', Lang.bind(this, this.onShortcutChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::click-action',
+                Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::open-key',
+                Lang.bind(this, this.onShortcutChanged)));
             this.connectedSignals.push(this.settings.connect('changed::open-and-focus-key', Lang.bind(this,
                 this.onShortcutChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::confirm-delete', Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::url-color', Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::custom-url-color', Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::confirm-delete',
+                Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::url-color',
+                Lang.bind(this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::custom-url-color',
+                Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::long-tasks-expansion-mode', Lang.bind(
                 this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::truncate-long-tasks', Lang.bind(this,
                 this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::long-tasks-max-width', Lang.bind(this,
+            this.connectedSignals.push(this.settings.connect('changed::long-tasks-max-width', Lang.bind(
+                this,
                 this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::long-tasks-ellipsize-mode', Lang.bind(
                 this, this.onParamChanged)));
@@ -562,8 +570,8 @@ TodoTxtManager.prototype = {
             let editorButton = new PopupMenu.PopupMenuItem(_('Open todo.txt file in text editor'));
             let _this = this;
             editorButton.connect('activate', function(object, event) {
-                Gio.AppInfo.launch_default_for_uri(GLib.filename_to_uri(_this.todofile, null), global.create_app_launch_context(
-                    event.get_time(), 0));
+                Gio.AppInfo.launch_default_for_uri(GLib.filename_to_uri(_this.todofile, null),
+                    global.create_app_launch_context(event.get_time(), 0));
             });
             editorSection.addMenuItem(editorButton);
             tasksMenu.addMenuItem(editorSection);
@@ -592,16 +600,17 @@ TodoTxtManager.prototype = {
         }
         for (let group in groupedTasks) {
             if (groupedTasks.hasOwnProperty(group)) {
+                let groupItem = null;
                 if (group == '"__nogroup__"') {
                     if (this.groupUngrouped) {
-                        var groupItem = new PopupMenu.PopupSubMenuMenuItem(_('Ungrouped'));
+                        groupItem = new PopupMenu.PopupSubMenuMenuItem(_('Ungrouped'));
                     }
                     else {
-                        var groupItem = this;
+                        groupItem = this;
                     }
                 }
                 else {
-                    var groupItem = new PopupMenu.PopupSubMenuMenuItem(group.replace(/^"/, '').replace(/"$/, ''));
+                    groupItem = new PopupMenu.PopupSubMenuMenuItem(group.replace(/^"/, '').replace(/"$/, ''));
                 }
                 for (let i = 0; i < groupedTasks[group].length; i++) {
                     let item = this._createTodoItem(groupedTasks[group][i]);
@@ -636,12 +645,14 @@ TodoTxtManager.prototype = {
             groups = ['__nogroup__'];
         }
         for (let group in groups) {
-            let groupName = '"' + groups[group] + '"';
-            if (typeof groupedTasks[groupName] == 'undefined') {
-                groupedTasks[groupName] = [task];
-            }
-            else {
-                groupedTasks[groupName].push(task);
+            if (groups.hasOwnProperty(group)) {
+                let groupName = '"' + groups[group] + '"';
+                if (typeof groupedTasks[groupName] == 'undefined') {
+                    groupedTasks[groupName] = [task];
+                }
+                else {
+                    groupedTasks[groupName].push(task);
+                }
             }
         }
     },
@@ -871,13 +882,13 @@ TodoTxtManager.prototype = {
         if (char == chars.charAt(chars.length - 1) && !prev) {
             return char;
         }
-        if (char == null && prev) {
+        if (typeof char == 'undefined' && prev) {
             return chars.charAt(0);
         }
-        if (char == null && !prev) {
+        if (typeof char == 'undefined' && !prev) {
             return chars.charAt(chars.length - 1);
         }
-        return chars.charAt(chars.indexOf(char) + ((prev == true) ? -1 : 1));
+        return chars.charAt(chars.indexOf(char) + ((prev === true) ? -1 : 1));
     },
 
     modifyTaskPriority: function(task, higher) {
@@ -921,16 +932,12 @@ TodoTxtManager.prototype = {
         }
         return (a.priority.charCodeAt(0) - b.priority.charCodeAt(0));
     }
-};
-
-// Init function
-
-function init(metadata) {
-    metaData = metadata;
-}
+});
 
 function enable() {
-    todoTxt = new TodoTxtManager(metaData);
+    let locales = Extension.metadata.path + '/locale';
+    Gettext.bindtextdomain('todotxt', locales);
+    todoTxt = new TodoTxtManager();
     todoTxt._enable();
     Main.panel.addToStatusArea('todoTxt', todoTxt);
 }
