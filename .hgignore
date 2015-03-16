@@ -3,3 +3,4 @@ syntax: glob
 gschemas.compiled
 .lvimrc
 .ropeproject
+.qissues
