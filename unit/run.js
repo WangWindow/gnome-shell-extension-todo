@@ -3,6 +3,7 @@ const GjsUnit = imports.unit.lib.gjsunit;
 
 // By importing here the suites, we automatically create the tests and add them to the runner
 imports.unit.tests.logger;
+imports.unit.tests.logDecorator;
 
 // Get the runner
 if (GjsUnit.instance.run() != 0) {
