@@ -1,0 +1,9 @@
+#!/usr/bin/gjs
+const GjsUnit = imports.unit.lib.gjsunit;
+
+// By importing here the suites, we automatically create the tests and add them to the runner
+
+// Get the runner
+if (GjsUnit.instance.run() != 0) {
+	throw new Error("Not all tests run correctly. This is not really an error, just to generate an exit code != 0");
+}
