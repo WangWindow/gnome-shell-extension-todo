@@ -345,6 +345,9 @@ const Runner = new imports.lang.Class({
                     }
                     else {
                         stack += '\n' + e;
+                        if (typeof(e.message) != 'undefined') {
+                            stack += '\n' + e.message;
+                        }
                         stack += '\n' + _parseStackTrace(e).join('\n');
                         erroredTests.push(aSuite.title + '.' + aSuite.getTestDescription(j));
                         errors++;
