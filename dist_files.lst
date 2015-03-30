@@ -15,6 +15,7 @@ locale/en/LC_MESSAGES/todotxt.mo
 locale/nl/
 locale/nl/LC_MESSAGES/
 locale/nl/LC_MESSAGES/todotxt.mo
+messageDialog.js
 metadata.json
 prefs.js
 schemas/
