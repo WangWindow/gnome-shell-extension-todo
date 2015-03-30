@@ -3,6 +3,7 @@ README.md
 buttonCellRenderer.js
 confirmDialog.js
 editDialog.js
+errors.js
 extension.js
 jsPacker.js
 jsTextFile.js
