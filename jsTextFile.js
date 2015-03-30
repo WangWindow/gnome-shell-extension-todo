@@ -3,10 +3,11 @@ const Shell = imports.gi.Shell;
 const Gio = imports.gi.Gio;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Errors = Extension.imports.errors;
+const Logger = Extension.imports.logger;
 
 function JsTextFile(path) {
     if (path === null) {
-        global.logError('JsTextFile: no path specified');
+        Logger.error('JsTextFile: no path specified');
         return false;
     }
     this.path = path;
@@ -23,14 +24,14 @@ JsTextFile.prototype = {
         if (GLib.file_test(this.path, GLib.FileTest.EXISTS)) {
             return true;
         }
-        global.logError('JsTextFile: File does not exist : ' + this.path);
+        Logger.error('JsTextFile: File does not exist : ' + this.path);
         return false;
     },
 
     // Loads all lines from the text file
     _loadLines: function() {
         if (!this.exists()) {
-            global.logError('JsTextFile: trying to load non-existing file');
+            Logger.error('JsTextFile: trying to load non-existing file');
             return false;
         }
         let content = Shell.get_file_contents_utf8_sync(this.path);
@@ -79,7 +80,7 @@ JsTextFile.prototype = {
 
     getLines: function() {
         if (!this.exists()) {
-            global.logError('JsTextFile: no path specified');
+            Logger.error('JsTextFile: no path specified');
         }
         return this.lines;
     },
