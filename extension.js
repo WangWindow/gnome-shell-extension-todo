@@ -28,6 +28,8 @@ const Util = imports.misc.util;
 const Gdk = imports.gi.Gdk;
 const UrlHighlighter = Extension.imports.urlHighlighter;
 const Ellipsize = imports.gi.Pango.EllipsizeMode;
+const Message = Extension.imports.messageDialog.MessageDialog;
+const Errors = Extension.imports.errors;
 
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
@@ -868,10 +870,23 @@ const TodoTxtManager = new Lang.Class({
         if (!jsTextFile.addLine(task.toString())) {
             this.debug('Could not add task to done file');
         }
-        if (!jsTextFile.saveFile(true)) {
-            this.debug('Could not save done file');
+        try {
+            jsTextFile.saveFile(true);
+            return this.removeTask(task);
         }
-        return this.removeTask(task);
+        catch(exception) {
+            let title = _('Error writing file');
+            let message = null;
+            if (exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_PERMISSION_ERROR ||
+                    exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_ERROR) {
+                message = new Message(title, exception.message);
+            }
+            else {
+                message = new Message(title, _('Unknown error during file write: ' + exception.toString()));
+            }
+            message.open();
+        }
+        return false;
     },
 
     _traverseChars: function(char, prev) {
@@ -909,7 +924,22 @@ const TodoTxtManager = new Lang.Class({
             textArray[i] = this.tasks[i].toString();
         }
         jsTextFile.setLines(textArray);
-        return jsTextFile.saveFile(true);
+        try {
+            return jsTextFile.saveFile(true);
+        }
+        catch(exception) {
+            let title = _('Error writing file');
+            let message = null;
+            if (exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_PERMISSION_ERROR ||
+                    exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_ERROR) {
+                message = new Message(title, exception.message);
+            }
+            else {
+                message = new Message(title, _('Unknown error during file write: ' + exception.toString()));
+            }
+            message.open();
+        }
+        return false;
     },
 
     debug: function(text) {
