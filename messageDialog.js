@@ -60,4 +60,3 @@ const MessageDialog = new Lang.Class({
 Signals.addSignalMethods(MessageDialog.prototype);
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
-

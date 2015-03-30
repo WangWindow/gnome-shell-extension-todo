@@ -55,22 +55,22 @@ JsTextFile.prototype = {
         }
         if (removeEmptyLines === true) {
             this._removeEmptyLines();
-		}
+        }
         let file = Gio.file_new_for_path(this.path);
         try {
             let out = file.replace(null, false, Gio.FileCreateFlags.NONE, null);
             Shell.write_string_to_stream(out, this.lines.join('\n') + '\n');
             out.close(null);
         }
-        catch(exception) {
+        catch (exception) {
             if (exception.domain == Gio.io_error_quark()) {
-                if (exception.code== Gio.IOErrorEnum.PERMISSION_DENIED) {
+                if (exception.code == Gio.IOErrorEnum.PERMISSION_DENIED) {
                     throw new Errors.FileWritePermissionError(this.path);
                 }
             }
             throw new Errors.FileWriteError(exception.toString(), this.path);
         }
-	},
+    },
 
     _removeEmptyLines: function() {
         this.lines = this.lines.filter(function(value) {

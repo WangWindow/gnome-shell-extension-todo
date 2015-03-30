@@ -886,11 +886,11 @@ const TodoTxtManager = new Lang.Class({
             jsTextFile.saveFile(true);
             return this.removeTask(task);
         }
-        catch(exception) {
+        catch (exception) {
             let title = _('Error writing file');
             let message = null;
             if (exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_PERMISSION_ERROR ||
-                    exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_ERROR) {
+                exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_ERROR) {
                 message = new Message(title, exception.message);
             }
             else {
@@ -939,11 +939,11 @@ const TodoTxtManager = new Lang.Class({
         try {
             return jsTextFile.saveFile(true);
         }
-        catch(exception) {
+        catch (exception) {
             let title = _('Error writing file');
             let message = null;
             if (exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_PERMISSION_ERROR ||
-                    exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_ERROR) {
+                exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_ERROR) {
                 message = new Message(title, exception.message);
             }
             else {
