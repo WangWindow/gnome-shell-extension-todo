@@ -5,6 +5,8 @@
 * Bugfix: Not possible to set priority color on certain Gnome versions
 * Bugfix: Aligning status indicator vertically does not work on older Gnome versions
 * Show warning message if todo or done files are unwritable
+* Initial changes for more fine-grained logging
+* Translation updates
 
 ## v17 "Sal"
 * Enable use of 'Keypad Enter' to confirm entry of a new task
