@@ -30,6 +30,7 @@ const UrlHighlighter = Extension.imports.urlHighlighter;
 const Ellipsize = imports.gi.Pango.EllipsizeMode;
 const Message = Extension.imports.messageDialog.MessageDialog;
 const Errors = Extension.imports.errors;
+const Logger = Extension.imports.logger;
 
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
@@ -169,6 +170,7 @@ const TodoTxtManager = new Lang.Class({
 
     _init: function() {
         PanelMenu.Button.prototype._init.call(this, St.Align.START);
+        Logger.setPrefix('[todo.txt]');
 
         this.tasks = [];
         this.groupedTasksParameter = [];
@@ -185,7 +187,7 @@ const TodoTxtManager = new Lang.Class({
             this.buttonText.set_y_expand(true);
         }
         catch (exception) {
-            this.debug('Could not set y_expand: ' + exception.message);
+            Logger.debug('Could not set y_expand: ' + exception.message);
         }
 
         this.buttonText.set_style('text-align:center;');
@@ -196,6 +198,10 @@ const TodoTxtManager = new Lang.Class({
         this._initSettings();
 
         this._loadSettings();
+
+        if (this.debugMode) {
+            Logger.setLevel(Shared.LOG_DEBUG);
+        }
 
         this._installShortcuts();
 
@@ -634,7 +640,7 @@ const TodoTxtManager = new Lang.Class({
                     this.tasks.push(task);
                 }
                 catch (exception) {
-                    this.debug('Error while reading task: ' + exception.message);
+                    Logger.debug('Error while reading task: ' + exception.message);
                 }
             }
 
@@ -660,7 +666,7 @@ const TodoTxtManager = new Lang.Class({
     },
 
     _get_symlink_target_absolute: function(symlinkGFile) {
-        this.debug('Getting absolute path for symlink ' + symlinkGFile.get_path());
+        Logger.debug('Getting absolute path for symlink ' + symlinkGFile.get_path());
         let parentDir = symlinkGFile.get_parent();
         if (parentDir === null) {
             parentDir = Gio.file_new_for_path('/');
@@ -689,9 +695,9 @@ const TodoTxtManager = new Lang.Class({
         let jsTextFile = new JsTextFile.JsTextFile(this.todofile);
         if (jsTextFile.exists()) {
             this._cancel_monitors();
-            this.debug('File found: ' + this.todofile);
+            Logger.debug('File found: ' + this.todofile);
             let fileM = this._get_g_file_for_path(this.todofile);
-            this.debug('Monitoring ' + fileM.get_path());
+            Logger.debug('Monitoring ' + fileM.get_path());
             this.monitor = fileM.monitor(Gio.FileMonitorFlags.NONE, null);
             this.monitor.connect('changed', Lang.bind(this, this._refresh));
             return true;
@@ -766,7 +772,7 @@ const TodoTxtManager = new Lang.Class({
             this.monitor.cancel();
         }
         if (this._monitorFile()) {
-            this.debug('Refresh');
+            Logger.debug('Refresh');
             this._refresh();
             return;
         }
@@ -776,6 +782,12 @@ const TodoTxtManager = new Lang.Class({
 
     onParamChanged: function() {
         this._loadSettings();
+        if (this.debugMode) {
+            Logger.setLevel(Shared.LOG_DEBUG);
+        }
+        else {
+            Logger.setLevel(Shared.LOG_ERROR);
+        }
         this._refresh();
     },
 
@@ -817,7 +829,7 @@ const TodoTxtManager = new Lang.Class({
     removeTask: function(task) {
         let index = this.tasks.indexOf(task);
         if (index == -1) {
-            this.debug('Task not found');
+            Logger.debug('Task not found');
             return false;
         }
         this.tasks.splice(index, 1);
@@ -835,7 +847,7 @@ const TodoTxtManager = new Lang.Class({
     modifyTask: function(oldTask, newTask, save) {
         let index = this.tasks.indexOf(oldTask);
         if (index == -1) {
-            this.debug('Task not found');
+            Logger.debug('Task not found');
             return false;
         }
         this.tasks[index] = newTask;
@@ -863,12 +875,12 @@ const TodoTxtManager = new Lang.Class({
 
     archiveTask: function(task) {
         if (!task.complete) {
-            this.debug('archiveTask: trying to archive task that is not done');
+            Logger.debug('archiveTask: trying to archive task that is not done');
             return false;
         }
         let jsTextFile = new JsTextFile.JsTextFile(this.donefile);
         if (!jsTextFile.addLine(task.toString())) {
-            this.debug('Could not add task to done file');
+            Logger.debug('Could not add task to done file');
         }
         try {
             jsTextFile.saveFile(true);
@@ -908,9 +920,9 @@ const TodoTxtManager = new Lang.Class({
 
     modifyTaskPriority: function(task, higher) {
         let newTask = new JsTodo.TodoTxtItem(task.toString());
-        this.debug('Modify' + task.toString() + ', higher:' + higher);
+        Logger.debug('Modify' + task.toString() + ', higher:' + higher);
         if (task.priority === null) {
-            this.debug('Prio null');
+            Logger.debug('Prio null');
             newTask.priority = 'Z';
         }
         newTask.priority = this._traverseChars(task.priority, higher);
@@ -940,12 +952,6 @@ const TodoTxtManager = new Lang.Class({
             message.open();
         }
         return false;
-    },
-
-    debug: function(text) {
-        if (this.debugMode) {
-            global.log('[todo.txt] ' + text + '\n');
-        }
     },
 
     sortByPriority: function(a, b) {
