@@ -1,6 +1,10 @@
 const GLib = imports.gi.GLib;
 const Shell = imports.gi.Shell;
 const Gio = imports.gi.Gio;
+const Extension = imports.misc.extensionUtils.getCurrentExtension();
+const Message = Extension.imports.messageDialog.MessageDialog;
+const Gettext = imports.gettext;
+const _ = Gettext.domain('todotxt').gettext;
 
 function JsTextFile(path) {
 	if (path === null) {
@@ -53,11 +57,27 @@ JsTextFile.prototype = {
 		if (removeEmptyLines === true) {
 			this._removeEmptyLines();
 		}
-		let file = Gio.file_new_for_path(this.path);
-		let out = file.replace(null, false, Gio.FileCreateFlags.NONE, null);
-		Shell.write_string_to_stream(out, this.lines.join('\n') + '\n');
-		out.close(null);
-		return true;
+        let file = Gio.file_new_for_path(this.path);
+        try {
+            let out = file.replace(null, false, Gio.FileCreateFlags.NONE, null);
+            Shell.write_string_to_stream(out, this.lines.join('\n') + '\n');
+            out.close(null);
+            return true;
+        }
+        catch(exception) {
+            if (exception.domain == Gio.io_error_quark()) {
+                if (exception.code== Gio.IOErrorEnum.PERMISSION_DENIED) {
+                    print('type ok');
+                    let message =  new Message(_('File not writable'), _('The file ' + this.path + ' cannot be written. Please check its permissions'));
+                    message.open();
+                }
+                return false;
+            }
+            let message =  new Message(_('Error'), _('An error occured while writing to ' + this.path + ': ' + exception.toString()));
+            message.open();
+            return false;
+        }
+
 	},
 
 	_removeEmptyLines: function() {

@@ -54,18 +54,18 @@
 /* Modal Dialogs */
 
 /* Dialog Subject Text Style */
-.confirm-dialog-title {
+.confirm-dialog-title, .message-dialog-title {
     font-size: 14pt;
     font-weight: bold;
     color: #999999;
 }
 
 /* Confirm Dialog */
-.confirm-dialog {
+.confirm-dialog, .message-dialog {
     spacing: 42px;
 }
 
-.confirm-dialog-label {
+.confirm-dialog-label, .message-dialog-label {
     padding-left: 17px;
     padding-top: 1em;
     width: 28em;
