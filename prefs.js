@@ -861,7 +861,7 @@ Prefs.prototype = {
 
     buildPrefsWidget: function() {
         let notebook = new Gtk.Notebook();
-        notebook.set_tab_pos(Gtk.PositionType.LEFT);
+        notebook.set_tab_pos(Gtk.PositionType.TOP);
         this.buildGeneralTab(notebook);
         this.buildDisplayTab(notebook);
         this.buildPrioritiesTab(notebook);
