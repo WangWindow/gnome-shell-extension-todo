@@ -463,13 +463,13 @@ Prefs.prototype = {
 
     buildGroupingSettings: function(parentContainer) {
         let label = new Gtk.Label({
-            label: _('<b>Grouping</b>'),
-            use_markup: true,
-            xalign: 0
+            label: _('Grouping'),
+            margin_top: 0
         });
         let vbox = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,
-            margin_left: 20
+            border_width: 10,
+            vexpand: true
         });
 
         let options = [];
@@ -483,19 +483,18 @@ Prefs.prototype = {
                 'Tasks that don\'t have the grouping priority can be put in a special \'ungrouped\' group, or shown outside any groups'
             ));
 
-        parentContainer.add(label);
-        parentContainer.add(vbox);
+        parentContainer.append_page(vbox, label);
     },
 
     buildShowHideElementsSettings: function(parentContainer) {
         let label = new Gtk.Label({
-            label: _('<b>Show/hide elements</b>'),
-            use_markup: true,
-            xalign: 0
+            label: _('Interface Elements'),
+            margin_top: 0
         });
         let vbox = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,
-            margin_left: 20
+            border_width: 10,
+            vexpand: true
         });
 
         this.buildSettingsSwitch(vbox, _('Show done/archive task button'), 'show-done-or-archive-button',
@@ -519,19 +518,18 @@ Prefs.prototype = {
         this.buildSettingsSwitch(vbox, _('Show \'open in text editor\''), 'show-open-in-text-editor',
             _('Whether a menu element is shown to open the todo.txt file in the default text editor'));
 
-        parentContainer.add(label);
-        parentContainer.add(vbox);
+        parentContainer.append_page(vbox, label);
     },
 
     buildTaskTruncationSettings: function(parentContainer) {
         let label = new Gtk.Label({
-            label: _('<b>Truncating</b>'),
-            use_markup: true,
-            xalign: 0
+            label: _('Truncating'),
+            margin_top: 0
         });
         let vbox = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,
-            margin_left: 20
+            border_width: 10,
+            vexpand: true
         });
 
         this.buildSettingsSwitch(vbox, _('Truncate long tasks'), 'truncate-long-tasks', _(
@@ -554,19 +552,18 @@ Prefs.prototype = {
         this.buildComboBox(vbox, _('Location to truncate long tasks'), 'long-tasks-ellipsize-mode',
             ellipsizeOptions, _('The location in the task text where the ellipsization will occur'));
 
-        parentContainer.add(label);
-        parentContainer.add(vbox);
+        parentContainer.append_page(vbox, label);
     },
 
     buildLinkColorSettings: function(parentContainer) {
         let label = new Gtk.Label({
-            label: _('<b>Color for URLs</b>'),
-            use_markup: true,
-            xalign: 0
+            label: _('URL Color'),
+            margin_top: 0
         });
         let vbox = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,
-            margin_left: 20
+            border_width: 10,
+            vexpand: true
         });
         let options = [];
         options[Shared.URL_COLOR_TASK] = _('Same as task');
@@ -607,8 +604,7 @@ Prefs.prototype = {
         customColorButtonHbox.add(customColorButton);
         vbox.add(customColorButtonHbox);
 
-        parentContainer.add(label);
-        parentContainer.add(vbox);
+        parentContainer.append_page(vbox, label);
     },
 
     buildPrioritiesSettings: function(parentContainer) {
@@ -646,6 +642,8 @@ Prefs.prototype = {
     },
 
     buildDisplayTab: function(notebook) {
+        let subnotebook = new Gtk.Notebook();
+        subnotebook.set_tab_pos(Gtk.PositionType.TOP);
         let page = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,
             border_width: 10,
@@ -655,10 +653,11 @@ Prefs.prototype = {
             label: _('Display'),
             margin_top: 0
         });
-        this.buildGroupingSettings(page);
-        this.buildShowHideElementsSettings(page);
-        this.buildLinkColorSettings(page);
-        this.buildTaskTruncationSettings(page);
+        this.buildGroupingSettings(subnotebook);
+        this.buildShowHideElementsSettings(subnotebook);
+        this.buildLinkColorSettings(subnotebook);
+        this.buildTaskTruncationSettings(subnotebook);
+        page.add(subnotebook);
         notebook.append_page(page, title);
     },
 
