@@ -118,5 +118,14 @@
 			show the number of tasks that were not yet archived and {undone} to show the number of tasks that are
 			not yet completed.</summary>
 	</key>
+	<key name="hide-if-pattern-zero" type="b">
+		<default>false</default>
+		<summary>Whether the number in the top bar should be hidden if the specified pattern equals zero</summary>
+	</key>
+	<key name="hide-pattern" type="s">
+		<default>'{unarchived}'</default>
+		<summary>Pattern that is evaluated when "hide-if-pattern-zero" is true. If this pattern evaluates to zero, the
+			top bar number will be hidden</summary>
+	</key>
   </schema>
 </schemalist>

@@ -32,6 +32,7 @@ const Message = Extension.imports.messageDialog.MessageDialog;
 const Errors = Extension.imports.errors;
 const Logger = Extension.imports.logger;
 const Formatter = Extension.imports.formatter.Formatter;
+const Parser = Extension.imports.parser.Parser;
 
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
@@ -505,6 +506,8 @@ const TodoTxtManager = new Lang.Class({
         this.longTasksMaxWidth = this.settings.get_int('long-tasks-max-width');
         this.ellipsizeMode = this.settings.get_int('long-tasks-ellipsize-mode');
         this.formatString = this.settings.get_string('display-format-string');
+        this.hidePattern = this.settings.get_string('hide-pattern');
+        this.hideIfPatternZero = this.settings.get_boolean('hide-if-pattern-zero');
     },
 
     _connectSettingsSignals: function() {
@@ -570,6 +573,10 @@ const TodoTxtManager = new Lang.Class({
                 this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::display-format-string', Lang.bind(
                 this, this.onFormatStringChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::hide-pattern', Lang.bind(
+                this, this.onFormatStringChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::hide-if-pattern-zero', Lang.bind(
+                this, this.onFormatStringChanged)));
         }
     },
 
@@ -582,6 +589,15 @@ const TodoTxtManager = new Lang.Class({
             this.buttonText.set_text('[ X ]');
             return;
         }
+        if (this.hideIfPatternZero) {
+            let parsed = Parser.evaluate(this.formatter.getString(this.hidePattern));
+            if (parsed === 0) {
+                this.buttonText.set_text('');
+                this.buttonText.get_parent().add_style_class_name('panelButtonHidden');
+                return;
+            }
+        }
+        this.buttonText.get_parent().remove_style_class_name('panelButtonHidden');
         this.buttonText.set_text('[' + this.formatter.getString() + ']');
     },
 
@@ -826,6 +842,8 @@ const TodoTxtManager = new Lang.Class({
 
     onFormatStringChanged: function() {
         this.formatString = this.settings.get_string('display-format-string');
+        this.hidePattern = this.settings.get_string('hide-pattern');
+        this.hideIfPatternZero = this.settings.get_boolean('hide-if-pattern-zero');
         this.formatter.setFormatString(this.formatString);
         this._updateButtonText();
     },

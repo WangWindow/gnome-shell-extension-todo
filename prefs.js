@@ -612,7 +612,11 @@ Prefs.prototype = {
         });
         this.buildTextField(vbox, 'Template string for display', 'display-format-string',
                 'Template that determines what is displayed in the top bar');
-        this.buildExtendedHelp(vbox, 'This field can contain the following wildcards: \r\n' +
+        this.buildSettingsSwitch(vbox, _('Hide if pattern is zero'), 'hide-if-pattern-zero',
+            _('Whether the top bar interface should be hidden if the pattern below equals zero'));
+        this.buildTextField(vbox, 'Pattern to match for zero', 'hide-pattern',
+                'If this template evaluates to zero, the top bar element will be hidden. Shorcuts still work.');
+        this.buildExtendedHelp(vbox, 'Templates can contain the following patterns: \r\n' +
                 '\t{undone}: number of tasks that are not completed yet \r\n' +
                 '\t{unarchived}: number of tasks that are not archived yet \r\n\r\n' +
                 'You can also use a prefix to pad a number. \r\n' +
@@ -627,7 +631,8 @@ Prefs.prototype = {
                 '\tA \':\' to split the prefix and the wildcard\r\n\r\n' +
                 'Examples:\r\n' +
                 '\t{3lx:undone} will render as [xx2] for 2 undone tasks\r\n' +
-                '\t{4R0:unarchived} will render [0300] if there are 3 unarchived tasks');
+                '\t{4R0:unarchived} will render [0300] if there are 3 unarchived tasks\r\n\r\n' +
+                ' Note that padding cannot be used for the zero-matching pattern');
         parentContainer.append_page(vbox, label);
     },
 

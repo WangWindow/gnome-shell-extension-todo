@@ -20,6 +20,7 @@ locale/nl/LC_MESSAGES/todotxt.mo
 logger.js
 messageDialog.js
 metadata.json
+parser.js
 prefs.js
 schemas/
 schemas/gschemas.compiled
