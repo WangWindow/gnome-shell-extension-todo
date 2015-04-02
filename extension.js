@@ -195,7 +195,6 @@ const TodoTxtManager = new Lang.Class({
 
         this.buttonText.set_style('text-align:center;');
         this.actor.add_actor(this.buttonText);
-        this.buttonText.get_parent().add_style_class_name('panelButtonWidth');
         this.schema = schema;
 
         this._initSettings();
@@ -589,13 +588,6 @@ const TodoTxtManager = new Lang.Class({
         this._createTasksMenu();
 
         buttonText.set_text('[' + this.formatter.getString() + ']');
-        if (this.tasks.length < 10) {
-            buttonText.get_parent().add_style_class_name('panelButtonWidth');
-        }
-        else {
-            buttonText.get_parent().remove_style_class_name('panelButtonWidth');
-        }
-
 
         if (!this.showNewTaskEntry && !this.showOpenInTextEditor) {
             return true;
