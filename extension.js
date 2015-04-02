@@ -31,6 +31,7 @@ const Ellipsize = imports.gi.Pango.EllipsizeMode;
 const Message = Extension.imports.messageDialog.MessageDialog;
 const Errors = Extension.imports.errors;
 const Logger = Extension.imports.logger;
+const Formatter = Extension.imports.formatter.Formatter;
 
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
@@ -167,6 +168,8 @@ const TodoTxtManager = new Lang.Class({
     truncateLongTasks: false,
     longTasksMaxWidth: 300,
     ellipsizeMode: Shared.TASK_ELLIPSIZE_MIDDLE,
+    formatter: null,
+    formatString: '{unarchived}',
 
     _init: function() {
         PanelMenu.Button.prototype._init.call(this, St.Align.START);
@@ -199,6 +202,8 @@ const TodoTxtManager = new Lang.Class({
 
         this._loadSettings();
 
+        this._setupFormatter();
+
         if (this.debugMode) {
             Logger.setLevel(Shared.LOG_DEBUG);
         }
@@ -206,6 +211,36 @@ const TodoTxtManager = new Lang.Class({
         this._installShortcuts();
 
         this._refresh();
+    },
+
+    _setupFormatter: function() {
+        this.formatter = new Formatter(this.formatString);
+        this.formatter.setLeftDelimiter('{');
+        this.formatter.setRightDelimiter('}');
+        this.formatter.setTokenLength(0);
+        this.formatter.setReplacement('unarchived', Lang.bind(this, function() {
+            return this.getNbOfUnarchivedTasks();
+        }));
+        this.formatter.setReplacement('undone', Lang.bind(this, function() {
+            return this.getNbOfUndoneTasks();
+        }));
+    },
+
+    getNbOfUnarchivedTasks: function() {
+        if (this.tasks === null) {
+            return 0;
+        }
+        return this.tasks.length;
+    },
+
+    getNbOfUndoneTasks: function() {
+        let count = 0;
+        for (let i = 0, len = this.tasks.length; i < len; i++) {
+            if (!this.tasks[i].complete) {
+                count++;
+            }
+        }
+        return count;
     },
 
     _createNewTaskEntry: function() {
@@ -466,6 +501,7 @@ const TodoTxtManager = new Lang.Class({
         this.truncateLongTasks = this.settings.get_boolean('truncate-long-tasks');
         this.longTasksMaxWidth = this.settings.get_int('long-tasks-max-width');
         this.ellipsizeMode = this.settings.get_int('long-tasks-ellipsize-mode');
+        this.formatString = this.settings.get_string('display-format-string');
     },
 
     _connectSettingsSignals: function() {
@@ -529,6 +565,8 @@ const TodoTxtManager = new Lang.Class({
                 this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::long-tasks-ellipsize-mode', Lang.bind(
                 this, this.onParamChanged)));
+            this.connectedSignals.push(this.settings.connect('changed::display-format-string', Lang.bind(
+                this, this.onFormatStringChanged)));
         }
     },
 
@@ -550,7 +588,7 @@ const TodoTxtManager = new Lang.Class({
 
         this._createTasksMenu();
 
-        buttonText.set_text('[' + this.tasks.length + ']');
+        buttonText.set_text('[' + this.formatter.getString() + ']');
         if (this.tasks.length < 10) {
             buttonText.get_parent().add_style_class_name('panelButtonWidth');
         }
@@ -778,6 +816,12 @@ const TodoTxtManager = new Lang.Class({
         }
         // If the file is invalid, connect to the signals to cover change to valid one
         this._connectSettingsSignals();
+    },
+
+    onFormatStringChanged: function() {
+        this.formatString = this.settings.get_string('display-format-string');
+        this.formatter.setFormatString(this.formatString);
+        this.buttonText.set_text('[' + this.formatter.getString() + ']');
     },
 
     onParamChanged: function() {

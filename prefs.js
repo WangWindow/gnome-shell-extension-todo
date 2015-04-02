@@ -555,6 +555,69 @@ Prefs.prototype = {
         parentContainer.append_page(vbox, label);
     },
 
+    buildExtendedHelp: function(parentContainer, helpText) {
+        let buffer = new Gtk.TextBuffer({
+            text: helpText
+        });
+        let view = new Gtk.TextView({
+            buffer: buffer,
+            editable: false,
+            expand: true,
+            can_focus: false,
+        });
+        parentContainer.add(view);
+    },
+
+    buildTextField: function(parentContainer, text, setting, help) {
+        let textFieldHbox = new Gtk.Box({
+            orientation: Gtk.Orientation.HORIZONTAL
+        });
+        let textFieldLabel = new Gtk.Label({
+            label: text,
+            xalign: 0
+        });
+        let textFieldValue = new Gtk.Entry({
+            hexpand: true
+        });
+        textFieldValue.set_text(this.settings.get_string(setting));
+        let _this = this;
+        textFieldValue.connect('focus-out-event', Lang.bind(this, function(object) {
+            log('Setting ' + setting + ' to ' + textFieldValue.get_text());
+            _this.settings.set_string(setting, textFieldValue.get_text());
+        }));
+        textFieldValue.connect('activate', Lang.bind(this, function(object) {
+            log('Setting ' + setting + ' to ' + textFieldValue.get_text());
+            _this.settings.set_string(setting, textFieldValue.get_text());
+        }));
+
+        if (help !== undefined) {
+            textFieldLabel.set_tooltip_text(help);
+            textFieldValue.set_tooltip_text(help);
+        }
+
+        textFieldHbox.pack_start(textFieldLabel, true, true, 0);
+        textFieldHbox.add(textFieldValue);
+        parentContainer.add(textFieldHbox);
+    },
+
+    buildTopBarSettings: function(parentContainer) {
+        let label = new Gtk.Label({
+            label: _('Top Bar'),
+            margin_top: 0
+        });
+        let vbox = new Gtk.Box({
+            orientation: Gtk.Orientation.VERTICAL,
+            border_width: 10,
+            vexpand: true
+        });
+        this.buildTextField(vbox, 'Template string for display', 'display-format-string',
+                'Template that determines what is displayed in the top bar');
+        this.buildExtendedHelp(vbox, 'This field can contain the following wildcards: \r\n' +
+                '\t{undone}: number of tasks that are not completed yet \r\n' +
+                '\t{unarchived}: number of tasks that are not archived yet');
+        parentContainer.append_page(vbox, label);
+    },
+
     buildLinkColorSettings: function(parentContainer) {
         let label = new Gtk.Label({
             label: _('URL Color'),
@@ -657,6 +720,7 @@ Prefs.prototype = {
         this.buildShowHideElementsSettings(subnotebook);
         this.buildLinkColorSettings(subnotebook);
         this.buildTaskTruncationSettings(subnotebook);
+        this.buildTopBarSettings(subnotebook);
         page.add(subnotebook);
         notebook.append_page(page, title);
     },

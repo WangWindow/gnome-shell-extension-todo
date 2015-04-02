@@ -112,5 +112,11 @@
 		<summary>How truncated tasks are ellipsized. Valid values: 0 (omit start characters), 1
 		(omit middle characters), 2 (omit end characters)</summary>
 	</key>
+	<key name="display-format-string" type="s">
+		<default>'{unarchived}'</default>
+		<summary>Format string that specifies what is displayed in the top bar. Supported tokens: {unarchived} to
+			show the number of tasks that were not yet archived and {undone} to show the number of tasks that are
+			not yet completed.</summary>
+	</key>
   </schema>
 </schemalist>
