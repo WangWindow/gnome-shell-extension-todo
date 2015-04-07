@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-03-30 15:40+0200\n"
+"POT-Creation-Date: 2015-04-02 13:38+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -45,51 +45,51 @@ msgstr ""
 msgid "An error occured while writing to "
 msgstr ""
 
-#: ../extension.js:182
+#: ../extension.js:185
 msgid "[...]"
 msgstr ""
 
-#: ../extension.js:214
+#: ../extension.js:248
 msgid "New task..."
 msgstr ""
 
-#: ../extension.js:233
+#: ../extension.js:267
 msgid "..."
 msgstr ""
 
-#: ../extension.js:403
+#: ../extension.js:437
 msgid "Confirm removal"
 msgstr ""
 
-#: ../extension.js:404
+#: ../extension.js:438
 msgid "Really delete the following task?"
 msgstr ""
 
-#: ../extension.js:578
+#: ../extension.js:608
 msgid "Open todo.txt file in text editor"
 msgstr ""
 
-#: ../extension.js:614
+#: ../extension.js:644
 msgid "Ungrouped"
 msgstr ""
 
-#: ../extension.js:707
+#: ../extension.js:737
 msgid "No valid todo.txt file specified"
 msgstr ""
 
-#: ../extension.js:708
+#: ../extension.js:738
 msgid "Select location in settings"
 msgstr ""
 
-#: ../extension.js:714
+#: ../extension.js:744
 msgid "Create todo.txt and done.txt file in "
 msgstr ""
 
-#: ../extension.js:890 ../extension.js:943
+#: ../extension.js:926 ../extension.js:979
 msgid "Error writing file"
 msgstr ""
 
-#: ../extension.js:897 ../extension.js:950
+#: ../extension.js:933 ../extension.js:986
 msgid "Unknown error during file write: "
 msgstr ""
 
@@ -216,7 +216,7 @@ msgid "Whether debugging information is shown in the logs"
 msgstr ""
 
 #: ../prefs.js:466
-msgid "<b>Grouping</b>"
+msgid "Grouping"
 msgstr ""
 
 #: ../prefs.js:476
@@ -249,221 +249,225 @@ msgid ""
 "'ungrouped' group, or shown outside any groups"
 msgstr ""
 
-#: ../prefs.js:492
-msgid "<b>Show/hide elements</b>"
+#: ../prefs.js:491
+msgid "Interface Elements"
 msgstr ""
 
-#: ../prefs.js:501
+#: ../prefs.js:500
 msgid "Show done/archive task button"
 msgstr ""
 
-#: ../prefs.js:503
+#: ../prefs.js:502
 msgid ""
 "Whether a button is shown to mark active tasks as completed or to archive "
 "completed tasks, if auto-archive is off"
 msgstr ""
 
-#: ../prefs.js:505
+#: ../prefs.js:504
 msgid "Show delete task button"
 msgstr ""
 
-#: ../prefs.js:506
+#: ../prefs.js:505
 msgid "Whether a button is shown to delete a task"
 msgstr ""
 
-#: ../prefs.js:507
+#: ../prefs.js:506
 msgid "Show edit task button"
 msgstr ""
 
-#: ../prefs.js:508
+#: ../prefs.js:507
 msgid "Whether a button is shown to edit a task"
 msgstr ""
 
-#: ../prefs.js:509
+#: ../prefs.js:508
 msgid "Show change task priority buttons"
 msgstr ""
 
-#: ../prefs.js:510
+#: ../prefs.js:509
 msgid "Whether arrows are shown to increase or decrease the task priority"
 msgstr ""
 
-#: ../prefs.js:511
+#: ../prefs.js:510
 msgid "Show projects"
 msgstr ""
 
-#: ../prefs.js:512
+#: ../prefs.js:511
 msgid "Whether projects are shown in the interface (does not affect grouping)"
 msgstr ""
 
-#: ../prefs.js:513
+#: ../prefs.js:512
 msgid "Show contexts"
 msgstr ""
 
-#: ../prefs.js:514
+#: ../prefs.js:513
 msgid "Whether contexts are shown in the interace (does not affect grouping)"
 msgstr ""
 
-#: ../prefs.js:515
+#: ../prefs.js:514
 msgid "Show new task entry"
 msgstr ""
 
-#: ../prefs.js:517
+#: ../prefs.js:516
 msgid ""
 "Whether an entry field is shown to create new tasks (new tasks can also be "
 "added by modifying the todo.txt file)"
 msgstr ""
 
-#: ../prefs.js:519
+#: ../prefs.js:518
 msgid "Show 'open in text editor'"
 msgstr ""
 
-#: ../prefs.js:520
+#: ../prefs.js:519
 msgid ""
 "Whether a menu element is shown to open the todo.txt file in the default "
 "text editor"
 msgstr ""
 
-#: ../prefs.js:528
-msgid "<b>Truncating</b>"
+#: ../prefs.js:526
+msgid "Truncating"
 msgstr ""
 
-#: ../prefs.js:537
+#: ../prefs.js:535
 msgid "Truncate long tasks"
 msgstr ""
 
-#: ../prefs.js:538
+#: ../prefs.js:536
 msgid "Whether long tasks are truncated if they exceed a specified width"
 msgstr ""
 
-#: ../prefs.js:540
+#: ../prefs.js:538
 msgid "Maximum task width in pixels"
 msgstr ""
 
-#: ../prefs.js:541
+#: ../prefs.js:539
 msgid ""
 "The maximum width of tasks that is displayed. Longer tasks will be truncated"
 msgstr ""
 
-#: ../prefs.js:544
+#: ../prefs.js:542
 msgid "Scroll up/down to contract/expand"
 msgstr ""
 
-#: ../prefs.js:545
+#: ../prefs.js:543
 msgid "Dedicated button"
 msgstr ""
 
-#: ../prefs.js:546
+#: ../prefs.js:544
 msgid "Both"
 msgstr ""
 
-#: ../prefs.js:547
+#: ../prefs.js:545
 msgid "Method to expand/contract truncated tasks"
 msgstr ""
 
-#: ../prefs.js:548
+#: ../prefs.js:546
 msgid "The action that will initiate expansion and contraction of tasks"
 msgstr ""
 
-#: ../prefs.js:551
+#: ../prefs.js:549
 msgid "Start"
 msgstr ""
 
-#: ../prefs.js:552
+#: ../prefs.js:550
 msgid "Middle"
 msgstr ""
 
-#: ../prefs.js:553
+#: ../prefs.js:551
 msgid "End"
 msgstr ""
 
-#: ../prefs.js:554
+#: ../prefs.js:552
 msgid "Location to truncate long tasks"
 msgstr ""
 
-#: ../prefs.js:555
+#: ../prefs.js:553
 msgid "The location in the task text where the ellipsization will occur"
 msgstr ""
 
-#: ../prefs.js:563
-msgid "<b>Color for URLs</b>"
+#: ../prefs.js:605
+msgid "Top Bar"
 msgstr ""
 
-#: ../prefs.js:572
+#: ../prefs.js:623
+msgid "URL Color"
+msgstr ""
+
+#: ../prefs.js:632
 msgid "Same as task"
 msgstr ""
 
-#: ../prefs.js:573
+#: ../prefs.js:633
 msgid "Get color from theme"
 msgstr ""
 
-#: ../prefs.js:574
+#: ../prefs.js:634
 msgid "Custom color"
 msgstr ""
 
-#: ../prefs.js:580
+#: ../prefs.js:640
 msgid "Custom color for URLs"
 msgstr ""
 
-#: ../prefs.js:590 ../prefs.js:592
+#: ../prefs.js:650 ../prefs.js:652
 msgid "This color will be used for URLs if 'Custom color' was selected above"
 msgstr ""
 
-#: ../prefs.js:600
+#: ../prefs.js:660
 msgid "Color for detected URLs"
 msgstr ""
 
-#: ../prefs.js:601
+#: ../prefs.js:661
 msgid "When URLs are detected in a task, they will be displayed in this color"
 msgstr ""
 
-#: ../prefs.js:616
+#: ../prefs.js:675
 msgid "<b>Priorities display</b>"
 msgstr ""
 
-#: ../prefs.js:625
+#: ../prefs.js:684
 msgid "Style priorities"
 msgstr ""
 
-#: ../prefs.js:626
+#: ../prefs.js:685
 msgid "Whether tasks with a certain priority are shown in a specific style"
 msgstr ""
 
-#: ../prefs.js:639
+#: ../prefs.js:698
 msgid "General"
 msgstr ""
 
-#: ../prefs.js:655
+#: ../prefs.js:716
 msgid "Display"
 msgstr ""
 
-#: ../prefs.js:714
+#: ../prefs.js:777
 msgid "<b>Styles</b>"
 msgstr ""
 
-#: ../prefs.js:732
+#: ../prefs.js:795
 msgid "Priority"
 msgstr ""
 
-#: ../prefs.js:759
+#: ../prefs.js:822
 msgid "Color"
 msgstr ""
 
-#: ../prefs.js:805
+#: ../prefs.js:868
 msgid "Add style"
 msgstr ""
 
-#: ../prefs.js:812
+#: ../prefs.js:875
 msgid "Please enter the priority"
 msgstr ""
 
-#: ../prefs.js:814
+#: ../prefs.js:877
 msgid "New priority style"
 msgstr ""
 
-#: ../prefs.js:834
+#: ../prefs.js:897
 msgid "Delete"
 msgstr ""
 
-#: ../prefs.js:854
+#: ../prefs.js:917
 msgid "Priorities"
 msgstr ""
