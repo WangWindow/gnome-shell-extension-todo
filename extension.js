@@ -40,6 +40,9 @@ const schema = 'org.gnome.shell.extensions.TodoTxt';
 const openKey = 'open-key';
 const focusKey = 'open-and-focus-key';
 
+const BUTTON_BUSY = 0;
+const BUTTON_ERROR = 1;
+
 let todoTxt;
 let metaData;
 
@@ -264,7 +267,7 @@ const TodoTxtManager = new Lang.Class({
                 if (o.get_text() === '') {
                     return;
                 }
-                buttonText.set_text(_('...'));
+                _this._updateButtonText(BUTTON_BUSY);
                 let newTask = new JsTodo.TodoTxtItem(o.get_text());
                 _this.addTask(newTask);
             }
@@ -329,7 +332,7 @@ const TodoTxtManager = new Lang.Class({
         let doneButton = this._createButton('object-select-symbolic');
         let _this = this;
         doneButton.connect('clicked', function() {
-            _this.buttonText.set_text('[...]');
+            _this._updateButtonText(BUTTON_BUSY);
             _this.completeTask(task);
         });
         item.addActor(doneButton);
@@ -352,7 +355,7 @@ const TodoTxtManager = new Lang.Class({
         let archiveButton = this._createButton('document-save-symbolic');
         let _this = this;
         archiveButton.connect('clicked', function() {
-            _this.buttonText.set_text('[...]');
+            _this._updateButtonText(BUTTON_BUSY);
             _this.archiveTask(task);
         });
         item.actor.add_style_class_name('doneTaskItem');
@@ -368,7 +371,7 @@ const TodoTxtManager = new Lang.Class({
                 _this._launchDeleteDialog(task);
             }
             else {
-                _this.buttonText.set_text('[...]');
+                _this._updateButtonText(BUTTON_BUSY);
                 _this.removeTask(task);
             }
         });
@@ -389,7 +392,7 @@ const TodoTxtManager = new Lang.Class({
         let prioButton = this._createButton('go-' + ((up === true) ? 'up' : 'down') + '-symbolic');
         let _this = this;
         prioButton.connect('clicked', function() {
-            _this.buttonText.set_text('[...]');
+            _this._updateButtonText(BUTTON_BUSY);
             _this.modifyTaskPriority(task, up);
         });
         item.addActor(prioButton);
@@ -436,6 +439,7 @@ const TodoTxtManager = new Lang.Class({
         let _this = this;
         let confirmDialog = new ConfirmDialog.ConfirmDialog(_('Confirm removal'), _(
             'Really delete the following task?') + '\n' + task.text, function() {
+            _this._updateButtonText(BUTTON_BUSY);
             _this.removeTask(task);
         });
         confirmDialog.open();
@@ -569,10 +573,20 @@ const TodoTxtManager = new Lang.Class({
         }
     },
 
+    _updateButtonText: function(special_case) {
+        if (special_case == BUTTON_BUSY) {
+            this.buttonText.set_text('[...]');
+            return;
+        }
+        if (special_case == BUTTON_ERROR) {
+            this.buttonText.set_text('[ X ]');
+            return;
+        }
+        this.buttonText.set_text('[' + this.formatter.getString() + ']');
+    },
+
     _refresh: function() {
         let tasksMenu = this.menu;
-        let buttonText = this.buttonText;
-
 
         // Clear
         tasksMenu.removeAll();
@@ -587,7 +601,7 @@ const TodoTxtManager = new Lang.Class({
 
         this._createTasksMenu();
 
-        buttonText.set_text('[' + this.formatter.getString() + ']');
+        this._updateButtonText();
 
         if (!this.showNewTaskEntry && !this.showOpenInTextEditor) {
             return true;
@@ -733,7 +747,7 @@ const TodoTxtManager = new Lang.Class({
             return true;
         }
         else {
-            this.buttonText.set_text('[X]');
+            this._updateButtonText(BUTTON_ERROR);
             let errorItem = new PopupMenu.PopupMenuItem(_('No valid todo.txt file specified'));
             let chooseItem = new PopupMenu.PopupMenuItem('> ' + _('Select location in settings'));
             chooseItem.connect('activate', Lang.bind(this, function() {
@@ -813,7 +827,7 @@ const TodoTxtManager = new Lang.Class({
     onFormatStringChanged: function() {
         this.formatString = this.settings.get_string('display-format-string');
         this.formatter.setFormatString(this.formatString);
-        this.buttonText.set_text('[' + this.formatter.getString() + ']');
+        this._updateButtonText();
     },
 
     onParamChanged: function() {
