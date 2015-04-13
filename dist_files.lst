@@ -8,8 +8,6 @@ extension.js
 formatter.js
 jsPacker.js
 jsTextFile.js
-jsTodoTxt.js
-lib.js
 locale/
 locale/en/
 locale/en/LC_MESSAGES/
@@ -20,11 +18,13 @@ locale/nl/LC_MESSAGES/todotxt.mo
 logger.js
 messageDialog.js
 metadata.json
-parser.js
 prefs.js
 schemas/
 schemas/gschemas.compiled
 schemas/org.gnome.shell.extensions.TodoTxt.gschema.xml
 sharedConstants.js
 stylesheet.css
+third_party/jsTodoTxt.js
+third_party/lib.js
+third_party/parser.js
 urlHighlighter.js

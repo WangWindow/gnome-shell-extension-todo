@@ -2,7 +2,7 @@ const Gtk = imports.gi.Gtk;
 const Lang = imports.lang;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const Lib = Extension.imports.lib;
+const Lib = Extension.imports.third_party.lib;
 const Shared = Extension.imports.sharedConstants;
 const JsPacker = Extension.imports.jsPacker;
 const Gdk = imports.gi.Gdk;
