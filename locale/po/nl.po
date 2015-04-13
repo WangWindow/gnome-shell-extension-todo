@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-04-02 13:38+0200\n"
-"PO-Revision-Date: 2015-04-07 11:02+0200\n"
+"POT-Creation-Date: 2015-04-13 11:37+0200\n"
+"PO-Revision-Date: 2015-04-13 11:40+0200\n"
 "Last-Translator: Bart Libert <lapino@gmail.com>\n"
 "Language-Team: Dutch\n"
 "Language: nl\n"
@@ -39,51 +39,47 @@ msgstr " kan niet worden geschreven. Controleer de permissies"
 msgid "An error occured while writing to "
 msgstr "Er is een fout opgetreden bij het schrijven naar "
 
-#: ../extension.js:185
+#: ../extension.js:189
 msgid "[...]"
 msgstr "[...]"
 
-#: ../extension.js:248
+#: ../extension.js:252
 msgid "New task..."
 msgstr "Nieuwe taak..."
 
-#: ../extension.js:267
-msgid "..."
-msgstr "..."
-
-#: ../extension.js:437
+#: ../extension.js:441
 msgid "Confirm removal"
 msgstr "Verwijderen bevestigen"
 
-#: ../extension.js:438
+#: ../extension.js:442
 msgid "Really delete the following task?"
 msgstr "Volgende taak echt verwijderen?"
 
-#: ../extension.js:608
+#: ../extension.js:638
 msgid "Open todo.txt file in text editor"
 msgstr "Open todo.txt in tekstbewerker"
 
-#: ../extension.js:644
+#: ../extension.js:674
 msgid "Ungrouped"
 msgstr "Niet gegroepeerd"
 
-#: ../extension.js:737
+#: ../extension.js:767
 msgid "No valid todo.txt file specified"
 msgstr "Geen geldig todo.txt bestand opgegeven"
 
-#: ../extension.js:738
+#: ../extension.js:768
 msgid "Select location in settings"
 msgstr "Selecteer de locatie in de instellingen"
 
-#: ../extension.js:744
+#: ../extension.js:774
 msgid "Create todo.txt and done.txt file in "
 msgstr "Maak todo.txt en done.txt bestanden aan in "
 
-#: ../extension.js:926 ../extension.js:979
+#: ../extension.js:958 ../extension.js:1011
 msgid "Error writing file"
 msgstr "Schrijffout"
 
-#: ../extension.js:933 ../extension.js:986
+#: ../extension.js:965 ../extension.js:1018
 msgid "Unknown error during file write: "
 msgstr "Onbekende fout tijdens het schrijven van bestand: "
 
@@ -107,59 +103,59 @@ msgstr "Prioriteit is al gedefineerd: "
 msgid "Wrong priority"
 msgstr "Ongeldige prioriteit"
 
-#: ../prefs.js:204
+#: ../prefs.js:205
 msgid "Browse"
 msgstr "Bladeren"
 
-#: ../prefs.js:232
+#: ../prefs.js:233
 msgid "<b>Files</b>"
 msgstr "<b>Bestanden</b>"
 
-#: ../prefs.js:241
+#: ../prefs.js:243
 msgid "Todo.txt location"
 msgstr "Locatie van todo.txt"
 
-#: ../prefs.js:242
+#: ../prefs.js:244
 msgid "Select location of todo.txt file"
 msgstr "Selecteer de locatie van het todo.txt bestand"
 
-#: ../prefs.js:243
+#: ../prefs.js:245
 msgid "Location of the text file that contains the tasks in todo.txt syntax"
 msgstr "Locatie van het tekstbestand dat taken bevat in de todo.txt syntax"
 
-#: ../prefs.js:244
+#: ../prefs.js:246
 msgid "Done.txt location"
 msgstr "Locatie van done.txt"
 
-#: ../prefs.js:245
+#: ../prefs.js:247
 msgid "Select location of done.txt file"
 msgstr "Selecteer de locatie van het done.txt bestand"
 
-#: ../prefs.js:246
+#: ../prefs.js:248
 msgid "Location of the text file that contains completed (archived) tasks"
 msgstr "Locatie van het tekstbestand dat gedane (gearchiveerde) taken bevat"
 
-#: ../prefs.js:353
+#: ../prefs.js:358
 msgid "<b>Shortcuts</b>"
 msgstr "<b>Snelkoppelingen</b>"
 
-#: ../prefs.js:378
+#: ../prefs.js:383
 msgid "Function"
 msgstr "Functie"
 
-#: ../prefs.js:421
+#: ../prefs.js:426
 msgid "Key"
 msgstr "Sneltoets"
 
-#: ../prefs.js:436
+#: ../prefs.js:441
 msgid "<b>General</b>"
 msgstr "<b>Algemeen</b>"
 
-#: ../prefs.js:445
+#: ../prefs.js:451
 msgid "Auto-archive done tasks"
 msgstr "Afgewerkte taken automatisch archiveren"
 
-#: ../prefs.js:446
+#: ../prefs.js:452
 msgid ""
 "Whether completed tasks will be automatically archived (i.e. moved to the "
 "done.txt file)"
@@ -167,82 +163,82 @@ msgstr ""
 "Of gedane taken al dan niet automatisch gearchiveerd worden (d.i. verplaatst "
 "naar het done.txt bestand)"
 
-#: ../prefs.js:447
+#: ../prefs.js:453
 msgid "Auto-add creation date to new tasks"
 msgstr "Aanmaakdatum automatisch toevoegen aan nieuwe taken"
 
-#: ../prefs.js:448
+#: ../prefs.js:454
 msgid "Whether a creation date is automatically added to newly created tasks"
 msgstr "Of een aanmaakdatum al dan niet toegevoegd worden aan nieuwe taken"
 
-#: ../prefs.js:450
+#: ../prefs.js:456
 msgid "Edit task"
 msgstr "Bewerk taak"
 
-#: ../prefs.js:451
+#: ../prefs.js:457
 msgid "Mark task as done or archive task"
 msgstr "Taak markeren als gedaan of gearchiveerd"
 
-#: ../prefs.js:452
+#: ../prefs.js:458
 msgid "Nothing"
 msgstr "Niets"
 
-#: ../prefs.js:453
+#: ../prefs.js:459
 msgid "Action on clicking task"
 msgstr "Actie bij klikken op taak"
 
-#: ../prefs.js:454
+#: ../prefs.js:460
 msgid "What to do when a task is clicked"
 msgstr "Wat gebeurt er bij het klikken op een taak?"
 
-#: ../prefs.js:455
+#: ../prefs.js:461
 msgid "Confirm task deletion"
 msgstr "Bevestig taak verwijderen"
 
-#: ../prefs.js:456
+#: ../prefs.js:462
 msgid "Whether a confirmation dialog is shown before deleting a task"
 msgstr ""
 "Of er al dan niet een bevestigingsvenster wordt getoond bij het verwijderen "
 "van een taak"
 
-#: ../prefs.js:457
+#: ../prefs.js:463
 msgid "Debug mode"
 msgstr "Debugmodus"
 
-#: ../prefs.js:458
+#: ../prefs.js:464
 msgid "Whether debugging information is shown in the logs"
 msgstr "Of er al dan niet debuginformatie wordt toegevoegd aan de logs"
 
-#: ../prefs.js:466
+#: ../prefs.js:472
 msgid "Grouping"
 msgstr "Groepering"
 
-#: ../prefs.js:476
+#: ../prefs.js:483
 msgid "No grouping"
 msgstr "Niet groeperen"
 
-#: ../prefs.js:477
+#: ../prefs.js:484
 msgid "Projects"
 msgstr "Projecten"
 
-#: ../prefs.js:478
+#: ../prefs.js:485
 msgid "Contexts"
 msgstr "Contexten"
 
-#: ../prefs.js:479
+#: ../prefs.js:486
 msgid "Group tasks by"
 msgstr "Groupeer taken per"
 
-#: ../prefs.js:480
+#: ../prefs.js:487
 msgid "Task can be grouped together based on the selected property"
 msgstr ""
 "Taken kunnen gegroepeerd worden, gebaseerd op de geselecteerde eigenschap"
 
-#: ../prefs.js:481
+#: ../prefs.js:488
 msgid "Put ungrouped tasks in seperate group"
 msgstr "Plaats niet gegroepeerde taken in een aparte groep"
 
-#: ../prefs.js:483
+#: ../prefs.js:490
 msgid ""
 "Tasks that don't have the grouping priority can be put in a special "
 "'ungrouped' group, or shown outside any groups"
@@ -250,15 +246,15 @@ msgstr ""
 "Taken die niet gegroepeerd kunnen worden, worden in een speciale 'niet "
 "gegroepeerde' groep geplaatst"
 
-#: ../prefs.js:491
+#: ../prefs.js:498
 msgid "Interface Elements"
 msgstr "Interface-elementen"
 
-#: ../prefs.js:500
+#: ../prefs.js:508
 msgid "Show done/archive task button"
 msgstr "Toon taak afwerken/archiveren knop "
 
-#: ../prefs.js:502
+#: ../prefs.js:510
 msgid ""
 "Whether a button is shown to mark active tasks as completed or to archive "
 "completed tasks, if auto-archive is off"
@@ -266,56 +262,56 @@ msgstr ""
 "Of er al dan niet een knop wordt getoond om actieve taken als afgewerkt te "
 "markeren of om afgewerkte taken te archiveren als auto-archiveren uit staat"
 
-#: ../prefs.js:504
+#: ../prefs.js:512
 msgid "Show delete task button"
 msgstr "Toon verwijder taak knop"
 
-#: ../prefs.js:505
+#: ../prefs.js:513
 msgid "Whether a button is shown to delete a task"
 msgstr "Of er al dan niet een verwijderknop getoond wordt"
 
-#: ../prefs.js:506
+#: ../prefs.js:514
 msgid "Show edit task button"
 msgstr "Toon bewerk taak knop"
 
-#: ../prefs.js:507
+#: ../prefs.js:515
 msgid "Whether a button is shown to edit a task"
 msgstr "Of er al dan niet een bewerkknop getoond wordt"
 
-#: ../prefs.js:508
+#: ../prefs.js:516
 msgid "Show change task priority buttons"
 msgstr "Toon verander prioriteit knop"
 
-#: ../prefs.js:509
+#: ../prefs.js:517
 msgid "Whether arrows are shown to increase or decrease the task priority"
 msgstr ""
 "Of er al dan niet pijlen getoond worden om de taakprioriteit aan te passen"
 
-#: ../prefs.js:510
+#: ../prefs.js:518
 msgid "Show projects"
 msgstr "Toon projecten"
 
-#: ../prefs.js:511
+#: ../prefs.js:519
 msgid "Whether projects are shown in the interface (does not affect grouping)"
 msgstr ""
 "Of de projecten al dan niet getoond worden in de interface (geen effect of "
 "groepering)"
 
-#: ../prefs.js:512
+#: ../prefs.js:520
 msgid "Show contexts"
 msgstr "Toon contexten"
 
-#: ../prefs.js:513
+#: ../prefs.js:521
 msgid "Whether contexts are shown in the interace (does not affect grouping)"
 msgstr ""
 "Of de contexten al dan niet getoond worden in de interface (geen effect op "
 "groepering)"
 
-#: ../prefs.js:514
+#: ../prefs.js:522
 msgid "Show new task entry"
 msgstr "Toon veld voor nieuwe taak"
 
-#: ../prefs.js:516
+#: ../prefs.js:524
 msgid ""
 "Whether an entry field is shown to create new tasks (new tasks can also be "
 "added by modifying the todo.txt file)"
@@ -324,11 +320,11 @@ msgstr ""
 "(nieuwe taken kunnen ook toegevoegd worden door het todo.txt bestand aan te "
 "passen)"
 
-#: ../prefs.js:518
+#: ../prefs.js:526
 msgid "Show 'open in text editor'"
 msgstr "Toon 'openen in tekstbewerker'"
 
-#: ../prefs.js:519
+#: ../prefs.js:527
 msgid ""
 "Whether a menu element is shown to open the todo.txt file in the default "
 "text editor"
@@ -336,159 +332,253 @@ msgstr ""
 "Of er een menu-element wordt getoond om het todo.txt-bestand te openen in "
 "het standaard tekstbewerkingsprogramma"
 
-#: ../prefs.js:526
+#: ../prefs.js:534
 msgid "Truncating"
 msgstr "Inkorting"
 
-#: ../prefs.js:535
+#: ../prefs.js:544
 msgid "Truncate long tasks"
 msgstr "Lange taken inkorten"
 
-#: ../prefs.js:536
+#: ../prefs.js:545
 msgid "Whether long tasks are truncated if they exceed a specified width"
 msgstr ""
 "Of lange taken ingekort worden wanneer ze een bepaalde lengte overschrijden"
 
-#: ../prefs.js:538
+#: ../prefs.js:547
 msgid "Maximum task width in pixels"
 msgstr "Maximale breedte in pixels"
 
-#: ../prefs.js:539
+#: ../prefs.js:548
 msgid ""
 "The maximum width of tasks that is displayed. Longer tasks will be truncated"
 msgstr "Maximale getoonde taakbreedte. Langere taken worden ingekort"
 
-#: ../prefs.js:542
+#: ../prefs.js:551
 msgid "Scroll up/down to contract/expand"
 msgstr "Scrollen naar boven/beneden om uit/in te vouwen"
 
-#: ../prefs.js:543
+#: ../prefs.js:552
 msgid "Dedicated button"
 msgstr "Specifieke knop"
 
-#: ../prefs.js:544
+#: ../prefs.js:553
 msgid "Both"
 msgstr "Beide"
 
-#: ../prefs.js:545
+#: ../prefs.js:554
 msgid "Method to expand/contract truncated tasks"
 msgstr "In-/uitvouwmethode voor ingekorte taken "
 
-#: ../prefs.js:546
+#: ../prefs.js:555
 msgid "The action that will initiate expansion and contraction of tasks"
 msgstr "Actie die in- en uitvouwen van taken veroorzaakt"
 
-#: ../prefs.js:549
+#: ../prefs.js:558
 msgid "Start"
 msgstr "Begin"
 
-#: ../prefs.js:550
+#: ../prefs.js:559
 msgid "Middle"
 msgstr "Midden"
 
-#: ../prefs.js:551
+#: ../prefs.js:560
 msgid "End"
 msgstr "Einde"
 
-#: ../prefs.js:552
+#: ../prefs.js:561
 msgid "Location to truncate long tasks"
 msgstr "Plaats om lange taken in te korten"
 
-#: ../prefs.js:553
+#: ../prefs.js:562
 msgid "The location in the task text where the ellipsization will occur"
 msgstr "Plaats in de taaktekst waar inkorting zal gebeuren"
 
-#: ../prefs.js:605
+#: ../prefs.js:569
+msgid "Help"
+msgstr "Hulp"
+
+#: ../prefs.js:624
 msgid "Top Bar"
 msgstr "Bovenbalk"
 
-#: ../prefs.js:623
+#: ../prefs.js:635
+msgid "Hide if pattern is zero"
+msgstr "Verbergen als sjabloon nul is"
+
+#: ../prefs.js:636
+msgid ""
+"Whether the top bar interface should be hidden if the pattern below equals "
+"zero"
+msgstr ""
+"Of het element in de bovenbalk al dan niet verborgen wordt als het "
+"onderstaande sjabloon gelijk is aan nul"
+
+#: ../prefs.js:639
+msgid "Templates can contain the following patterns:"
+msgstr "Sjablonen kunnen de volgende patronen bevatten:"
+
+#: ../prefs.js:641
+msgid "number of tasks that are not completed yet"
+msgstr "aantal niet-gedane taken"
+
+#: ../prefs.js:643
+msgid "number of tasks that are not archived yet"
+msgstr "aantal niet-gearchiveerde taken"
+
+#: ../prefs.js:645
+msgid "You can also use a prefix to pad a number."
+msgstr "Je kan ook een voorvoegsel gebruiken om een getal uit te vullen."
+
+#: ../prefs.js:647
+msgid "The prefix consists of three elements:"
+msgstr "Het voorvoegsel bestaat uit drie elementen:"
+
+#: ../prefs.js:649
+msgid ""
+"A number indicating the desired width. If the number is wider, no padding "
+"will be done"
+msgstr ""
+"Een getal om de gewenste breedte aan te geven. Als het getal breder is, "
+"wordt er geen uitvulling toegepast"
+
+#: ../prefs.js:651
+msgid "A letter indicating the padding direction:"
+msgstr "Een letter om de uitvulrichting te kiezen:"
+
+#: ../prefs.js:653
+msgid "Pad left"
+msgstr "Links uitvullen"
+
+#: ../prefs.js:655
+msgid "Pad right"
+msgstr "Rechts uitvullen"
+
+#: ../prefs.js:657
+msgid "Pad at both sides, but more at left side if uneven padding"
+msgstr ""
+"Uitvullen aan beide kanten, maar meer aan de linkerkant indien ongelijk"
+
+#: ../prefs.js:659
+msgid "Pad at both sides, but more at right side if uneven padding"
+msgstr ""
+"Uitvullen aan beide kanten, maar meer aan de rechterkant indien ongelijk"
+
+#: ../prefs.js:661
+msgid "The character to pad with (optional, default is a space)"
+msgstr "Het karakter om mee uit te vullen (optioneel, standaard een spatie)"
+
+#: ../prefs.js:663
+msgid "A ':' to split the prefix and the wildcard"
+msgstr "Een ':' tussen het voorvoegsel en het patroon"
+
+#: ../prefs.js:665
+msgid "Examples:"
+msgstr "Voorbeelden"
+
+#: ../prefs.js:667 ../prefs.js:669
+msgid "will render as"
+msgstr "zal getoond worden als"
+
+#: ../prefs.js:667
+msgid "for 2 undone tasks"
+msgstr "als er 2 niet-gedane taken zijn"
+
+#: ../prefs.js:669
+msgid "if there are 3 unarchived tasks"
+msgstr "als er 3 niet-gearchiveerde taken zijn"
+
+#: ../prefs.js:671
+msgid "Note that padding cannot be used for the zero-matching pattern"
+msgstr "Merk op dat uitvullen niet gebruikt kan worden voor het nulsjabloon"
+
+#: ../prefs.js:677
 msgid "URL Color"
 msgstr "URL-Kleur"
 
-#: ../prefs.js:632
+#: ../prefs.js:687
 msgid "Same as task"
 msgstr "Zelfde als taak"
 
-#: ../prefs.js:633
+#: ../prefs.js:688
 msgid "Get color from theme"
 msgstr "Kleur uit thema"
 
-#: ../prefs.js:634
+#: ../prefs.js:689
 msgid "Custom color"
 msgstr "Aangepaste kleur"
 
-#: ../prefs.js:640
+#: ../prefs.js:696
 msgid "Custom color for URLs"
 msgstr "Aangepaste kleur voor URLs"
 
-#: ../prefs.js:650 ../prefs.js:652
+#: ../prefs.js:706 ../prefs.js:708
 msgid "This color will be used for URLs if 'Custom color' was selected above"
 msgstr ""
 "Deze kleur zal gebruikt worden als 'Aangepaste kleur' hierboven geselecteerd "
 "is"
 
-#: ../prefs.js:660
+#: ../prefs.js:716
 msgid "Color for detected URLs"
 msgstr "Kleur voor gedetecteerd URLs"
 
-#: ../prefs.js:661
+#: ../prefs.js:717
 msgid "When URLs are detected in a task, they will be displayed in this color"
 msgstr ""
 "Wanneer URLs gedetecteerd worden in een taak, zullen ze in deze kleur "
 "getoond worden"
 
-#: ../prefs.js:675
+#: ../prefs.js:731
 msgid "<b>Priorities display</b>"
 msgstr "<b>Weergave prioriteiten</b>"
 
-#: ../prefs.js:684
+#: ../prefs.js:740
 msgid "Style priorities"
 msgstr "Prioriteiten opmaken"
 
-#: ../prefs.js:685
+#: ../prefs.js:741
 msgid "Whether tasks with a certain priority are shown in a specific style"
 msgstr ""
 "Of taken met een bepaalde prioriteit al dan niet in een specifieke stijl "
 "worden getoond"
 
-#: ../prefs.js:698
+#: ../prefs.js:755
 msgid "General"
 msgstr "Algemeen"
 
-#: ../prefs.js:716
+#: ../prefs.js:774
 msgid "Display"
 msgstr "Weergave"
 
-#: ../prefs.js:777
+#: ../prefs.js:835
 msgid "<b>Styles</b>"
 msgstr "<b>Opmaakstijlen</b>"
 
-#: ../prefs.js:795
+#: ../prefs.js:853
 msgid "Priority"
 msgstr "Prioriteit"
 
-#: ../prefs.js:822
+#: ../prefs.js:880
 msgid "Color"
 msgstr "Kleur"
 
-#: ../prefs.js:868
+#: ../prefs.js:926
 msgid "Add style"
 msgstr "Stijl toevoegen"
 
-#: ../prefs.js:875
+#: ../prefs.js:933
 msgid "Please enter the priority"
 msgstr "Geef de prioriteit op"
 
-#: ../prefs.js:877
+#: ../prefs.js:935
 msgid "New priority style"
 msgstr "Nieuwe prioriteitsstijl"
 
-#: ../prefs.js:897
+#: ../prefs.js:955
 msgid "Delete"
 msgstr "Verwijderen"
 
-#: ../prefs.js:917
+#: ../prefs.js:976
 msgid "Priorities"
 msgstr "Prioriteiten"
 
