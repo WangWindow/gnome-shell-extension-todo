@@ -263,3 +263,43 @@ suite.addTest('get string with replacements - bracket replacements from function
     replacer.numberOfTasks = 4;
     Unit.assertEquals(suite.formatter.getString(), 'number of tasks: yy4y');
 });
+
+suite.addTest('get string with replacements - printf style replacements - pass formatstring', function() {
+    suite.formatter.setReplacement('s', 'string');
+    suite.formatter.setReplacement('d', 10);
+    suite.formatter.setFormatString('%s %d');
+    Unit.assertEquals(suite.formatter.getString(), 'string 10');
+    Unit.assertEquals(suite.formatter.getString('%d %s'), '10 string');
+    Unit.assertEquals(suite.formatter.getString(), 'string 10');
+});
+
+suite.addTest('get string with replacements - bracket replacements - pass formatstring', function() {
+    suite.formatter.setLeftDelimiter('{');
+    suite.formatter.setRightDelimiter('}');
+    suite.formatter.setTokenLength(0);
+    suite.formatter.setFormatString('{somestring} {somenumber} {somestring}');
+    suite.formatter.setReplacement('somestring', 'this is a string');
+    suite.formatter.setReplacement('somenumber', 43);
+    Unit.assertEquals(suite.formatter.getString(), 'this is a string 43 this is a string');
+    Unit.assertEquals(suite.formatter.getString('{somenumber} {somestring}'), '43 this is a string');
+    Unit.assertEquals(suite.formatter.getString(), 'this is a string 43 this is a string');
+});
+
+suite.addTest('get string with replacements - bracket replacements from function', function() {
+    suite.formatter.setLeftDelimiter('{');
+    suite.formatter.setRightDelimiter('}');
+    suite.formatter.setTokenLength(0);
+    suite.formatter.setFormatString('number of tasks: {numberoftasks}');
+    let replacer = new TestReplacementProvider();
+    suite.formatter.setReplacement('numberoftasks', function() {
+        return replacer.getNumberOfTasks();
+    });
+    replacer.numberOfTasks = 3;
+    Unit.assertEquals(suite.formatter.getString(), 'number of tasks: 3');
+    Unit.assertEquals(suite.formatter.getString('{numberoftasks} is the number of tasks'), '3 is the number of tasks');
+    replacer.numberOfTasks = 4;
+    Unit.assertEquals(suite.formatter.getString(), 'number of tasks: 4');
+    Unit.assertEquals(suite.formatter.getString('{numberoftasks} is the number of tasks'), '4 is the number of tasks');
+});
+
+

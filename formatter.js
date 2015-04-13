@@ -154,15 +154,19 @@ const Formatter = new Class({
         return resultString.replace(replaceRegex, paddedToken);
     },
 
-    getString: function() {
+    getString: function(formatString) {
+        let format = formatString;
+        if (typeof formatString == 'undefined' || formatString === null) {
+            format = this._format;
+        }
         this._verifyConfiguration();
         let tokenPattern = this._getTokenPattern();
-        let match = tokenPattern.exec(this._format);
+        let match = tokenPattern.exec(format);
 
-        let resultString = this._format;
+        let resultString = format;
         while ((match !== null) && (typeof match != 'undefined')) {
             resultString = this._parseMatch(match, resultString);
-            match = tokenPattern.exec(this._format);
+            match = tokenPattern.exec(format);
         }
         return resultString;
     },
