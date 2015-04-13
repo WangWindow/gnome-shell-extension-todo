@@ -190,7 +190,8 @@ Prefs.prototype = {
 
     buildLocationSettings: function(parentContainer, text, setting, description, help) {
         let locationHbox = new Gtk.Box({
-            orientation: Gtk.Orientation.HORIZONTAL
+            orientation: Gtk.Orientation.HORIZONTAL,
+            spacing: 6
         });
         let locationLabel = new Gtk.Label({
             label: text,
@@ -235,7 +236,8 @@ Prefs.prototype = {
         });
         let vbox = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,
-            margin_left: 20
+            margin_left: 20,
+            spacing: 6
         });
 
         this.buildLocationSettings(vbox, _('Todo.txt location'), 'todotxt-location', _(
@@ -251,7 +253,8 @@ Prefs.prototype = {
 
     buildSettingsSwitch: function(parentContainer, labelText, setting, help) {
         let switchHbox = new Gtk.Box({
-            orientation: Gtk.Orientation.HORIZONTAL
+            orientation: Gtk.Orientation.HORIZONTAL,
+            spacing: 6
         });
         let switchLabel = new Gtk.Label({
             label: labelText,
@@ -279,7 +282,8 @@ Prefs.prototype = {
             return;
         }
         let comboHbox = new Gtk.Box({
-            orientation: Gtk.Orientation.HORIZONTAL
+            orientation: Gtk.Orientation.HORIZONTAL,
+            spacing: 6
         });
         let comboLabel = new Gtk.Label({
             label: labelText,
@@ -317,7 +321,8 @@ Prefs.prototype = {
 
     buildSpinButton: function(parentContainer, labelText, setting, help) {
         let spinHbox = new Gtk.Box({
-            orientation: Gtk.Orientation.HORIZONTAL
+            orientation: Gtk.Orientation.HORIZONTAL,
+            spacing: 6
         });
         let spinLabel = new Gtk.Label({
             label: labelText,
@@ -439,7 +444,8 @@ Prefs.prototype = {
         });
         let vbox = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,
-            margin_left: 20
+            margin_left: 20,
+            spacing: 6
         });
 
         this.buildSettingsSwitch(vbox, _('Auto-archive done tasks'), 'auto-archive',
@@ -469,7 +475,8 @@ Prefs.prototype = {
         let vbox = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,
             border_width: 10,
-            vexpand: true
+            vexpand: true,
+            spacing: 6
         });
 
         let options = [];
@@ -494,7 +501,8 @@ Prefs.prototype = {
         let vbox = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,
             border_width: 10,
-            vexpand: true
+            vexpand: true,
+            spacing: 6
         });
 
         this.buildSettingsSwitch(vbox, _('Show done/archive task button'), 'show-done-or-archive-button',
@@ -529,7 +537,8 @@ Prefs.prototype = {
         let vbox = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,
             border_width: 10,
-            vexpand: true
+            vexpand: true,
+            spacing: 6
         });
 
         this.buildSettingsSwitch(vbox, _('Truncate long tasks'), 'truncate-long-tasks', _(
@@ -556,21 +565,31 @@ Prefs.prototype = {
     },
 
     buildExtendedHelp: function(parentContainer, helpText) {
-        let buffer = new Gtk.TextBuffer({
-            text: helpText
+        let helpButton = new Gtk.Button({
+            label: _('Help'),
         });
-        let view = new Gtk.TextView({
-            buffer: buffer,
-            editable: false,
-            expand: true,
-            can_focus: false,
+
+        let buttonBox = new Gtk.HButtonBox({
+            layout_style: Gtk.ButtonBoxStyle.END
         });
-        parentContainer.add(view);
+
+        helpButton.connect('clicked', Lang.bind(this, function(object) {
+            let dialog = new Gtk.MessageDialog({
+                buttons: Gtk.ButtonsType.OK,
+                text: helpText,
+                message_type: Gtk.MessageType.INFO
+            });
+            dialog.run();
+            dialog.destroy();
+        }));
+        buttonBox.add(helpButton);
+        parentContainer.add(buttonBox);
     },
 
     buildTextField: function(parentContainer, text, setting, help) {
         let textFieldHbox = new Gtk.Box({
-            orientation: Gtk.Orientation.HORIZONTAL
+            orientation: Gtk.Orientation.HORIZONTAL,
+            spacing: 6
         });
         let textFieldLabel = new Gtk.Label({
             label: text,
@@ -608,7 +627,8 @@ Prefs.prototype = {
         let vbox = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,
             border_width: 10,
-            vexpand: true
+            vexpand: true,
+            spacing: 6
         });
         this.buildTextField(vbox, 'Template string for display', 'display-format-string',
                 'Template that determines what is displayed in the top bar');
@@ -644,7 +664,8 @@ Prefs.prototype = {
         let vbox = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,
             border_width: 10,
-            vexpand: true
+            vexpand: true,
+            spacing: 6
         });
         let options = [];
         options[Shared.URL_COLOR_TASK] = _('Same as task');
@@ -652,7 +673,8 @@ Prefs.prototype = {
         options[Shared.URL_COLOR_CUSTOM] = _('Custom color');
 
         let customColorButtonHbox = new Gtk.Box({
-            orientation: Gtk.Orientation.HORIZONTAL
+            orientation: Gtk.Orientation.HORIZONTAL,
+            spacing: 6
         });
         let customColorButtonLabel = new Gtk.Label({
             label: _('Custom color for URLs'),
@@ -710,7 +732,8 @@ Prefs.prototype = {
         let page = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,
             border_width: 10,
-            vexpand: true
+            vexpand: true,
+            spacing: 6
         });
         let title = new Gtk.Label({
             label: _('General'),
@@ -728,7 +751,8 @@ Prefs.prototype = {
         let page = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,
             border_width: 10,
-            vexpand: true
+            vexpand: true,
+            spacing: 6
         });
         let title = new Gtk.Label({
             label: _('Display'),
@@ -929,7 +953,8 @@ Prefs.prototype = {
         let page = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,
             border_width: 10,
-            vexpand: true
+            vexpand: true,
+            spacing: 6
         });
         let title = new Gtk.Label({
             label: _('Priorities'),
@@ -948,7 +973,8 @@ Prefs.prototype = {
         this.buildPrioritiesTab(notebook);
         let frame = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,
-            border_width: 10
+            border_width: 10,
+            spacing: 6
         });
 
         frame.add(notebook);
