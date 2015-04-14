@@ -20,6 +20,9 @@ const COL_COLOR = 2;
 const COL_BOLD = 3;
 const COL_ITALIC = 4;
 
+const COL_COMBO_VALUE = 0;
+const COL_COMBO_TEXT = 1;
+
 const shortcuts = {
     'open-key': _('Open task list'),
     'open-and-focus-key': _('Open task list and focus new task entry')
@@ -289,23 +292,42 @@ Prefs.prototype = {
             label: labelText,
             xalign: 0
         });
-        let comboBox = new Gtk.ComboBoxText();
+        let model = new Gtk.ListStore();
+        model.set_column_types([GObject.TYPE_INT, GObject.TYPE_STRING]);
         if (options.length === 0) {
             comboBox.sensitive = false;
         }
+        let comboBox = new Gtk.ComboBox({
+            model: model
+        });
+
         for (let i = 0; i < options.length; i++) {
-            comboBox.insert_text(i, options[i]);
-            if (i === this.settings.get_int(setting)) {
-                comboBox.set_active(i);
+            if (options[i] === null || typeof options[i] == 'undefined') {
+                continue;
+            }
+            let row = model.insert(i);
+            model.set(row, [COL_COMBO_VALUE, COL_COMBO_TEXT], [i, options[i]]);
+            if (model.get_value(row, COL_COMBO_VALUE) === this.settings.get_int(setting)) {
+                comboBox.set_active_iter(row);
             }
         }
+        let cell = new Gtk.CellRendererText();
+        comboBox.pack_start(cell, true);
+        comboBox.add_attribute(cell, 'text' , COL_COMBO_TEXT);
+
         let _this = this;
         comboBox.connect('changed', Lang.bind(this, function(object) {
-            log('changing ' + setting + ' to ' + object.get_active() + ' (' + options[object.get_active()] +
-                ')');
-            _this.settings.set_int(setting, object.get_active());
+            let model = object.get_model();
+            let [success, iter] = object.get_active_iter();
+            if (!success) {
+                return;
+            }
+            let activeValue = model.get_value(iter, COL_COMBO_VALUE);
+            let activeText = model.get_value(iter, COL_COMBO_TEXT);
+            log('changing ' + setting + ' to ' +  activeValue + ' (' + activeText + ')');
+            _this.settings.set_int(setting, activeValue);
             if ((typeof extraFunctionOnChange !== 'undefined') && (extraFunctionOnChange !== null)) {
-                extraFunctionOnChange(object.get_active());
+                extraFunctionOnChange(activeValue);
             }
         }));
 
