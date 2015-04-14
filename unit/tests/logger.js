@@ -54,6 +54,9 @@ suite.addTest('log levels', function() {
     suite.testLogger.log('TestMessage4', Constants.LOG_DEBUG);
     Unit.assertEquals(1, suite.nbOfLogCalls);
     Unit.assertEquals('[test] TestMessage\r\n', suite.passedMessage);
+    suite.testLogger.log('TestMessage5', Constants.LOG_FLOW);
+    Unit.assertEquals(1, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] TestMessage\r\n', suite.passedMessage);
 
     // Level info
     suite.nbOfLogCalls = 0;
@@ -71,6 +74,9 @@ suite.addTest('log levels', function() {
     suite.testLogger.log('TestMessage4', Constants.LOG_DEBUG);
     Unit.assertEquals(2, suite.nbOfLogCalls);
     Unit.assertEquals('[test] TestMessage2\r\n', suite.passedMessage);
+    suite.testLogger.log('TestMessage5', Constants.LOG_FLOW);
+    Unit.assertEquals(2, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] TestMessage2\r\n', suite.passedMessage);
 
     // Level detail
     suite.nbOfLogCalls = 0;
@@ -86,6 +92,9 @@ suite.addTest('log levels', function() {
     Unit.assertEquals(3, suite.nbOfLogCalls);
     Unit.assertEquals('[test] TestMessage3\r\n', suite.passedMessage);
     suite.testLogger.log('TestMessage4', Constants.LOG_DEBUG);
+    Unit.assertEquals(3, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] TestMessage3\r\n', suite.passedMessage);
+    suite.testLogger.log('TestMessage5', Constants.LOG_FLOW);
     Unit.assertEquals(3, suite.nbOfLogCalls);
     Unit.assertEquals('[test] TestMessage3\r\n', suite.passedMessage);
 
@@ -105,6 +114,32 @@ suite.addTest('log levels', function() {
     suite.testLogger.log('TestMessage4', Constants.LOG_DEBUG);
     Unit.assertEquals(4, suite.nbOfLogCalls);
     Unit.assertEquals('[test] TestMessage4\r\n', suite.passedMessage);
+    suite.testLogger.log('TestMessage5', Constants.LOG_FLOW);
+    Unit.assertEquals(4, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] TestMessage4\r\n', suite.passedMessage);
+
+
+    // Level flow
+    suite.nbOfLogCalls = 0;
+    suite.passedMessage = '';
+    suite.testLogger.setLevel(Constants.LOG_FLOW);
+    suite.testLogger.log('TestMessage', Constants.LOG_ERROR);
+    Unit.assertEquals(1, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] TestMessage\r\n', suite.passedMessage);
+    suite.testLogger.log('TestMessage2', Constants.LOG_INFO);
+    Unit.assertEquals(2, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] TestMessage2\r\n', suite.passedMessage);
+    suite.testLogger.log('TestMessage3', Constants.LOG_DETAIL);
+    Unit.assertEquals(3, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] TestMessage3\r\n', suite.passedMessage);
+    suite.testLogger.log('TestMessage4', Constants.LOG_DEBUG);
+    Unit.assertEquals(4, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] TestMessage4\r\n', suite.passedMessage);
+    suite.testLogger.log('TestMessage5', Constants.LOG_FLOW);
+    Unit.assertEquals(5, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] TestMessage5\r\n', suite.passedMessage);
+
+
 });
 
 suite.addTest('dedicated logging functions', function() {
@@ -121,6 +156,9 @@ suite.addTest('dedicated logging functions', function() {
     Unit.assertEquals(1, suite.nbOfLogCalls);
     Unit.assertEquals('[test] [ERROR ] TestMessage\r\n', suite.passedMessage);
     suite.testLogger.log_debug('TestMessage4');
+    Unit.assertEquals(1, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] [ERROR ] TestMessage\r\n', suite.passedMessage);
+    suite.testLogger.log_flow('TestMessage5');
     Unit.assertEquals(1, suite.nbOfLogCalls);
     Unit.assertEquals('[test] [ERROR ] TestMessage\r\n', suite.passedMessage);
 
@@ -140,6 +178,9 @@ suite.addTest('dedicated logging functions', function() {
     suite.testLogger.log_debug('TestMessage4');
     Unit.assertEquals(2, suite.nbOfLogCalls);
     Unit.assertEquals('[test] [INFO  ] TestMessage2\r\n', suite.passedMessage);
+    suite.testLogger.log_flow('TestMessage5');
+    Unit.assertEquals(2, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] [INFO  ] TestMessage2\r\n', suite.passedMessage);
 
     // Level detail
     suite.nbOfLogCalls = 0;
@@ -155,6 +196,9 @@ suite.addTest('dedicated logging functions', function() {
     Unit.assertEquals(3, suite.nbOfLogCalls);
     Unit.assertEquals('[test] [DETAIL] TestMessage3\r\n', suite.passedMessage);
     suite.testLogger.log_debug('TestMessage4');
+    Unit.assertEquals(3, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] [DETAIL] TestMessage3\r\n', suite.passedMessage);
+    suite.testLogger.log_flow('TestMessage5');
     Unit.assertEquals(3, suite.nbOfLogCalls);
     Unit.assertEquals('[test] [DETAIL] TestMessage3\r\n', suite.passedMessage);
 
@@ -174,6 +218,29 @@ suite.addTest('dedicated logging functions', function() {
     suite.testLogger.log_debug('TestMessage4');
     Unit.assertEquals(4, suite.nbOfLogCalls);
     Unit.assertEquals('[test] [DEBUG ] TestMessage4\r\n', suite.passedMessage);
+    suite.testLogger.log_flow('TestMessage5');
+    Unit.assertEquals(4, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] [DEBUG ] TestMessage4\r\n', suite.passedMessage);
+
+    // Level flow
+    suite.nbOfLogCalls = 0;
+    suite.passedMessage = '';
+    suite.testLogger.setLevel(Constants.LOG_FLOW);
+    suite.testLogger.log_error('TestMessage');
+    Unit.assertEquals(1, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] [ERROR ] TestMessage\r\n', suite.passedMessage);
+    suite.testLogger.log_info('TestMessage2');
+    Unit.assertEquals(2, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] [INFO  ] TestMessage2\r\n', suite.passedMessage);
+    suite.testLogger.log_detail('TestMessage3');
+    Unit.assertEquals(3, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] [DETAIL] TestMessage3\r\n', suite.passedMessage);
+    suite.testLogger.log_debug('TestMessage4');
+    Unit.assertEquals(4, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] [DEBUG ] TestMessage4\r\n', suite.passedMessage);
+    suite.testLogger.log_flow('TestMessage5');
+    Unit.assertEquals(5, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] [FLOW  ] TestMessage5\r\n', suite.passedMessage);
 });
 
 suite.addTest('non-object interface get logger', function() {
@@ -183,6 +250,8 @@ suite.addTest('non-object interface get logger', function() {
 });
 
 suite.addTest('non-object interface set level', function() {
+    Logger.setLevel(Constants.LOG_FLOW);
+    Unit.assertEquals(Constants.LOG_FLOW, Logger._getLogger()._level);
     Logger.setLevel(Constants.LOG_DEBUG);
     Unit.assertEquals(Constants.LOG_DEBUG, Logger._getLogger()._level);
     Logger.setLevel(Constants.LOG_INFO);
@@ -214,6 +283,9 @@ suite.addTest('non-object interface error', function() {
     Logger.debug('TestMessage4');
     Unit.assertEquals(1, suite.nbOfLogCalls);
     Unit.assertEquals('[test] [ERROR ] TestMessage\r\n', suite.passedMessage);
+    Logger.flow('TestMessage5');
+    Unit.assertEquals(1, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] [ERROR ] TestMessage\r\n', suite.passedMessage);
 });
 
 suite.addTest('non-object interface info', function() {
@@ -229,6 +301,9 @@ suite.addTest('non-object interface info', function() {
     Unit.assertEquals(2, suite.nbOfLogCalls);
     Unit.assertEquals('[test] [INFO  ] TestMessage2\r\n', suite.passedMessage);
     Logger.debug('TestMessage4');
+    Unit.assertEquals(2, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] [INFO  ] TestMessage2\r\n', suite.passedMessage);
+    Logger.flow('TestMessage5');
     Unit.assertEquals(2, suite.nbOfLogCalls);
     Unit.assertEquals('[test] [INFO  ] TestMessage2\r\n', suite.passedMessage);
 });
@@ -248,6 +323,9 @@ suite.addTest('non-object interface detail', function() {
     Logger.debug('TestMessage4');
     Unit.assertEquals(3, suite.nbOfLogCalls);
     Unit.assertEquals('[test] [DETAIL] TestMessage3\r\n', suite.passedMessage);
+    Logger.flow('TestMessage5');
+    Unit.assertEquals(3, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] [DETAIL] TestMessage3\r\n', suite.passedMessage);
 });
 
 suite.addTest('non-object interface debug', function() {
@@ -265,4 +343,27 @@ suite.addTest('non-object interface debug', function() {
     Logger.debug('TestMessage4');
     Unit.assertEquals(4, suite.nbOfLogCalls);
     Unit.assertEquals('[test] [DEBUG ] TestMessage4\r\n', suite.passedMessage);
+    Logger.flow('TestMessage5');
+    Unit.assertEquals(4, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] [DEBUG ] TestMessage4\r\n', suite.passedMessage);
+});
+
+suite.addTest('non-object interface flow', function() {
+    Logger.setPrefix('[test]');
+    Logger.setLevel(Constants.LOG_FLOW);
+    Logger.error('TestMessage');
+    Unit.assertEquals(1, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] [ERROR ] TestMessage\r\n', suite.passedMessage);
+    Logger.info('TestMessage2');
+    Unit.assertEquals(2, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] [INFO  ] TestMessage2\r\n', suite.passedMessage);
+    Logger.detail('TestMessage3');
+    Unit.assertEquals(3, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] [DETAIL] TestMessage3\r\n', suite.passedMessage);
+    Logger.debug('TestMessage4');
+    Unit.assertEquals(4, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] [DEBUG ] TestMessage4\r\n', suite.passedMessage);
+    Logger.flow('TestMessage5');
+    Unit.assertEquals(5, suite.nbOfLogCalls);
+    Unit.assertEquals('[test] [FLOW  ] TestMessage5\r\n', suite.passedMessage);
 });

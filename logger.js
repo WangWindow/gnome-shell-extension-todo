@@ -23,6 +23,10 @@ function setPrefix(prefix) {
     _getLogger().setPrefix(prefix);
 }
 
+function flow(message) {
+    _getLogger().log_flow(message);
+}
+
 function debug(message) {
     _getLogger().log_debug(message);
 }
@@ -76,6 +80,10 @@ const Logger = new Lang.Class({
             global.log(message);
             return;
         }
+    },
+
+    log_flow: function(message) {
+        this.log('[FLOW  ] ' + message, Constants.LOG_FLOW);
     },
 
     log_debug: function(message) {

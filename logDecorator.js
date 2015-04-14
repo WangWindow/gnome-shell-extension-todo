@@ -8,7 +8,7 @@ String.prototype.times = function(count) {
 
 const LogDecorator = new Lang.Class({
     Name: 'LogDecorator',
-    _loggerFunction: Logger.debug,
+    _loggerFunction: Logger.flow,
 
     setLogger: function(logger) {
         this._loggerFunction = logger;
