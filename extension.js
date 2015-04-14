@@ -298,12 +298,13 @@ const TodoTxtManager = new Lang.Class({
 
     _addLabel: function(task, labelSource, item) {
         let label = new St.Label({
-            text: ''
+            text: '',
+            x_align: St.Align.END
         });
         if (task[labelSource] !== null) {
             label.set_text(task[labelSource].join());
+            item.addActor(label);
         }
-        item.addActor(label);
     },
 
     _addProjectsLabel: function(task, item) {
