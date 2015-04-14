@@ -872,12 +872,14 @@ const TodoTxtManager = new Lang.Class({
 
     _addKeyBinding: function(key, keyFunction) {
         if (Main.wm.addKeybinding) {
-            Main.wm.addKeybinding(key, this.settings, Meta.KeyBindingFlags.NONE,
-                Shell.KeyBindingMode.ALL, keyFunction);
+            let mode = Shell.ActionMode;
+            if (typeof mode == 'undefined') {
+                mode = Shell.KeyBindingMode;
+            }
+            Main.wm.addKeybinding(key, this.settings, Meta.KeyBindingFlags.NONE, mode.ALL, keyFunction);
+            return;
         }
-        else {
-            global.display.add_keybinding(key, this.settings, Meta.KeyBindingFlags.NONE, keyFunction);
-        }
+        global.display.add_keybinding(key, this.settings, Meta.KeyBindingFlags.NONE, keyFunction);
     },
 
     _removeKeyBinding: function(key) {
