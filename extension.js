@@ -162,7 +162,7 @@ const TodoTxtManager = new Lang.Class({
     autoarchive: false,
     connectedSignals: null,
     tasks: null,
-    debugMode: false,
+    debugLevel: false,
     groupBy: null,
     groupUngrouped: false,
     monitor: null,
@@ -207,9 +207,7 @@ const TodoTxtManager = new Lang.Class({
 
         this._setupFormatter();
 
-        if (this.debugMode) {
-            Logger.setLevel(Shared.LOG_DEBUG);
-        }
+        Logger.setLevel(this.debugLevel);
 
         this._installShortcuts();
 
@@ -482,7 +480,7 @@ const TodoTxtManager = new Lang.Class({
         this.donefile = this.settings.get_string('donetxt-location').replace('$HOME', GLib.get_home_dir()).replace(
             '~', GLib.get_home_dir());
         this.autoarchive = this.settings.get_boolean('auto-archive');
-        this.debugMode = this.settings.get_boolean('debug-mode');
+        this.debugLevel = this.settings.get_int('debug-level');
         this.groupBy = this.settings.get_int('group-by');
         this.groupUngrouped = this.settings.get_boolean('group-ungrouped');
         let prioritiesRawValue = this.settings.get_value('priorities-markup');
@@ -520,7 +518,7 @@ const TodoTxtManager = new Lang.Class({
                 Lang.bind(this, this.onTodoFileChanged)));
             this.connectedSignals.push(this.settings.connect('changed::donetxt-location',
                 Lang.bind(this, this.onParamChanged)));
-            this.connectedSignals.push(this.settings.connect('changed::debug-mode',
+            this.connectedSignals.push(this.settings.connect('changed::debug-level',
                 Lang.bind(this, this.onParamChanged)));
             this.connectedSignals.push(this.settings.connect('changed::group-by',
                 Lang.bind(this, this.onParamChanged)));
@@ -851,12 +849,7 @@ const TodoTxtManager = new Lang.Class({
 
     onParamChanged: function() {
         this._loadSettings();
-        if (this.debugMode) {
-            Logger.setLevel(Shared.LOG_DEBUG);
-        }
-        else {
-            Logger.setLevel(Shared.LOG_ERROR);
-        }
+        Logger.setLevel(this.debugLevel);
         this._refresh();
     },
 

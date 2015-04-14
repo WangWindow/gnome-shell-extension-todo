@@ -482,8 +482,14 @@ Prefs.prototype = {
             'What to do when a task is clicked'));
         this.buildSettingsSwitch(vbox, _('Confirm task deletion'), 'confirm-delete',
             _('Whether a confirmation dialog is shown before deleting a task'));
-        this.buildSettingsSwitch(vbox, _('Debug mode'), 'debug-mode', _(
-            'Whether debugging information is shown in the logs'));
+        let debugLevels = [];
+        debugLevels[Shared.LOG_FLOW] = 'Flow';
+        debugLevels[Shared.LOG_DEBUG] = 'Debug';
+        debugLevels[Shared.LOG_DETAIL] ='Detail';
+        debugLevels[Shared.LOG_INFO] = 'Info';
+        debugLevels[Shared.LOG_ERROR] = 'Error';
+        this.buildComboBox(vbox, _('Debug level'), 'debug-level', debugLevels,
+                _('Level of debug information'));
 
         parentContainer.add(label);
         parentContainer.add(vbox);

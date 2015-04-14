@@ -127,5 +127,10 @@
 		<summary>Pattern that is evaluated when "hide-if-pattern-zero" is true. If this pattern evaluates to zero, the
 			top bar number will be hidden</summary>
 	</key>
+	<key name="debug-level" type="i">
+		<default>250</default>
+		<summary>Debug level. The lower this is, the more information will be shown. Valid values: 0 (flow), 50 (debug),
+		100 (detail), 150 (info), 250 (error)</summary>
+	</key>
   </schema>
 </schemalist>

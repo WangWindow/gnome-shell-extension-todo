@@ -10,6 +10,7 @@
 * Layout changes to the preferences dialog
 * The top bar display is now configurable
 * Top bar display can be hidden if a configurable pattern (e.g. number of undone tasks) is zero
+* Add more fine-grained debug logging configuration
 
 ## v17 "Sal"
 * Enable use of 'Keypad Enter' to confirm entry of a new task
