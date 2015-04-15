@@ -983,10 +983,12 @@ const TodoTxtManager = new Lang.Class({
         if (char == chars.charAt(chars.length - 1) && !prev) {
             return char;
         }
-        if (typeof char == 'undefined' && prev) {
+        if ((typeof char == 'undefined' || char === null) && prev) {
+            Logger.debug('undefined char, returning ' + chars.charAt(0));
             return chars.charAt(0);
         }
-        if (typeof char == 'undefined' && !prev) {
+        if ((typeof char == 'undefined' || char === null) && !prev) {
+            Logger.debug('undefined char, returning ' + chars.charAt(chars.length -1));
             return chars.charAt(chars.length - 1);
         }
         return chars.charAt(chars.indexOf(char) + ((prev === true) ? -1 : 1));
@@ -996,10 +998,6 @@ const TodoTxtManager = new Lang.Class({
         let newTask = new JsTodo.TodoTxtItem(task.toString());
         this.decorator.addLoggingToNamespace(newTask);
         Logger.debug('Modify' + task.toString() + ', higher:' + higher);
-        if (task.priority === null) {
-            Logger.debug('Prio null');
-            newTask.priority = 'Z';
-        }
         newTask.priority = this._traverseChars(task.priority, higher);
         return this.modifyTask(task, newTask, true);
     },
