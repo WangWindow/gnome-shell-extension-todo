@@ -1,10 +1,18 @@
-const MessageTray = imports.ui.messageTray;
+function getParentHighlighter() {
+    if (typeof imports.ui.messageTray.URLHighlighter != 'undefined') {
+        return imports.ui.messageTray.URLHighlighter;
+    }
+    else {
+        return imports.ui.calendar.URLHighlighter;
+    }
+}
+const Highlighter = getParentHighlighter();
 const Lang = imports.lang;
 const Util = imports.misc.util;
 
 const TaskURLHighlighter = new Lang.Class({
     Name: 'TaskURLHighlighter',
-    Extends: MessageTray.URLHighlighter,
+    Extends: Highlighter,
     markupFunction: null,
 
     _init: function(text, lineWrap, allowMarkup, urlMarkupFunction) {
