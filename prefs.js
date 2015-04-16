@@ -313,7 +313,7 @@ Prefs.prototype = {
         }
         let cell = new Gtk.CellRendererText();
         comboBox.pack_start(cell, true);
-        comboBox.add_attribute(cell, 'text' , COL_COMBO_TEXT);
+        comboBox.add_attribute(cell, 'text', COL_COMBO_TEXT);
 
         let _this = this;
         comboBox.connect('changed', Lang.bind(this, function(object) {
@@ -324,7 +324,7 @@ Prefs.prototype = {
             }
             let activeValue = model.get_value(iter, COL_COMBO_VALUE);
             let activeText = model.get_value(iter, COL_COMBO_TEXT);
-            log('changing ' + setting + ' to ' +  activeValue + ' (' + activeText + ')');
+            log('changing ' + setting + ' to ' + activeValue + ' (' + activeText + ')');
             _this.settings.set_int(setting, activeValue);
             if ((typeof extraFunctionOnChange !== 'undefined') && (extraFunctionOnChange !== null)) {
                 extraFunctionOnChange(activeValue);
@@ -485,11 +485,11 @@ Prefs.prototype = {
         let debugLevels = [];
         debugLevels[Shared.LOG_FLOW] = 'Flow';
         debugLevels[Shared.LOG_DEBUG] = 'Debug';
-        debugLevels[Shared.LOG_DETAIL] ='Detail';
+        debugLevels[Shared.LOG_DETAIL] = 'Detail';
         debugLevels[Shared.LOG_INFO] = 'Info';
         debugLevels[Shared.LOG_ERROR] = 'Error';
         this.buildComboBox(vbox, _('Debug level'), 'debug-level', debugLevels,
-                _('Level of debug information'));
+            _('Level of debug information'));
 
         parentContainer.add(label);
         parentContainer.add(vbox);
@@ -659,44 +659,45 @@ Prefs.prototype = {
             spacing: 6
         });
         this.buildTextField(vbox, 'Template string for display', 'display-format-string',
-                'Template that determines what is displayed in the top bar');
+            'Template that determines what is displayed in the top bar');
         this.buildSettingsSwitch(vbox, _('Hide if pattern is zero'), 'hide-if-pattern-zero',
             _('Whether the top bar interface should be hidden if the pattern below equals zero'));
         this.buildTextField(vbox, 'Pattern to match for zero', 'hide-pattern',
-                'If this template evaluates to zero, the top bar element will be hidden. Shorcuts still work.');
+            'If this template evaluates to zero, the top bar element will be hidden. Shorcuts still work.');
         this.buildExtendedHelp(vbox, _('Templates can contain the following patterns:') +
-                '\r\n' +
-                '\t{undone}: ' + _('number of tasks that are not completed yet') +
-                '\r\n' +
-                '\t{unarchived}: ' + _('number of tasks that are not archived yet') +
-                '\r\n\r\n' +
-                _('You can also use a prefix to pad a number.') +
-                '\r\n' +
-                _('The prefix consists of three elements:') +
-                '\r\n' +
-                '\t' + _('A number indicating the desired width. If the number is wider, no padding will be done') +
-                '\r\n' +
-                '\t' + _('A letter indicating the padding direction:') +
-                '\r\n'+
-                '\t\tl: ' + _('Pad left') +
-                '\r\n' +
-                '\t\tr: ' + _('Pad right') +
-                '\r\n' +
-                '\t\tL: ' + _('Pad at both sides, but more at left side if uneven padding') +
-                '\r\n' +
-                '\t\tR: ' + _('Pad at both sides, but more at right side if uneven padding') +
-                '\r\n' +
-                '\t' + _('The character to pad with (optional, default is a space)') +
-                '\r\n' +
-                '\t' + _('A \':\' to split the prefix and the wildcard') +
-                '\r\n\r\n' +
-                _('Examples:') +
-                '\r\n' +
-                '\t{3lx:undone} ' + _('will render as') + ' [xx2] ' + _('for 2 undone tasks') +
-                '\r\n' +
-                '\t{4R0:unarchived} ' + _('will render as') + ' [0300] ' + _('if there are 3 unarchived tasks') +
-                '\r\n\r\n' +
-                _('Note that padding cannot be used for the zero-matching pattern'));
+            '\r\n' +
+            '\t{undone}: ' + _('number of tasks that are not completed yet') +
+            '\r\n' +
+            '\t{unarchived}: ' + _('number of tasks that are not archived yet') +
+            '\r\n\r\n' +
+            _('You can also use a prefix to pad a number.') +
+            '\r\n' +
+            _('The prefix consists of three elements:') +
+            '\r\n' +
+            '\t' + _(
+                'A number indicating the desired width. If the number is wider, no padding will be done') +
+            '\r\n' +
+            '\t' + _('A letter indicating the padding direction:') +
+            '\r\n' +
+            '\t\tl: ' + _('Pad left') +
+            '\r\n' +
+            '\t\tr: ' + _('Pad right') +
+            '\r\n' +
+            '\t\tL: ' + _('Pad at both sides, but more at left side if uneven padding') +
+            '\r\n' +
+            '\t\tR: ' + _('Pad at both sides, but more at right side if uneven padding') +
+            '\r\n' +
+            '\t' + _('The character to pad with (optional, default is a space)') +
+            '\r\n' +
+            '\t' + _('A \':\' to split the prefix and the wildcard') +
+            '\r\n\r\n' +
+            _('Examples:') +
+            '\r\n' +
+            '\t{3lx:undone} ' + _('will render as') + ' [xx2] ' + _('for 2 undone tasks') +
+            '\r\n' +
+            '\t{4R0:unarchived} ' + _('will render as') + ' [0300] ' + _('if there are 3 unarchived tasks') +
+            '\r\n\r\n' +
+            _('Note that padding cannot be used for the zero-matching pattern'));
         parentContainer.append_page(vbox, label);
     },
 

@@ -196,73 +196,81 @@ suite.addTest('get string with replacements - bracket replacements from function
     Unit.assertEquals(suite.formatter.getString(), 'number of tasks: 4yyy');
 });
 
-suite.addTest('get string with replacements - printf style replacements with both sides padding with right emphasis', function() {
-    suite.formatter.setReplacement('s', 'string');
-    suite.formatter.setReplacement('d', 10);
-    suite.formatter.setFormatString('%8Rs %5R0d %3Rs');
-    Unit.assertEquals(suite.formatter.getString(), ' string  01000 string');
-    suite.formatter.setFormatString('the string is %6Rs and %1R0d is the decimal');
-    Unit.assertEquals(suite.formatter.getString(), 'the string is string and 10 is the decimal');
-});
-
-suite.addTest('get string with replacements - bracket replacements with both sides padding with right emphasis', function() {
-    suite.formatter.setLeftDelimiter('{');
-    suite.formatter.setRightDelimiter('}');
-    suite.formatter.setTokenLength(0);
-    suite.formatter.setFormatString('{20R:somestring} {3Rx:somenumber} {5R0:somestring}');
-    suite.formatter.setReplacement('somestring', 'this is a string');
-    suite.formatter.setReplacement('somenumber', 43);
-    Unit.assertEquals(suite.formatter.getString(), '  this is a string   43x this is a string');
-});
-
-suite.addTest('get string with replacements - bracket replacements from function with both sides padding with right emphasis', function() {
-    suite.formatter.setLeftDelimiter('{');
-    suite.formatter.setRightDelimiter('}');
-    suite.formatter.setTokenLength(0);
-    suite.formatter.setFormatString('number of tasks: {4Ry:numberoftasks}');
-    let replacer = new TestReplacementProvider();
-    suite.formatter.setReplacement('numberoftasks', function() {
-        return replacer.getNumberOfTasks();
+suite.addTest('get string with replacements - printf style replacements with both sides padding with right emphasis',
+    function() {
+        suite.formatter.setReplacement('s', 'string');
+        suite.formatter.setReplacement('d', 10);
+        suite.formatter.setFormatString('%8Rs %5R0d %3Rs');
+        Unit.assertEquals(suite.formatter.getString(), ' string  01000 string');
+        suite.formatter.setFormatString('the string is %6Rs and %1R0d is the decimal');
+        Unit.assertEquals(suite.formatter.getString(), 'the string is string and 10 is the decimal');
     });
-    replacer.numberOfTasks = 3;
-    Unit.assertEquals(suite.formatter.getString(), 'number of tasks: y3yy');
-    replacer.numberOfTasks = 4;
-    Unit.assertEquals(suite.formatter.getString(), 'number of tasks: y4yy');
-});
 
-suite.addTest('get string with replacements - printf style replacements with both sides padding with left emphasis', function() {
-    suite.formatter.setReplacement('s', 'string');
-    suite.formatter.setReplacement('d', 10);
-    suite.formatter.setFormatString('%8Ls %5L0d %3Ls');
-    Unit.assertEquals(suite.formatter.getString(), ' string  00100 string');
-    suite.formatter.setFormatString('the string is %6Ls and %1L0d is the decimal');
-    Unit.assertEquals(suite.formatter.getString(), 'the string is string and 10 is the decimal');
-});
-
-suite.addTest('get string with replacements - bracket replacements with both sides padding with left emphasis', function() {
-    suite.formatter.setLeftDelimiter('{');
-    suite.formatter.setRightDelimiter('}');
-    suite.formatter.setTokenLength(0);
-    suite.formatter.setFormatString('{20L:somestring} {3Lx:somenumber} {5L0:somestring}');
-    suite.formatter.setReplacement('somestring', 'this is a string');
-    suite.formatter.setReplacement('somenumber', 43);
-    Unit.assertEquals(suite.formatter.getString(), '  this is a string   x43 this is a string');
-});
-
-suite.addTest('get string with replacements - bracket replacements from function with both sides padding with left emphasis', function() {
-    suite.formatter.setLeftDelimiter('{');
-    suite.formatter.setRightDelimiter('}');
-    suite.formatter.setTokenLength(0);
-    suite.formatter.setFormatString('number of tasks: {4Ly:numberoftasks}');
-    let replacer = new TestReplacementProvider();
-    suite.formatter.setReplacement('numberoftasks', function() {
-        return replacer.getNumberOfTasks();
+suite.addTest('get string with replacements - bracket replacements with both sides padding with right emphasis',
+    function() {
+        suite.formatter.setLeftDelimiter('{');
+        suite.formatter.setRightDelimiter('}');
+        suite.formatter.setTokenLength(0);
+        suite.formatter.setFormatString('{20R:somestring} {3Rx:somenumber} {5R0:somestring}');
+        suite.formatter.setReplacement('somestring', 'this is a string');
+        suite.formatter.setReplacement('somenumber', 43);
+        Unit.assertEquals(suite.formatter.getString(), '  this is a string   43x this is a string');
     });
-    replacer.numberOfTasks = 3;
-    Unit.assertEquals(suite.formatter.getString(), 'number of tasks: yy3y');
-    replacer.numberOfTasks = 4;
-    Unit.assertEquals(suite.formatter.getString(), 'number of tasks: yy4y');
-});
+
+suite.addTest(
+    'get string with replacements - bracket replacements from function with both sides padding with right emphasis',
+    function() {
+        suite.formatter.setLeftDelimiter('{');
+        suite.formatter.setRightDelimiter('}');
+        suite.formatter.setTokenLength(0);
+        suite.formatter.setFormatString('number of tasks: {4Ry:numberoftasks}');
+        let replacer = new TestReplacementProvider();
+        suite.formatter.setReplacement('numberoftasks', function() {
+            return replacer.getNumberOfTasks();
+        });
+        replacer.numberOfTasks = 3;
+        Unit.assertEquals(suite.formatter.getString(), 'number of tasks: y3yy');
+        replacer.numberOfTasks = 4;
+        Unit.assertEquals(suite.formatter.getString(), 'number of tasks: y4yy');
+    });
+
+suite.addTest('get string with replacements - printf style replacements with both sides padding with left emphasis',
+    function() {
+        suite.formatter.setReplacement('s', 'string');
+        suite.formatter.setReplacement('d', 10);
+        suite.formatter.setFormatString('%8Ls %5L0d %3Ls');
+        Unit.assertEquals(suite.formatter.getString(), ' string  00100 string');
+        suite.formatter.setFormatString('the string is %6Ls and %1L0d is the decimal');
+        Unit.assertEquals(suite.formatter.getString(), 'the string is string and 10 is the decimal');
+    });
+
+suite.addTest('get string with replacements - bracket replacements with both sides padding with left emphasis',
+    function() {
+        suite.formatter.setLeftDelimiter('{');
+        suite.formatter.setRightDelimiter('}');
+        suite.formatter.setTokenLength(0);
+        suite.formatter.setFormatString('{20L:somestring} {3Lx:somenumber} {5L0:somestring}');
+        suite.formatter.setReplacement('somestring', 'this is a string');
+        suite.formatter.setReplacement('somenumber', 43);
+        Unit.assertEquals(suite.formatter.getString(), '  this is a string   x43 this is a string');
+    });
+
+suite.addTest(
+    'get string with replacements - bracket replacements from function with both sides padding with left emphasis',
+    function() {
+        suite.formatter.setLeftDelimiter('{');
+        suite.formatter.setRightDelimiter('}');
+        suite.formatter.setTokenLength(0);
+        suite.formatter.setFormatString('number of tasks: {4Ly:numberoftasks}');
+        let replacer = new TestReplacementProvider();
+        suite.formatter.setReplacement('numberoftasks', function() {
+            return replacer.getNumberOfTasks();
+        });
+        replacer.numberOfTasks = 3;
+        Unit.assertEquals(suite.formatter.getString(), 'number of tasks: yy3y');
+        replacer.numberOfTasks = 4;
+        Unit.assertEquals(suite.formatter.getString(), 'number of tasks: yy4y');
+    });
 
 suite.addTest('get string with replacements - printf style replacements - pass formatstring', function() {
     suite.formatter.setReplacement('s', 'string');
@@ -296,10 +304,10 @@ suite.addTest('get string with replacements - bracket replacements from function
     });
     replacer.numberOfTasks = 3;
     Unit.assertEquals(suite.formatter.getString(), 'number of tasks: 3');
-    Unit.assertEquals(suite.formatter.getString('{numberoftasks} is the number of tasks'), '3 is the number of tasks');
+    Unit.assertEquals(suite.formatter.getString('{numberoftasks} is the number of tasks'),
+        '3 is the number of tasks');
     replacer.numberOfTasks = 4;
     Unit.assertEquals(suite.formatter.getString(), 'number of tasks: 4');
-    Unit.assertEquals(suite.formatter.getString('{numberoftasks} is the number of tasks'), '4 is the number of tasks');
+    Unit.assertEquals(suite.formatter.getString('{numberoftasks} is the number of tasks'),
+        '4 is the number of tasks');
 });
-
-

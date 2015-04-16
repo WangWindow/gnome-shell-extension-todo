@@ -34,8 +34,8 @@ const LogDecorator = new Lang.Class({
         /* jshint forin: false */
         for (let name in namespaceObject) {
             let potentialFunction = namespaceObject[name];
-                if (Object.prototype.toString.call(potentialFunction) === '[object Function]') {
-                    namespaceObject[name] = this._getLoggedFunction(namespaceObject, potentialFunction, name);
+            if (Object.prototype.toString.call(potentialFunction) === '[object Function]') {
+                namespaceObject[name] = this._getLoggedFunction(namespaceObject, potentialFunction, name);
             }
         }
     }

@@ -7,7 +7,7 @@ const Class = imports.lang.Class;
 var suite = new Unit.Suite('LogDecorator');
 
 suite.setup = function() {
-    const TestClass= new Class({
+    const TestClass = new Class({
         Name: 'TestClass',
 
         noParamFunction: function() {
@@ -81,7 +81,7 @@ suite.addTest('two parameter function', function() {
     Unit.assertEquals('twoParamFunction(false, false);', suite.loggedText);
 });
 
-suite.addTest('variable arguments function with recursion', function(){
+suite.addTest('variable arguments function with recursion', function() {
     Unit.assertFalse(suite.testObject.varArgsFunction());
     Unit.assertEquals('varArgsFunction();noParamFunction();', suite.loggedText);
 

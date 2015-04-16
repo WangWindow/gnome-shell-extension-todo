@@ -49,7 +49,7 @@ const Formatter = new Class({
         this._format = null;
     },
 
-    _verifyConfiguration: function () {
+    _verifyConfiguration: function() {
         if (this._rightDelimiter.length === 0 && this._tokenLength === 0) {
             throw new Errors.ConfigurationError('No end delimiter and no token length specified!');
         }
@@ -70,13 +70,13 @@ const Formatter = new Class({
 
     _getTokenPattern: function() {
         let tokenPattern = new RegExp(
-                this._leftDelimiter +
-                this._getPaddingPattern() +
-                '([A-Za-z]' +
-                this._getIteratorPattern() +
-                ')' +
-                this._rightDelimiter,
-                'g');
+            this._leftDelimiter +
+            this._getPaddingPattern() +
+            '([A-Za-z]' +
+            this._getIteratorPattern() +
+            ')' +
+            this._rightDelimiter,
+            'g');
         return tokenPattern;
     },
 
@@ -100,10 +100,10 @@ const Formatter = new Class({
     },
 
     _padToken: function(toBePadded, matchedString) {
-        if (typeof matchedString[PAD_LENGTH_POSTION] == 'undefined'){
+        if (typeof matchedString[PAD_LENGTH_POSTION] == 'undefined') {
             return toBePadded;
         }
-        if (typeof matchedString[PAD_DIRECTION_POSITION] == 'undefined'){
+        if (typeof matchedString[PAD_DIRECTION_POSITION] == 'undefined') {
             return toBePadded;
         }
         let targetLength = parseInt(matchedString[PAD_LENGTH_POSTION]);
@@ -115,7 +115,7 @@ const Formatter = new Class({
         }
         let padCharacter = ' ';
         if ((typeof matchedString[PAD_CHARACTER_POSITION] != 'undefined') &&
-                (matchedString[PAD_CHARACTER_POSITION] !== '')){
+            (matchedString[PAD_CHARACTER_POSITION] !== '')) {
             padCharacter = matchedString[PAD_CHARACTER_POSITION];
         }
         let paddingLength = this._getPaddingLength(toBePadded, targetLength);
@@ -129,12 +129,12 @@ const Formatter = new Class({
         let rightPadLength = 0;
         let leftPadLength = 0;
         if (matchedString[PAD_DIRECTION_POSITION] == 'R') {
-            rightPadLength = Math.ceil(paddingLength/2);
+            rightPadLength = Math.ceil(paddingLength / 2);
             rightPadded = this._padRight(toBePadded, rightPadLength, padCharacter);
             leftPadLength = paddingLength - rightPadLength;
         }
         if (matchedString[PAD_DIRECTION_POSITION] == 'L') {
-            leftPadLength = Math.ceil(paddingLength/2);
+            leftPadLength = Math.ceil(paddingLength / 2);
             rightPadLength = paddingLength - leftPadLength;
             rightPadded = this._padRight(toBePadded, rightPadLength, padCharacter);
         }
