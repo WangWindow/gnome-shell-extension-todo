@@ -15,10 +15,6 @@
 	  <default>false</default>
 	  <summary>Auto-archive done tasks to the done.txt file or not</summary>
 	</key>
-	<key name="debug-mode" type="b">
-	  <default>false</default>
-	  <summary>Enable debug traces</summary>
-	</key>
 	<key name="confirm-delete" type="b">
 	  <default>true</default>
 	  <summary>Show confirmation dialog before deleting item</summary>
