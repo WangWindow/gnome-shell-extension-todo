@@ -7,7 +7,7 @@ ifneq ($(STOP),)
 	STOP_ON_FAIL="-s"
 endif
 
-FILES=$(shell find -iname '*.js' -and -not \( -name 'run.js' -or -name 'optparse.js' -or -name 'jsTodoTxt.js' -or  -name 'gjsunit.js' \))
+FILES=$(shell find -iname '*.js' -and -not \( -name 'run.js' -or -name 'optparse.js' -or -name 'gjsunit.js' -or -path ./third_party/\* \))
 
 .PHONY: test
 test:
@@ -20,7 +20,7 @@ check:
 	@jshint -c .jshintrc $(FILES)
 
 beautify:
-	@find \( -name '*.js' -and -not \( -name 'run.js' -or -name 'optparse.js' \) \) -exec js-beautify -r --indent-size 4 --brace-style end-expand --indent-char ' ' --keep-array-indentation --wrap-line-length 120 --end-with-newline  '{}' \;
+	@find \( -name '*.js' -and -not \( -name 'run.js' -or -name 'optparse.js' -or -path ./third_party/\* \) \) -exec js-beautify -r --indent-size 4 --brace-style end-expand --indent-char ' ' --keep-array-indentation --wrap-line-length 120 --end-with-newline  '{}' \;
 
 release:
 	@./make_release.sh
