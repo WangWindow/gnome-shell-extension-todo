@@ -27,4 +27,16 @@ function makeTemporaryFile(contents) {
     return file;
 }
 
+function assertArrayEquals(array1, array2) {
+    if (array1.length != array2.length) {
+        GjsUnit.fail('Arrays are not of equal length: ' + array1 + ' is not ' + array2);
+        return;
+    }
+    for (let i in array1) {
+        if (array2.indexOf(array1[i]) == -1) {
+            GjsUnit.fail('Arrays don\'t contain same elements: ' + array1 + ' is not ' + array2);
+        }
+    }
+}
+
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
