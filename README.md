@@ -57,7 +57,8 @@ check your distro's documentation for the correct package for your case*
 * Configure the extension with gnome-shell-extension-preferences
 
 ##Credits
-This extension uses [jsTodoTxt](https://github.com/jmhobbs/jsTodoTxt "jsTodoTxt homepage") by John Hobbs
+This extension uses [jsTodoTxt](https://github.com/jmhobbs/jsTodoTxt "jsTodoTxt homepage") by John Hobbs and [JavaScript
+Expression Evaluator](https://github.com/silentmatt/js-expression-eval) by Matthew Crumley
 
 Parts of this extension are based on:
 
