@@ -26,7 +26,7 @@ This extension enables you to manage your [todo.txt](http://todotxt.com/ "Todo.t
 * One task with high priority
 * One task with an URL, shown with default gnome theme color for URLs
 
-![Ungrouped todo.txt screenshot](images/basic.png "Todo.txt in ungrouped mode")
+![Ungrouped todo.txt screenshot](https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com/raw/default/images/basic.png "Todo.txt in ungrouped mode")
 
 * Grouped by projects
 * Ungrouped tasks not in a separate group
@@ -37,11 +37,11 @@ This extension enables you to manage your [todo.txt](http://todotxt.com/ "Todo.t
 * Long tasks are truncated
 * Buttons to change priority
 
-![Grouped todo.txt screenshot](images/advanced.png "Todo.txt with advanced settings")
+![Grouped todo.txt screenshot](https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com/raw/default/images/advanced.png "Todo.txt with advanced settings")
 
 Preferences:
 
-![Preferences screenshot](images/preferences.png "Todo.txt preferences")
+![Preferences screenshot](https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com/raw/default/images/preferences.png "Todo.txt preferences")
 
 ##Installation
 You can either use [the Gnome extensions web page](http://extensions.gnome.org) or do it yourself:
