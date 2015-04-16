@@ -645,8 +645,15 @@ const TodoTxtManager = new Lang.Class({
             let editorButton = new PopupMenu.PopupMenuItem(_('Open todo.txt file in text editor'));
             let _this = this;
             editorButton.connect('activate', function(object, event) {
-                Gio.AppInfo.launch_default_for_uri(GLib.filename_to_uri(_this.todofile, null),
-                    global.create_app_launch_context(event.get_time(), 0));
+                try{
+                    Gio.AppInfo.launch_default_for_uri(GLib.filename_to_uri(_this.todofile, null),
+                        global.create_app_launch_context(event.get_time(), 0));
+                }
+                catch(exception) {
+                    let message = new Message(_('Cannot open file'),
+                    _('An error occured while trying to launch the default text editor: ') + exception.message);
+                    message.open();
+                }
             });
             editorSection.addMenuItem(editorButton);
             tasksMenu.addMenuItem(editorSection);
