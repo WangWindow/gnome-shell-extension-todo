@@ -21,17 +21,27 @@ This extension enables you to manage your [todo.txt](http://todotxt.com/ "Todo.t
 * ...
 
 ##Screenshots
-Ungrouped mode, some tasks with projects and/or contexts, one task with high priority:
+* Ungrouped mode
+* Some tasks with projects and/or contexts
+* One task with high priority
+* One task with an URL, shown with default gnome theme color for URLs
 
-![Ungrouped todo.txt screenshot](http://lapino.be/media/todotxt.png "Todo.txt in ungrouped mode")
+![Ungrouped todo.txt screenshot](images/basic.png "Todo.txt in ungrouped mode")
 
-Grouped by projects, ungrouped tasks not in a separate group:
+* Grouped by projects
+* Ungrouped tasks not in a separate group
+* Custom URL color
+* Custom top bar display
+* Different color and style based on task priority
+* Projects label hidden
+* Long tasks are truncated
+* Buttons to change priority
 
-![Grouped todo.txt screenshot](http://lapino.be/media/todotxt_groups.png "Todo.txt in grouped mode")
+![Grouped todo.txt screenshot](images/advanced.png "Todo.txt with advanced settings")
 
 Preferences:
 
-![Preferences screenshot](http://lapino.be/media/todotxt_prefs.png "Todo.txt preferences")
+![Preferences screenshot](images/preferences.png "Todo.txt preferences")
 
 ##Installation
 You can either use [the Gnome extensions web page](http://extensions.gnome.org) or do it yourself:
