@@ -30,6 +30,7 @@ const Decorator = Extension.imports.logDecorator.LogDecorator;
 const Formatter = Extension.imports.formatter.Formatter;
 const Parser = Extension.imports.third_party.parser.Parser;
 const TodoMenuItem = Extension.imports.todoMenuItem.TodoMenuItem;
+const ScrollablePopupMenu = Extension.imports.scrollablePopupMenu.ScrollablePopupMenu;
 
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
@@ -43,6 +44,7 @@ const BUTTON_ERROR = 1;
 
 let todoTxt;
 let metaData;
+
 
 const TodoTxtManager = new Lang.Class({
     Name: 'TodoTxtManager',
@@ -65,9 +67,11 @@ const TodoTxtManager = new Lang.Class({
     formatter: null,
     formatString: '{unarchived}',
     decorator: null,
+    mainContainer: null,
 
     _init: function() {
-        PanelMenu.Button.prototype._init.call(this, St.Align.START);
+        PanelMenu.Button.prototype._init.call(this, St.Align.START, 'todo.txt', true);
+        this.setMenu(new ScrollablePopupMenu(this.actor, St.Align.START, St.Side.TOP, 0));
         Logger.setPrefix('[todo.txt]');
 
         this.decorator = new Decorator();
@@ -499,6 +503,10 @@ const TodoTxtManager = new Lang.Class({
     _refresh: function() {
         let tasksMenu = this.menu;
 
+        if (this.mainContainer !== null) {
+            this.mainContainer.destroy();
+        }
+
         // Clear
         tasksMenu.removeAll();
 
@@ -511,7 +519,13 @@ const TodoTxtManager = new Lang.Class({
 
         this._createTasksFromFile(todoFile.getLines());
 
+        this.mainContainer = new St.BoxLayout({
+            vertical: true
+        });
+
         this._createTasksMenu();
+
+        this.menu.boxlayout.add(this.mainContainer);
 
         this._updateButtonText();
 
@@ -520,16 +534,16 @@ const TodoTxtManager = new Lang.Class({
         }
 
         if (this.showNewTaskEntry) {
-            tasksMenu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+            this.mainContainer.add((new PopupMenu.PopupSeparatorMenuItem()).actor);
             let newTaskSection = new PopupMenu.PopupMenuSection();
             this._createNewTaskEntry();
             newTaskSection.actor.add_actor(this.newTask);
             newTaskSection.actor.add_style_class_name('newTaskSection');
-            tasksMenu.addMenuItem(newTaskSection);
+            this.mainContainer.add(newTaskSection.actor);
         }
 
         if (this.showOpenInTextEditor) {
-            tasksMenu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+            this.mainContainer.add((new PopupMenu.PopupSeparatorMenuItem()).actor);
             let editorSection = new PopupMenu.PopupMenuSection();
             let editorButton = new PopupMenu.PopupMenuItem(_('Open todo.txt file in text editor'));
             let _this = this;
@@ -546,7 +560,7 @@ const TodoTxtManager = new Lang.Class({
                 }
             });
             editorSection.addMenuItem(editorButton);
-            tasksMenu.addMenuItem(editorSection);
+            this.mainContainer.add(editorSection.actor);
         }
 
         return true;

@@ -23,6 +23,7 @@ prefs.js
 schemas/
 schemas/gschemas.compiled
 schemas/org.gnome.shell.extensions.TodoTxt.gschema.xml
+scrollablePopupMenu.js
 sharedConstants.js
 stylesheet.css
 third_party/jsTodoTxt.js
