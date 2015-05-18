@@ -13,10 +13,11 @@ const ScrollablePopupMenu = new Lang.Class({
         this._arrowAlignment = arrowAlignment;
         this._arrowSide = arrowSide;
 
-        this._boxPointer = new BoxPointer.BoxPointer(arrowSide,
-                                                     { x_fill: true,
-                                                       y_fill: true,
-                                                       x_align: St.Align.START });
+        this._boxPointer = new BoxPointer.BoxPointer(arrowSide, {
+            x_fill: true,
+            y_fill: true,
+            x_align: St.Align.START
+        });
         this.actor = this._boxPointer.actor;
 
         this.scroller = new St.ScrollView({
@@ -50,12 +51,12 @@ const ScrollablePopupMenu = new Lang.Class({
     addMenuItem: function(menuItem, position) {
         this.parent(menuItem, position);
         if (menuItem instanceof PopupMenu.PopupSubMenuMenuItem) {
-        menuItem.menu.connect('open-state-changed', Lang.bind(this, function(item, open) {
-           menuItem.menu.actor.show();
-           let [min_height, preferred_height] = menuItem.menu.actor.get_preferred_height(menuItem.menu.actor.get_width());
-           menuItem.menu.actor.set_height(preferred_height);
-        }));
+            menuItem.menu.connect('open-state-changed', Lang.bind(this, function(item, open) {
+                menuItem.menu.actor.show();
+                let [min_height, preferred_height] = menuItem.menu.actor.get_preferred_height(
+                    menuItem.menu.actor.get_width());
+                menuItem.menu.actor.set_height(preferred_height);
+            }));
         }
     }
 });
-

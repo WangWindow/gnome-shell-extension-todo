@@ -567,15 +567,15 @@ const TodoTxtManager = new Lang.Class({
     },
 
     _addTasksToMain: function(tasks) {
-            tasks.sort(this.sortByPriority);
-            for (let i = 0; i < tasks.length; i++) {
-                let item = this._createTodoItem(tasks[i]);
-                this.menu.addMenuItem(item);
-            }
-            return;
+        tasks.sort(this.sortByPriority);
+        for (let i = 0; i < tasks.length; i++) {
+            let item = this._createTodoItem(tasks[i]);
+            this.menu.addMenuItem(item);
+        }
+        return;
     },
 
-    _createTaskGroups: function () {
+    _createTaskGroups: function() {
         let groupedTasks = {};
         for (let i = 0; i < this.tasks.length; i++) {
             this._createGroupedTask(this.tasks[i], groupedTasks);
@@ -620,7 +620,8 @@ const TodoTxtManager = new Lang.Class({
                     }
                 }
                 else {
-                    groupItem = this._createGroupSubMenu(group.replace(/^"/, '').replace(/"$/, ''), groupedTasks[group]);
+                    groupItem = this._createGroupSubMenu(group.replace(/^"/, '').replace(/"$/, ''),
+                        groupedTasks[group]);
                 }
                 this.menu.addMenuItem(groupItem);
             }
