@@ -552,45 +552,63 @@ const TodoTxtManager = new Lang.Class({
         return true;
     },
 
-    _createTasksMenu: function() {
-        if (this.groupBy == Shared.NO_GROUPING) {
-            this.tasks.sort(this.sortByPriority);
-            for (let i = 0; i < this.tasks.length; i++) {
-                let item = this._createTodoItem(this.tasks[i]);
+    _addTasksToMain: function(tasks) {
+            tasks.sort(this.sortByPriority);
+            for (let i = 0; i < tasks.length; i++) {
+                let item = this._createTodoItem(tasks[i]);
                 this.menu.addMenuItem(item);
             }
             return;
-        }
+    },
+
+    _createTaskGroups: function () {
         let groupedTasks = {};
         for (let i = 0; i < this.tasks.length; i++) {
             this._createGroupedTask(this.tasks[i], groupedTasks);
         }
+        return groupedTasks;
+    },
+
+    _sortTaskGroups: function(groupedTasks) {
         for (let groupArray in groupedTasks) {
             if (groupedTasks.hasOwnProperty(groupArray)) {
                 groupedTasks[groupArray].sort(this.sortByPriority);
             }
         }
+    },
+
+    _createGroupSubMenu: function(name, tasks) {
+        let groupItem = new PopupMenu.PopupSubMenuMenuItem(name);
+        for (let i = 0; i < tasks.length; i++) {
+            let item = this._createTodoItem(tasks[i]);
+            groupItem.menu.addMenuItem(item);
+        }
+        return groupItem;
+    },
+
+    _createTasksMenu: function() {
+        if (this.groupBy == Shared.NO_GROUPING) {
+            this._addTasksToMain(this.tasks);
+            return;
+        }
+        let groupedTasks = this._createTaskGroups();
+        this._sortTaskGroups(groupedTasks);
         for (let group in groupedTasks) {
             if (groupedTasks.hasOwnProperty(group)) {
                 let groupItem = null;
                 if (group == '"__nogroup__"') {
                     if (this.groupUngrouped) {
-                        groupItem = new PopupMenu.PopupSubMenuMenuItem(_('Ungrouped'));
+                        groupItem = this._createGroupSubMenu(_('Ungrouped'), groupedTasks[group]);
                     }
                     else {
-                        groupItem = this;
+                        this._addTasksToMain(groupedTasks[group]);
+                        continue;
                     }
                 }
                 else {
-                    groupItem = new PopupMenu.PopupSubMenuMenuItem(group.replace(/^"/, '').replace(/"$/, ''));
+                    groupItem = this._createGroupSubMenu(group.replace(/^"/, '').replace(/"$/, ''), groupedTasks[group]);
                 }
-                for (let i = 0; i < groupedTasks[group].length; i++) {
-                    let item = this._createTodoItem(groupedTasks[group][i]);
-                    groupItem.menu.addMenuItem(item);
-                }
-                if (groupItem != this) {
-                    this.menu.addMenuItem(groupItem);
-                }
+                this.menu.addMenuItem(groupItem);
             }
         }
     },
