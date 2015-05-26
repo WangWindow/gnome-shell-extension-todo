@@ -5,3 +5,4 @@ gschemas.compiled
 .ropeproject
 .qissues
 third_party/gjsunit/*
+.tern-project
