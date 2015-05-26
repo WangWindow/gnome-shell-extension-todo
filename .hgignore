@@ -4,3 +4,4 @@ gschemas.compiled
 .lvimrc
 .ropeproject
 .qissues
+third_party/gjsunit/*

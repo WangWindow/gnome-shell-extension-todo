@@ -1,4 +1,4 @@
-const Unit = imports.unit.lib.gjsunit;
+const Unit = imports.third_party.gjsunit.gjsunit;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Formatter = Extension.imports.formatter;
 const Class = imports.lang.Class;

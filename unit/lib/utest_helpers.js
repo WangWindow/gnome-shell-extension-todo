@@ -1,4 +1,4 @@
-const GjsUnit = imports.unit.lib.gjsunit;
+const Unit = imports.third_party.gjsunit.gjsunit;
 const Gio = imports.gi.Gio;
 
 function assertThrows(testFunction, expectedError) {

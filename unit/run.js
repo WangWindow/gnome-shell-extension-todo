@@ -1,5 +1,5 @@
 #!/usr/bin/gjs
-const GjsUnit = imports.unit.lib.gjsunit;
+const GjsUnit = imports.third_party.gjsunit.gjsunit;
 
 // By importing here the suites, we automatically create the tests and add them to the runner
 imports.unit.tests.logger;
