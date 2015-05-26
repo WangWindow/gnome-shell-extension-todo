@@ -21,3 +21,4 @@ export_git_revision() {
 }
 
 export_git_revision "https://github.com/bartlibert/GjsUnit.git" "8749de3bb6683e4d70ca8917ab2c78b2a6be6267" "$(pwd)/third_party/gjsunit"
+export_git_revision "https://github.com/jfd/optparse-js.git" "e707fa8a3e3ed96b263c5352ad15578196a68cbe" "$(pwd)/third_party/optparse"

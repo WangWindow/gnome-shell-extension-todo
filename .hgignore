@@ -6,3 +6,4 @@ gschemas.compiled
 .qissues
 third_party/gjsunit/*
 .tern-project
+third_party/optparse/*
