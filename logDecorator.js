@@ -1,6 +1,4 @@
 const Lang = imports.lang;
-const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const Logger = Extension.imports.logger;
 
 String.prototype.times = function(count) {
     return count < 1 ? '' : new Array(count + 1).join(this);
@@ -8,7 +6,7 @@ String.prototype.times = function(count) {
 
 const LogDecorator = new Lang.Class({
     Name: 'LogDecorator',
-    _loggerFunction: Logger.flow,
+    _loggerFunction: log,
 
     setLogger: function(logger) {
         this._loggerFunction = logger;

@@ -75,6 +75,7 @@ const TodoTxtManager = new Lang.Class({
         Logger.setPrefix('[todo.txt]');
 
         this.decorator = new Decorator();
+        this.decorator.setLogger(Logger.flow);
         this.tasks = [];
         this.groupedTasksParameter = [];
         this.groupedTasksParameter[Shared.NO_GROUPING] = '';
@@ -981,6 +982,7 @@ function enable() {
     Gettext.bindtextdomain('todotxt', locales);
     todoTxt = new TodoTxtManager();
     let decorator = new Decorator();
+    decorator.setLogger(Logger.flow);
     decorator.addLoggingToNamespace(todoTxt);
     todoTxt._enable();
     Main.panel.addToStatusArea('todoTxt', todoTxt);
