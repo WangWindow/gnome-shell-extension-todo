@@ -4,16 +4,29 @@ const Gio = imports.gi.Gio;
 const Lang = imports.lang;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Errors = Extension.imports.errors;
-const Logger = Extension.imports.logger;
+const Logger = Extension.imports.logger.Logger;
+const Shared = Extension.imports.sharedConstants;
 
 const JsTextFile = new Lang.Class({
     Name: 'JsTextFile',
 
-    _init: function(path) {
-        if (path === undefined) {
-            throw new Errors.IoError('JsTextFile: no path specified');
+    _init: function(path, logger) {
+        if (typeof logger == 'undefined') {
+            this.logger = new Logger();
+            this.logger.setPrefix('[todo.txt]');
+            this.logger.addLevel('error', '[ERROR ]', Shared.LOG_ERROR);
+            this.logger.addLevel('info', '[INFO  ]', Shared.LOG_INFO);
+            this.logger.addLevel('detail', '[DETAIL]', Shared.LOG_DETAIL);
+            this.logger.addLevel('debug', '[DEBUG ]', Shared.LOG_DEBUG);
+            this.logger.addLevel('flow', '[FLOW  ]', Shared.LOG_FLOW);
         }
-        Logger.debug('Creating JsTextFile for path ' + path);
+        else {
+            this.logger = logger;
+        }
+        if (typeof path == 'undefined') {
+            throw new Errors.IoError('JsTextFile: no path specified', this.logger.error);
+        }
+        this.logger.debug('Creating JsTextFile for path ' + path);
         this.path = path;
         this.lines = null;
         this._loadLines();
@@ -24,14 +37,14 @@ const JsTextFile = new Lang.Class({
         if (GLib.file_test(this.path, GLib.FileTest.EXISTS)) {
             return true;
         }
-        Logger.error('JsTextFile: File does not exist : ' + this.path);
+        this.logger.error('JsTextFile: File does not exist : ' + this.path);
         return false;
     },
 
     // Loads all lines from the text file
     _loadLines: function() {
         if (!this.exists()) {
-            throw new Errors.IoError('JsTextFile: trying to load non-existing file ' + this.path);
+            throw new Errors.IoError('JsTextFile: trying to load non-existing file ' + this.path, this.logger.error);
         }
         let content = Shell.get_file_contents_utf8_sync(this.path).toString();
         if (content.slice(-1) == '\n') {
@@ -68,10 +81,10 @@ const JsTextFile = new Lang.Class({
         catch (exception) {
             if (exception.domain == Gio.io_error_quark()) {
                 if (exception.code == Gio.IOErrorEnum.PERMISSION_DENIED) {
-                    throw new Errors.FileWritePermissionError(this.path);
+                    throw new Errors.FileWritePermissionError(this.path, this.logger.error);
                 }
             }
-            throw new Errors.FileWriteError(exception.toString(), this.path);
+            throw new Errors.FileWriteError(exception.toString(), this.path, this.logger.error);
         }
     },
 
@@ -83,7 +96,7 @@ const JsTextFile = new Lang.Class({
 
     getLines: function() {
         if (!this.exists()) {
-            Logger.error('JsTextFile: no path specified');
+            this.logger.error('JsTextFile: no path specified');
         }
         return this.lines;
     },

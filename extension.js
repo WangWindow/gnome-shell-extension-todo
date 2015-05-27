@@ -68,19 +68,15 @@ const TodoTxtManager = new Lang.Class({
     formatString: '{unarchived}',
     decorator: null,
     mainContainer: null,
+    logger: null,
 
-    _init: function() {
+    _init: function(logger) {
         PanelMenu.Button.prototype._init.call(this, St.Align.START, 'todo.txt', true);
+        this.logger = logger;
         this.setMenu(new ScrollablePopupMenu(this.actor, St.Align.START, St.Side.TOP, 0));
-        Logger.setPrefix('[todo.txt]');
-        Logger.addLevel('error', '[ERROR ]', Shared.LOG_ERROR);
-        Logger.addLevel('info', '[INFO  ]', Shared.LOG_INFO);
-        Logger.addLevel('detail', '[DETAIL]', Shared.LOG_DETAIL);
-        Logger.addLevel('debug', '[DEBUG ]', Shared.LOG_DEBUG);
-        Logger.addLevel('flow', '[FLOW  ]', Shared.LOG_FLOW);
 
         this.decorator = new Decorator();
-        this.decorator.setLogger(Logger.flow);
+        this.decorator.setLogger(this.logger.flow);
         this.tasks = [];
         this.groupedTasksParameter = [];
         this.groupedTasksParameter[Shared.NO_GROUPING] = '';
@@ -92,11 +88,13 @@ const TodoTxtManager = new Lang.Class({
             y_align: Clutter.ActorAlign.CENTER
         });
 
+        this.logger.setLevel(this.debugLevel);
+
         try {
             this.buttonText.set_y_expand(true);
         }
         catch (exception) {
-            Logger.debug('Could not set y_expand: ' + exception.message);
+            this.logger.debug('Could not set y_expand: ' + exception.message);
         }
 
         this.buttonText.set_style('text-align:center;');
@@ -108,8 +106,6 @@ const TodoTxtManager = new Lang.Class({
         this._loadSettings();
 
         this._setupFormatter();
-
-        Logger.setLevel(this.debugLevel);
 
         this._installShortcuts();
 
@@ -644,7 +640,7 @@ const TodoTxtManager = new Lang.Class({
                     this.tasks.push(task);
                 }
                 catch (exception) {
-                    Logger.debug('Error while reading task: ' + exception.message);
+                    this.logger.debug('Error while reading task: ' + exception.message);
                 }
             }
 
@@ -670,7 +666,7 @@ const TodoTxtManager = new Lang.Class({
     },
 
     _get_symlink_target_absolute: function(symlinkGFile) {
-        Logger.debug('Getting absolute path for symlink ' + symlinkGFile.get_path());
+        this.logger.debug('Getting absolute path for symlink ' + symlinkGFile.get_path());
         let parentDir = symlinkGFile.get_parent();
         if (parentDir === null) {
             parentDir = Gio.file_new_for_path('/');
@@ -700,9 +696,9 @@ const TodoTxtManager = new Lang.Class({
         this.decorator.addLoggingToNamespace(jsTextFile);
         if (jsTextFile.exists()) {
             this._cancel_monitors();
-            Logger.debug('File found: ' + this.todofile);
+            this.logger.debug('File found: ' + this.todofile);
             let fileM = this._get_g_file_for_path(this.todofile);
-            Logger.debug('Monitoring ' + fileM.get_path());
+            this.logger.debug('Monitoring ' + fileM.get_path());
             this.monitor = fileM.monitor(Gio.FileMonitorFlags.NONE, null);
             this.monitor.connect('changed', Lang.bind(this, this._refresh));
             return true;
@@ -777,7 +773,7 @@ const TodoTxtManager = new Lang.Class({
             this.monitor.cancel();
         }
         if (this._monitorFile()) {
-            Logger.debug('Refresh');
+            this.logger.debug('Refresh');
             this._refresh();
             return;
         }
@@ -795,7 +791,7 @@ const TodoTxtManager = new Lang.Class({
 
     onParamChanged: function() {
         this._loadSettings();
-        Logger.setLevel(this.debugLevel);
+        this.logger.setLevel(this.debugLevel);
         this._refresh();
     },
 
@@ -839,7 +835,7 @@ const TodoTxtManager = new Lang.Class({
     removeTask: function(task) {
         let index = this.tasks.indexOf(task);
         if (index == -1) {
-            Logger.debug('Task not found');
+            this.logger.debug('Task not found');
             return false;
         }
         this.tasks.splice(index, 1);
@@ -857,7 +853,7 @@ const TodoTxtManager = new Lang.Class({
     modifyTask: function(oldTask, newTask, save) {
         let index = this.tasks.indexOf(oldTask);
         if (index == -1) {
-            Logger.debug('Task not found');
+            this.logger.debug('Task not found');
             return false;
         }
         this.tasks[index] = newTask;
@@ -886,13 +882,13 @@ const TodoTxtManager = new Lang.Class({
 
     archiveTask: function(task) {
         if (!task.complete) {
-            Logger.debug('archiveTask: trying to archive task that is not done');
+            this.logger.debug('archiveTask: trying to archive task that is not done');
             return false;
         }
         let jsTextFile = new JsTextFile.JsTextFile(this.donefile);
         this.decorator.addLoggingToNamespace(jsTextFile);
         if (!jsTextFile.addLine(task.toString())) {
-            Logger.debug('Could not add task to done file');
+            this.logger.debug('Could not add task to done file');
         }
         try {
             jsTextFile.saveFile(true);
@@ -922,11 +918,11 @@ const TodoTxtManager = new Lang.Class({
             return char;
         }
         if ((typeof char == 'undefined' || char === null) && prev) {
-            Logger.debug('undefined char, returning ' + chars.charAt(0));
+            this.logger.debug('undefined char, returning ' + chars.charAt(0));
             return chars.charAt(0);
         }
         if ((typeof char == 'undefined' || char === null) && !prev) {
-            Logger.debug('undefined char, returning ' + chars.charAt(chars.length - 1));
+            this.logger.debug('undefined char, returning ' + chars.charAt(chars.length - 1));
             return chars.charAt(chars.length - 1);
         }
         return chars.charAt(chars.indexOf(char) + ((prev === true) ? -1 : 1));
@@ -935,7 +931,7 @@ const TodoTxtManager = new Lang.Class({
     modifyTaskPriority: function(task, higher) {
         let newTask = new JsTodo.TodoTxtItem(task.toString());
         this.decorator.addLoggingToNamespace(newTask);
-        Logger.debug('Modify' + task.toString() + ', higher:' + higher);
+        this.logger.debug('Modify' + task.toString() + ', higher:' + higher);
         newTask.priority = this._traverseChars(task.priority, higher);
         return this.modifyTask(task, newTask, true);
     },
@@ -984,10 +980,18 @@ const TodoTxtManager = new Lang.Class({
 
 function enable() {
     let locales = Extension.metadata.path + '/locale';
+    let logger = new Logger.Logger();
+    logger.setPrefix('[todo.txt]');
+    logger.addLevel('error', '[ERROR ]', Shared.LOG_ERROR);
+    logger.addLevel('info', '[INFO  ]', Shared.LOG_INFO);
+    logger.addLevel('detail', '[DETAIL]', Shared.LOG_DETAIL);
+    logger.addLevel('debug', '[DEBUG ]', Shared.LOG_DEBUG);
+    logger.addLevel('flow', '[FLOW  ]', Shared.LOG_FLOW);
+
     Gettext.bindtextdomain('todotxt', locales);
-    todoTxt = new TodoTxtManager();
+    todoTxt = new TodoTxtManager(logger);
     let decorator = new Decorator();
-    decorator.setLogger(Logger.flow);
+    decorator.setLogger(logger.flow);
     decorator.addLoggingToNamespace(todoTxt);
     todoTxt._enable();
     Main.panel.addToStatusArea('todoTxt', todoTxt);

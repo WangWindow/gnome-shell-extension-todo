@@ -1,7 +1,6 @@
 const Lang = imports.lang;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const Logger = Extension.imports.logger;
 
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
@@ -17,11 +16,13 @@ const TodoTxtError = new Lang.Class({
     type: TodoTxtErrorTypes.TODO_TXT_ERROR,
     message: '',
 
-    _init: function(error) {
+    _init: function(error, logFunction) {
         if (error === undefined) {
             error = '';
         }
-        Logger.error(error);
+        if (typeof logFunction == 'function') {
+            logFunction(error);
+        }
         this.message = error;
     }
 });
@@ -31,8 +32,8 @@ const FileWritePermissionError = new Lang.Class({
     type: TodoTxtErrorTypes.FILE_WRITE_PERMISSION_ERROR,
     Extends: TodoTxtError,
 
-    _init: function(filename) {
-        this.parent(filename + _(' cannot be written. Please check its permissions'));
+    _init: function(filename, logFunction) {
+        this.parent(filename + _(' cannot be written. Please check its permissions'), logFunction);
     }
 });
 
@@ -41,8 +42,8 @@ const FileWriteError = new Lang.Class({
     type: TodoTxtErrorTypes.FILE_WRITE_ERROR,
     Extends: TodoTxtError,
 
-    _init: function(error, filename) {
-        this.parent(_('An error occured while writing to ') + filename + ': ' + error);
+    _init: function(error, filename, logFunction) {
+        this.parent(_('An error occured while writing to ') + filename + ': ' + error, logFunction);
     }
 });
 

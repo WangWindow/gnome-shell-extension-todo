@@ -1,7 +1,8 @@
 const Class = imports.lang.Class;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Errors = Extension.imports.errors;
-const Logger = Extension.imports.logger;
+const Logger = Extension.imports.logger.Logger;
+const Shared = Extension.imports.sharedConstants;;
 
 const DEFAULT_LEFT_DELIMITER = '%';
 const DEFAULT_RIGHT_DELIMITER = '';
@@ -21,8 +22,20 @@ const Formatter = new Class({
     _replacements: {},
     _tokenLength: DEFAULT_TOKEN_LENGTH,
 
-    _init: function(format) {
+    _init: function(format, logger) {
         this.setFormatString(format);
+        if (typeof logger != 'undefined') {
+            this.logger = logger;
+        }
+        else {
+            this.logger = new Logger();
+            this.logger.setPrefix('[todo.txt]');
+            this.logger.addLevel('error', '[ERROR ]', Shared.LOG_ERROR);
+        }
+    },
+
+    setLogger: function(logger) {
+        this.logger = logger;
     },
 
     setLeftDelimiter: function(left) {
@@ -51,7 +64,7 @@ const Formatter = new Class({
 
     _verifyConfiguration: function() {
         if (this._rightDelimiter.length === 0 && this._tokenLength === 0) {
-            throw new Errors.ConfigurationError('No end delimiter and no token length specified!');
+            throw new Errors.ConfigurationError('No end delimiter and no token length specified!', this.logger.error);
         }
     },
 
@@ -147,7 +160,7 @@ const Formatter = new Class({
     _parseMatch: function(match, resultString) {
         let token = match[TOKEN_POSITION];
         if (typeof this._replacements[token] == 'undefined') {
-            throw new Errors.UndefinedTokenError('No replacement defined for token ' + token);
+            throw new Errors.UndefinedTokenError('No replacement defined for token ' + token, this.logger.error);
         }
         let replaceRegex = new RegExp(match[ORIG_REGEX_POSITION], 'g');
         let paddedToken = this._padToken(this._replacements[token], match);

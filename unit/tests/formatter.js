@@ -4,7 +4,8 @@ const Formatter = Extension.imports.formatter;
 const Class = imports.lang.Class;
 const Helper = Extension.imports.unit.lib.utest_helpers;
 const Decorator = Extension.imports.third_party.logDecorator.logDecorator.LogDecorator;
-const Logger = Extension.imports.logger;
+const Logger = Extension.imports.logger.Logger;
+const Shared = Extension.imports.sharedConstants;
 
 var suite = new Unit.Suite('Formatter');
 
@@ -17,8 +18,16 @@ const TestReplacementProvider = new Class({
 });
 
 suite.setup = function() {
+    let logger = new Logger();
+    logger.setPrefix('[todo.txt]');
+    logger.addLevel('error', '[ERROR ]', Shared.LOG_ERROR);
+    logger.addLevel('info', '[INFO  ]', Shared.LOG_INFO);
+    logger.addLevel('detail', '[DETAIL]', Shared.LOG_DETAIL);
+    logger.addLevel('debug', '[DEBUG ]', Shared.LOG_DEBUG);
+    logger.addLevel('flow', '[FLOW  ]', Shared.LOG_FLOW);
     let decorator = new Decorator();
     suite.formatter = new Formatter.Formatter();
+    suite.formatter.setLogger(logger);
     decorator.addLoggingToNamespace(suite.formatter);
 };
 
