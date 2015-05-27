@@ -7,3 +7,4 @@ gschemas.compiled
 third_party/gjsunit/*
 .tern-project
 third_party/optparse/*
+third_party/logDecorator/*

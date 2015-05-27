@@ -47,7 +47,6 @@ parser.parse(ARGV);
 
 // By importing here the suites, we automatically create the tests and add them to the runner
 imports.unit.tests.logger;
-imports.unit.tests.logDecorator;
 imports.unit.tests.formatter;
 imports.unit.tests.jsTextFile;
 

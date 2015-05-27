@@ -3,7 +3,7 @@ const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Formatter = Extension.imports.formatter;
 const Class = imports.lang.Class;
 const Helper = Extension.imports.unit.lib.utest_helpers;
-const Decorator = Extension.imports.logDecorator.LogDecorator;
+const Decorator = Extension.imports.third_party.logDecorator.logDecorator.LogDecorator;
 const Logger = Extension.imports.logger;
 
 var suite = new Unit.Suite('Formatter');
