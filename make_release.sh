@@ -8,4 +8,4 @@ json -I -f metadata.json -E "this.version = ${NEW_VERSION}"
 hg commit -m "Update metadata"
 hg tag "v${NEW_VERSION}"
 glib-compile-schemas schemas
-zip ${ZIP_FILE} -T -r * -i@dist_files.lst
+cat dist_files.lst | zip ${ZIP_FILE} -MM -T -@
