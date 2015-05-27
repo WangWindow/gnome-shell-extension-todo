@@ -17,7 +17,7 @@ clean:
 	@find \( -name '*.rej' -or -name '*.orig' -or -name '*.porig' \) -exec rm -v '{}' \;
 
 realclean: clean
-	@rm -rvf third_party/gjsunit/ third_party/logDecorator/ third_party/optparse/
+	@rm -rvf third_party/gjsunit/ third_party/logDecorator/ third_party/optparse/ third_party/jsTodoTxt/
 
 check:
 	@jshint -c .jshintrc $(FILES)

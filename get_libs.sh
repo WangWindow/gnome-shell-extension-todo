@@ -35,3 +35,4 @@ export_hg_revision() {
 export_git_revision "https://github.com/bartlibert/GjsUnit.git" "8749de3bb6683e4d70ca8917ab2c78b2a6be6267" "$(pwd)/third_party/gjsunit"
 export_git_revision "https://github.com/jfd/optparse-js.git" "e707fa8a3e3ed96b263c5352ad15578196a68cbe" "$(pwd)/third_party/optparse"
 export_hg_revision "https://bitbucket.org/bartl/logdecorator" "54db3d98a44668996c2bfdddae05ce2d603bff87" "$(pwd)/third_party/logDecorator"
+export_git_revision "https://github.com/jmhobbs/jsTodoTxt.git" "0d85cb0347d736704149de939429b762aaf5c25e" "$(pwd)/third_party/jsTodoTxt"
