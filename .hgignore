@@ -9,3 +9,4 @@ third_party/gjsunit/*
 third_party/optparse/*
 third_party/logDecorator/*
 third_party/jsTodoTxt/*
+third_party/js_expression_eval/*

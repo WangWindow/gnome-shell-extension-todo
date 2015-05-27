@@ -36,3 +36,4 @@ export_git_revision "https://github.com/bartlibert/GjsUnit.git" "8749de3bb6683e4
 export_git_revision "https://github.com/jfd/optparse-js.git" "e707fa8a3e3ed96b263c5352ad15578196a68cbe" "$(pwd)/third_party/optparse"
 export_hg_revision "https://bitbucket.org/bartl/logdecorator" "54db3d98a44668996c2bfdddae05ce2d603bff87" "$(pwd)/third_party/logDecorator"
 export_git_revision "https://github.com/jmhobbs/jsTodoTxt.git" "68bff171ab3340feaf641c5806e2cff32e198d87" "$(pwd)/third_party/jsTodoTxt"
+export_git_revision "https://github.com/silentmatt/js-expression-eval.git" "d8a1675dcf754794ddaa8c24bba4cc076befaef2" "$(pwd)/third_party/js_expression_eval"

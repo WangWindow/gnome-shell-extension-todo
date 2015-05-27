@@ -28,7 +28,7 @@ const Errors = Extension.imports.errors;
 const Logger = Extension.imports.logger;
 const Decorator = Extension.imports.third_party.logDecorator.logDecorator.LogDecorator;
 const Formatter = Extension.imports.formatter.Formatter;
-const Parser = Extension.imports.third_party.parser.Parser;
+const Parser = Extension.imports.third_party.js_expression_eval.parser.Parser;
 const TodoMenuItem = Extension.imports.todoMenuItem.TodoMenuItem;
 const ScrollablePopupMenu = Extension.imports.scrollablePopupMenu.ScrollablePopupMenu;
 
