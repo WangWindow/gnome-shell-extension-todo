@@ -16,6 +16,9 @@ test:
 clean:
 	@find \( -name '*.rej' -or -name '*.orig' -or -name '*.porig' \) -exec rm -v '{}' \;
 
+realclean: clean
+	@rm -r third_party/gjsunit/ third_party/logDecorator/ third_party/optparse/
+
 check:
 	@jshint -c .jshintrc $(FILES)
 
@@ -24,3 +27,6 @@ beautify:
 
 release:
 	@./make_release.sh
+
+dep:
+	@./get_libs.sh
