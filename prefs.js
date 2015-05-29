@@ -1,12 +1,12 @@
 const Gtk = imports.gi.Gtk;
 const Lang = imports.lang;
+const Gdk = imports.gi.Gdk;
+const GObject = imports.gi.GObject;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Lib = Extension.imports.third_party.lib;
 const Shared = Extension.imports.sharedConstants;
 const JsPacker = Extension.imports.jsPacker;
-const Gdk = imports.gi.Gdk;
-const GObject = imports.gi.GObject;
 const ButtonCellRenderer = Extension.imports.buttonCellRenderer;
 
 const Gettext = imports.gettext.domain('todotxt');

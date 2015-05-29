@@ -1,7 +1,5 @@
 const Lang = imports.lang;
 
-const Extension = imports.misc.extensionUtils.getCurrentExtension();
-
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
 

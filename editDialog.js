@@ -4,7 +4,6 @@ const St = imports.gi.St;
 const Signals = imports.signals;
 
 const ModalDialog = imports.ui.modalDialog;
-const ShellEntry = imports.ui.shellEntry;
 
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;

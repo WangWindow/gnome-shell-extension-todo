@@ -1,7 +1,6 @@
 const Lang = imports.lang;
 const Gtk = imports.gi.Gtk;
 const Signals = imports.signals;
-const Params = imports.misc.params;
 
 const ButtonCellRenderer = new Lang.Class({
     Name: 'ButtonCellRenderer',

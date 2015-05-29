@@ -3,12 +3,10 @@ const PopupMenu = imports.ui.popupMenu;
 const Gdk = imports.gi.Gdk;
 const Ellipsize = imports.gi.Pango.EllipsizeMode;
 const Clutter = imports.gi.Clutter;
+
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Shared = Extension.imports.sharedConstants;
 const UrlHighlighter = Extension.imports.urlHighlighter;
-const St = imports.gi.St;
-const Atk = imports.gi.Atk;
-const Params = imports.misc.params;
 
 const TodoMenuItem = new Lang.Class({
     Name: 'TodoMenuItem',

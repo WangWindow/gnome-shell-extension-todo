@@ -2,7 +2,6 @@ const Unit = imports.third_party.gjsunit.gjsunit;
 const Shell = imports.gi.Shell;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const Shared = Extension.imports.sharedConstants;
 const JsTextFile = Extension.imports.jsTextFile;
 const Helper = Extension.imports.unit.lib.utest_helpers;
 const Utils = Extension.imports.utils;
