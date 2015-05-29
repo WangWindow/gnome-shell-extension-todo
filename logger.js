@@ -1,12 +1,23 @@
 const Lang = imports.lang;
-const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const Constants = Extension.imports.sharedConstants;
+const DEFAULT_LEVEL = 250;
 
 let _logger = null;
 
 function _getLogger() {
     if (_logger === null) {
         _logger = new Logger();
+    }
+    let levels = _logger.getLevels();
+    for (let level in levels) {
+        if (levels.hasOwnProperty(level)) {
+            let temp = levels[level];
+            if (typeof this[temp.name] == 'function') {
+                continue;
+            }
+            this[temp.name] = function(message) {
+                _logger['log_' + temp.name](message);
+            };
+        }
     }
     return _logger;
 }
@@ -23,25 +34,18 @@ function setPrefix(prefix) {
     _getLogger().setPrefix(prefix);
 }
 
-function flow(message) {
-    _getLogger().log_flow(message);
+function addLevel(name, prefix, weight) {
+    _getLogger().addLevel(name, prefix, weight);
 }
 
-function debug(message) {
-    _getLogger().log_debug(message);
-}
-
-function detail(message) {
-    _getLogger().log_detail(message);
-}
-
-function info(message) {
-    _getLogger().log_info(message);
-}
-
-function error(message) {
-    _getLogger().log_error(message);
-}
+const Level = new Lang.Class({
+    Name: 'Level',
+    _init: function(name, prefix, weight) {
+        this.name = name;
+        this.prefix = prefix;
+        this.weight = weight;
+    }
+});
 
 const Logger = new Lang.Class({
     Name: 'Logger',
@@ -51,10 +55,11 @@ const Logger = new Lang.Class({
             prefix = '';
         }
         if (level === undefined) {
-            level = Constants.LOG_ERROR;
+            level = DEFAULT_LEVEL;
         }
         this._prefix = prefix;
         this._level = level;
+        this._levels = {};
     },
 
     setPrefix: function(prefix) {
@@ -71,6 +76,17 @@ const Logger = new Lang.Class({
         }
     },
 
+    addLevel: function(name, prefix, weight) {
+        this._levels[weight] = new Level(name, prefix, weight);
+        this['log_' + name] = Lang.bind(this, function(message) {
+            this.log(prefix + ' ' + message, weight);
+        });
+    },
+
+    getLevels: function() {
+        return this._levels;
+    },
+
     _log: function(message) {
         if (typeof log === 'function') {
             log(message);
@@ -81,26 +97,6 @@ const Logger = new Lang.Class({
             return;
         }
     },
-
-    log_flow: function(message) {
-        this.log('[FLOW  ] ' + message, Constants.LOG_FLOW);
-    },
-
-    log_debug: function(message) {
-        this.log('[DEBUG ] ' + message, Constants.LOG_DEBUG);
-    },
-
-    log_detail: function(message) {
-        this.log('[DETAIL] ' + message, Constants.LOG_DETAIL);
-    },
-
-    log_info: function(message) {
-        this.log('[INFO  ] ' + message, Constants.LOG_INFO);
-    },
-
-    log_error: function(message) {
-        this.log('[ERROR ] ' + message, Constants.LOG_ERROR);
-    }
 });
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */

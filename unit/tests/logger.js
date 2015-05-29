@@ -7,6 +7,11 @@ var suite = new Unit.Suite('Logger');
 
 suite.setup = function() {
     suite.testLogger = new Logger.Logger();
+    suite.testLogger.addLevel('error', '[ERROR ]', Constants.LOG_ERROR);
+    suite.testLogger.addLevel('info', '[INFO  ]', Constants.LOG_INFO);
+    suite.testLogger.addLevel('detail', '[DETAIL]', Constants.LOG_DETAIL);
+    suite.testLogger.addLevel('debug', '[DEBUG ]', Constants.LOG_DEBUG);
+    suite.testLogger.addLevel('flow', '[FLOW  ]', Constants.LOG_FLOW);
     suite.nbOfLogCalls = 0;
     suite.passedMessage = '';
     let _suite = suite;
@@ -15,6 +20,11 @@ suite.setup = function() {
         _suite.passedMessage = message;
     };
     suite.testLogger._log = testLogFunction;
+    Logger.addLevel('error', '[ERROR ]', Constants.LOG_ERROR);
+    Logger.addLevel('info', '[INFO  ]', Constants.LOG_INFO);
+    Logger.addLevel('detail', '[DETAIL]', Constants.LOG_DETAIL);
+    Logger.addLevel('debug', '[DEBUG ]', Constants.LOG_DEBUG);
+    Logger.addLevel('flow', '[FLOW  ]', Constants.LOG_FLOW);
     Logger._getLogger()._log = testLogFunction;
 };
 
