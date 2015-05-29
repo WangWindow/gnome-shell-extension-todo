@@ -3,7 +3,6 @@ const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Formatter = Extension.imports.formatter;
 const Class = imports.lang.Class;
 const Helper = Extension.imports.unit.lib.utest_helpers;
-const Decorator = Extension.imports.third_party.logDecorator.logDecorator.LogDecorator;
 const Utils = Extension.imports.utils;
 
 var suite = new Unit.Suite('Formatter');
@@ -17,10 +16,8 @@ const TestReplacementProvider = new Class({
 });
 
 suite.setup = function() {
-    let decorator = new Decorator();
     suite.formatter = new Formatter.Formatter();
     suite.formatter.setLogger(Utils.getDefaultLogger());
-    decorator.addLoggingToNamespace(suite.formatter);
 };
 
 suite.teardown = function() {
