@@ -55,7 +55,7 @@ const TodoTxtManager = new Lang.Class({
     autoarchive: false,
     connectedSignals: null,
     tasks: null,
-    debugLevel: false,
+    debugLevel: Shared.LOG_ERROR,
     groupBy: null,
     groupUngrouped: false,
     monitor: null,
@@ -89,8 +89,6 @@ const TodoTxtManager = new Lang.Class({
             y_align: Clutter.ActorAlign.CENTER
         });
 
-        this.logger.setLevel(this.debugLevel);
-
         try {
             this.buttonText.set_y_expand(true);
         }
@@ -105,6 +103,8 @@ const TodoTxtManager = new Lang.Class({
         this._initSettings();
 
         this._loadSettings();
+
+        this.logger.setLevel(this.debugLevel);
 
         this._setupFormatter();
 
