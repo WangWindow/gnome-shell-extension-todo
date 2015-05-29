@@ -9,10 +9,10 @@ function assertThrows(testFunction, expectedError) {
         if (err.name === expectedError) {
             return err.message;
         }
-        GjsUnit.fail('Wrong error thrown, expected ' + expectedError + ', received ' + err.name);
+        Unit.fail('Wrong error thrown, expected ' + expectedError + ', received ' + err.name);
         return err.message;
     }
-    GjsUnit.fail('No error thrown, expected ' + expectedError);
+    Unit.fail('No error thrown, expected ' + expectedError);
     return '';
 }
 
