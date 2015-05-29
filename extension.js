@@ -25,12 +25,12 @@ const Meta = imports.gi.Meta;
 const Shell = imports.gi.Shell;
 const Message = Extension.imports.messageDialog.MessageDialog;
 const Errors = Extension.imports.errors;
-const Logger = Extension.imports.logger;
 const Decorator = Extension.imports.third_party.logDecorator.logDecorator.LogDecorator;
 const Formatter = Extension.imports.formatter.Formatter;
 const Parser = Extension.imports.third_party.js_expression_eval.parser.Parser;
 const TodoMenuItem = Extension.imports.todoMenuItem.TodoMenuItem;
 const ScrollablePopupMenu = Extension.imports.scrollablePopupMenu.ScrollablePopupMenu;
+const Utils = Extension.imports.utils;
 
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
@@ -980,13 +980,7 @@ const TodoTxtManager = new Lang.Class({
 
 function enable() {
     let locales = Extension.metadata.path + '/locale';
-    let logger = new Logger.Logger();
-    logger.setPrefix('[todo.txt]');
-    logger.addLevel('error', '[ERROR ]', Shared.LOG_ERROR);
-    logger.addLevel('info', '[INFO  ]', Shared.LOG_INFO);
-    logger.addLevel('detail', '[DETAIL]', Shared.LOG_DETAIL);
-    logger.addLevel('debug', '[DEBUG ]', Shared.LOG_DEBUG);
-    logger.addLevel('flow', '[FLOW  ]', Shared.LOG_FLOW);
+    let logger = Utils.getDefaultLogger();
 
     Gettext.bindtextdomain('todotxt', locales);
     todoTxt = new TodoTxtManager(logger);

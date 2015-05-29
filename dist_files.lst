@@ -25,8 +25,9 @@ schemas/org.gnome.shell.extensions.TodoTxt.gschema.xml
 scrollablePopupMenu.js
 sharedConstants.js
 stylesheet.css
-third_party/js_expression_eval/parser.js
 third_party/jsTodoTxt/jsTodoTxt.js
+third_party/js_expression_eval/parser.js
 third_party/lib.js
 third_party/logDecorator/logDecorator.js
 urlHighlighter.js
+utils.js

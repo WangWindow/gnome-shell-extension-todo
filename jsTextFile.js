@@ -4,21 +4,14 @@ const Gio = imports.gi.Gio;
 const Lang = imports.lang;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Errors = Extension.imports.errors;
-const Logger = Extension.imports.logger.Logger;
-const Shared = Extension.imports.sharedConstants;
+const Utils = Extension.imports.utils;
 
 const JsTextFile = new Lang.Class({
     Name: 'JsTextFile',
 
     _init: function(path, logger) {
         if (typeof logger == 'undefined') {
-            this.logger = new Logger();
-            this.logger.setPrefix('[todo.txt]');
-            this.logger.addLevel('error', '[ERROR ]', Shared.LOG_ERROR);
-            this.logger.addLevel('info', '[INFO  ]', Shared.LOG_INFO);
-            this.logger.addLevel('detail', '[DETAIL]', Shared.LOG_DETAIL);
-            this.logger.addLevel('debug', '[DEBUG ]', Shared.LOG_DEBUG);
-            this.logger.addLevel('flow', '[FLOW  ]', Shared.LOG_FLOW);
+            this.logger = Utils.getDefaultLogger();
         }
         else {
             this.logger = logger;

@@ -5,7 +5,7 @@ const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Shared = Extension.imports.sharedConstants;
 const JsTextFile = Extension.imports.jsTextFile;
 const Helper = Extension.imports.unit.lib.utest_helpers;
-const Logger = imports.logger.Logger;
+const Utils = Extension.imports.utils;
 
 var init = new Unit.Suite('jsTextFile init');
 
@@ -27,15 +27,8 @@ init.addTest('create with non-existing path', function() {
 var normalFile = new Unit.Suite('jsTextFile normal file');
 
 normalFile.setup = function() {
-    let logger = new Logger();
-    logger.setPrefix('[todo.txt]');
-    logger.addLevel('error', '[ERROR ]', Shared.LOG_ERROR);
-    logger.addLevel('info', '[INFO  ]', Shared.LOG_INFO);
-    logger.addLevel('detail', '[DETAIL]', Shared.LOG_DETAIL);
-    logger.addLevel('debug', '[DEBUG ]', Shared.LOG_DEBUG);
-    logger.addLevel('flow', '[FLOW  ]', Shared.LOG_FLOW);
     normalFile._tempFile = Helper.makeTemporaryFile('test1\ntest2\ntest3\n');
-    normalFile.textFile = new JsTextFile.JsTextFile(normalFile._tempFile.get_path(), logger);
+    normalFile.textFile = new JsTextFile.JsTextFile(normalFile._tempFile.get_path(), Utils.getDefaultLogger());
 };
 
 normalFile.teardown = function() {

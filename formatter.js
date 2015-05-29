@@ -1,8 +1,7 @@
 const Class = imports.lang.Class;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Errors = Extension.imports.errors;
-const Logger = Extension.imports.logger.Logger;
-const Shared = Extension.imports.sharedConstants;;
+const Utils = Extension.imports.utils;
 
 const DEFAULT_LEFT_DELIMITER = '%';
 const DEFAULT_RIGHT_DELIMITER = '';
@@ -28,9 +27,7 @@ const Formatter = new Class({
             this.logger = logger;
         }
         else {
-            this.logger = new Logger();
-            this.logger.setPrefix('[todo.txt]');
-            this.logger.addLevel('error', '[ERROR ]', Shared.LOG_ERROR);
+            this.logger = Utils.getDefaultLogger();
         }
     },
 
