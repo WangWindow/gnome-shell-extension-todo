@@ -1,6 +1,6 @@
 const Unit = imports.third_party.gjsunit.gjsunit;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const Logger = Extension.imports.logger;
+const Logger = Extension.imports.third_party.logger.logger;
 const Constants = Extension.imports.sharedConstants;
 
 var suite = new Unit.Suite('Logger');
