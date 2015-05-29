@@ -12,6 +12,7 @@ const JsTextFile = new Lang.Class({
     _init: function(path, logger) {
         if (typeof logger == 'undefined') {
             this.logger = Utils.getDefaultLogger();
+            this.logger.warning('Using default logger instead of injected one');
         }
         else {
             this.logger = logger;
