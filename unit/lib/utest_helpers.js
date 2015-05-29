@@ -9,7 +9,7 @@ function assertThrows(testFunction, expectedError) {
         if (err.name === expectedError) {
             return err.message;
         }
-        Unit.fail('Wrong error thrown, expected ' + expectedError + ', received ' + err.name);
+        Unit.fail('Wrong error thrown, expected ' + expectedError + ', received ' + err.name + ': ' + err.message);
         return err.message;
     }
     Unit.fail('No error thrown, expected ' + expectedError);
