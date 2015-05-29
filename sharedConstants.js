@@ -16,6 +16,7 @@ const LOG_FLOW = 0;
 const LOG_DEBUG = 50;
 const LOG_DETAIL = 100;
 const LOG_INFO = 150;
+const LOG_WARNING = 200;
 const LOG_ERROR = 250;
 // Constant indicating the color source of an url
 const URL_COLOR_TASK = 0;

@@ -487,6 +487,7 @@ Prefs.prototype = {
         debugLevels[Shared.LOG_DEBUG] = 'Debug';
         debugLevels[Shared.LOG_DETAIL] = 'Detail';
         debugLevels[Shared.LOG_INFO] = 'Info';
+        debugLevels[Shared.LOG_WARNING] = 'Warning';
         debugLevels[Shared.LOG_ERROR] = 'Error';
         this.buildComboBox(vbox, _('Debug level'), 'debug-level', debugLevels,
             _('Level of debug information'));
