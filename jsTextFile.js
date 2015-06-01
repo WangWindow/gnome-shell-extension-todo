@@ -38,7 +38,8 @@ const JsTextFile = new Lang.Class({
     // Loads all lines from the text file
     _loadLines: function() {
         if (!this.exists()) {
-            throw new Errors.IoError('JsTextFile: trying to load non-existing file ' + this.path, this.logger.error);
+            throw new Errors.IoError('JsTextFile: trying to load non-existing file ' + this.path,
+                this.logger.error);
         }
         let content = Shell.get_file_contents_utf8_sync(this.path).toString();
         if (content.slice(-1) == '\n') {

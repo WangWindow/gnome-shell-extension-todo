@@ -62,7 +62,8 @@ const Formatter = new Class({
 
     _verifyConfiguration: function() {
         if (this._rightDelimiter.length === 0 && this._tokenLength === 0) {
-            throw new Errors.ConfigurationError('No end delimiter and no token length specified!', this.logger.error);
+            throw new Errors.ConfigurationError('No end delimiter and no token length specified!',
+                this.logger.error);
         }
     },
 

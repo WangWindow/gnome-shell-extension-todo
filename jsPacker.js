@@ -22,14 +22,14 @@ function pack_priorities_tuple(tuple) {
 }
 
 function pack_priorities_dictionary(dict) {
-        let array = [];
-        for (let key in dict) {
-            if (dict.hasOwnProperty(key)) {
-                let key_pack = GLib.Variant.new_string(key);
-                let value_pack = pack_priorities_tuple(dict[key]);
-                array.push(GLib.Variant.new_dict_entry(key_pack, value_pack));
-            }
+    let array = [];
+    for (let key in dict) {
+        if (dict.hasOwnProperty(key)) {
+            let key_pack = GLib.Variant.new_string(key);
+            let value_pack = pack_priorities_tuple(dict[key]);
+            array.push(GLib.Variant.new_dict_entry(key_pack, value_pack));
         }
-        return GLib.Variant.new_array(GLib.VariantType.new('{s(bsbb)}'), array, array.length);
     }
-    /* vi: set expandtab tabstop=4 shiftwidth=4: */
+    return GLib.Variant.new_array(GLib.VariantType.new('{s(bsbb)}'), array, array.length);
+}
+/* vi: set expandtab tabstop=4 shiftwidth=4: */
