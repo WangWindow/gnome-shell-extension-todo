@@ -16,3 +16,28 @@ function getDefaultLogger() {
     }
     return logger;
 }
+
+function isValid(object) {
+    if (typeof object == 'undefined') {
+        return false;
+    }
+    if (object === null) {
+        return false;
+    }
+    return true;
+}
+
+function isChildValid(object, child) {
+    if (!isValid(object)) {
+        return false;
+    }
+    return isValid(object[child]);
+}
+
+function getDefaultIfInvalid(object, defaultValue) {
+    if (!isValid(object)) {
+        return defaultValue;
+    }
+    return object;
+}
+/* vi: set expandtab tabstop=4 shiftwidth=4: */
