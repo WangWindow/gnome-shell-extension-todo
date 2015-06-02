@@ -114,7 +114,7 @@ const TodoTxtManager = new Lang.Class({
     },
 
     _setupFormatter: function() {
-        this.formatter = new Formatter(this.formatString);
+        this.formatter = new Formatter(this.formatString, this.logger);
         this.decorator.addLoggingToNamespace(this.formatter);
         this.formatter.setLeftDelimiter('{');
         this.formatter.setRightDelimiter('}');
@@ -514,7 +514,7 @@ const TodoTxtManager = new Lang.Class({
         tasksMenu.removeAll();
 
         // Sync
-        let todoFile = new JsTextFile.JsTextFile(this.todofile);
+        let todoFile = new JsTextFile.JsTextFile(this.todofile, this.logger);
         this.decorator.addLoggingToNamespace(todoFile);
         if (!todoFile.exists()) {
             return false;
@@ -693,7 +693,7 @@ const TodoTxtManager = new Lang.Class({
     },
 
     _monitorFile: function() {
-        let jsTextFile = new JsTextFile.JsTextFile(this.todofile);
+        let jsTextFile = new JsTextFile.JsTextFile(this.todofile, this.logger);
         this.decorator.addLoggingToNamespace(jsTextFile);
         if (jsTextFile.exists()) {
             this._cancel_monitors();
@@ -886,7 +886,7 @@ const TodoTxtManager = new Lang.Class({
             this.logger.debug('archiveTask: trying to archive task that is not done');
             return false;
         }
-        let jsTextFile = new JsTextFile.JsTextFile(this.donefile);
+        let jsTextFile = new JsTextFile.JsTextFile(this.donefile, this.logger);
         this.decorator.addLoggingToNamespace(jsTextFile);
         if (!jsTextFile.addLine(task.toString())) {
             this.logger.debug('Could not add task to done file');
@@ -938,7 +938,7 @@ const TodoTxtManager = new Lang.Class({
     },
 
     saveTasksToFile: function() {
-        let jsTextFile = new JsTextFile.JsTextFile(this.todofile);
+        let jsTextFile = new JsTextFile.JsTextFile(this.todofile, this.logger);
         this.decorator.addLoggingToNamespace(jsTextFile);
         let textArray = [];
         for (let i = 0; i < this.tasks.length; i++) {
