@@ -28,7 +28,6 @@ const Formatter = new Class({
         }
         else {
             this.logger = Utils.getDefaultLogger();
-            this.logger.warning('Using default logger instead of injected one');
         }
     },
 
