@@ -1,4 +1,5 @@
 const Class = imports.lang.Class;
+
 const Unit = imports.third_party.gjsunit.gjsunit;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();

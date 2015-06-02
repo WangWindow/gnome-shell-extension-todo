@@ -18,20 +18,22 @@ const St = imports.gi.St;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const ConfirmDialog = Extension.imports.confirmDialog;
-const Decorator = Extension.imports.third_party.logDecorator.logDecorator.LogDecorator;
 const EditDialog = Extension.imports.editDialog;
 const Errors = Extension.imports.errors;
 const Formatter = Extension.imports.formatter.Formatter;
 const JsPacker = Extension.imports.jsPacker;
 const JsTextFile = Extension.imports.jsTextFile;
-const JsTodo = Extension.imports.third_party.jsTodoTxt.jsTodoTxt;
-const Lib = Extension.imports.third_party.lib;
 const Message = Extension.imports.messageDialog.MessageDialog;
-const Parser = Extension.imports.third_party.js_expression_eval.parser.Parser;
 const ScrollablePopupMenu = Extension.imports.scrollablePopupMenu.ScrollablePopupMenu;
 const Shared = Extension.imports.sharedConstants;
 const TodoMenuItem = Extension.imports.todoMenuItem.TodoMenuItem;
 const Utils = Extension.imports.utils;
+
+const Third = Extension.imports.third_party;
+const Decorator = Third.logDecorator.logDecorator.LogDecorator;
+const JsTodo = Third.jsTodoTxt.jsTodoTxt;
+const Lib = Third.lib;
+const Parser = Third.js_expression_eval.parser.Parser;
 
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;

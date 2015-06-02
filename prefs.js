@@ -6,8 +6,9 @@ const Lang = imports.lang;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const ButtonCellRenderer = Extension.imports.buttonCellRenderer;
 const JsPacker = Extension.imports.jsPacker;
-const Lib = Extension.imports.third_party.lib;
 const Shared = Extension.imports.sharedConstants;
+
+const Lib = Extension.imports.third_party.lib;
 
 const Gettext = imports.gettext.domain('todotxt');
 const _ = Gettext.gettext;

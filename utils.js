@@ -1,6 +1,7 @@
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const Logger = Extension.imports.third_party.logger.logger.Logger;
 const Shared = Extension.imports.sharedConstants;
+
+const Logger = Extension.imports.third_party.logger.logger.Logger;
 
 function getDefaultLogger() {
     let logger = new Logger();

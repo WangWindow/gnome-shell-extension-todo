@@ -1,4 +1,5 @@
 const Gio = imports.gi.Gio;
+
 const Unit = imports.third_party.gjsunit.gjsunit;
 
 function assertThrows(testFunction, expectedError) {

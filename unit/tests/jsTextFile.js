@@ -1,4 +1,5 @@
 const Shell = imports.gi.Shell;
+
 const Unit = imports.third_party.gjsunit.gjsunit;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
