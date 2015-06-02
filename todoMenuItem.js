@@ -1,8 +1,8 @@
+const Clutter = imports.gi.Clutter;
+const Ellipsize = imports.gi.Pango.EllipsizeMode;
+const Gdk = imports.gi.Gdk;
 const Lang = imports.lang;
 const PopupMenu = imports.ui.popupMenu;
-const Gdk = imports.gi.Gdk;
-const Ellipsize = imports.gi.Pango.EllipsizeMode;
-const Clutter = imports.gi.Clutter;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Shared = Extension.imports.sharedConstants;

@@ -5,32 +5,32 @@
 // * Arnaud Bonatti https://github.com/Obsidien
 //
 // Licence: GPLv2+
-const St = imports.gi.St;
+const Clutter = imports.gi.Clutter;
+const GLib = imports.gi.GLib;
+const Gio = imports.gi.Gio;
+const Lang = imports.lang;
+const Main = imports.ui.main;
+const Meta = imports.gi.Meta;
 const PanelMenu = imports.ui.panelMenu;
 const PopupMenu = imports.ui.popupMenu;
-const Main = imports.ui.main;
-const Lang = imports.lang;
-const Clutter = imports.gi.Clutter;
-const Gio = imports.gi.Gio;
-const GLib = imports.gi.GLib;
-const Meta = imports.gi.Meta;
 const Shell = imports.gi.Shell;
+const St = imports.gi.St;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const JsTodo = Extension.imports.third_party.jsTodoTxt.jsTodoTxt;
-const JsTextFile = Extension.imports.jsTextFile;
-const Lib = Extension.imports.third_party.lib;
-const Shared = Extension.imports.sharedConstants;
-const JsPacker = Extension.imports.jsPacker;
-const EditDialog = Extension.imports.editDialog;
 const ConfirmDialog = Extension.imports.confirmDialog;
-const Message = Extension.imports.messageDialog.MessageDialog;
-const Errors = Extension.imports.errors;
 const Decorator = Extension.imports.third_party.logDecorator.logDecorator.LogDecorator;
+const EditDialog = Extension.imports.editDialog;
+const Errors = Extension.imports.errors;
 const Formatter = Extension.imports.formatter.Formatter;
+const JsPacker = Extension.imports.jsPacker;
+const JsTextFile = Extension.imports.jsTextFile;
+const JsTodo = Extension.imports.third_party.jsTodoTxt.jsTodoTxt;
+const Lib = Extension.imports.third_party.lib;
+const Message = Extension.imports.messageDialog.MessageDialog;
 const Parser = Extension.imports.third_party.js_expression_eval.parser.Parser;
-const TodoMenuItem = Extension.imports.todoMenuItem.TodoMenuItem;
 const ScrollablePopupMenu = Extension.imports.scrollablePopupMenu.ScrollablePopupMenu;
+const Shared = Extension.imports.sharedConstants;
+const TodoMenuItem = Extension.imports.todoMenuItem.TodoMenuItem;
 const Utils = Extension.imports.utils;
 
 const Gettext = imports.gettext;

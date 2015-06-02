@@ -1,7 +1,7 @@
-const Lang = imports.lang;
-const PopupMenu = imports.ui.popupMenu;
 const BoxPointer = imports.ui.boxpointer;
 const Gtk = imports.gi.Gtk;
+const Lang = imports.lang;
+const PopupMenu = imports.ui.popupMenu;
 const St = imports.gi.St;
 
 const ScrollablePopupMenu = new Lang.Class({

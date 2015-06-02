@@ -1,4 +1,5 @@
 const Class = imports.lang.Class;
+
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Errors = Extension.imports.errors;
 const Utils = Extension.imports.utils;
