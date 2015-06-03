@@ -780,7 +780,6 @@ Prefs.prototype = {
             orientation: Gtk.Orientation.VERTICAL,
             border_width: 10,
             vexpand: true,
-            spacing: 6
         });
         let title = new Gtk.Label({
             label: _('General'),
@@ -799,7 +798,6 @@ Prefs.prototype = {
             orientation: Gtk.Orientation.VERTICAL,
             border_width: 10,
             vexpand: true,
-            spacing: 6
         });
         let title = new Gtk.Label({
             label: _('Display'),
@@ -1001,7 +999,6 @@ Prefs.prototype = {
             orientation: Gtk.Orientation.VERTICAL,
             border_width: 10,
             vexpand: true,
-            spacing: 6
         });
         let title = new Gtk.Label({
             label: _('Priorities'),
@@ -1021,7 +1018,6 @@ Prefs.prototype = {
         let frame = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,
             border_width: 10,
-            spacing: 6
         });
 
         frame.add(notebook);
