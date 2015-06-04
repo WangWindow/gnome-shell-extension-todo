@@ -3,7 +3,6 @@ const Gtk = imports.gi.Gtk;
 const Lang = imports.lang;
 const PopupMenu = imports.ui.popupMenu;
 const St = imports.gi.St;
-const Clutter = imports.gi.Clutter;
 
 const ScrollablePopupMenu = new Lang.Class({
     Name: 'ScrollablePopupMenu',
@@ -50,33 +49,39 @@ const ScrollablePopupMenu = new Lang.Class({
         this._openedSubMenu = null;
     },
 
+    _getHeight: function(preferred, parent_before, parent_after) {
+        if (preferred < parent_after) {
+            this._logger.debug('Using preferred height ' + preferred);
+            return preferred;
+        }
+        let diff = parent_after - parent_before;
+        let third = Math.floor(parent_after /3);
+        if (diff > 0) {
+            if (third > diff) {
+                this._logger.debug('Using third of parent instead of diff ' + third);
+                return third;
+            }
+            this._logger.debug('Using parent diff ' + diff);
+            return diff;
+        }
+        this._logger.debug('Using third of parent ' + third);
+        return third;
+    },
+
     addMenuItem: function(menuItem, position) {
         this.parent(menuItem, position);
         if (menuItem instanceof PopupMenu.PopupSubMenuMenuItem) {
             menuItem.menu.connect('open-state-changed', Lang.bind(this, function(item, open) {
-                menuItem.menu.actor.show();
-                let [min_height, preferred_height] = menuItem.menu.actor.get_preferred_height(
-                    menuItem.menu.actor.get_width());
-                menuItem.menu.actor.set_height(preferred_height);
-            }));
-            menuItem.menu.actor.connect('scroll-event', Lang.bind(this, function(item, scrollevent) {
-                print(scrollevent.get_source());
-                let adjustment = this.scroller.vscroll.adjustment;
-                let [value, lower, upper, stepIncrement, pageIncrement, pageSize] = adjustment.get_values();
-                let direction = scrollevent.get_scroll_direction();
-                let delta = 0;
-                if (direction == Clutter.ScrollDirection.DOWN) {
-                    delta = stepIncrement;
+                if (open === true) {
+                    let parent_preferred_height_before = menuItem.menu._parent.actor.get_preferred_height(-1)[1];
+                    menuItem.menu.actor.show();
+                    let parent_preferred_height = menuItem.menu._parent.actor.get_preferred_height(-1)[1];
+                    menuItem.menu.actor.hide();
+                    let preferred_height = menuItem.menu.actor.get_preferred_height(-1)[1];
+
+                    menuItem.menu.actor.set_height(this._getHeight(preferred_height,
+                                parent_preferred_height_before, parent_preferred_height));
                 }
-                if (direction == Clutter.ScrollDirection.UP) {
-                    delta = -stepIncrement;
-                }
-                if (direction == Clutter.ScrollDirection.SMOOTH) {
-                    let [dx, dy] = scrollevent.get_scroll_delta();
-                    delta = dy * stepIncrement;
-                }
-                this.scroller.vscroll.adjustment.value = this.scroller.vscroll.adjustment.value +
-                    delta;
             }));
         }
     }
