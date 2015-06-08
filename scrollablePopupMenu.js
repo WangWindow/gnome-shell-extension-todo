@@ -3,6 +3,7 @@ const Gtk = imports.gi.Gtk;
 const Lang = imports.lang;
 const PopupMenu = imports.ui.popupMenu;
 const St = imports.gi.St;
+const Clutter = imports.gi.Clutter;
 
 const ScrollablePopupMenu = new Lang.Class({
     Name: 'ScrollablePopupMenu',
@@ -56,6 +57,23 @@ const ScrollablePopupMenu = new Lang.Class({
                 let [min_height, preferred_height] = menuItem.menu.actor.get_preferred_height(
                     menuItem.menu.actor.get_width());
                 menuItem.menu.actor.set_height(preferred_height);
+            }));
+            menuItem.menu.actor.connect('scroll-event', Lang.bind(this, function(item, scrollevent) {
+                let adjustment = this.scroller.vscroll.adjustment;
+                let [value, lower, upper, stepIncrement, pageIncrement, pageSize] = adjustment.get_values();
+                let direction = scrollevent.get_scroll_direction();
+                let delta = 0;
+                if (direction == Clutter.ScrollDirection.DOWN) {
+                    delta = stepIncrement;
+                }
+                if (direction == Clutter.ScrollDirection.UP) {
+                    delta = -stepIncrement;
+                }
+                if (direction == Clutter.ScrollDirection.SMOOTH) {
+                    let [dx, dy] = scrollevent.get_scroll_delta();
+                    delta = dy * stepIncrement;
+                }
+                this.scroller.vscroll.adjustment.value = this.scroller.vscroll.adjustment.value + delta;
             }));
         }
     }
