@@ -3,6 +3,7 @@ const GjsUnit = imports.third_party.gjsunit.gjsunit;
 const optparse = imports.third_party.optparse.lib.optparse;
 const message_prefix = '\u001B[33m';
 const reset_suffix = '\u001B[39m';
+const Override = imports.unit.jsOverride.misc.extensionUtils;
 
 let switches = [
     ['-f', '--gjsunit_filter STRING',
@@ -44,6 +45,8 @@ parser.on('gjsunit_stop', function() {
 });
 
 parser.parse(ARGV);
+
+imports.misc.extensionUtils = Override;
 
 // By importing here the suites, we automatically create the tests and add them to the runner
 imports.unit.tests.formatter;

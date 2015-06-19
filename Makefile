@@ -1,3 +1,6 @@
+ifeq ($(JHBUILD_HOME),)
+	JHBUILD_HOME=${HOME}/jhbuild
+endif
 ifeq ($(FILTER),)
 	FILTER=".*"
 endif
@@ -7,11 +10,23 @@ ifneq ($(STOP),)
 	STOP_ON_FAIL="-s"
 endif
 
+DEBUGCOMMAND=
+ifneq ($(DEBUG),)
+	DEBUGCOMMAND=libtool --mode=execute gdb --args
+endif
+
 FILES=$(shell find -iname '*.js' -and -not \( -name 'run.js' -or -path ./third_party/\* \))
+
+GJS_PATH=.:unit/jsOverride/:${JHBUILD_HOME}/checkout/gnome-shell/js/
+GI_TYPELIB_PATH=${JHBUILD_HOME}/checkout/gnome-shell/src/:${JHBUILD_HOME}/checkout/mutter/src:/usr/lib/x86_64-linux-gnu/girepository-1.0/
+LD_LIBRARY_PATH=${JHBUILD_HOME}/install/lib/gnome-shell/
+export GJS_PATH
+export GI_TYPELIB_PATH
+export LD_LIBRARY_PATH
 
 .PHONY: test
 test:
-	@GJS_PATH=.:./unit/jsOverride:/usr/share/gnome-shell/js:./unit/lib/:$(GJS_PATH) GI_TYPELIB_PATH=/usr/lib/gnome-shell:/usr/lib/mutter:$(GI_TYPELIB_PATH) LD_LIBRARY_PATH=/usr/lib/gnome-shell:$(LD_LIBRARY_PATH) ./unit/run.js --gjsunit_filter $(FILTER) $(STOP_ON_FAIL)
+	@${DEBUGCOMMAND} ${JHBUILD_HOME}/checkout/gnome-shell/src/run-js-test ./unit/run.js --gjsunit_filter ${FILTER} ${STOP_ON_FAIL}
 
 clean:
 	@find \( -name '*.rej' -or -name '*.orig' -or -name '*.porig' \) -exec rm -v '{}' \;
