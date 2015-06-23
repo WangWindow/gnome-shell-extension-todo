@@ -58,4 +58,18 @@ function assertArrayEquals(array1, array2) {
     }
 }
 
+function assertArrayContainsElementThatMatches(array, matcher) {
+    if (array === null) {
+        GjsUnit.fail('Array is null');
+        return;
+    }
+    if (typeof array == 'undefined') {
+        GjsUnit.fail('Array is undefined');
+        return;
+    }
+    if (array.filter(matcher).length === 0) {
+        GjsUnit.fail('Array ' + array + ' does not contain element that matches ' + matcher);
+    }
+}
+
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
