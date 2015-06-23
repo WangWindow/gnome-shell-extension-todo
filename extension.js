@@ -768,10 +768,11 @@ const TodoTxtManager = new Lang.Class({
                 mode = Shell.KeyBindingMode;
             }
             Main.wm.addKeybinding(key, this.settings.getGioSettings(), Meta.KeyBindingFlags.NONE,
-                    mode.ALL, keyFunction);
+                mode.ALL, keyFunction);
             return;
         }
-        global.display.add_keybinding(key, this.settings.getGioSettings(), Meta.KeyBindingFlags.NONE, keyFunction);
+        global.display.add_keybinding(key, this.settings.getGioSettings(), Meta.KeyBindingFlags.NONE,
+            keyFunction);
     },
 
     _removeKeyBinding: function(key) {

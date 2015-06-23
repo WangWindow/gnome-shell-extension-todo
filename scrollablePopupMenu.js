@@ -73,7 +73,8 @@ const ScrollablePopupMenu = new Lang.Class({
                     let [dx, dy] = scrollevent.get_scroll_delta();
                     delta = dy * stepIncrement;
                 }
-                this.scroller.vscroll.adjustment.value = this.scroller.vscroll.adjustment.value + delta;
+                this.scroller.vscroll.adjustment.value = this.scroller.vscroll.adjustment.value +
+                    delta;
             }));
         }
     }
