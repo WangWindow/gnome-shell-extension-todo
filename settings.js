@@ -5,24 +5,23 @@ const Params = imports.misc.params;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Errors = Extension.imports.errors;
-const File = Extension.imports.jsTextFile;
+const File = Extension.imports.jsTextFile.JsTextFile;
 const Utils = Extension.imports.utils;
 
 const Settings = new Lang.Class({
     Name: 'Settings',
     _loadedSettings: null,
-    _settingsMap: {},
     _settings: null,
     _connectedSignals: [],
     logger: null,
 
-    _parseJson: function(settingsFile) {
+    _jsonFileToDictionary: function(settingsFile) {
         if (settingsFile === undefined) {
             settingsFile = Extension.path + '/settings.json';
         }
-        let jsonFile = new File.JsTextFile(settingsFile);
+        let jsonFile = new File(settingsFile);
         try {
-            this._loadedSettings = JSON.parse(jsonFile.getLines().join(''));
+            return JSON.parse(jsonFile.getLines().join(''));
         }
         catch (err) {
             if (err.name == 'SyntaxError') {
@@ -33,11 +32,11 @@ const Settings = new Lang.Class({
     },
 
     _createGioSettings: function(schema, schemaDir) {
-        if (typeof schemaDir == 'undefined' || schemaDir === null) {
-            schemaDir = Extension.dir.get_child('schemas');
+        if (Utils.isValid(schemaDir)) {
+            schemaDir = Gio.File.new_for_path(schemaDir);
         }
         else {
-            schemaDir = Gio.File.new_for_path(schemaDir);
+            schemaDir = Extension.dir.get_child('schemas');
         }
         let schemaSource;
         const GioSSS = Gio.SettingsSchemaSource;
@@ -58,6 +57,28 @@ const Settings = new Lang.Class({
         });
     },
 
+    _getFlatRecursive: function(toFlatten, resultDict) {
+        for (let element in toFlatten) {
+            if (toFlatten.hasOwnProperty(element)) {
+                if (element == 'type') {
+                    continue;
+                }
+                if (this._isContainer(toFlatten[element])) {
+                    resultDict[element] = toFlatten[element];
+                    this._getFlatRecursive(toFlatten[element], resultDict);
+                    continue;
+                }
+                resultDict[element] = toFlatten[element];
+            }
+        }
+    },
+
+    _getFlatSettings: function() {
+        let resultDict = {};
+        this._getFlatRecursive(this._loadedSettings, resultDict);
+        return resultDict;
+    },
+
     _init: function(params) {
         let parameters = Params.parse(params, {
             settingsFile: undefined,
@@ -72,37 +93,34 @@ const Settings = new Lang.Class({
         else {
             this.logger = parameters.logger;
         }
-        this._parseJson(parameters.settingsFile);
+        this._loadedSettings = this._jsonFileToDictionary(parameters.settingsFile);
+        this._flatSettings = this._getFlatSettings();
         this._createGioSettings(parameters.schema, parameters.schemaDir);
         this._connectedSignals = [];
     },
 
-    getType: function(setting) {
-        if (typeof this._loadedSettings[setting] == 'undefined') {
-            return null;
+    _getProperty: function(element, property, errorValue, inCategory) {
+        let setting = this._getSetting(element, inCategory);
+        if (!Utils.isChildValid(setting, property)) {
+            return errorValue;
         }
-        if (typeof this._loadedSettings[setting].type == 'undefined') {
-            return null;
-        }
-        return this._loadedSettings[setting].type;
+        return setting[property];
+    },
+
+    getType: function(name, inCategory) {
+        return this._getProperty(name, 'type', null, inCategory);
     },
 
     getValueObject: function(setting) {
-        if (typeof this._loadedSettings[setting] == 'undefined') {
-            return null;
-        }
-        if (typeof this._loadedSettings[setting].value_object == 'undefined') {
-            return null;
-        }
-        return this._loadedSettings[setting].value_object;
+        return this._getProperty(setting, 'value_object', null);
     },
 
     getSignature: function(setting) {
-        return this._loadedSettings[setting].signature;
+        return this._getProperty(setting, 'signature', null);
     },
 
     exists: function(setting) {
-        return this._loadedSettings.hasOwnProperty(setting);
+        return Utils.isValid(this._getSetting(setting));
     },
 
     _translatePath: function(path) {
@@ -154,11 +172,11 @@ const Settings = new Lang.Class({
     },
 
     _jsonHasDefault: function(setting) {
-        return (typeof this._loadedSettings[setting].default_value != 'undefined');
+        return Utils.isChildValid(this._getSetting(setting), 'default_value');
     },
 
     _getDefaultFromJson: function(setting) {
-        return this._loadedSettings[setting].default_value;
+        return this._getProperty(setting, 'default_value', null);
     },
 
     _getTypeBasedDefault: function(setting) {
@@ -274,6 +292,192 @@ const Settings = new Lang.Class({
             }));
         }
         this._connectedSignals = [];
+    },
+
+    getCategory: function(name) {
+        let [setting, category, subcontainer] = this._recursiveSearch(name, this._loadedSettings);
+        if (!Utils.isValid(setting)) {
+            return null;
+        }
+        return category;
+    },
+
+    getSubContainer: function(name) {
+        let [setting, category, subcontainer] = this._recursiveSearch(name, this._loadedSettings);
+        if (!Utils.isValid(setting)) {
+            return null;
+        }
+        if (Utils.isValid(this._loadedSettings[category][name])) {
+            // TODO: the recursive search function should handle this case
+            return null;
+        }
+        return subcontainer;
+    },
+
+    getAllInCategory: function(category) {
+        if (!Utils.isValid(this._loadedSettings[category])) {
+            return [];
+        }
+        let toReturn = [];
+        let catArr = this._loadedSettings[category];
+        for (let key in catArr) {
+            if (catArr.hasOwnProperty(key)) {
+                if (key == 'type') {
+                    continue;
+                }
+                if (this._isSubcontainer(catArr[key])) {
+                    for (let subkey in catArr[key]) {
+                        if (catArr[key].hasOwnProperty(subkey)) {
+                            if (subkey == 'type') {
+                                continue;
+                            }
+                            toReturn.push([subkey, catArr[key][subkey]]);
+                        }
+                    }
+                    continue;
+                }
+                toReturn.push([key, catArr[key]]);
+            }
+        }
+        return toReturn;
+    },
+
+    getAllInSubcontainer: function(category, subcontainer) {
+        if (!Utils.isChildValid(this._loadedSettings[category], subcontainer)) {
+            return [];
+        }
+        let toReturn = [];
+        for (let key in this._loadedSettings[category][subcontainer]) {
+            if (this._loadedSettings[category][subcontainer].hasOwnProperty(key)) {
+                if (key == 'type') {
+                    continue;
+                }
+                toReturn.push([key, this._loadedSettings[key]]);
+            }
+        }
+        return toReturn;
+    },
+
+    getAll: function(type) {
+        let toReturn = [];
+        for (let setting in this._flatSettings) {
+            if (this.getType(setting) == type) {
+                toReturn.push([setting, this._loadedSettings[setting]]);
+            }
+        }
+        return toReturn;
+    },
+
+    getAllCategories: function() {
+        let toReturn = [];
+        for (let category in this.getAll('category')) {
+            if (this.getAll('category').hasOwnProperty(category)) {
+                toReturn.push(this.getAll('category')[category][0]);
+            }
+        }
+        return toReturn;
+    },
+
+    getAllSubContainers: function(category) {
+        let toReturn = [];
+        for (let element in this._loadedSettings[category]) {
+            if (this._loadedSettings[category].hasOwnProperty(element)) {
+                if (element == 'type') {
+                    continue;
+                }
+                let subElement = this._loadedSettings[category][element];
+                if (!Utils.isValid(subElement.type)) {
+                    continue;
+                }
+                if (this._isSubcontainer(subElement)) {
+                    toReturn.push(element);
+                }
+            }
+        }
+        return toReturn;
+    },
+
+    getSummary: function(setting) {
+        return this._getProperty(setting, 'summary', '');
+    },
+
+    getHumanName: function(setting) {
+        return this._getProperty(setting, 'human_name', setting);
+    },
+
+    getHelp: function(setting) {
+        return this._getProperty(setting, 'help', '');
+    },
+
+    getExtraParams: function(setting) {
+        return this._getProperty(setting, 'extra_params', null);
+    },
+
+    getWidget: function(setting) {
+        return this._getProperty(setting, 'widget', 'default');
+    },
+
+    _isContainer: function(element) {
+        if (element.type == 'category') {
+            return true;
+        }
+        return this._isSubcontainer(element);
+    },
+
+    _isSubcontainer: function(element) {
+        if (element.type == 'subcategory') {
+            return true;
+        }
+        if (element.type == 'subsection') {
+            return true;
+        }
+        return false;
+    },
+
+    _recursiveSearch: function(needle, haystack, lastCategory, lastSubcontainer) {
+        lastCategory = Utils.getDefaultIfInvalid(lastCategory, null);
+        lastSubcontainer = Utils.getDefaultIfInvalid(lastSubcontainer, null);
+        for (let element in haystack) {
+            if (haystack.hasOwnProperty(element)) {
+                let result = null;
+                if (this._isContainer(haystack[element])) {
+                    if (this._isSubcontainer(haystack[element])) {
+                        lastSubcontainer = element;
+                    }
+                    else {
+                        lastCategory = element;
+                    }
+                    [result, lastCategory, lastSubcontainer] = this._recursiveSearch(needle, haystack[element],
+                        lastCategory, lastSubcontainer);
+                }
+                if (element == needle) {
+                    result = haystack[element];
+                }
+                if (result !== null) {
+                    return [result, lastCategory, lastSubcontainer];
+                }
+            }
+        }
+        return [null, lastCategory, lastSubcontainer];
+    },
+
+    _getSetting: function(name, inCategory) {
+        let searchRoot = Utils.getDefaultIfInvalid(this._loadedSettings[inCategory], this._loadedSettings);
+        let [setting, category, subcontainer] = this._recursiveSearch(name, searchRoot);
+        if (setting === null) {
+            this.logger.info('Non-existing setting requested: ' + name);
+        }
+        return setting;
+    },
+
+    hasSubcategories: function(category) {
+        let subcontainers = this.getAllSubContainers(category);
+        for (let i in subcontainers) {
+            if (this._getSetting(subcontainers[i]).type == 'subcategory') {
+                return true;
+            }
+        }
+        return false;
     }
 });
 

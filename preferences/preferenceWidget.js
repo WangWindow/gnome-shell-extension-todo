@@ -1,0 +1,96 @@
+const Gtk = imports.gi.Gtk;
+const GObject = imports.gi.GObject;
+const Extension = imports.misc.extensionUtils.getCurrentExtension();
+const _ = imports.gettext.domain('todotxt').gettext;
+
+const PreferenceWidget = new GObject.Class({
+    Name: 'PreferenceWidget',
+    GTypeName: 'PreferenceWidget',
+    Extends: Gtk.Box,
+    _params: null,
+    _help: null,
+    _settings: null,
+    _settingName: null,
+
+    _isSensitive: function(sensitivityArray) {
+        if (sensitivityArray === null) {
+            return true;
+        }
+        for (let checkSetting in sensitivityArray) {
+            if (sensitivityArray.hasOwnProperty(checkSetting)) {
+                let checkSettingArray = this._convertOptionArrayToIndexedArray(sensitivityArray[
+                    checkSetting]);
+                let currentCheckSettingValue = this._settings.get(checkSetting);
+                if (typeof checkSettingArray[currentCheckSettingValue] != 'undefined') {
+                    return checkSettingArray[currentCheckSettingValue];
+                }
+            }
+        }
+        return true;
+    },
+
+    _registerSensitivity: function(sensitivityArray, callback) {
+        if (sensitivityArray === null) {
+            return;
+        }
+        for (let sensitivitySetting in sensitivityArray) {
+            if (sensitivityArray.hasOwnProperty(sensitivitySetting)) {
+                this._settings.registerForChange(sensitivitySetting, callback);
+            }
+        }
+    },
+
+    _convertOptionArrayToIndexedArray: function(optionArray) {
+        let indexedOptions = {};
+        for (let option in optionArray) {
+            if (optionArray.hasOwnProperty(option)) {
+                indexedOptions[this._optionToInteger(option)] = optionArray[option];
+            }
+        }
+        return indexedOptions;
+    },
+
+    _optionToInteger: function(option) {
+        let result = /^#(.*)#$/.exec(option);
+        if (result !== null) {
+            let importPath = result[1].charAt(0).toLowerCase() + result[1].substring(1);
+            let parts = importPath.split('.');
+            let temp = Extension.imports[parts[0]];
+            for (let i = 1; i < parts.length; i++) {
+                temp = temp[parts[i]];
+            }
+            return parseInt(temp);
+        }
+        return parseInt(option);
+    },
+
+    _addHelp: function(target) {
+        if (this._help !== undefined) {
+            target.set_tooltip_text(_(this._help));
+        }
+    },
+
+    _init: function(settingName, settings, noLabel) {
+        this.parent();
+        this._settingName = settingName;
+        this._settings = settings;
+        this._help = this._settings.getHelp(this._settingName);
+        this.spacing = 6;
+
+        this.orientation = Gtk.Orientation.HORIZONTAL;
+
+        if (noLabel === true) {
+            return;
+        }
+
+        let preferenceLabel = new Gtk.Label({
+            label: settings.getHumanName(this._settingName),
+            xalign: 0
+        });
+
+        this._addHelp(preferenceLabel);
+        this.pack_start(preferenceLabel, true, true, 0);
+    }
+
+});
+/* vi: set expandtab tabstop=4 shiftwidth=4: */

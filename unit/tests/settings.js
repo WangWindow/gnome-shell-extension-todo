@@ -1,11 +1,13 @@
-const Unit = imports.third_party.gjsunit.gjsunit;
 const FileUtils = imports.unit.lib.fileUtils;
+const GLib = imports.gi.GLib;
+const Gio = imports.gi.Gio;
+const Params = imports.misc.params;
+const Unit = imports.third_party.gjsunit.gjsunit;
+
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Settings = Extension.imports.settings.Settings;
 const Helper = Extension.imports.unit.lib.utest_helpers;
 const JsTextFile = Extension.imports.jsTextFile;
-const Gio = imports.gi.Gio;
-const GLib = imports.gi.GLib;
 
 var suite = new Unit.Suite('Settings - error cases');
 
@@ -36,74 +38,13 @@ suite.addTest('init with invalid json file', function() {
 var validSuite = new Unit.Suite('Settings - valid cases');
 
 validSuite.setup = function() {
-    validSuite._settingsJSON = Helper.makeTemporaryFile(
-        '{"angua":{"type":"boolean"},' +
-        '"carrot":{"type":"string"},' +
-        '"nobby":{"type":"path"},' +
-        '"cheery":{"type":"integer"},' +
-        '"detritus":{"type":"dictionary","signature":"a{s(bsbb)}"},' +
-        '"dorfl":{"type":"dictionary","signature":"a{s(bsbb)}","value_object":"markup.Markup"},' +
-        '"plinge":{"type":"boolean"},' +
-        '"walter":{"type":"integer","default_value":42},' +
-        '"mazda":{"type":"shortcut","default_value":"[<Super>f]"}}');
-    [validSuite.tempDir, validSuite.settingsFile] = Helper.makeFileInTemporaryDir(
-        'org.gnome.shell.extensions.TodoTxt.unit.gschema.xml', 'schemas',
-        '<?xml version="1.0" encoding="UTF-8"?>' +
-        '<schemalist>' +
-        '<schema path="/org/gnome/shell/extensions/TodoTxt/unit/"' +
-        ' id="org.gnome.shell.extensions.TodoTxt.unit">' +
-        '<key name="angua" type="b">' +
-        '<default>false</default>' +
-        '<summary>Werewolf</summary>' +
-        '<description/>' +
-        '</key>' +
-        '<key name="carrot" type="s">' +
-        '<default>"dwarf"</default>' +
-        '<summary>Dwarf</summary>' +
-        '<description/>' +
-        '</key>' +
-        '<key name="nobby" type="s">' +
-        '<default>"~/undefined/creature.txt"</default>' +
-        '<summary>Undefined path</summary>' +
-        '<description/>' +
-        '</key>' +
-        '<key name="cheery" type="i">' +
-        '<default>1</default>' +
-        '<summary>Littlebottom</summary>' +
-        '<description/>' +
-        '</key>' +
-        '<key name="detritus" type="a{s(bsbb)}">' +
-        '<default>' +
-        '{' +
-        '"rock":(false, "hard", true, false),' +
-        '"pebble":(true, "small", false, true)' +
-        '}' +
-        '</default>' +
-        '<summary>Hard Rock</summary>' +
-        '<description/>' +
-        '</key>' +
-        '<key name="dorfl" type="a{s(bsbb)}">' +
-        '<default>' +
-        '{' +
-        '"golem":(true, "rgb(12,12,12)", true, false),' +
-        '"feet":(false, "rgb(65,14,0)", true, false)' +
-        '}' +
-        '</default>' +
-        '<summary>Clay</summary>' +
-        '<description/>' +
-        '</key>' +
-        '<key name="mazda" type="as">' +
-        '<default><![CDATA[["<Super>f"]]]></default>' +
-        '<summary>Fingers</summary>' +
-        '<description/>' +
-        '</key>' +
-        '</schema>' +
-        '</schemalist>');
-    GLib.spawn_command_line_sync('glib-compile-schemas ' + GLib.build_filenamev([validSuite.tempDir, 'schemas']));
+    validSuite._settingsJSON = GLib.build_filenamev([Extension.path, 'unit', 'resources', 'test.json']);
+    validSuite._xmlpath = GLib.build_filenamev([Extension.path, 'unit', 'resources', 'schemas']);
+    GLib.spawn_command_line_sync('glib-compile-schemas ' + validSuite._xmlpath);
     let parameters = {
-        settingsFile: validSuite._settingsJSON.get_path(),
+        settingsFile: validSuite._settingsJSON,
         schema: 'org.gnome.shell.extensions.TodoTxt.unit',
-        schemaDir: GLib.build_filenamev([validSuite.tempDir, 'schemas'])
+        schemaDir: validSuite._xmlpath
     };
     validSuite.settings = new Settings(parameters);
 };
@@ -114,23 +55,23 @@ validSuite.teardown = function() {
             validSuite.settings.getGioSettings().reset(validSuite.settings.getGioSettings().list_keys()[key]);
         }
     }
-    FileUtils.deleteGFile(validSuite._settingsJSON);
-    FileUtils.recursivelyDeleteDir(Gio.File.new_for_path(validSuite.tempDir), true);
+    let compiled = Gio.file_new_for_path(GLib.build_filenamev([validSuite._xmlpath, 'gschemas.compiled']));
+    FileUtils.deleteGFile(compiled);
     validSuite.settings = null;
 };
 
 validSuite.addTest('init', function() {
-    Unit.assertEquals('boolean', validSuite.settings._loadedSettings.angua.type);
-    Unit.assertEquals('string', validSuite.settings._loadedSettings.carrot.type);
-    Unit.assertEquals('path', validSuite.settings._loadedSettings.nobby.type);
-    Unit.assertEquals('integer', validSuite.settings._loadedSettings.cheery.type);
-    Unit.assertEquals('dictionary', validSuite.settings._loadedSettings.detritus.type);
-    Unit.assertEquals('a{s(bsbb)}', validSuite.settings._loadedSettings.detritus.signature);
-    Unit.assertEquals('dictionary', validSuite.settings._loadedSettings.dorfl.type);
-    Unit.assertEquals('a{s(bsbb)}', validSuite.settings._loadedSettings.dorfl.signature);
-    Unit.assertEquals('boolean', validSuite.settings._loadedSettings.plinge.type);
-    Unit.assertEquals('integer', validSuite.settings._loadedSettings.walter.type);
-    Unit.assertEquals('shortcut', validSuite.settings._loadedSettings.mazda.type);
+    Unit.assertEquals('boolean', validSuite.settings._loadedSettings.category1.sub1.angua.type);
+    Unit.assertEquals('string', validSuite.settings._loadedSettings.category1.sub2.carrot.type);
+    Unit.assertEquals('path', validSuite.settings._loadedSettings.category1.nobby.type);
+    Unit.assertEquals('integer', validSuite.settings._loadedSettings.category2.sub1.cheery.type);
+    Unit.assertEquals('dictionary', validSuite.settings._loadedSettings.category2.sub1.detritus.type);
+    Unit.assertEquals('a{s(bsbb)}', validSuite.settings._loadedSettings.category2.sub1.detritus.signature);
+    Unit.assertEquals('dictionary', validSuite.settings._loadedSettings.category2.sub2.dorfl.type);
+    Unit.assertEquals('a{s(bsbb)}', validSuite.settings._loadedSettings.category2.sub2.dorfl.signature);
+    Unit.assertEquals('boolean', validSuite.settings._loadedSettings.category3.sub1.plinge.type);
+    Unit.assertEquals('integer', validSuite.settings._loadedSettings.category3.sub1.walter.type);
+    Unit.assertEquals('shortcut', validSuite.settings._loadedSettings.category3.sub3.mazda.type);
 });
 
 validSuite.addTest('getType', function() {
@@ -144,6 +85,11 @@ validSuite.addTest('getType', function() {
     Unit.assertEquals('integer', validSuite.settings.getType('walter'));
     Unit.assertEquals('shortcut', validSuite.settings.getType('mazda'));
     Unit.assertNull(validSuite.settings.getType('vimes'));
+});
+
+validSuite.addTest('getType - in category', function() {
+    Unit.assertEquals('category', validSuite.settings.getType('category4'));
+    Unit.assertEquals('subsection', validSuite.settings.getType('category4', 'category4'));
 });
 
 validSuite.addTest('exists', function() {
@@ -325,6 +271,239 @@ validSuite.addTest('unregister callbacks', function() {
     Unit.assertEquals(2, dummyCalls);
     Unit.assertEquals(2, dummyCalls2);
     validSuite.settings.unregisterCallbacks();
+});
+
+validSuite.addTest('get category', function() {
+    Unit.assertEquals('category1', validSuite.settings.getCategory('angua'));
+    Unit.assertEquals('category1', validSuite.settings.getCategory('carrot'));
+    Unit.assertEquals('category1', validSuite.settings.getCategory('nobby'));
+    Unit.assertEquals('category2', validSuite.settings.getCategory('cheery'));
+    Unit.assertEquals('category2', validSuite.settings.getCategory('detritus'));
+    Unit.assertEquals('category2', validSuite.settings.getCategory('dorfl'));
+    Unit.assertEquals('category3', validSuite.settings.getCategory('plinge'));
+    Unit.assertEquals('category3', validSuite.settings.getCategory('walter'));
+    Unit.assertEquals('category3', validSuite.settings.getCategory('mazda'));
+    Unit.assertNull(validSuite.settings.getCategory('vimes'));
+});
+
+validSuite.addTest('get subcontainer', function() {
+    Unit.assertEquals('sub1', validSuite.settings.getSubContainer('angua'));
+    Unit.assertEquals('sub2', validSuite.settings.getSubContainer('carrot'));
+    Unit.assertNull(validSuite.settings.getSubContainer('nobby'));
+    Unit.assertEquals('sub1', validSuite.settings.getSubContainer('cheery'));
+    Unit.assertEquals('sub1', validSuite.settings.getSubContainer('detritus'));
+    Unit.assertEquals('sub2', validSuite.settings.getSubContainer('dorfl'));
+    Unit.assertEquals('sub1', validSuite.settings.getSubContainer('plinge'));
+    Unit.assertEquals('sub1', validSuite.settings.getSubContainer('walter'));
+    Unit.assertEquals('sub3', validSuite.settings.getSubContainer('mazda'));
+    Unit.assertNull(validSuite.settings.getCategory('vimes'));
+});
+
+validSuite.addTest('get all elements in category', function() {
+    let all1 = validSuite.settings.getAllInCategory('category1');
+    Unit.assertEquals(3, all1.length);
+    Helper.assertArrayContainsElementThatMatches(all1, function(element) {
+        return element[0] == 'angua';
+    });
+    Helper.assertArrayContainsElementThatMatches(all1, function(element) {
+        return element[0] == 'carrot';
+    });
+    Helper.assertArrayContainsElementThatMatches(all1, function(element) {
+        return element[0] == 'nobby';
+    });
+    let all2 = validSuite.settings.getAllInCategory('category2');
+    Unit.assertEquals(3, all2.length);
+    Helper.assertArrayContainsElementThatMatches(all2, function(element) {
+        return element[0] == 'cheery';
+    });
+    Helper.assertArrayContainsElementThatMatches(all2, function(element) {
+        return element[0] == 'detritus';
+    });
+    Helper.assertArrayContainsElementThatMatches(all2, function(element) {
+        return element[0] == 'dorfl';
+    });
+    let all3 = validSuite.settings.getAllInCategory('category3');
+    Unit.assertEquals(3, all3.length);
+    Helper.assertArrayContainsElementThatMatches(all3, function(element) {
+        return element[0] == 'plinge';
+    });
+    Helper.assertArrayContainsElementThatMatches(all3, function(element) {
+        return element[0] == 'walter';
+    });
+    Helper.assertArrayContainsElementThatMatches(all3, function(element) {
+        return element[0] == 'mazda';
+    });
+});
+
+validSuite.addTest('get all elements in subcontainer', function() {
+    let all11 = validSuite.settings.getAllInSubcontainer('category1', 'sub1');
+    Unit.assertEquals(1, all11.length);
+    Helper.assertArrayContainsElementThatMatches(all11, function(element) {
+        return element[0] == 'angua';
+    });
+    let all12 = validSuite.settings.getAllInSubcontainer('category1', 'sub2');
+    Unit.assertEquals(1, all12.length);
+    Helper.assertArrayContainsElementThatMatches(all12, function(element) {
+        return element[0] == 'carrot';
+    });
+    let all21 = validSuite.settings.getAllInSubcontainer('category2', 'sub1');
+    Unit.assertEquals(2, all21.length);
+    Helper.assertArrayContainsElementThatMatches(all21, function(element) {
+        return element[0] == 'cheery';
+    });
+    Helper.assertArrayContainsElementThatMatches(all21, function(element) {
+        return element[0] == 'detritus';
+    });
+    let all22 = validSuite.settings.getAllInSubcontainer('category2', 'sub2');
+    Unit.assertEquals(1, all22.length);
+    Helper.assertArrayContainsElementThatMatches(all22, function(element) {
+        return element[0] == 'dorfl';
+    });
+    let all31 = validSuite.settings.getAllInSubcontainer('category3', 'sub1');
+    Unit.assertEquals(2, all31.length);
+    Helper.assertArrayContainsElementThatMatches(all31, function(element) {
+        return element[0] == 'plinge';
+    });
+    Helper.assertArrayContainsElementThatMatches(all31, function(element) {
+        return element[0] == 'walter';
+    });
+    let all33 = validSuite.settings.getAllInSubcontainer('category3', 'sub3');
+    Unit.assertEquals(1, all33.length);
+    Helper.assertArrayContainsElementThatMatches(all33, function(element) {
+        return element[0] == 'mazda';
+    });
+});
+
+validSuite.addTest('get all elements of a type', function() {
+    let allBools = validSuite.settings.getAll('boolean');
+    Unit.assertEquals(2, allBools.length);
+    Helper.assertArrayContainsElementThatMatches(allBools, function(element) {
+        return element[0] == 'angua';
+    });
+    Helper.assertArrayContainsElementThatMatches(allBools, function(element) {
+        return element[0] == 'plinge';
+    });
+    let allStrings = validSuite.settings.getAll('string');
+    Unit.assertEquals(1, allStrings.length);
+    Helper.assertArrayContainsElementThatMatches(allStrings, function(element) {
+        return element[0] == 'carrot';
+    });
+    let allPaths = validSuite.settings.getAll('path');
+    Unit.assertEquals(1, allPaths.length);
+    Helper.assertArrayContainsElementThatMatches(allPaths, function(element) {
+        return element[0] == 'nobby';
+    });
+    let allIntegers = validSuite.settings.getAll('integer');
+    Unit.assertEquals(2, allIntegers.length);
+    Helper.assertArrayContainsElementThatMatches(allIntegers, function(element) {
+        return element[0] == 'cheery';
+    });
+    Helper.assertArrayContainsElementThatMatches(allIntegers, function(element) {
+        return element[0] == 'walter';
+    });
+    let allDictionarys = validSuite.settings.getAll('dictionary');
+    Unit.assertEquals(2, allDictionarys.length);
+    Helper.assertArrayContainsElementThatMatches(allDictionarys, function(element) {
+        return element[0] == 'detritus';
+    });
+    Helper.assertArrayContainsElementThatMatches(allDictionarys, function(element) {
+        return element[0] == 'dorfl';
+    });
+    let allShortcuts = validSuite.settings.getAll('shortcut');
+    Unit.assertEquals(1, allShortcuts.length);
+    Helper.assertArrayContainsElementThatMatches(allShortcuts, function(element) {
+        return element[0] == 'mazda';
+    });
+});
+
+validSuite.addTest('get all categories', function() {
+    let allCategories = validSuite.settings.getAllCategories();
+    Unit.assertEquals(4, allCategories.length);
+    Helper.assertArrayEquals(allCategories, ['category1', 'category2', 'category3', 'category4']);
+});
+
+validSuite.addTest('get all subcontainers', function() {
+    let cat1SubContainers = validSuite.settings.getAllSubContainers('category1');
+    Unit.assertEquals(2, cat1SubContainers.length);
+    Helper.assertArrayEquals(cat1SubContainers, ['sub1', 'sub2']);
+    let cat2SubContainers = validSuite.settings.getAllSubContainers('category2');
+    Unit.assertEquals(2, cat2SubContainers.length);
+    Helper.assertArrayEquals(cat2SubContainers, ['sub1', 'sub2']);
+    let cat3SubContainers = validSuite.settings.getAllSubContainers('category3');
+    Unit.assertEquals(2, cat3SubContainers.length);
+    Helper.assertArrayEquals(cat3SubContainers, ['sub1', 'sub3']);
+});
+
+validSuite.addTest('get summaries', function() {
+    Unit.assertEquals('Werewolf', validSuite.settings.getSummary('angua'));
+    Unit.assertEquals('Dwarf', validSuite.settings.getSummary('carrot'));
+    Unit.assertEquals('Undefined path', validSuite.settings.getSummary('nobby'));
+    Unit.assertEquals('Littlebottom', validSuite.settings.getSummary('cheery'));
+    Unit.assertEquals('Hard Rock', validSuite.settings.getSummary('detritus'));
+    Unit.assertEquals('Clay', validSuite.settings.getSummary('dorfl'));
+    Unit.assertEquals('', validSuite.settings.getSummary('plinge'));
+    Unit.assertEquals('', validSuite.settings.getSummary('walter'));
+    Unit.assertEquals('fingers', validSuite.settings.getSummary('mazda'));
+});
+
+validSuite.addTest('get human names', function() {
+    Unit.assertEquals('Angua', validSuite.settings.getHumanName('angua'));
+    Unit.assertEquals('Carrot', validSuite.settings.getHumanName('carrot'));
+    Unit.assertEquals('Nobby', validSuite.settings.getHumanName('nobby'));
+    Unit.assertEquals('Cheery', validSuite.settings.getHumanName('cheery'));
+    Unit.assertEquals('Detritus', validSuite.settings.getHumanName('detritus'));
+    Unit.assertEquals('Dorfl', validSuite.settings.getHumanName('dorfl'));
+    Unit.assertEquals('Plinge', validSuite.settings.getHumanName('plinge'));
+    Unit.assertEquals('Walter', validSuite.settings.getHumanName('walter'));
+    Unit.assertEquals('mazda', validSuite.settings.getHumanName('mazda'));
+});
+
+validSuite.addTest('get help', function() {
+    Unit.assertEquals('', validSuite.settings.getHelp('angua'));
+    Unit.assertEquals('', validSuite.settings.getHelp('carrot'));
+    Unit.assertEquals('No help available', validSuite.settings.getHelp('nobby'));
+    Unit.assertEquals('', validSuite.settings.getHelp('cheery'));
+    Unit.assertEquals('', validSuite.settings.getHelp('detritus'));
+    Unit.assertEquals('', validSuite.settings.getHelp('dorfl'));
+    Unit.assertEquals('I need somebody', validSuite.settings.getHelp('plinge'));
+    Unit.assertEquals('Heeeeeeelp', validSuite.settings.getHelp('walter'));
+    Unit.assertEquals('', validSuite.settings.getHelp('mazda'));
+});
+
+validSuite.addTest('get extra_params', function() {
+    Unit.assertNotNull(validSuite.settings.getExtraParams('angua'));
+    let params = Params.parse(validSuite.settings.getExtraParams('angua'), {
+        changing: 'Yes please',
+        loving: 'Maybe'
+    });
+    Unit.assertEquals(params.changing, 'not currently');
+    Unit.assertEquals(params.loving, 'Maybe');
+    Unit.assertNull(validSuite.settings.getExtraParams('carrot'));
+    Unit.assertNull(validSuite.settings.getExtraParams('nobby'));
+    Unit.assertNull(validSuite.settings.getExtraParams('cheery'));
+    Unit.assertNull(validSuite.settings.getExtraParams('detritus'));
+    Unit.assertNull(validSuite.settings.getExtraParams('dorfl'));
+    Unit.assertNull(validSuite.settings.getExtraParams('plinge'));
+    Unit.assertNull(validSuite.settings.getExtraParams('walter'));
+    Unit.assertNull(validSuite.settings.getExtraParams('mazda'));
+});
+
+validSuite.addTest('get widget', function() {
+    Unit.assertEquals('default', validSuite.settings.getWidget('angua'));
+    Unit.assertEquals('default', validSuite.settings.getWidget('carrot'));
+    Unit.assertEquals('default', validSuite.settings.getWidget('nobby'));
+    Unit.assertEquals('default', validSuite.settings.getWidget('cheery'));
+    Unit.assertEquals('default', validSuite.settings.getWidget('detritus'));
+    Unit.assertEquals('default', validSuite.settings.getWidget('dorfl'));
+    Unit.assertEquals('none', validSuite.settings.getWidget('plinge'));
+    Unit.assertEquals('default', validSuite.settings.getWidget('walter'));
+    Unit.assertEquals('default', validSuite.settings.getWidget('mazda'));
+});
+
+validSuite.addTest('has subcategory', function() {
+    Unit.assertTrue(validSuite.settings.hasSubcategories('category1'));
+    Unit.assertTrue(validSuite.settings.hasSubcategories('category2'));
+    Unit.assertFalse(validSuite.settings.hasSubcategories('category3'));
 });
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
