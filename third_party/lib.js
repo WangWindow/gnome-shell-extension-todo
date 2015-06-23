@@ -1,24 +1,29 @@
 const Gio = imports.gi.Gio;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 
-function Settings(schema) {
-    this.init(schema);
+function Settings(schema, schemaDir) {
+    this.init(schema, schemaDir);
 }
 
 Settings.prototype = {
     schema: null,
 
-    init: function(schema) {
+    init: function(schema, schemaDir) {
         this.schema = schema;
+        if (typeof schemaDir == 'undefined' || schemaDir === null) {
+            this.schemaDir = Extension.dir.get_child('schemas');
+        }
+        else {
+            this.schemaDir = Gio.File.new_for_path(schemaDir);
+        }
     },
 
     getSettings: function() {
         const GioSSS = Gio.SettingsSchemaSource;
 
-        let schemaDir = Extension.dir.get_child('schemas');
         let schemaSource;
-        if (schemaDir.query_exists(null)) {
-            schemaSource = GioSSS.new_from_directory(schemaDir.get_path(), GioSSS.get_default(), false);
+        if (this.schemaDir.query_exists(null)) {
+            schemaSource = GioSSS.new_from_directory(this.schemaDir.get_path(), GioSSS.get_default(), false);
         }
         else {
             schemaSource = GioSSS.get_default();
