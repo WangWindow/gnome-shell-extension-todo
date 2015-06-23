@@ -386,7 +386,7 @@ const TodoTxtManager = new Lang.Class({
         this.todofile = this.settings.get('todotxt-location');
         this.donefile = this.settings.get('donetxt-location');
         this.autoarchive = this.settings.get('auto-archive');
-        this.debugMode = this.settings.get('debug-mode');
+        this.debugLevel = this.settings.get('debug-level');
         this.groupBy = this.settings.get('group-by');
         this.groupUngrouped = this.settings.get('group-ungrouped');
         this.prioritiesMarkup = this.settings.get('priorities-markup');
@@ -411,14 +411,13 @@ const TodoTxtManager = new Lang.Class({
         this.formatString = this.settings.get('display-format-string');
         this.hidePattern = this.settings.get('hide-pattern');
         this.hideIfPatternZero = this.settings.get('hide-if-pattern-zero');
-
     },
 
     _connectSettingsSignals: function() {
         this.settings.registerForChange('auto-archive', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('todotxt-location', Lang.bind(this, this.onTodoFileChanged));
         this.settings.registerForChange('donetxt-location', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('debug-mode', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('debug-level', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('group-by', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('group-ungrouped', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('priorities-markup', Lang.bind(this, this.onParamChanged));
