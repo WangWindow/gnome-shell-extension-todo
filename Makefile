@@ -45,3 +45,6 @@ release:
 
 dep:
 	@./get_libs.sh
+
+validate:
+	@python ./validate_settings.py

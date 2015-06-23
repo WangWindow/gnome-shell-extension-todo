@@ -1,2 +1,2 @@
 vcs-repo-mgr
-pyyaml
+jsonschema
