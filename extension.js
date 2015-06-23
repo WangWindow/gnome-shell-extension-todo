@@ -456,15 +456,25 @@ const TodoTxtManager = new Lang.Class({
             return;
         }
         if (this.hideIfPatternZero) {
-            let parsed = Parser.evaluate(this.formatter.getString(this.hidePattern));
-            if (parsed === 0) {
-                this.buttonText.set_text('');
-                this.buttonText.get_parent().add_style_class_name('panelButtonHidden');
-                return;
+            try {
+                let parsed = Parser.evaluate(this.formatter.getString(this.hidePattern));
+                if (parsed === 0) {
+                    this.buttonText.set_text('');
+                    this.buttonText.get_parent().add_style_class_name('panelButtonHidden');
+                    return;
+                }
+            }
+            catch (exception) {
+                Logger.error('Error while parsing zero pattern: ' + exception);
             }
         }
         this.buttonText.get_parent().remove_style_class_name('panelButtonHidden');
-        this.buttonText.set_text('[' + this.formatter.getString() + ']');
+        try {
+            this.buttonText.set_text('[' + this.formatter.getString() + ']');
+        }
+        catch (exception) {
+            Logger.error('Error while parsing button pattern: ' + exception);
+        }
     },
 
     _refresh: function() {
@@ -748,8 +758,8 @@ const TodoTxtManager = new Lang.Class({
 
     onFormatStringChanged: function() {
         this.formatString = this.settings.get('display-format-string');
-        this.hidePattern = this.settings.get_string('hide-pattern');
-        this.hideIfPatternZero = this.settings.get_boolean('hide-if-pattern-zero');
+        this.hidePattern = this.settings.get('hide-pattern');
+        this.hideIfPatternZero = this.settings.get('hide-if-pattern-zero');
         this.formatter.setFormatString(this.formatString);
         this._updateButtonText();
     },
