@@ -59,6 +59,7 @@ const ScrollablePopupMenu = new Lang.Class({
                 menuItem.menu.actor.set_height(preferred_height);
             }));
             menuItem.menu.actor.connect('scroll-event', Lang.bind(this, function(item, scrollevent) {
+                print(scrollevent.get_source());
                 let adjustment = this.scroller.vscroll.adjustment;
                 let [value, lower, upper, stepIncrement, pageIncrement, pageSize] = adjustment.get_values();
                 let direction = scrollevent.get_scroll_direction();

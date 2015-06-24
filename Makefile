@@ -48,3 +48,10 @@ dep:
 
 validate:
 	@python ./validate_settings.py
+
+xml:
+	@python ./json2schema.py
+
+schema: xml
+	@glib-compile-schemas schemas
+

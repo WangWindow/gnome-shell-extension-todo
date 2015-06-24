@@ -1,4 +1,5 @@
 #!/bin/sh
+./json2schema.py
 LATEST_TAG=`hg tip --template '{latesttag}\n'`
 LATEST_VERSION=`echo ${LATEST_TAG} | sed -e 's/v//'`
 NEW_VERSION=$((LATEST_VERSION+1))
