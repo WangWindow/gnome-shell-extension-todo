@@ -102,7 +102,7 @@
             {
                 "type": "shortcut",
                 "default_value": "['<Super>t']",
-                "summary":"Shortcut key to open the todo.txt extension",
+                "summary":"Shortcut key to open the todo.txt extension and focus the new task entry field",
                 "widget":"none"
             },
             "open-key":
