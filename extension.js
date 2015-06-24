@@ -411,6 +411,7 @@ const TodoTxtManager = new Lang.Class({
         this.formatString = this.settings.get('display-format-string');
         this.hidePattern = this.settings.get('hide-pattern');
         this.hideIfPatternZero = this.settings.get('hide-if-pattern-zero');
+        this.priorityOnDone = this.settings.get('priority-on-done');
     },
 
     _connectSettingsSignals: function() {
@@ -444,6 +445,7 @@ const TodoTxtManager = new Lang.Class({
         this.settings.registerForChange('display-format-string', Lang.bind(this, this.onFormatStringChanged));
         this.settings.registerForChange('hide-pattern', Lang.bind(this, this.onFormatStringChanged));
         this.settings.registerForChange('hide-if-pattern-zero', Lang.bind(this, this.onFormatStringChanged));
+        this.settings.registerForChange('priority-on-done', Lang.bind(this, this.onParamChanged));
     },
 
     _updateButtonText: function(special_case) {
@@ -840,11 +842,26 @@ const TodoTxtManager = new Lang.Class({
         return true;
     },
 
+    _modifyTaskPriorityOnComplete: function(task) {
+        if (this.priorityOnDone == Shared.TASK_DONE_PRIORITY_REMOVE) {
+            task.priority = null;
+            return;
+        }
+        if (this.priorityOnDone == Shared.TASK_DONE_PRIORITY_KEEP_PRI) {
+            task.text += ' pri:' + task.priority;
+            task.priority = null;
+            return;
+        }
+    },
+
     completeTask: function(task) {
         let doneTask = new JsTodo.TodoTxtItem(task.toString());
         this.decorator.addLoggingToNamespace(doneTask);
         doneTask.complete = true;
         doneTask.completed = new Date();
+        if (doneTask.priority !== null) {
+            this._modifyTaskPriorityOnComplete(doneTask);
+        }
         // Modify tasks list, but don't save yet
         if (!this.modifyTask(task, doneTask, false)) {
             return false;

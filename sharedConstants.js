@@ -30,3 +30,7 @@ const TASK_EXPAND_BOTH = 2;
 const TASK_ELLIPSIZE_START = 0;
 const TASK_ELLIPSIZE_MIDDLE = 1;
 const TASK_ELLIPSIZE_END = 2;
+// Action on priority when task is completed
+const TASK_DONE_PRIORITY_REMOVE = 0;
+const TASK_DONE_PRIORITY_KEEP_PRI = 1;
+const TASK_DONE_PRIORITY_KEEP_NON_STANDARD = 2;

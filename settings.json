@@ -360,7 +360,7 @@
     "Priorities":
     {
         "type":"category",
-        "Priorities display":
+        "General":
         {
             "type":"subsection",
             "style-priorities":
@@ -370,6 +370,23 @@
                 "summary": "Whether tasks should be styled according to their priority",
                 "human_name":"Style priorities",
                 "help":"Whether tasks with a certain priority are shown in a specific style"
+            },
+            "priority-on-done":
+            {
+                "type":"integer",
+                "default_value":"0",
+                "summary":"What to do with priorities when a task is completed. Valid options: 0 (remove priority), 1 (keep priority, prefixed with pri:), 2 (keep the priority as-is, this is not according to the todo.txt standard)",
+                "human_name":"Priority on task completion",
+                "help":"What should be done with the priority of a task when that task is completed",
+                "extra_params":
+                {
+                    "options":
+                    {
+                        "#SharedConstants.TASK_DONE_PRIORITY_REMOVE#":"Remove",
+                        "#SharedConstants.TASK_DONE_PRIORITY_KEEP_PRI#":"Keep with pri: prefix",
+                        "#SharedConstants.TASK_DONE_PRIORITY_KEEP_NON_STANDARD#":"Keep as is (non-standard)"
+                    }
+                }
             }
         },
         "Styles":
