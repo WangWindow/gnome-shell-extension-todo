@@ -302,35 +302,35 @@ validSuite.addTest('get subcontainer', function() {
 validSuite.addTest('get all elements in category', function() {
     let all1 = validSuite.settings.getAllInCategory('category1');
     Unit.assertEquals(3, all1.length);
-    Helper.assertArrayContainsElementThatMatches(all1, function(element) {
+    Unit.assertArrayContainsElementThatMatches(all1, function(element) {
         return element[0] == 'angua';
     });
-    Helper.assertArrayContainsElementThatMatches(all1, function(element) {
+    Unit.assertArrayContainsElementThatMatches(all1, function(element) {
         return element[0] == 'carrot';
     });
-    Helper.assertArrayContainsElementThatMatches(all1, function(element) {
+    Unit.assertArrayContainsElementThatMatches(all1, function(element) {
         return element[0] == 'nobby';
     });
     let all2 = validSuite.settings.getAllInCategory('category2');
     Unit.assertEquals(3, all2.length);
-    Helper.assertArrayContainsElementThatMatches(all2, function(element) {
+    Unit.assertArrayContainsElementThatMatches(all2, function(element) {
         return element[0] == 'cheery';
     });
-    Helper.assertArrayContainsElementThatMatches(all2, function(element) {
+    Unit.assertArrayContainsElementThatMatches(all2, function(element) {
         return element[0] == 'detritus';
     });
-    Helper.assertArrayContainsElementThatMatches(all2, function(element) {
+    Unit.assertArrayContainsElementThatMatches(all2, function(element) {
         return element[0] == 'dorfl';
     });
     let all3 = validSuite.settings.getAllInCategory('category3');
     Unit.assertEquals(3, all3.length);
-    Helper.assertArrayContainsElementThatMatches(all3, function(element) {
+    Unit.assertArrayContainsElementThatMatches(all3, function(element) {
         return element[0] == 'plinge';
     });
-    Helper.assertArrayContainsElementThatMatches(all3, function(element) {
+    Unit.assertArrayContainsElementThatMatches(all3, function(element) {
         return element[0] == 'walter';
     });
-    Helper.assertArrayContainsElementThatMatches(all3, function(element) {
+    Unit.assertArrayContainsElementThatMatches(all3, function(element) {
         return element[0] == 'mazda';
     });
 });
@@ -338,38 +338,38 @@ validSuite.addTest('get all elements in category', function() {
 validSuite.addTest('get all elements in subcontainer', function() {
     let all11 = validSuite.settings.getAllInSubcontainer('category1', 'sub1');
     Unit.assertEquals(1, all11.length);
-    Helper.assertArrayContainsElementThatMatches(all11, function(element) {
+    Unit.assertArrayContainsElementThatMatches(all11, function(element) {
         return element[0] == 'angua';
     });
     let all12 = validSuite.settings.getAllInSubcontainer('category1', 'sub2');
     Unit.assertEquals(1, all12.length);
-    Helper.assertArrayContainsElementThatMatches(all12, function(element) {
+    Unit.assertArrayContainsElementThatMatches(all12, function(element) {
         return element[0] == 'carrot';
     });
     let all21 = validSuite.settings.getAllInSubcontainer('category2', 'sub1');
     Unit.assertEquals(2, all21.length);
-    Helper.assertArrayContainsElementThatMatches(all21, function(element) {
+    Unit.assertArrayContainsElementThatMatches(all21, function(element) {
         return element[0] == 'cheery';
     });
-    Helper.assertArrayContainsElementThatMatches(all21, function(element) {
+    Unit.assertArrayContainsElementThatMatches(all21, function(element) {
         return element[0] == 'detritus';
     });
     let all22 = validSuite.settings.getAllInSubcontainer('category2', 'sub2');
     Unit.assertEquals(1, all22.length);
-    Helper.assertArrayContainsElementThatMatches(all22, function(element) {
+    Unit.assertArrayContainsElementThatMatches(all22, function(element) {
         return element[0] == 'dorfl';
     });
     let all31 = validSuite.settings.getAllInSubcontainer('category3', 'sub1');
     Unit.assertEquals(2, all31.length);
-    Helper.assertArrayContainsElementThatMatches(all31, function(element) {
+    Unit.assertArrayContainsElementThatMatches(all31, function(element) {
         return element[0] == 'plinge';
     });
-    Helper.assertArrayContainsElementThatMatches(all31, function(element) {
+    Unit.assertArrayContainsElementThatMatches(all31, function(element) {
         return element[0] == 'walter';
     });
     let all33 = validSuite.settings.getAllInSubcontainer('category3', 'sub3');
     Unit.assertEquals(1, all33.length);
-    Helper.assertArrayContainsElementThatMatches(all33, function(element) {
+    Unit.assertArrayContainsElementThatMatches(all33, function(element) {
         return element[0] == 'mazda';
     });
 });
@@ -377,41 +377,41 @@ validSuite.addTest('get all elements in subcontainer', function() {
 validSuite.addTest('get all elements of a type', function() {
     let allBools = validSuite.settings.getAll('boolean');
     Unit.assertEquals(2, allBools.length);
-    Helper.assertArrayContainsElementThatMatches(allBools, function(element) {
+    Unit.assertArrayContainsElementThatMatches(allBools, function(element) {
         return element[0] == 'angua';
     });
-    Helper.assertArrayContainsElementThatMatches(allBools, function(element) {
+    Unit.assertArrayContainsElementThatMatches(allBools, function(element) {
         return element[0] == 'plinge';
     });
     let allStrings = validSuite.settings.getAll('string');
     Unit.assertEquals(1, allStrings.length);
-    Helper.assertArrayContainsElementThatMatches(allStrings, function(element) {
+    Unit.assertArrayContainsElementThatMatches(allStrings, function(element) {
         return element[0] == 'carrot';
     });
     let allPaths = validSuite.settings.getAll('path');
     Unit.assertEquals(1, allPaths.length);
-    Helper.assertArrayContainsElementThatMatches(allPaths, function(element) {
+    Unit.assertArrayContainsElementThatMatches(allPaths, function(element) {
         return element[0] == 'nobby';
     });
     let allIntegers = validSuite.settings.getAll('integer');
     Unit.assertEquals(2, allIntegers.length);
-    Helper.assertArrayContainsElementThatMatches(allIntegers, function(element) {
+    Unit.assertArrayContainsElementThatMatches(allIntegers, function(element) {
         return element[0] == 'cheery';
     });
-    Helper.assertArrayContainsElementThatMatches(allIntegers, function(element) {
+    Unit.assertArrayContainsElementThatMatches(allIntegers, function(element) {
         return element[0] == 'walter';
     });
     let allDictionarys = validSuite.settings.getAll('dictionary');
     Unit.assertEquals(2, allDictionarys.length);
-    Helper.assertArrayContainsElementThatMatches(allDictionarys, function(element) {
+    Unit.assertArrayContainsElementThatMatches(allDictionarys, function(element) {
         return element[0] == 'detritus';
     });
-    Helper.assertArrayContainsElementThatMatches(allDictionarys, function(element) {
+    Unit.assertArrayContainsElementThatMatches(allDictionarys, function(element) {
         return element[0] == 'dorfl';
     });
     let allShortcuts = validSuite.settings.getAll('shortcut');
     Unit.assertEquals(1, allShortcuts.length);
-    Helper.assertArrayContainsElementThatMatches(allShortcuts, function(element) {
+    Unit.assertArrayContainsElementThatMatches(allShortcuts, function(element) {
         return element[0] == 'mazda';
     });
 });
@@ -419,19 +419,19 @@ validSuite.addTest('get all elements of a type', function() {
 validSuite.addTest('get all categories', function() {
     let allCategories = validSuite.settings.getAllCategories();
     Unit.assertEquals(4, allCategories.length);
-    Helper.assertArrayEquals(allCategories, ['category1', 'category2', 'category3', 'category4']);
+    Unit.assertArrayEquals(allCategories, ['category1', 'category2', 'category3', 'category4']);
 });
 
 validSuite.addTest('get all subcontainers', function() {
     let cat1SubContainers = validSuite.settings.getAllSubContainers('category1');
     Unit.assertEquals(2, cat1SubContainers.length);
-    Helper.assertArrayEquals(cat1SubContainers, ['sub1', 'sub2']);
+    Unit.assertArrayEquals(cat1SubContainers, ['sub1', 'sub2']);
     let cat2SubContainers = validSuite.settings.getAllSubContainers('category2');
     Unit.assertEquals(2, cat2SubContainers.length);
-    Helper.assertArrayEquals(cat2SubContainers, ['sub1', 'sub2']);
+    Unit.assertArrayEquals(cat2SubContainers, ['sub1', 'sub2']);
     let cat3SubContainers = validSuite.settings.getAllSubContainers('category3');
     Unit.assertEquals(2, cat3SubContainers.length);
-    Helper.assertArrayEquals(cat3SubContainers, ['sub1', 'sub3']);
+    Unit.assertArrayEquals(cat3SubContainers, ['sub1', 'sub3']);
 });
 
 validSuite.addTest('get summaries', function() {

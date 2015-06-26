@@ -70,15 +70,15 @@ emptyLinesFile.addTest('save file with empty lines removed', function() {
 });
 
 emptyLinesFile.addTest('get lines from file', function() {
-    Helper.assertArrayEquals(emptyLinesFile.textFile.getLines(), ['test1', '', '', 'test2', '', 'test3', '', '']);
+    Unit.assertArrayEquals(emptyLinesFile.textFile.getLines(), ['test1', '', '', 'test2', '', 'test3', '', '']);
 });
 
 normalFile.addTest('delete lines', function() {
     Unit.assertTrue(normalFile.textFile.removeLine('test2'));
-    Helper.assertArrayEquals(normalFile.textFile.getLines(), ['test1', 'test3']);
+    Unit.assertArrayEquals(normalFile.textFile.getLines(), ['test1', 'test3']);
 
     Unit.assertTrue(normalFile.textFile.removeLine('test1'));
-    Helper.assertArrayEquals(normalFile.textFile.getLines(), ['test3']);
+    Unit.assertArrayEquals(normalFile.textFile.getLines(), ['test3']);
 });
 
 normalFile.addTest('delete non-existing lines', function() {
@@ -88,18 +88,18 @@ normalFile.addTest('delete non-existing lines', function() {
 
 normalFile.addTest('add lines', function() {
     Unit.assertTrue(normalFile.textFile.addLine('test4'));
-    Helper.assertArrayEquals(normalFile.textFile.getLines(), ['test1', 'test2', 'test3', 'test4']);
+    Unit.assertArrayEquals(normalFile.textFile.getLines(), ['test1', 'test2', 'test3', 'test4']);
 
     Unit.assertTrue(normalFile.textFile.addLine('test5'));
-    Helper.assertArrayEquals(normalFile.textFile.getLines(), ['test1', 'test2', 'test3', 'test4', 'test5']);
+    Unit.assertArrayEquals(normalFile.textFile.getLines(), ['test1', 'test2', 'test3', 'test4', 'test5']);
 });
 
 normalFile.addTest('modify lines', function() {
     Unit.assertTrue(normalFile.textFile.modifyLine('test2', 'test4'));
-    Helper.assertArrayEquals(normalFile.textFile.getLines(), ['test1', 'test4', 'test3']);
+    Unit.assertArrayEquals(normalFile.textFile.getLines(), ['test1', 'test4', 'test3']);
 
     Unit.assertTrue(normalFile.textFile.modifyLine('test3', 'test2'));
-    Helper.assertArrayEquals(normalFile.textFile.getLines(), ['test1', 'test4', 'test2']);
+    Unit.assertArrayEquals(normalFile.textFile.getLines(), ['test1', 'test4', 'test2']);
 });
 
 normalFile.addTest('modify non-existing line', function() {
@@ -110,7 +110,7 @@ normalFile.addTest('modify non-existing line', function() {
 normalFile.addTest('set all lines', function() {
     let expect = ['test4', 'test5', 'test6'];
     normalFile.textFile.setLines(expect);
-    Helper.assertArrayEquals(normalFile.textFile.getLines(), expect);
+    Unit.assertArrayEquals(normalFile.textFile.getLines(), expect);
 });
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
