@@ -1,8 +1,8 @@
 syntax: glob
 
-gschemas.compiled
 .lvimrc
 .ropeproject
 .qissues
 .tern-project
 third_party/*
+schemas/*
