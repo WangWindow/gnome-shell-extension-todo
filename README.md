@@ -44,15 +44,20 @@ Preferences:
 ![Preferences screenshot](https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com/raw/default/images/preferences.png "Todo.txt preferences")
 
 ##Installation
-You can either use [the Gnome extensions web page](http://extensions.gnome.org) or do it yourself:
+The preferred way is to use [the Gnome extensions web page](https://extensions.gnome.org/extension/570/todotxt/)
+
+If you cannot use that site or want to use the latest code, you can follow these instructions:
 
 * Obtain the source code, either by cloning the repository or by downloading a tarball from ["Downloads/Tags" on the
   Bitbucket page](https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com/downloads#tag-downloads)
 * Extract, copy or move the code to the directory ~/.local/share/gnome-shell/extensions/todo.txt@bart.libert.gmail.com
 *Note: only this directory name will work, so pay attention*
-* Execute the command glib-compile-schemas ~/.local/share/gnome-shell/extensions/todo.txt@bart.libert.gmail.com/schemas
-*Note: if this command is not available, you should install it. In Debian, it's provided by the package libglib2.0-bin,
-check your distro's documentation for the correct package for your case*
+* Make sure the following dependencies are installed on your system:
+  * glib-compile-schemas (In Debian, this is provided by the package libglib2.0-bin, check your distro's documentation for the correct package for your case)
+  * python
+  * The python modules mentioned in the file requirements.txt (If you use pip, you can do pip install -r
+    requirements.txt)
+* Run "make install"
 * Enable the extension with gnome-tweak-tool
 * Configure the extension with gnome-shell-extension-preferences
 
