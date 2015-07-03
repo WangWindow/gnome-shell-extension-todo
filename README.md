@@ -53,9 +53,9 @@ If you cannot use that site or want to use the latest code, you can follow these
 * Extract, copy or move the code to the directory ~/.local/share/gnome-shell/extensions/todo.txt@bart.libert.gmail.com
 *Note: only this directory name will work, so pay attention*
 * Make sure the following dependencies are installed on your system:
-  * glib-compile-schemas (In Debian, this is provided by the package libglib2.0-bin, check your distro's documentation for the correct package for your case)
-  * python
-  * The python modules mentioned in the file requirements.txt (If you use pip, you can do pip install -r
+    * glib-compile-schemas (In Debian, this is provided by the package libglib2.0-bin, check your distro's documentation for the correct package for your case)
+    * python
+    * The python modules mentioned in the file requirements.txt (If you use pip, you can do pip install -r
     requirements.txt)
 * Run "make install"
 * Enable the extension with gnome-tweak-tool
