@@ -1,5 +1,13 @@
 # Changelog
 
+## v19 "Lola"
+* Priority for archived tasks is now handled according to todo.txt standard (legacy behaviour still available)
+* Update installation instructions to reflect internal changes
+* Make task list scrollable
+* Internal changes (no functional impact):
+    * Get third party libraries from their repos instead of copying them to the project
+    * Large redesign on settings handling
+
 ## v18 "Eva"
 * Improved design for the new task entry (thank you Larissa Reis)
 * Bugfix: Not possible to set priority color on certain Gnome versions
