@@ -55,3 +55,4 @@ xml:
 schema: xml
 	@glib-compile-schemas schemas
 
+install: dep schema
