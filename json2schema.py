@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-import json
+import json, os
 from lxml import etree
 
 
@@ -61,6 +61,8 @@ def createXmlFromSettings(settings):
         etree.SubElement(key, 'summary').text = element['summary']
 
     tree = etree.ElementTree(schemalist)
+    if not os.path.exists('schemas'):
+        os.makedirs('schemas')
     tree.write('schemas/org.gnome.shell.extensions.TodoTxt.gschema.xml', encoding='UTF-8', pretty_print=True, xml_declaration=True)
 
 createXmlFromSettings(get_settings(load_json()))
