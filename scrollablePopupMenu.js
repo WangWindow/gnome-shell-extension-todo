@@ -9,8 +9,9 @@ const ScrollablePopupMenu = new Lang.Class({
     Name: 'ScrollablePopupMenu',
     Extends: PopupMenu.PopupMenu,
 
-    _init: function(sourceActor, arrowAlignment, arrowSide) {
+    _init: function(sourceActor, arrowAlignment, arrowSide, logger) {
         PopupMenu.PopupMenuBase.prototype._init.call(this, sourceActor, 'popup-menu-content');
+        this._logger = logger;
         this._arrowAlignment = arrowAlignment;
         this._arrowSide = arrowSide;
 

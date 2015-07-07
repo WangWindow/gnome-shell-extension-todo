@@ -75,7 +75,7 @@ const TodoTxtManager = new Lang.Class({
     _init: function(logger) {
         PanelMenu.Button.prototype._init.call(this, St.Align.START, 'todo.txt', true);
         this.logger = logger;
-        this.setMenu(new ScrollablePopupMenu(this.actor, St.Align.START, St.Side.TOP, 0));
+        this.setMenu(new ScrollablePopupMenu(this.actor, St.Align.START, St.Side.TOP, logger));
 
         this.decorator = new Decorator();
         this.decorator.setLogger(this.logger.flow);
