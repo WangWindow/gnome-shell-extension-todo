@@ -75,10 +75,14 @@ const TodoTxtManager = new Lang.Class({
     _init: function(logger) {
         PanelMenu.Button.prototype._init.call(this, St.Align.START, 'todo.txt', true);
         this.logger = logger;
-        this.setMenu(new ScrollablePopupMenu(this.actor, St.Align.START, St.Side.TOP, logger));
-
         this.decorator = new Decorator();
         this.decorator.setLogger(this.logger.flow);
+
+        this.popupMenu = new ScrollablePopupMenu(this.actor, St.Align.START, St.Side.TOP, logger);
+        this.decorator.addLoggingToNamespace(this.popupMenu);
+
+        this.setMenu(this.popupMenu);
+
         this.tasks = [];
         this.groupedTasksParameter = [];
         this.groupedTasksParameter[Shared.NO_GROUPING] = '';
