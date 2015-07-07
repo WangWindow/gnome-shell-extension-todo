@@ -22,7 +22,6 @@ const ScrollablePopupMenu = new Lang.Class({
         this.actor = this._boxPointer.actor;
 
         this.scroller = new St.ScrollView({
-            style_class: 'vfade',
             hscrollbar_policy: Gtk.PolicyType.NEVER,
             vscrollbar_policy: Gtk.PolicyType.AUTOMATIC
         });
