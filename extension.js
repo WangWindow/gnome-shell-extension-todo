@@ -70,6 +70,8 @@ const TodoTxtManager = new Lang.Class({
     formatString: '{unarchived}',
     decorator: null,
     logger: null,
+    showIcon: false,
+    icon: null,
 
     _init: function(logger) {
         PanelMenu.Button.prototype._init.call(this, St.Align.START, 'todo.txt', true);
@@ -94,6 +96,10 @@ const TodoTxtManager = new Lang.Class({
         this.groupedTasksParameter[Shared.GROUP_BY_PROJECTS] = 'projects';
         this.groupedTasksParameter[Shared.GROUP_BY_CONTEXTS] = 'contexts';
 
+        this.topbar = new St.BoxLayout({
+            style_class: 'panel-status-menu-box'
+        });
+
         this.buttonText = new St.Label({
             text: _('[...]'),
             y_align: Clutter.ActorAlign.CENTER
@@ -105,9 +111,11 @@ const TodoTxtManager = new Lang.Class({
         catch (exception) {
             this.logger.debug('Could not set y_expand: ' + exception.message);
         }
-
         this.buttonText.set_style('text-align:center;');
-        this.actor.add_actor(this.buttonText);
+        this.topbar.add_child(this.buttonText);
+        this._updateTopBar(BUTTON_BUSY);
+
+        this.actor.add_actor(this.topbar);
 
         this._setupFormatter();
 
@@ -415,6 +423,7 @@ const TodoTxtManager = new Lang.Class({
         this.hidePattern = this.settings.get('hide-pattern');
         this.hideIfPatternZero = this.settings.get('hide-if-pattern-zero');
         this.priorityOnDone = this.settings.get('priority-on-done');
+        this.showIcon = this.settings.get('show-status-icon');
     },
 
     _connectSettingsSignals: function() {
@@ -449,6 +458,31 @@ const TodoTxtManager = new Lang.Class({
         this.settings.registerForChange('hide-pattern', Lang.bind(this, this.onFormatStringChanged));
         this.settings.registerForChange('hide-if-pattern-zero', Lang.bind(this, this.onFormatStringChanged));
         this.settings.registerForChange('priority-on-done', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('show-status-icon', Lang.bind(this, this.onIconSettingChanged));
+    },
+
+    onIconSettingChanged: function() {
+        this.showIcon = this.settings.get('show-status-icon');
+        this._updateTopBar();
+    },
+
+    _updateTopBar: function(special_case) {
+        this._updateButtonText(special_case);
+        if (this.showIcon) {
+            if (!Utils.isValid(this.icon)) {
+                this.icon = new St.Icon({
+                    icon_name: 'object-select-symbolic',
+                    style_class: 'todo-txt-status-icon'
+                });
+                this.topbar.insert_child_below(this.icon, this.buttonText);
+            }
+        }
+        else {
+            if (Utils.isValid(this.icon)) {
+                this.topbar.remove_child(this.icon);
+                this.icon = null;
+            }
+        }
     },
 
     _updateButtonText: function(special_case) {
