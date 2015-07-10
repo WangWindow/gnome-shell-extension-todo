@@ -770,9 +770,30 @@ const TodoTxtManager = new Lang.Class({
         this._updateButtonText();
     },
 
-    onParamChanged: function() {
+    onParamChanged: function(self, key) {
+        this.logger.debug(key + ' has changed');
+        if (key == 'auto-archive') {
+            this.autoarchive = this.settings.get('auto-archive');
+            return;
+        }
+        if (key == 'donetxt-location') {
+            this.donefile = this.settings.get('donetxt-location');
+            return;
+        }
+        if (key == 'debug-level') {
+            this.debugLevel = this.settings.get('debug-level');
+            this.logger.setLevel(this.debugLevel);
+            return;
+        }
+        if (key == 'add-creation-date') {
+            this.addCreationDate = this.settings.get('add-creation-date');
+            return;
+        }
+        if (key == 'priority-on-done') {
+            this.priorityOnDone = this.settings.get('priority-on-done');
+            return;
+        }
         this._loadSettings();
-        this.logger.setLevel(this.debugLevel);
         this._refresh();
     },
 
