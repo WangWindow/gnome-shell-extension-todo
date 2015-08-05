@@ -54,7 +54,7 @@ const ScrollablePopupMenu = new Lang.Class({
             return preferred;
         }
         let diff = parent_after - parent_before;
-        let third = Math.floor(parent_after /3);
+        let third = Math.floor(parent_after / 3);
         if (diff > 0) {
             if (third > diff) {
                 this._logger.debug('Using third of parent instead of diff ' + third);
@@ -70,16 +70,18 @@ const ScrollablePopupMenu = new Lang.Class({
     addMenuItem: function(menuItem, position) {
         this.parent(menuItem, position);
         if (menuItem instanceof PopupMenu.PopupSubMenuMenuItem) {
-            menuItem.menu.connect('open-state-changed', Lang.bind(this, function(item, open) {
+            let menu = menuItem.menu;
+            menu.connect('open-state-changed', Lang.bind(this, function(item, open) {
                 if (open === true) {
-                    let parent_preferred_height_before = menuItem.menu._parent.actor.get_preferred_height(-1)[1];
-                    menuItem.menu.actor.show();
-                    let parent_preferred_height = menuItem.menu._parent.actor.get_preferred_height(-1)[1];
-                    menuItem.menu.actor.hide();
-                    let preferred_height = menuItem.menu.actor.get_preferred_height(-1)[1];
+                    let parent_preferred_height_before =
+                        menu._parent.actor.get_preferred_height(-1)[1];
+                    menu.actor.show();
+                    let parent_preferred_height = menu._parent.actor.get_preferred_height(-1)[1];
+                    menu.actor.hide();
+                    let preferred_height = menu.actor.get_preferred_height(-1)[1];
 
-                    menuItem.menu.actor.set_height(this._getHeight(preferred_height,
-                                parent_preferred_height_before, parent_preferred_height));
+                    menu.actor.set_height(this._getHeight(preferred_height,
+                        parent_preferred_height_before, parent_preferred_height));
                 }
             }));
         }

@@ -379,7 +379,8 @@ const TodoTxtManager = new Lang.Class({
 
     _initSettings: function() {
         let params = {
-            settingsFile: Utils.getDefaultIfInvalid(Extension.path, Extension.metadata.path) + '/settings.json',
+            settingsFile: Utils.getDefaultIfInvalid(Extension.path, Extension.metadata.path) +
+                '/settings.json',
             schema: this.schema,
             logger: this.logger
         };
