@@ -471,7 +471,7 @@ const TodoTxtManager = new Lang.Class({
                 }
             }
             catch (exception) {
-                Logger.error('Error while parsing zero pattern: ' + exception);
+                this.logger.error('Error while parsing zero pattern: ' + exception);
             }
         }
         this.buttonText.get_parent().remove_style_class_name('panelButtonHidden');
@@ -479,7 +479,7 @@ const TodoTxtManager = new Lang.Class({
             this.buttonText.set_text('[' + this.formatter.getString() + ']');
         }
         catch (exception) {
-            Logger.error('Error while parsing button pattern: ' + exception);
+            this.logger.error('Error while parsing button pattern: ' + exception);
         }
     },
 
