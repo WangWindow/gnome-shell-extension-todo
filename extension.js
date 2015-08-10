@@ -74,7 +74,13 @@ const TodoTxtManager = new Lang.Class({
 
     _init: function(logger) {
         PanelMenu.Button.prototype._init.call(this, St.Align.START, 'todo.txt', true);
+        this.schema = schema;
+        this._initSettings();
+        this._loadSettings();
+
         this.logger = logger;
+        this.logger.setLevel(this.debugLevel);
+
         this.decorator = new Decorator();
         this.decorator.setLogger(this.logger.flow);
 
@@ -103,13 +109,6 @@ const TodoTxtManager = new Lang.Class({
 
         this.buttonText.set_style('text-align:center;');
         this.actor.add_actor(this.buttonText);
-        this.schema = schema;
-
-        this._initSettings();
-
-        this._loadSettings();
-
-        this.logger.setLevel(this.debugLevel);
 
         this._setupFormatter();
 
