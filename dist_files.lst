@@ -44,5 +44,6 @@ third_party/jsTodoTxt/jsTodoTxt.js
 third_party/js_expression_eval/parser.js
 third_party/logDecorator/logDecorator.js
 third_party/logger/logger.js
+todoMenuItem.js
 urlHighlighter.js
 utils.js
