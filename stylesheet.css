@@ -6,6 +6,11 @@
     width: 0px;
 }
 
+.bottomSection {
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
 /* Same style as #searchEntry on theme/gnome-shell.css */
 
 #newTaskEntry {

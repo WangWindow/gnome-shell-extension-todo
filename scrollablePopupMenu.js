@@ -7,6 +7,7 @@ const St = imports.gi.St;
 const ScrollablePopupMenu = new Lang.Class({
     Name: 'ScrollablePopupMenu',
     Extends: PopupMenu.PopupMenu,
+    bottomSection: null,
 
     _init: function(sourceActor, arrowAlignment, arrowSide, logger) {
         PopupMenu.PopupMenuBase.prototype._init.call(this, sourceActor, 'popup-menu-content');
@@ -33,6 +34,8 @@ const ScrollablePopupMenu = new Lang.Class({
         this.scroller.add_actor(this.box);
         this.boxlayout.add(this.scroller);
 
+        this._addBottomSection();
+
         this.actor._delegate = this;
         this.actor.style_class = 'popup-menu-boxpointer';
 
@@ -46,6 +49,28 @@ const ScrollablePopupMenu = new Lang.Class({
             this._keyPressId = this.sourceActor.connect('key-press-event', Lang.bind(this, this._onKeyPress));
         }
         this._openedSubMenu = null;
+    },
+
+    _addBottomSection: function() {
+        this.bottomSection = new St.BoxLayout({
+            vertical: true,
+            style_class: 'bottomSection'
+        });
+        this.boxlayout.add(this.bottomSection);
+    },
+
+    clearBottomSection: function() {
+        if (this.bottomSection !== null) {
+            this.bottomSection.destroy();
+        }
+        this._addBottomSection();
+    },
+
+    isEmpty: function() {
+        let bottomHasVisibleChildren = this.bottomSection.get_children().some(function(child) {
+            return child.visible;
+        });
+        return !bottomHasVisibleChildren && PopupMenu.PopupMenuBase.prototype.isEmpty.call(this);
     },
 
     _getHeight: function(preferred, parent_before, parent_after) {

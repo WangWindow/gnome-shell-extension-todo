@@ -69,7 +69,6 @@ const TodoTxtManager = new Lang.Class({
     formatter: null,
     formatString: '{unarchived}',
     decorator: null,
-    mainContainer: null,
     logger: null,
 
     _init: function(logger) {
@@ -484,14 +483,9 @@ const TodoTxtManager = new Lang.Class({
     },
 
     _refresh: function() {
-        let tasksMenu = this.menu;
-
-        if (this.mainContainer !== null) {
-            this.mainContainer.destroy();
-        }
-
         // Clear
-        tasksMenu.removeAll();
+        this.menu.removeAll();
+        this.menu.clearBottomSection();
 
         // Sync
         let todoFile = new JsTextFile.JsTextFile(this.todofile, this.logger);
@@ -502,13 +496,7 @@ const TodoTxtManager = new Lang.Class({
 
         this._createTasksFromFile(todoFile.getLines());
 
-        this.mainContainer = new St.BoxLayout({
-            vertical: true
-        });
-
         this._createTasksMenu();
-
-        this.menu.boxlayout.add(this.mainContainer);
 
         this._updateButtonText();
 
@@ -517,16 +505,16 @@ const TodoTxtManager = new Lang.Class({
         }
 
         if (this.showNewTaskEntry) {
-            this.mainContainer.add((new PopupMenu.PopupSeparatorMenuItem()).actor);
+            this.menu.bottomSection.add((new PopupMenu.PopupSeparatorMenuItem()).actor);
             let newTaskSection = new PopupMenu.PopupMenuSection();
             this._createNewTaskEntry();
             newTaskSection.actor.add_actor(this.newTask);
             newTaskSection.actor.add_style_class_name('newTaskSection');
-            this.mainContainer.add(newTaskSection.actor);
+            this.menu.bottomSection.add(newTaskSection.actor);
         }
 
         if (this.showOpenInTextEditor) {
-            this.mainContainer.add((new PopupMenu.PopupSeparatorMenuItem()).actor);
+            this.menu.bottomSection.add((new PopupMenu.PopupSeparatorMenuItem()).actor);
             let editorSection = new PopupMenu.PopupMenuSection();
             let editorButton = new PopupMenu.PopupMenuItem(_('Open todo.txt file in text editor'));
             let _this = this;
@@ -543,7 +531,7 @@ const TodoTxtManager = new Lang.Class({
                 }
             });
             editorSection.addMenuItem(editorButton);
-            this.mainContainer.add(editorSection.actor);
+            this.menu.bottomSection.add(editorSection.actor);
         }
 
         return true;
