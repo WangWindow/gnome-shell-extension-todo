@@ -521,8 +521,17 @@ const TodoTxtManager = new Lang.Class({
         this.menu.removeAll();
         this.menu.clearBottomSection();
 
+        let todoFile = null;
         // Sync
-        let todoFile = new JsTextFile.JsTextFile(this.todofile, this.logger);
+        try {
+            todoFile = new JsTextFile.JsTextFile(this.todofile, this.logger);
+        }
+        catch (exception) {
+            this.logger.info('File could not be read, showing \'no file\' menu');
+            this._createNoFileMenu();
+            return false;
+        }
+
         this.decorator.addLoggingToNamespace(todoFile);
         if (!todoFile.exists()) {
             return false;
@@ -694,10 +703,37 @@ const TodoTxtManager = new Lang.Class({
         return gFile;
     },
 
+    _createNoFileMenu: function() {
+        this._updateButtonText(BUTTON_ERROR);
+        let errorItem = new PopupMenu.PopupMenuItem(_('No valid todo.txt file specified'));
+        let chooseItem = new PopupMenu.PopupMenuItem('> ' + _('Select location in settings'));
+        chooseItem.connect('activate', Lang.bind(this, function() {
+            var runPrefs = 'gnome-shell-extension-prefs ' + Extension.metadata.uuid;
+            Main.Util.trySpawnCommandLine(runPrefs);
+        }));
+        let createPath = GLib.build_pathv('/', [GLib.get_user_data_dir(), 'todo.txt']);
+        let createItem = new PopupMenu.PopupMenuItem('> ' + _('Create todo.txt and done.txt file in ') +
+                createPath);
+        createItem.connect('activate', Lang.bind(this, function() {
+            GLib.mkdir_with_parents(createPath, 493);
+            let todoPath = GLib.build_filenamev([createPath, 'todo.txt']);
+            let donePath = GLib.build_filenamev([createPath, 'done.txt']);
+            GLib.file_set_contents(todoPath, '');
+            GLib.file_set_contents(donePath, '');
+            this.settings.set('todotxt-location', todoPath);
+            this.settings.set('donetxt-location', donePath);
+        }));
+        this.menu.removeAll();
+        this.menu.clearBottomSection();
+        this.menu.addMenuItem(errorItem);
+        this.menu.addMenuItem(chooseItem);
+        this.menu.addMenuItem(createItem);
+    },
+
     _monitorFile: function() {
-        let jsTextFile = new JsTextFile.JsTextFile(this.todofile, this.logger);
-        this.decorator.addLoggingToNamespace(jsTextFile);
-        if (jsTextFile.exists()) {
+        try {
+            let jsTextFile = new JsTextFile.JsTextFile(this.todofile, this.logger);
+            this.decorator.addLoggingToNamespace(jsTextFile);
             this._cancel_monitors();
             this.logger.debug('File found: ' + this.todofile);
             let fileM = this._get_g_file_for_path(this.todofile);
@@ -706,30 +742,9 @@ const TodoTxtManager = new Lang.Class({
             this.monitor.connect('changed', Lang.bind(this, this._refresh));
             return true;
         }
-        else {
-            this._updateButtonText(BUTTON_ERROR);
-            let errorItem = new PopupMenu.PopupMenuItem(_('No valid todo.txt file specified'));
-            let chooseItem = new PopupMenu.PopupMenuItem('> ' + _('Select location in settings'));
-            chooseItem.connect('activate', Lang.bind(this, function() {
-                var runPrefs = 'gnome-shell-extension-prefs ' + Extension.metadata.uuid;
-                Main.Util.trySpawnCommandLine(runPrefs);
-            }));
-            let createPath = GLib.build_pathv('/', [GLib.get_user_data_dir(), 'todo.txt']);
-            let createItem = new PopupMenu.PopupMenuItem('> ' + _('Create todo.txt and done.txt file in ') +
-                createPath);
-            createItem.connect('activate', Lang.bind(this, function() {
-                GLib.mkdir_with_parents(createPath, 493);
-                let todoPath = GLib.build_filenamev([createPath, 'todo.txt']);
-                let donePath = GLib.build_filenamev([createPath, 'done.txt']);
-                GLib.file_set_contents(todoPath, '');
-                GLib.file_set_contents(donePath, '');
-                this.settings.set('todotxt-location', todoPath);
-                this.settings.set('donetxt-location', donePath);
-            }));
-            this.menu.removeAll();
-            this.menu.addMenuItem(errorItem);
-            this.menu.addMenuItem(chooseItem);
-            this.menu.addMenuItem(createItem);
+        catch (exception) {
+            this.logger.info('File could not be monitored, showing \'no file\' menu');
+            this._createNoFileMenu();
             return false;
         }
     },

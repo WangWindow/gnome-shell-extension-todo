@@ -44,6 +44,8 @@ const JsTextFile = new Lang.Class({
         let [result, contents] = file.load_contents(null);
         if (!result) {
             this.logger.error('Could not read file: ' + this.path);
+            throw new Errors.IoError('JsTextFile: trying to load non-existing file ' + this.path,
+                this.logger.error);
         }
         let content = contents.toString();
         if (content.slice(-1) == '\n') {
