@@ -471,10 +471,15 @@ const TodoTxtManager = new Lang.Class({
         if (this.showIcon) {
             if (!Utils.isValid(this.icon)) {
                 this.icon = new St.Icon({
-                    icon_name: 'object-select-symbolic',
                     style_class: 'todo-txt-status-icon'
                 });
                 this.topbar.insert_child_below(this.icon, this.buttonText);
+            }
+            if (special_case == BUTTON_ERROR) {
+                this.icon.icon_name = 'dialog-error-symbolic';
+            }
+            else {
+                this.icon.icon_name = 'object-select-symbolic';
             }
         }
         else {
@@ -577,6 +582,7 @@ const TodoTxtManager = new Lang.Class({
             this.menu.bottomSection.add(editorSection.actor);
         }
 
+        this._updateTopBar();
         return true;
     },
 
@@ -704,7 +710,7 @@ const TodoTxtManager = new Lang.Class({
     },
 
     _createNoFileMenu: function() {
-        this._updateButtonText(BUTTON_ERROR);
+        this._updateTopBar(BUTTON_ERROR);
         let errorItem = new PopupMenu.PopupMenuItem(_('No valid todo.txt file specified'));
         let chooseItem = new PopupMenu.PopupMenuItem('> ' + _('Select location in settings'));
         chooseItem.connect('activate', Lang.bind(this, function() {
