@@ -5,6 +5,7 @@ const St = imports.gi.St;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Formatter = Extension.imports.formatter.Formatter;
+const Shared = Extension.imports.sharedConstants;
 const Utils = Extension.imports.utils;
 
 const Third = Extension.imports.third_party;
@@ -17,7 +18,7 @@ const TopBar = new Lang.Class({
     logger: null,
     icon: null,
     showIcon: false,
-    hideIfPatternZero: false,
+    hideIfPatternZero: Shared.HIDE_ON_PATTERN_ZERO_NOTHING,
     formatter: null,
     hidePattern: '',
     formatString: '{unarchived}',
@@ -131,23 +132,31 @@ const TopBar = new Lang.Class({
     },
 
     _hideIfMatching: function() {
-        if (this.hideIfPatternZero) {
-            try {
-                let parsed = Parser.evaluate(this.formatter.getString(this.hidePattern));
-                if (parsed === 0) {
-                    this.buttonText.set_text('');
-                    this._hideIcon();
-                    this.get_parent().remove_style_class_name('panel-button');
-                    this.get_parent().add_style_class_name('panelButtonHidden');
-                    return;
-                }
-            }
-            catch (exception) {
-                this.logger.error('Error while parsing zero pattern: ' + exception);
-            }
-        }
         this.get_parent().remove_style_class_name('panelButtonHidden');
         this.get_parent().add_style_class_name('panel-button');
+        if (this.hideIfPatternZero == Shared.HIDE_ON_PATTERN_ZERO_NOTHING) {
+            return;
+        }
+        try {
+            let parsed = Parser.evaluate(this.formatter.getString(this.hidePattern));
+                if (parsed !== 0) {
+                    return;
+                }
+        }
+        catch (exception) {
+            this.logger.error('Error while parsing zero pattern: ' + exception);
+            return;
+        }
+        if (this.hideIfPatternZero & Shared.HIDE_ON_PATTERN_ZERO_TEXT) {
+            this.buttonText.set_text('');
+        }
+        if (this.hideIfPatternZero & Shared.HIDE_ON_PATTERN_ZERO_ICON) {
+            this._hideIcon();
+        }
+        if (this.hideIfPatternZero == Shared.HIDE_ON_PATTERN_ZERO_BOTH) {
+            this.get_parent().remove_style_class_name('panel-button');
+            this.get_parent().add_style_class_name('panelButtonHidden');
+        }
     },
 
     _updateButtonText: function() {

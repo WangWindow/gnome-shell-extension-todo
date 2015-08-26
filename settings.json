@@ -349,11 +349,21 @@
             },
             "hide-if-pattern-zero":
             {
-                "type" :"boolean",
-                "default_value": "false",
-                "summary": "Whether the number in the top bar should be hidden if the specified pattern equals zero",
+                "type" :"integer",
+                "default_value": "0",
+                "summary": "What to hide in the top bar the specified pattern equals zero",
                 "human_name":"Hide if pattern is zero",
-                "help":"Whether the number in the top bar should be hidden if the specified pattern equals zero"
+                "help":"What to hide in the top bar the specified pattern equals zero",
+                "extra_params":
+                {
+                    "options":
+                    {
+                        "#SharedConstants.HIDE_ON_PATTERN_ZERO_NOTHING#":"Nothing",
+                        "#SharedConstants.HIDE_ON_PATTERN_ZERO_TEXT#":"Text",
+                        "#SharedConstants.HIDE_ON_PATTERN_ZERO_ICON#":"Icon",
+                        "#SharedConstants.HIDE_ON_PATTERN_ZERO_BOTH#":"Both"
+                    }
+                }
             },
             "hide-pattern":
             {
@@ -361,7 +371,20 @@
                 "default_value": "{unarchived}",
                 "summary": "Pattern that is evaluated when 'hide-if-pattern-zero' is true. If this pattern evaluates to zero, the top bar number will be hidden",
                 "human_name":"Pattern to match for zero",
-                "help":"If this template evaluates to zero, the top bar element will be hidden. Shortcuts still work."
+                "help":"If this template evaluates to zero, the top bar element will be hidden. Shortcuts still work.",
+                "extra_params":
+                {
+                    "sensitivity":
+                    {
+                        "hide-if-pattern-zero":
+                        {
+                            "#SharedConstants.HIDE_ON_PATTERN_ZERO_NOTHING#":false,
+                            "#SharedConstants.HIDE_ON_PATTERN_ZERO_TEXT#":true,
+                            "#SharedConstants.HIDE_ON_PATTERN_ZERO_ICON#":true,
+                            "#SharedConstants.HIDE_ON_PATTERN_ZERO_BOTH#":true
+                        }
+                    }
+                }
             }
         }
     },
