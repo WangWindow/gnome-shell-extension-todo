@@ -115,7 +115,7 @@ const TopBar = new Lang.Class({
 
     _setBusy: function(busy) {
         this.buttonText.set_text('[...]');
-        this._changeIcon('object-select-symbolic');
+        this._changeIcon('content-loading-symbolic');
     },
 
     _setError: function(error) {
