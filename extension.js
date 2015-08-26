@@ -45,8 +45,6 @@ const BUTTON_BUSY = 0;
 const BUTTON_ERROR = 1;
 
 let todoTxt;
-let metaData;
-
 
 const TodoTxtManager = new Lang.Class({
     Name: 'TodoTxtManager',
