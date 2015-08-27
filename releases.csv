@@ -1,0 +1,5 @@
+Distro;Distro version;Shell version;v19 status
+Debian;strech/sid;3.16;NOK – bug 67
+Debian;jessie (stable);3.14;NOK – same as dev + sometimes hangs on busy
+UbuntuGnome;14.04 (LTS);3.10;Untested
+CentOs;7;3.8;Untested
