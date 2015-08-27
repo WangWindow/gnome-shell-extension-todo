@@ -20,19 +20,18 @@ const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const ConfirmDialog = Extension.imports.confirmDialog;
 const EditDialog = Extension.imports.editDialog;
 const Errors = Extension.imports.errors;
-const Formatter = Extension.imports.formatter.Formatter;
 const JsTextFile = Extension.imports.jsTextFile;
 const Message = Extension.imports.messageDialog.MessageDialog;
 const ScrollablePopupMenu = Extension.imports.scrollablePopupMenu.ScrollablePopupMenu;
 const Settings = Extension.imports.settings.Settings;
 const Shared = Extension.imports.sharedConstants;
 const TodoMenuItem = Extension.imports.todoMenuItem.TodoMenuItem;
+const TopBar = Extension.imports.topBar.TopBar;
 const Utils = Extension.imports.utils;
 
 const Third = Extension.imports.third_party;
 const Decorator = Third.logDecorator.logDecorator.LogDecorator;
 const JsTodo = Third.jsTodoTxt.jsTodoTxt;
-const Parser = Third.js_expression_eval.parser.Parser;
 
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
@@ -40,9 +39,6 @@ const _ = Gettext.domain('todotxt').gettext;
 const schema = 'org.gnome.shell.extensions.TodoTxt';
 const openKey = 'open-key';
 const focusKey = 'open-and-focus-key';
-
-const BUTTON_BUSY = 0;
-const BUTTON_ERROR = 1;
 
 let todoTxt;
 
@@ -63,12 +59,8 @@ const TodoTxtManager = new Lang.Class({
     truncateLongTasks: false,
     longTasksMaxWidth: 300,
     ellipsizeMode: Shared.TASK_ELLIPSIZE_MIDDLE,
-    formatter: null,
-    formatString: '{unarchived}',
     decorator: null,
     logger: null,
-    showIcon: false,
-    icon: null,
 
     _init: function(logger) {
         PanelMenu.Button.prototype._init.call(this, St.Align.START, 'todo.txt', true);
@@ -93,46 +85,23 @@ const TodoTxtManager = new Lang.Class({
         this.groupedTasksParameter[Shared.GROUP_BY_PROJECTS] = 'projects';
         this.groupedTasksParameter[Shared.GROUP_BY_CONTEXTS] = 'contexts';
 
-        this.topbar = new St.BoxLayout({
-            style_class: 'panel-status-menu-box'
+        this.topbar = new TopBar({
+            initialText: '[...]',
+            logger: this.logger,
+            decorator: this.decorator,
+            taskInfoProvider: this,
+            settings: this.settings
         });
 
-        this.buttonText = new St.Label({
-            text: _('[...]'),
-            y_align: Clutter.ActorAlign.CENTER
+        this.topbar.update({
+            busy: true
         });
-
-        try {
-            this.buttonText.set_y_expand(true);
-        }
-        catch (exception) {
-            this.logger.debug('Could not set y_expand: ' + exception.message);
-        }
-        this.buttonText.set_style('text-align:center;');
-        this.topbar.add_child(this.buttonText);
-        this._updateTopBar(BUTTON_BUSY);
 
         this.actor.add_actor(this.topbar);
-
-        this._setupFormatter();
 
         this._installShortcuts();
 
         this._refresh();
-    },
-
-    _setupFormatter: function() {
-        this.formatter = new Formatter(this.formatString, this.logger);
-        this.decorator.addLoggingToNamespace(this.formatter);
-        this.formatter.setLeftDelimiter('{');
-        this.formatter.setRightDelimiter('}');
-        this.formatter.setTokenLength(0);
-        this.formatter.setReplacement('unarchived', Lang.bind(this, function() {
-            return this.getNbOfUnarchivedTasks();
-        }));
-        this.formatter.setReplacement('undone', Lang.bind(this, function() {
-            return this.getNbOfUndoneTasks();
-        }));
     },
 
     getNbOfUnarchivedTasks: function() {
@@ -161,8 +130,6 @@ const TodoTxtManager = new Lang.Class({
         });
 
         let tasksMenu = this.menu;
-        let buttonText = this.buttonText;
-
         let entryNewTask = this.newTask.clutter_text;
 
         entryNewTask.connect('key-press-event', Lang.bind(this, function(o, e) {
@@ -172,7 +139,9 @@ const TodoTxtManager = new Lang.Class({
                 if (o.get_text() === '') {
                     return;
                 }
-                this._updateButtonText(BUTTON_BUSY);
+                this.topbar.update({
+                    busy: true
+                });
                 let newTask = new JsTodo.TodoTxtItem(o.get_text());
                 this.decorator.addLoggingToNamespace(newTask);
                 this.addTask(newTask);
@@ -238,7 +207,9 @@ const TodoTxtManager = new Lang.Class({
     _addDoneButton: function(task, item) {
         let doneButton = this._createButton('object-select-symbolic');
         doneButton.connect('clicked', Lang.bind(this, function() {
-            this._updateButtonText(BUTTON_BUSY);
+            this.topbar.update({
+                busy: true
+            });
             this.completeTask(task);
         }));
         item.addActor(doneButton);
@@ -260,7 +231,9 @@ const TodoTxtManager = new Lang.Class({
     _addArchiveButton: function(task, item) {
         let archiveButton = this._createButton('document-save-symbolic');
         archiveButton.connect('clicked', Lang.bind(this, function() {
-            this._updateButtonText(BUTTON_BUSY);
+            this.topbar.update({
+                busy: true
+            });
             this.archiveTask(task);
         }));
         item.actor.add_style_class_name('doneTaskItem');
@@ -275,7 +248,9 @@ const TodoTxtManager = new Lang.Class({
                 this._launchDeleteDialog(task);
             }
             else {
-                this._updateButtonText(BUTTON_BUSY);
+                this.topbar.update({
+                    busy: true
+                });
                 this.removeTask(task);
             }
         }));
@@ -294,7 +269,9 @@ const TodoTxtManager = new Lang.Class({
     _addPriorityButton: function(task, item, up) {
         let prioButton = this._createButton('go-' + ((up === true) ? 'up' : 'down') + '-symbolic');
         prioButton.connect('clicked', Lang.bind(this, function() {
-            this._updateButtonText(BUTTON_BUSY);
+            this.topbar.update({
+                busy: true
+            });
             this.modifyTaskPriority(task, up);
         }));
         item.addActor(prioButton);
@@ -340,7 +317,9 @@ const TodoTxtManager = new Lang.Class({
     _launchDeleteDialog: function(task) {
         let confirmDialog = new ConfirmDialog.ConfirmDialog(_('Confirm removal'), _(
             'Really delete the following task?') + '\n' + task.text, Lang.bind(this, function() {
-            this._updateButtonText(BUTTON_BUSY);
+            this.topbar.update({
+                busy: true
+            });
             this.removeTask(task);
         }));
         this.decorator.addLoggingToNamespace(confirmDialog);
@@ -406,11 +385,7 @@ const TodoTxtManager = new Lang.Class({
         this.truncateLongTasks = this.settings.get('truncate-long-tasks');
         this.longTasksMaxWidth = this.settings.get('long-tasks-max-width');
         this.ellipsizeMode = this.settings.get('long-tasks-ellipsize-mode');
-        this.formatString = this.settings.get('display-format-string');
-        this.hidePattern = this.settings.get('hide-pattern');
-        this.hideIfPatternZero = this.settings.get('hide-if-pattern-zero');
         this.priorityOnDone = this.settings.get('priority-on-done');
-        this.showIcon = this.settings.get('show-status-icon');
     },
 
     _connectSettingsSignals: function() {
@@ -441,71 +416,7 @@ const TodoTxtManager = new Lang.Class({
         this.settings.registerForChange('truncate-long-tasks', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('long-tasks-max-width', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('long-tasks-ellipsize-mode', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('display-format-string', Lang.bind(this, this.onFormatStringChanged));
-        this.settings.registerForChange('hide-pattern', Lang.bind(this, this.onFormatStringChanged));
-        this.settings.registerForChange('hide-if-pattern-zero', Lang.bind(this, this.onFormatStringChanged));
         this.settings.registerForChange('priority-on-done', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('show-status-icon', Lang.bind(this, this.onIconSettingChanged));
-    },
-
-    onIconSettingChanged: function() {
-        this.showIcon = this.settings.get('show-status-icon');
-        this._updateTopBar();
-    },
-
-    _updateTopBar: function(special_case) {
-        this._updateButtonText(special_case);
-        if (this.showIcon) {
-            if (!Utils.isValid(this.icon)) {
-                this.icon = new St.Icon({
-                    style_class: 'todo-txt-status-icon'
-                });
-                this.topbar.insert_child_below(this.icon, this.buttonText);
-            }
-            if (special_case == BUTTON_ERROR) {
-                this.icon.icon_name = 'dialog-error-symbolic';
-            }
-            else {
-                this.icon.icon_name = 'object-select-symbolic';
-            }
-        }
-        else {
-            if (Utils.isValid(this.icon)) {
-                this.topbar.remove_child(this.icon);
-                this.icon = null;
-            }
-        }
-    },
-
-    _updateButtonText: function(special_case) {
-        if (special_case == BUTTON_BUSY) {
-            this.buttonText.set_text('[...]');
-            return;
-        }
-        if (special_case == BUTTON_ERROR) {
-            this.buttonText.set_text('[ X ]');
-            return;
-        }
-        if (this.hideIfPatternZero) {
-            try {
-                let parsed = Parser.evaluate(this.formatter.getString(this.hidePattern));
-                if (parsed === 0) {
-                    this.buttonText.set_text('');
-                    this.buttonText.get_parent().add_style_class_name('panelButtonHidden');
-                    return;
-                }
-            }
-            catch (exception) {
-                this.logger.error('Error while parsing zero pattern: ' + exception);
-            }
-        }
-        this.buttonText.get_parent().remove_style_class_name('panelButtonHidden');
-        try {
-            this.buttonText.set_text('[' + this.formatter.getString() + ']');
-        }
-        catch (exception) {
-            this.logger.error('Error while parsing button pattern: ' + exception);
-        }
     },
 
     _refresh: function() {
@@ -532,8 +443,6 @@ const TodoTxtManager = new Lang.Class({
         this._createTasksFromFile(todoFile.getLines());
 
         this._createTasksMenu();
-
-        this._updateButtonText();
 
         if (!this.showNewTaskEntry && !this.showOpenInTextEditor) {
             return true;
@@ -570,7 +479,7 @@ const TodoTxtManager = new Lang.Class({
             this.menu.bottomSection.add(editorSection.actor);
         }
 
-        this._updateTopBar();
+        this.topbar.update();
         return true;
     },
 
@@ -698,7 +607,9 @@ const TodoTxtManager = new Lang.Class({
     },
 
     _createNoFileMenu: function() {
-        this._updateTopBar(BUTTON_ERROR);
+        this.topbar.update({
+            error: true
+        });
         let errorItem = new PopupMenu.PopupMenuItem(_('No valid todo.txt file specified'));
         let chooseItem = new PopupMenu.PopupMenuItem('> ' + _('Select location in settings'));
         chooseItem.connect('activate', Lang.bind(this, function() {
@@ -783,13 +694,6 @@ const TodoTxtManager = new Lang.Class({
         this._connectSettingsSignals();
     },
 
-    onFormatStringChanged: function() {
-        this.formatString = this.settings.get('display-format-string');
-        this.hidePattern = this.settings.get('hide-pattern');
-        this.hideIfPatternZero = this.settings.get('hide-if-pattern-zero');
-        this.formatter.setFormatString(this.formatString);
-        this._updateButtonText();
-    },
 
     onParamChanged: function(self, key) {
         this.logger.debug(key + ' has changed');
