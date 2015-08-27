@@ -45,9 +45,6 @@ const ScrollablePopupMenu = new Lang.Class({
         global.focus_manager.add_group(this.actor);
         this.actor.reactive = true;
 
-        if (this.sourceActor) {
-            this._keyPressId = this.sourceActor.connect('key-press-event', Lang.bind(this, this._onKeyPress));
-        }
         this._openedSubMenu = null;
     },
 
