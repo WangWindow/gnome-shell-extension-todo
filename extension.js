@@ -54,7 +54,6 @@ const TodoTxtManager = new Lang.Class({
     schema: null,
     settings: null,
     autoarchive: false,
-    connectedSignals: null,
     tasks: null,
     debugLevel: Shared.LOG_ERROR,
     groupBy: null,
@@ -769,17 +768,7 @@ const TodoTxtManager = new Lang.Class({
         this._cancel_monitors();
         global.display.remove_keybinding(openKey);
         global.display.remove_keybinding(focusKey);
-        let letSettings = this.settings.getGioSettings();
-        if (this.connectedSignals !== null) {
-            this.connectedSignals.forEach(function(signal) {
-                    if (signal) {
-                        letSettings.disconnect(signal);
-                    }
-                }
-
-            );
-        }
-        this.connectedSignals = null;
+        this.settings.unregisterCallbacks();
     },
 
     onTodoFileChanged: function() {
