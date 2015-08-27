@@ -32,7 +32,7 @@ const TopBar = new Lang.Class({
         });
 
         let parameters = Params.parse(params, {
-            initialText: '[...]',
+            initialText: '...',
             logger: null,
             decorator: null,
             taskInfoProvider: null,
@@ -114,12 +114,18 @@ const TopBar = new Lang.Class({
     },
 
     _setBusy: function(busy) {
-        this.buttonText.set_text('[...]');
+        this._updateButtonText({
+            'unarchived': '...',
+            'undone': '...'
+        });
         this._changeIcon('content-loading-symbolic');
     },
 
     _setError: function(error) {
-        this.buttonText.set_text('[ X ]');
+        this._updateButtonText({
+            'unarchived': ' X ',
+            'undone': ' X '
+        });
         this._changeIcon('dialog-error-symbolic');
     },
 
@@ -159,9 +165,12 @@ const TopBar = new Lang.Class({
         }
     },
 
-    _updateButtonText: function() {
+    _updateButtonText: function(formatterOverrides) {
+        let overrides = Utils.getDefaultIfInvalid(formatterOverrides, null);
         try {
-            this.buttonText.set_text('[' + this.formatter.getString() + ']');
+            this.buttonText.set_text(this.formatter.getString({
+                overrideReplacements: overrides
+            }));
         }
         catch (exception) {
             this.logger.error('Error while parsing button pattern: ' + exception);

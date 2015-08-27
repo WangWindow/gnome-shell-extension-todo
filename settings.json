@@ -342,7 +342,7 @@
             "display-format-string":
             {
                 "type": "string",
-                "default_value": "{unarchived}",
+                "default_value": "[{unarchived}]",
                 "summary": "Format string that specifies what is displayed in the top bar. Supported tokens: {unarchived} to show the number of tasks that were not yet archived and {undone} to show the number of tasks that are not yet completed.",
                 "human_name":"Template string for display",
                 "help":"Template that determines what is displayed in the top bar"
