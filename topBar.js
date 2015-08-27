@@ -144,7 +144,9 @@ const TopBar = new Lang.Class({
             return;
         }
         try {
-            let parsed = Parser.evaluate(this.formatter.getString(this.hidePattern));
+            let parsed = Parser.evaluate(this.formatter.getString({
+                formatString: this.hidePattern
+            }));
             if (parsed !== 0) {
                 return;
             }
