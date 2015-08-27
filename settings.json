@@ -351,9 +351,9 @@
             {
                 "type" :"integer",
                 "default_value": "0",
-                "summary": "What to hide in the top bar the specified pattern equals zero",
+                "summary": "What to hide in the top bar if the specified pattern equals zero",
                 "human_name":"Hide if pattern is zero",
-                "help":"What to hide in the top bar the specified pattern equals zero",
+                "help":"If the specified pattern is zero, the elements specified here will be hidden",
                 "extra_params":
                 {
                     "options":

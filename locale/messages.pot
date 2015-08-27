@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-08-28 15:53+0200\n"
+"POT-Creation-Date: 2015-08-28 16:18+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -405,10 +405,6 @@ msgid "Show new task entry"
 msgstr ""
 
 # settings.json
-msgid "What to hide in the top bar the specified pattern equals zero"
-msgstr ""
-
-# settings.json
 msgid "Level of debug information"
 msgstr ""
 
@@ -481,6 +477,10 @@ msgid "Contexts"
 msgstr ""
 
 # settings.json
+msgid "If this template evaluates to zero, the top bar element will be hidden. Shortcuts still work."
+msgstr ""
+
+# settings.json
 msgid "Show contexts"
 msgstr ""
 
@@ -505,7 +505,7 @@ msgid "The action that will initiate expansion and contraction of tasks"
 msgstr ""
 
 # settings.json
-msgid "If this template evaluates to zero, the top bar element will be hidden. Shortcuts still work."
+msgid "If the specified pattern is zero, the elements specified here will be hidden"
 msgstr ""
 
 # settings.json

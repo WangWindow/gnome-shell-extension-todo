@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-08-28 15:49+0200\n"
-"PO-Revision-Date: 2015-08-28 15:50+0200\n"
+"POT-Creation-Date: 2015-08-28 16:18+0200\n"
+"PO-Revision-Date: 2015-08-28 16:20+0200\n"
 "Last-Translator: Bart Libert <lapino@gmail.com>\n"
 "Language-Team: Dutch\n"
 "Language: nl\n"
@@ -350,11 +350,6 @@ msgstr "Toon verwijder taak knop"
 msgid "Show new task entry"
 msgstr "Toon veld voor nieuwe taak"
 
-msgid "What to hide in the top bar the specified pattern equals zero"
-msgstr ""
-"Wat er verborgen wordt in de bovenbalk als het onderstaande sjabloon gelijk "
-"is aan nul"
-
 msgid "Level of debug information"
 msgstr "Niveau van debuginformatie"
 
@@ -450,6 +445,13 @@ msgstr "Groupeer taken per"
 msgid "Contexts"
 msgstr "Contexten"
 
+msgid ""
+"If this template evaluates to zero, the top bar element will be hidden. "
+"Shortcuts still work."
+msgstr ""
+"Als dit sjabloon bij uitrekening nul oplevert, worden de geselecteerde "
+"element in de bovenbalk verborgen. Sneltoetsen blijven werken."
+
 msgid "Show contexts"
 msgstr "Toon contexten"
 
@@ -468,12 +470,12 @@ msgstr "Midden"
 msgid "The action that will initiate expansion and contraction of tasks"
 msgstr "Actie die in- en uitvouwen van taken veroorzaakt"
 
+# settings.json
 msgid ""
-"If this template evaluates to zero, the top bar element will be hidden. "
-"Shortcuts still work."
+"If the specified pattern is zero, the elements specified here will be hidden"
 msgstr ""
-"Als dit sjabloon bij uitrekening nul oplevert, worden de geselecteerde "
-"element in de bovenbalk verborgen. Sneltoetsen blijven werken."
+"Als het opgegeven sjabloon nul is, zullen de elementen die hier gekozen zijn "
+"niet weergegeven worden"
 
 msgid "Get color from theme"
 msgstr "Kleur uit thema"
