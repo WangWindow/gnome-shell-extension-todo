@@ -147,16 +147,15 @@ const PriorityMarkupWidget = new GObject.Class({
         let renderer = new Gtk.CellRendererToggle({
             activatable: true
         });
-        let _this = this;
-        renderer.connect('toggled', function(rend, iter) {
+        renderer.connect('toggled', Lang.bind(this, function(rend, iter) {
             let newActiveState = !rend.active;
             let [returnCode, row] = model.get_iter_from_string(iter);
             if (!returnCode) {
                 throw new Error('Something is broken!');
             }
             model.set(row, [attribute_column], [newActiveState]);
-            _this._updatePriorityStylingFromModelRow(model, row);
-        });
+            this._updatePriorityStylingFromModelRow(model, row);
+        }));
         column.pack_start(renderer, true);
         column.add_attribute(renderer, 'active', attribute_column);
         return column;
@@ -212,16 +211,15 @@ const PriorityMarkupWidget = new GObject.Class({
             editable: true
         });
 
-        let _this = this;
-        prioRend.connect('edited', function(rend, iter, newPrio) {
+        prioRend.connect('edited', Lang.bind(this, function(rend, iter, newPrio) {
             let [returnCode, row] = model.get_iter_from_string(iter);
             if (!returnCode) {
                 throw new Error('Something is broken!');
             }
             let oldPrio = model.get_value(row, [COL_PRIORITY]);
             model.set(row, [COL_PRIORITY], [newPrio]);
-            _this._updatePriorityStylingFromModelRow(model, row, oldPrio);
-        });
+            this._updatePriorityStylingFromModelRow(model, row, oldPrio);
+        }));
         prioCol.pack_start(prioRend, true);
         prioCol.add_attribute(prioRend, 'text', COL_PRIORITY);
 
@@ -237,7 +235,7 @@ const PriorityMarkupWidget = new GObject.Class({
         let colorRend = new ButtonCellRenderer.ButtonCellRenderer({
             activatable: true
         });
-        colorRend.connect('clicked', function(rend, iter) {
+        colorRend.connect('clicked', Lang.bind(this, function(rend, iter) {
             let [returnCode, row] = model.get_iter_from_string(iter);
             if (!returnCode) {
                 throw new Error('Something is broken!');
@@ -255,10 +253,10 @@ const PriorityMarkupWidget = new GObject.Class({
                     newColor = newColor_reference;
                 }
                 model.set(row, [COL_COLOR], [newColor.to_string()]);
-                _this._updatePriorityStylingFromModelRow(model, row);
+                this._updatePriorityStylingFromModelRow(model, row);
             }
             colorChooser.destroy();
-        });
+        }));
         colorCol.pack_start(colorRend, true);
         colorCol.add_attribute(colorRend, 'cell-background', COL_COLOR);
         colorCol.add_attribute(colorRend, 'sensitive', COL_CHANGE_COLOR);

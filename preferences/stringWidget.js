@@ -17,14 +17,13 @@ const StringWidget = new GObject.Class({
             hexpand: true
         });
         textFieldValue.set_text(this._settings.get(setting));
-        let _this = this;
         textFieldValue.connect('focus-out-event', Lang.bind(this, function(object) {
             log('Setting ' + setting + ' to ' + textFieldValue.get_text());
-            _this._settings.set(setting, textFieldValue.get_text());
+            this._settings.set(setting, textFieldValue.get_text());
         }));
         textFieldValue.connect('activate', Lang.bind(this, function(object) {
             log('Setting ' + setting + ' to ' + textFieldValue.get_text());
-            _this._settings.set(setting, textFieldValue.get_text());
+            this._settings.set(setting, textFieldValue.get_text());
         }));
         this._addHelp(textFieldValue);
         this.add(textFieldValue);

@@ -34,11 +34,10 @@ const SpinWidget = new GObject.Class({
 
         spinButton.set_value(this._settings.get(setting));
 
-        let _this = this;
-        spinButton.connect('value-changed', function(entry) {
+        spinButton.connect('value-changed', Lang.bind(this, function(entry) {
             log('changing ' + setting + ' to ' + entry.get_value_as_int());
-            _this._settings.set(setting, entry.get_value_as_int());
-        });
+            this._settings.set(setting, entry.get_value_as_int());
+        }));
 
         this._addHelp(spinButton);
         this.add(spinButton);

@@ -47,7 +47,6 @@ const IntegerWidget = new GObject.Class({
         comboBox.pack_start(cell, true);
         comboBox.add_attribute(cell, 'text', COL_COMBO_TEXT);
 
-        let _this = this;
         comboBox.connect('changed', Lang.bind(this, function(object) {
             let model = object.get_model();
             let [success, iter] = object.get_active_iter();
@@ -57,7 +56,7 @@ const IntegerWidget = new GObject.Class({
             let activeValue = model.get_value(iter, COL_COMBO_VALUE);
             let activeText = model.get_value(iter, COL_COMBO_TEXT);
             log('changing ' + setting + ' to ' + activeValue + ' (' + activeText + ')');
-            _this._settings.set(setting, activeValue);
+            this._settings.set(setting, activeValue);
             if ((typeof extraFunctionOnChange !== 'undefined') && (extraFunctionOnChange !==
                     null)) {
                 extraFunctionOnChange(activeValue);

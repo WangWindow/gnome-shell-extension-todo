@@ -168,21 +168,19 @@ const TodoTxtManager = new Lang.Class({
 
         let entryNewTask = this.newTask.clutter_text;
 
-        let _this = this;
-
-        entryNewTask.connect('key-press-event', function(o, e) {
+        entryNewTask.connect('key-press-event', Lang.bind(this, function(o, e) {
             let symbol = e.get_key_symbol();
             if ((symbol == Clutter.Return) || (symbol == Clutter.KP_Enter)) {
                 tasksMenu.close();
                 if (o.get_text() === '') {
                     return;
                 }
-                _this._updateButtonText(BUTTON_BUSY);
+                this._updateButtonText(BUTTON_BUSY);
                 let newTask = new JsTodo.TodoTxtItem(o.get_text());
-                _this.decorator.addLoggingToNamespace(newTask);
-                _this.addTask(newTask);
+                this.decorator.addLoggingToNamespace(newTask);
+                this.addTask(newTask);
             }
-        });
+        }));
     },
 
     _applyPriorityStyling: function(task, item) {
@@ -242,11 +240,10 @@ const TodoTxtManager = new Lang.Class({
 
     _addDoneButton: function(task, item) {
         let doneButton = this._createButton('object-select-symbolic');
-        let _this = this;
-        doneButton.connect('clicked', function() {
-            _this._updateButtonText(BUTTON_BUSY);
-            _this.completeTask(task);
-        });
+        doneButton.connect('clicked', Lang.bind(this, function() {
+            this._updateButtonText(BUTTON_BUSY);
+            this.completeTask(task);
+        }));
         item.addActor(doneButton);
     },
 
@@ -265,48 +262,44 @@ const TodoTxtManager = new Lang.Class({
 
     _addArchiveButton: function(task, item) {
         let archiveButton = this._createButton('document-save-symbolic');
-        let _this = this;
-        archiveButton.connect('clicked', function() {
-            _this._updateButtonText(BUTTON_BUSY);
-            _this.archiveTask(task);
-        });
+        archiveButton.connect('clicked', Lang.bind(this, function() {
+            this._updateButtonText(BUTTON_BUSY);
+            this.archiveTask(task);
+        }));
         item.actor.add_style_class_name('doneTaskItem');
         item.addActor(archiveButton);
     },
 
     _addDeleteButton: function(task, item) {
         let deleteButton = this._createButton('edit-delete-symbolic');
-        let _this = this;
-        deleteButton.connect('clicked', function() {
-            if (_this.confirmDelete) {
-                _this.menu.close();
-                _this._launchDeleteDialog(task);
+        deleteButton.connect('clicked', Lang.bind(this, function() {
+            if (this.confirmDelete) {
+                this.menu.close();
+                this._launchDeleteDialog(task);
             }
             else {
-                _this._updateButtonText(BUTTON_BUSY);
-                _this.removeTask(task);
+                this._updateButtonText(BUTTON_BUSY);
+                this.removeTask(task);
             }
-        });
+        }));
         item.addActor(deleteButton);
     },
 
     _addEditButton: function(task, item) {
         let editButton = this._createButton('input-keyboard-symbolic');
-        let _this = this;
-        editButton.connect('clicked', function() {
-            _this.menu.close();
-            _this._launchEditDialog(task);
-        });
+        editButton.connect('clicked', Lang.bind(this, function() {
+            this.menu.close();
+            this._launchEditDialog(task);
+        }));
         item.addActor(editButton);
     },
 
     _addPriorityButton: function(task, item, up) {
         let prioButton = this._createButton('go-' + ((up === true) ? 'up' : 'down') + '-symbolic');
-        let _this = this;
-        prioButton.connect('clicked', function() {
-            _this._updateButtonText(BUTTON_BUSY);
-            _this.modifyTaskPriority(task, up);
-        });
+        prioButton.connect('clicked', Lang.bind(this, function() {
+            this._updateButtonText(BUTTON_BUSY);
+            this.modifyTaskPriority(task, up);
+        }));
         item.addActor(prioButton);
     },
 
@@ -340,21 +333,19 @@ const TodoTxtManager = new Lang.Class({
 
     _launchEditDialog: function(task) {
         let oldTask = task;
-        let _this = this;
-        let editDialog = new EditDialog.EditDialog(function(newTask) {
-            _this.modifyTask(oldTask, newTask, true);
-        });
+        let editDialog = new EditDialog.EditDialog(Lang.bind(this, function(newTask) {
+            this.modifyTask(oldTask, newTask, true);
+        }));
         this.decorator.addLoggingToNamespace(editDialog);
         editDialog.open(task.toString());
     },
 
     _launchDeleteDialog: function(task) {
-        let _this = this;
         let confirmDialog = new ConfirmDialog.ConfirmDialog(_('Confirm removal'), _(
-            'Really delete the following task?') + '\n' + task.text, function() {
-            _this._updateButtonText(BUTTON_BUSY);
-            _this.removeTask(task);
-        });
+            'Really delete the following task?') + '\n' + task.text, Lang.bind(this, function() {
+            this._updateButtonText(BUTTON_BUSY);
+            this.removeTask(task);
+        }));
         this.decorator.addLoggingToNamespace(confirmDialog);
         confirmDialog.open();
     },
@@ -369,17 +360,16 @@ const TodoTxtManager = new Lang.Class({
         if (this.clickAction == Shared.CLICK_ACTION_NONE) {
             return item;
         }
-        let _this = this;
-        item.connect('activate', function() {
-            switch (_this.clickAction) {
+        item.connect('activate', Lang.bind(this, function() {
+            switch (this.clickAction) {
                 case Shared.CLICK_ACTION_EDIT:
-                    _this._launchEditDialog(task);
+                    this._launchEditDialog(task);
                     break;
                 case Shared.CLICK_ACTION_DONE:
-                    _this.completeTask(task);
+                    this.completeTask(task);
                     break;
             }
-        });
+        }));
         return item;
     },
 
@@ -565,19 +555,20 @@ const TodoTxtManager = new Lang.Class({
             this.menu.bottomSection.add((new PopupMenu.PopupSeparatorMenuItem()).actor);
             let editorSection = new PopupMenu.PopupMenuSection();
             let editorButton = new PopupMenu.PopupMenuItem(_('Open todo.txt file in text editor'));
-            let _this = this;
-            editorButton.connect('activate', function(object, event) {
+            editorButton.connect('activate', Lang.bind(this, function(object, event) {
                 try {
-                    Gio.AppInfo.launch_default_for_uri(GLib.filename_to_uri(_this.todofile, null),
+                    Gio.AppInfo.launch_default_for_uri(GLib.filename_to_uri(this.todofile, null),
                         global.create_app_launch_context(event.get_time(), 0));
                 }
                 catch (exception) {
                     let message = new Message(_('Cannot open file'),
-                        _('An error occured while trying to launch the default text editor: ') +
+                        _(
+                            'An error occured while trying to launch the default text editor: '
+                        ) +
                         exception.message);
                     message.open();
                 }
-            });
+            }));
             editorSection.addMenuItem(editorButton);
             this.menu.bottomSection.add(editorSection.actor);
         }
@@ -719,7 +710,7 @@ const TodoTxtManager = new Lang.Class({
         }));
         let createPath = GLib.build_pathv('/', [GLib.get_user_data_dir(), 'todo.txt']);
         let createItem = new PopupMenu.PopupMenuItem('> ' + _('Create todo.txt and done.txt file in ') +
-                createPath);
+            createPath);
         createItem.connect('activate', Lang.bind(this, function() {
             GLib.mkdir_with_parents(createPath, 493);
             let todoPath = GLib.build_filenamev([createPath, 'todo.txt']);
