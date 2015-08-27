@@ -34,7 +34,7 @@ help:
 	@echo "\tcheck     perform jshint checks on project code"
 	@echo "\tbeautify  style the code with js-beautify"
 	@echo "\tdep       download and setup external depencies"
-	@echo "\tclean     remove all temporary files (*.rej, *.orig, *.porig)"
+	@echo "\tclean     remove all temporary files (*.rej, *.orig, *.porig, *~)"
 	@echo "\trealclean remove all temporary files and external dependencies"
 	@echo "\trelease   tags repo with new version and creates a new zip file for distribution"
 	@echo "\tvalidate  validates settings.json file"
@@ -43,7 +43,7 @@ help:
 	@echo "\tinstall   prepares directory to be used as extension in gnome-shell"
 
 clean:
-	@find \( -name '*.rej' -or -name '*.orig' -or -name '*.porig' \) -exec rm -v '{}' \;
+	@find \( -name '*.rej' -or -name '*.orig' -or -name '*.porig' -or -name '*~' \) -exec rm -v '{}' \;
 
 realclean: clean
 	@rm -rvf third_party/gjsunit/ third_party/logDecorator/ third_party/optparse/ third_party/jsTodoTxt/ third_party/js_expression_eval/ third_party/logger/
