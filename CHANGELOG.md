@@ -4,7 +4,14 @@
 * Priority for archived tasks is now handled according to todo.txt standard (legacy behaviour still available)
 * Update installation instructions to reflect internal changes
 * Make task list scrollable
+* Enable showing an icon in the top bar
+* Better handling of missing or wrongly specified todo.txt file paths
+* Don't force the square brackets in the top bar interface
+* Bugfix: Debug level was not correctly applied at boot
+* Bugfix: Extension path was not always correctly detected
+* Enable earlier debugging
 * Internal changes (no functional impact):
+    * Move some internal code to external libraries
     * Get third party libraries from their repos instead of copying them to the project
     * Large redesign on settings handling
 
