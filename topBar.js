@@ -139,9 +139,9 @@ const TopBar = new Lang.Class({
         }
         try {
             let parsed = Parser.evaluate(this.formatter.getString(this.hidePattern));
-                if (parsed !== 0) {
-                    return;
-                }
+            if (parsed !== 0) {
+                return;
+            }
         }
         catch (exception) {
             this.logger.error('Error while parsing zero pattern: ' + exception);

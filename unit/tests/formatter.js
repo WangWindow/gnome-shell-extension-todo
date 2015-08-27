@@ -277,7 +277,9 @@ suite.addTest('get string with replacements - printf style replacements - pass f
     suite.formatter.setReplacement('d', 10);
     suite.formatter.setFormatString('%s %d');
     Unit.assertEquals(suite.formatter.getString(), 'string 10');
-    Unit.assertEquals(suite.formatter.getString('%d %s'), '10 string');
+    Unit.assertEquals(suite.formatter.getString({
+        formatString: '%d %s'
+    }), '10 string');
     Unit.assertEquals(suite.formatter.getString(), 'string 10');
 });
 
@@ -289,7 +291,9 @@ suite.addTest('get string with replacements - bracket replacements - pass format
     suite.formatter.setReplacement('somestring', 'this is a string');
     suite.formatter.setReplacement('somenumber', 43);
     Unit.assertEquals(suite.formatter.getString(), 'this is a string 43 this is a string');
-    Unit.assertEquals(suite.formatter.getString('{somenumber} {somestring}'), '43 this is a string');
+    Unit.assertEquals(suite.formatter.getString({
+        formatString: '{somenumber} {somestring}'
+    }), '43 this is a string');
     Unit.assertEquals(suite.formatter.getString(), 'this is a string 43 this is a string');
 });
 
@@ -304,10 +308,41 @@ suite.addTest('get string with replacements - bracket replacements from function
     });
     replacer.numberOfTasks = 3;
     Unit.assertEquals(suite.formatter.getString(), 'number of tasks: 3');
-    Unit.assertEquals(suite.formatter.getString('{numberoftasks} is the number of tasks'),
+    Unit.assertEquals(suite.formatter.getString({
+            formatString: '{numberoftasks} is the number of tasks'
+        }),
         '3 is the number of tasks');
     replacer.numberOfTasks = 4;
     Unit.assertEquals(suite.formatter.getString(), 'number of tasks: 4');
-    Unit.assertEquals(suite.formatter.getString('{numberoftasks} is the number of tasks'),
+    Unit.assertEquals(suite.formatter.getString({
+            formatString: '{numberoftasks} is the number of tasks'
+        }),
         '4 is the number of tasks');
+});
+
+suite.addTest('get string with replacements - bracket replacement with overrides', function() {
+    suite.formatter.setLeftDelimiter('{');
+    suite.formatter.setRightDelimiter('}');
+    suite.formatter.setTokenLength(0);
+    suite.formatter.setFormatString('a number: {anumber}, a string: {astring}');
+    suite.formatter.setReplacement('anumber', 3);
+    suite.formatter.setReplacement('astring', 'three');
+    Unit.assertEquals(suite.formatter.getString(), 'a number: 3, a string: three');
+    Unit.assertEquals(suite.formatter.getString({
+        formatString: 'is {astring} actually {anumber}?'
+    }), 'is three actually 3?');
+    Unit.assertEquals(suite.formatter.getString({
+        overrideReplacements: {
+            'astring': 'four',
+            'anumber': 4
+        }
+    }), 'a number: 4, a string: four');
+    Unit.assertEquals(suite.formatter.getString({
+        formatString: 'is {astring} actually {anumber}?',
+        overrideReplacements: {
+            'astring': 'four',
+            'anumber': 4
+        }
+    }), 'is four actually 4?');
+    Unit.assertEquals(suite.formatter.getString(), 'a number: 3, a string: three');
 });

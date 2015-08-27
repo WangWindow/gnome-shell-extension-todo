@@ -1,4 +1,5 @@
 const Class = imports.lang.Class;
+const Params = imports.misc.params;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Errors = Extension.imports.errors;
@@ -156,28 +157,33 @@ const Formatter = new Class({
         return this._padLeft(rightPadded, leftPadLength, padCharacter);
     },
 
-    _parseMatch: function(match, resultString) {
+    _parseMatch: function(match, resultString, overrideReplacements) {
         let token = match[TOKEN_POSITION];
-        if (typeof this._replacements[token] == 'undefined') {
+        let replacements = this._replacements;
+        if (overrideReplacements !== null) {
+            replacements = overrideReplacements;
+        }
+        if (typeof replacements[token] == 'undefined') {
             throw new Errors.UndefinedTokenError('No replacement defined for token ' + token, this.logger.error);
         }
         let replaceRegex = new RegExp(match[ORIG_REGEX_POSITION], 'g');
-        let paddedToken = this._padToken(this._replacements[token], match);
+        let paddedToken = this._padToken(replacements[token], match);
         return resultString.replace(replaceRegex, paddedToken);
     },
 
-    getString: function(formatString) {
-        let format = formatString;
-        if (typeof formatString == 'undefined' || formatString === null) {
-            format = this._format;
-        }
+    getString: function(params) {
+        let parameters = Params.parse(params, {
+            formatString: this._format,
+            overrideReplacements: null
+        });
+        let format = parameters.formatString;
         this._verifyConfiguration();
         let tokenPattern = this._getTokenPattern();
         let match = tokenPattern.exec(format);
 
         let resultString = format;
         while ((match !== null) && (typeof match != 'undefined')) {
-            resultString = this._parseMatch(match, resultString);
+            resultString = this._parseMatch(match, resultString, parameters.overrideReplacements);
             match = tokenPattern.exec(format);
         }
         return resultString;
