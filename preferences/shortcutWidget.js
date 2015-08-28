@@ -1,8 +1,9 @@
-const Gtk = imports.gi.Gtk;
 const GObject = imports.gi.GObject;
-const Lang = imports.lang;
+const Gtk = imports.gi.Gtk;
 const Params = imports.misc.params;
+
 const _ = imports.gettext.domain('todotxt').gettext;
+
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 
 const ShortcutWidget = new GObject.Class({

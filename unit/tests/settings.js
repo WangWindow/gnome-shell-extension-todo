@@ -1,13 +1,12 @@
+const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const FileUtils = imports.unit.lib.fileUtils;
 const GLib = imports.gi.GLib;
 const Gio = imports.gi.Gio;
+const Helper = imports.unit.lib.utest_helpers;
+const JsTextFile = imports.jsTextFile;
 const Params = imports.misc.params;
+const Settings = imports.settings.Settings;
 const Unit = imports.third_party.gjsunit.gjsunit;
-
-const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const Settings = Extension.imports.settings.Settings;
-const Helper = Extension.imports.unit.lib.utest_helpers;
-const JsTextFile = Extension.imports.jsTextFile;
 
 var suite = new Unit.Suite('Settings - error cases');
 

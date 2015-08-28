@@ -1,9 +1,6 @@
 const GLib = imports.gi.GLib;
 const Gdk = imports.gi.Gdk;
-
-const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const Markup = Extension.imports.markup;
-
+const Markup = imports.markup;
 const Unit = imports.third_party.gjsunit.gjsunit;
 
 var suite = new Unit.Suite('Markup');

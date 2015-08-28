@@ -1,7 +1,8 @@
-const Gtk = imports.gi.Gtk;
 const GObject = imports.gi.GObject;
+const Gtk = imports.gi.Gtk;
 const Lang = imports.lang;
 const Params = imports.misc.params;
+
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Utils = Extension.imports.utils;
 

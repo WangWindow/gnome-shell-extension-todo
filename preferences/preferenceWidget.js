@@ -1,5 +1,5 @@
-const Gtk = imports.gi.Gtk;
 const GObject = imports.gi.GObject;
+const Gtk = imports.gi.Gtk;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const _ = imports.gettext.domain('todotxt').gettext;
 

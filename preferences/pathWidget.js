@@ -1,10 +1,12 @@
-const Gtk = imports.gi.Gtk;
 const GObject = imports.gi.GObject;
+const Gtk = imports.gi.Gtk;
 const Lang = imports.lang;
+const Params = imports.misc.params;
+
+const Extension = imports.misc.extensionUtils.getCurrentExtension();
+
 const Gettext = imports.gettext.domain('todotxt');
 const _ = Gettext.gettext;
-const Params = imports.misc.params;
-const Extension = imports.misc.extensionUtils.getCurrentExtension();
 
 const PathWidget = new GObject.Class({
     Name: 'PathWidget',

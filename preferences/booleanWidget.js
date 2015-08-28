@@ -1,8 +1,6 @@
 const Gtk = imports.gi.Gtk;
 const GObject = imports.gi.GObject;
 const Lang = imports.lang;
-const Gettext = imports.gettext.domain('todotxt');
-const _ = Gettext.gettext;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 
 const BooleanWidget = new GObject.Class({

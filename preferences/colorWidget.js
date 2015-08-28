@@ -1,12 +1,10 @@
-const Gtk = imports.gi.Gtk;
 const GObject = imports.gi.GObject;
-const Lang = imports.lang;
-const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Gdk = imports.gi.Gdk;
-const Shared = Extension.imports.sharedConstants;
-const Gettext = imports.gettext.domain('todotxt');
-const _ = Gettext.gettext;
+const Gtk = imports.gi.Gtk;
+const Lang = imports.lang;
 const Params = imports.misc.params;
+
+const Extension = imports.misc.extensionUtils.getCurrentExtension();
 
 const ColorWidget = new GObject.Class({
     Name: 'ColorWidget',

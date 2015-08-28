@@ -8,8 +8,7 @@ const Formatter = Extension.imports.formatter.Formatter;
 const Shared = Extension.imports.sharedConstants;
 const Utils = Extension.imports.utils;
 
-const Third = Extension.imports.third_party;
-const Parser = Third.js_expression_eval.parser.Parser;
+const Parser = Extension.imports.third_party.js_expression_eval.parser.Parser;
 
 const TopBar = new Lang.Class({
     Name: 'TopBar',

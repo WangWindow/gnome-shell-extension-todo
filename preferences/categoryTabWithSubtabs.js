@@ -1,7 +1,5 @@
-const Gtk = imports.gi.Gtk;
 const GObject = imports.gi.GObject;
-const Lang = imports.lang;
-const Params = imports.misc.params;
+const Gtk = imports.gi.Gtk;
 
 const CategoryTabWithSubtabs = new GObject.Class({
     Name: 'CategoryTabWithSubtabs',

@@ -1,11 +1,8 @@
+const Helper = imports.unit.lib.utest_helpers;
+const JsTextFile = imports.jsTextFile;
 const Shell = imports.gi.Shell;
-
 const Unit = imports.third_party.gjsunit.gjsunit;
-
-const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const Helper = Extension.imports.unit.lib.utest_helpers;
-const JsTextFile = Extension.imports.jsTextFile;
-const Utils = Extension.imports.utils;
+const Utils = imports.utils;
 
 var init = new Unit.Suite('jsTextFile init');
 

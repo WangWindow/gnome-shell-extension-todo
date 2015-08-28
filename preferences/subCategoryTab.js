@@ -1,7 +1,6 @@
-const Gtk = imports.gi.Gtk;
 const GObject = imports.gi.GObject;
+const Gtk = imports.gi.Gtk;
 const Lang = imports.lang;
-const Params = imports.misc.params;
 
 const Gettext = imports.gettext.domain('todotxt');
 const _ = Gettext.gettext;

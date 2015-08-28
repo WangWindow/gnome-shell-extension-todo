@@ -1,10 +1,9 @@
-const Gtk = imports.gi.Gtk;
 const GObject = imports.gi.GObject;
+const Gtk = imports.gi.Gtk;
 const Lang = imports.lang;
-const Gettext = imports.gettext.domain('todotxt');
-const _ = Gettext.gettext;
-const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Params = imports.misc.params;
+
+const Extension = imports.misc.extensionUtils.getCurrentExtension();
 
 const SpinWidget = new GObject.Class({
     Name: 'SpinWidget',

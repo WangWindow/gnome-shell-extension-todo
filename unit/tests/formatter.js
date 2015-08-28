@@ -1,11 +1,8 @@
 const Class = imports.lang.Class;
-
+const Formatter = imports.formatter;
+const Helper = imports.unit.lib.utest_helpers;
 const Unit = imports.third_party.gjsunit.gjsunit;
-
-const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const Formatter = Extension.imports.formatter;
-const Helper = Extension.imports.unit.lib.utest_helpers;
-const Utils = Extension.imports.utils;
+const Utils = imports.utils;
 
 var suite = new Unit.Suite('Formatter');
 
