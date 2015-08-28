@@ -1,0 +1,579 @@
+# Chinese translations for bartl-todo.txt-bart.libert.gmail.com-e package
+# bartl-todo.txt-bart.libert.gmail.com-e 软件包的简体中文翻译.
+# Copyright (C) 2015 THE bartl-todo.txt-bart.libert.gmail.com-e'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the bartl-todo.txt-bart.libert.gmail.com-e package.
+# gmg <gmg137@live.com>, 2015.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2015-08-28 16:24+0200\n"
+"PO-Revision-Date: 2015-05-06 15:48+0800\n"
+"Last-Translator: gmg <gmg137@live.com>\n"
+"Language-Team: Chinese (simplified)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../preferences/pathWidget.js:17
+msgid "Select file"
+msgstr "选择文件"
+
+#: ../preferences/pathWidget.js:50
+msgid "Browse"
+msgstr "浏览"
+
+#: ../preferences/pathWidget.js:53
+msgid "No description"
+msgstr ""
+
+#: ../preferences/priorityMarkupWidget.js:93
+msgid "Wrong priority"
+msgstr "错误的优先"
+
+#: ../preferences/priorityMarkupWidget.js:107
+msgid "Duplicate priority: "
+msgstr "重复的优先:"
+
+#: ../preferences/priorityMarkupWidget.js:204
+msgid "Priority"
+msgstr "优先级"
+
+#: ../preferences/priorityMarkupWidget.js:228
+msgid "Change color"
+msgstr ""
+
+#: ../preferences/priorityMarkupWidget.js:231
+msgid "Color"
+msgstr "颜色"
+
+#: ../preferences/priorityMarkupWidget.js:265
+msgid "Bold"
+msgstr ""
+
+#: ../preferences/priorityMarkupWidget.js:266
+msgid "Italic"
+msgstr ""
+
+#: ../preferences/priorityMarkupWidget.js:277
+msgid "Add style"
+msgstr "添加样式"
+
+#: ../preferences/priorityMarkupWidget.js:284
+msgid "Please enter the priority"
+msgstr "请输入优先级"
+
+#: ../preferences/priorityMarkupWidget.js:286
+msgid "New priority style"
+msgstr "新的优先事项样式"
+
+#: ../preferences/priorityMarkupWidget.js:307
+msgid "Delete"
+msgstr "删除"
+
+#: ../preferences/shortcutWidget.js:41
+msgid "Function"
+msgstr "功能"
+
+#: ../preferences/shortcutWidget.js:83
+msgid "Key"
+msgstr "键"
+
+#: ../preferences/subCategoryTab.js:27
+msgid "Help"
+msgstr "帮助"
+
+msgid "Location of the text file that contains completed (archived) tasks"
+msgstr "包含 done.txt 任务文件的位置（存档）"
+
+msgid "Auto-add creation date to new tasks"
+msgstr "自动添加新任务的创建日期"
+
+msgid "Whether a button is shown to edit a task"
+msgstr "是否显示一个编辑任务的按钮"
+
+msgid "Open task list"
+msgstr "打开任务列表"
+
+msgid "Top Bar"
+msgstr "顶部面板"
+
+# settings.json
+msgid "Files"
+msgstr ""
+
+msgid "Whether a confirmation dialog is shown before deleting a task"
+msgstr "是否在删除任务之前显示确认对话框"
+
+msgid "Scroll up/down to contract/expand"
+msgstr "上/下 滚动来 展开/收缩"
+
+# settings.json
+msgid "Icon"
+msgstr ""
+
+#, fuzzy
+msgid "Put ungrouped tasks in separate group"
+msgstr "把末分组的任务放在单独的组"
+
+msgid "Both"
+msgstr "两者"
+
+msgid "Mark task as done or archive task"
+msgstr "标记为已完成的任务或存档任务"
+
+msgid "Whether projects are shown in the interface (does not affect grouping)"
+msgstr "是否在界面上显示项目(不影响分组)"
+
+#, fuzzy
+msgid "Debug"
+msgstr "高度级别"
+
+msgid "Display"
+msgstr "显示"
+
+msgid "Open task list and focus new task entry"
+msgstr "打开任务列表并聚焦到新建任务"
+
+msgid "Show projects"
+msgstr "显示项目"
+
+# settings.json
+msgid "Pattern to match for zero"
+msgstr ""
+
+msgid "Select location of done.txt file"
+msgstr "选择 done.txt 文件的位置"
+
+msgid "Truncate long tasks"
+msgstr "截断长的任务"
+
+msgid "This color will be used for URLs if 'Custom color' was selected above"
+msgstr "上面选择的颜色将用于 URL"
+
+# settings.json
+msgid "Warning"
+msgstr ""
+
+msgid "Same as task"
+msgstr "相同的任务"
+
+#, fuzzy
+msgid "Interface elements"
+msgstr "界面元素"
+
+msgid "Show change task priority buttons"
+msgstr "显示更改任务优先级按钮"
+
+msgid "What to do when a task is clicked"
+msgstr "当单击任务时"
+
+# settings.json
+msgid "Info"
+msgstr ""
+
+msgid "End"
+msgstr "结尾"
+
+msgid "Style priorities"
+msgstr "样式优先"
+
+msgid "Whether arrows are shown to increase or decrease the task priority"
+msgstr "是否显示两个用箭头表示的提升或降低任务优先级的按钮"
+
+# settings.json
+msgid "The way that tasks with different priorities are displayed"
+msgstr ""
+
+msgid "Location of the text file that contains the tasks in todo.txt syntax"
+msgstr "包含 todo.txt 语法任务的文本文件的位置"
+
+msgid "Whether long tasks are truncated if they exceed a specified width"
+msgstr "如果超过指定的宽度的任务将被截断"
+
+#, fuzzy
+msgid "Styles"
+msgstr "<b>样式</b>"
+
+#, fuzzy
+msgid "Whether contexts are shown in the interface (does not affect grouping)"
+msgstr "是否在界面上显示范围(不影响分组)"
+
+# settings.json
+msgid "Template string for display"
+msgstr ""
+
+msgid "Nothing"
+msgstr "无"
+
+msgid "Action on clicking task"
+msgstr "单击任务的行为"
+
+msgid "Projects"
+msgstr "项目"
+
+# settings.json
+msgid ""
+"Tasks will be truncated to this width (specified in pixels) if truncating is "
+"enabled"
+msgstr ""
+
+msgid "Select location of todo.txt file"
+msgstr "选择 todo.txt 文件的位置"
+
+# settings.json
+msgid "Priority on task completion"
+msgstr ""
+
+msgid ""
+"Whether a menu element is shown to open the todo.txt file in the default "
+"text editor"
+msgstr ""
+
+msgid "Method to expand/contract truncated tasks"
+msgstr "展开/收缩 截断任务的方法"
+
+msgid "Grouping"
+msgstr "分组"
+
+msgid "Debug level"
+msgstr "高度级别"
+
+#, fuzzy
+msgid "Custom color for URLS"
+msgstr "自定义的 URL 颜色"
+
+msgid "Truncating"
+msgstr "截断"
+
+msgid "Show done/archive task button"
+msgstr "显示 完成/归档 任务按钮"
+
+msgid "Whether tasks with a certain priority are shown in a specific style"
+msgstr "是否将具有某些优先级的任务显示为一个特定的样式"
+
+# settings.json
+msgid "Detail"
+msgstr ""
+
+msgid "Start"
+msgstr "开始"
+
+msgid "Whether a creation date is automatically added to newly created tasks"
+msgstr "是否将日期自动添加到新创建的任务"
+
+msgid "Hide if pattern is zero"
+msgstr "如果是任务数为零则启动隐藏模式"
+
+# settings.json
+msgid ""
+"Templates can contain the following patterns: \n"
+"\t{undone}: number of tasks that are not completed yet\n"
+"\t{unarchived}: number of tasks that are not archived yet\n"
+"\n"
+"You can also use a prefix to pad a number.\n"
+"The prefix consists of three elements:\n"
+"\tA number indicating the desired width. If the number is wider, no padding "
+"will be done\n"
+"\tA letter indicating the padding direction:\n"
+"\t\tl: Pad left\n"
+"\t\tr: Pad right\n"
+"\t\tL: Pad at both sides, but more at left side if uneven padding\n"
+"\t\tR: Pad at both sides, but more at right side if uneven padding\n"
+"\tThe character to pad with (optional, default is a space)\n"
+"\tA ':' to split the prefix and the wildcard\n"
+"\n"
+"Examples:\n"
+"\t{3lx:undone} will render as xx2 for 2 undone tasks\n"
+"\t{4R0:unarchived} will render as 0300 if there are 3 unarchived tasks\n"
+"\n"
+"Note that padding cannot be used for the zero-matching pattern"
+msgstr ""
+
+#, fuzzy
+msgid "Priority markup"
+msgstr "优先级"
+
+msgid "Confirm task deletion"
+msgstr "确认删除任务"
+
+msgid ""
+"Whether a button is shown to mark active tasks as completed or to archive "
+"completed tasks, if auto-archive is off"
+msgstr "是否显示一个按钮标记已完成的任务或存档完成的任务，如果是则关闭自动存档"
+
+# settings.json
+msgid "Keep with pri: prefix"
+msgstr ""
+
+# settings.json
+msgid "Keep as is (non-standard)"
+msgstr ""
+
+msgid "Custom color"
+msgstr "自定义颜色"
+
+msgid "When URLs are detected in a task, they will be displayed in this color"
+msgstr "当在任务中检测到 Url 时，它们将显示为这种颜色"
+
+msgid "No grouping"
+msgstr "没有分组"
+
+# settings.json
+msgid "If this is true, an icon will be shown in the top bar"
+msgstr ""
+
+msgid "Todo.txt location"
+msgstr "Todo.txt 位置 "
+
+msgid ""
+"Tasks that don't have the grouping priority can be put in a special "
+"'ungrouped' group, or shown outside any groups"
+msgstr ""
+
+msgid "Color for detected URLs"
+msgstr "检测到的 URL 颜色"
+
+# settings.json
+msgid "Flow"
+msgstr ""
+
+# settings.json
+msgid "Template that determines what is displayed in the top bar"
+msgstr ""
+
+msgid "Priorities"
+msgstr "优先级"
+
+msgid "Auto-archive done tasks"
+msgstr "自动存档完成的任务"
+
+# settings.json
+msgid "Error"
+msgstr ""
+
+msgid "Maximum task width in pixels"
+msgstr "以像素为单位的最大任务宽度"
+
+msgid "Edit task"
+msgstr "编辑任务"
+
+#, fuzzy
+msgid "Shortcuts"
+msgstr "<b>快捷键</b>"
+
+# settings.json
+msgid "Text"
+msgstr ""
+
+msgid "General"
+msgstr "通用"
+
+msgid "Location to truncate long tasks"
+msgstr "要截断长任务的位置"
+
+#, fuzzy
+msgid "Show icon"
+msgstr "显示范围"
+
+msgid "Show delete task button"
+msgstr "显示删除任务按钮"
+
+msgid "Show new task entry"
+msgstr "显示新建任务项"
+
+msgid "Level of debug information"
+msgstr "调试信息的级别"
+
+msgid "The location in the task text where the ellipsization will occur"
+msgstr ""
+
+msgid "Show 'open in text editor'"
+msgstr "显示'在文本编辑器中打开'"
+
+msgid "Done.txt location"
+msgstr "Done.txt 位置"
+
+msgid ""
+"Whether an entry field is shown to create new tasks (new tasks can also be "
+"added by modifying the todo.txt file)"
+msgstr ""
+
+#, fuzzy
+msgid "Tasks can be grouped together based on the selected property"
+msgstr "任务可以被组合在一起的基础上选定的属性"
+
+msgid ""
+"Whether completed tasks will be automatically archived (i.e. moved to the "
+"done.txt file)"
+msgstr "已完成的任务将被自动存档(移到 done.txt 文件)"
+
+msgid "Whether a button is shown to delete a task"
+msgstr "是否显示一个删除任务的按钮"
+
+# settings.json
+msgid ""
+"What should be done with the priority of a task when that task is completed"
+msgstr ""
+
+msgid "Show edit task button"
+msgstr "显示编辑任务按钮"
+
+msgid "Group tasks by"
+msgstr "任务分组按"
+
+msgid "Contexts"
+msgstr "范围"
+
+# settings.json
+msgid ""
+"If this template evaluates to zero, the top bar element will be hidden. "
+"Shortcuts still work."
+msgstr ""
+
+msgid "Show contexts"
+msgstr "显示范围"
+
+# settings.json
+msgid "Remove"
+msgstr ""
+
+msgid "Dedicated button"
+msgstr "专用按钮"
+
+msgid "URL Color"
+msgstr "URL 颜色"
+
+msgid "Middle"
+msgstr "中间"
+
+msgid "The action that will initiate expansion and contraction of tasks"
+msgstr "将启用任务的展开和收缩的行为"
+
+# settings.json
+msgid ""
+"If the specified pattern is zero, the elements specified here will be hidden"
+msgstr ""
+
+msgid "Get color from theme"
+msgstr "从主题获取颜色"
+
+#~ msgid "No"
+#~ msgstr "否"
+
+#~ msgid "Yes"
+#~ msgstr "是"
+
+#~ msgid "Edit task:"
+#~ msgstr "编辑任务:"
+
+#~ msgid "Cancel"
+#~ msgstr "取消"
+
+#~ msgid "Ok"
+#~ msgstr "是"
+
+#~ msgid " cannot be written. Please check its permissions"
+#~ msgstr "无法写入,请检查其权限。"
+
+#~ msgid "An error occured while writing to "
+#~ msgstr "写入时出错"
+
+#~ msgid "[...]"
+#~ msgstr "[...]"
+
+#~ msgid "New task..."
+#~ msgstr "新建任务..."
+
+#~ msgid "Confirm removal"
+#~ msgstr "确认删除"
+
+#~ msgid "Really delete the following task?"
+#~ msgstr "真的要删除下列任务?"
+
+#~ msgid "Open todo.txt file in text editor"
+#~ msgstr "在文本编辑器中打开 todo.txt 文件"
+
+#~ msgid "Cannot open file"
+#~ msgstr "无法打开文件"
+
+#~ msgid "An error occured while trying to launch the default text editor: "
+#~ msgstr "试图启动默认文本编辑器时出错:"
+
+#~ msgid "Ungrouped"
+#~ msgstr "未分组"
+
+#~ msgid "No valid todo.txt file specified"
+#~ msgstr "没有指定有效的 todo.txt 文件"
+
+#~ msgid "Select location in settings"
+#~ msgstr "在设置中选择位置"
+
+#~ msgid "Create todo.txt and done.txt file in "
+#~ msgstr "创建 todo.txt 和 done.txt 文件"
+
+#~ msgid "Error writing file"
+#~ msgstr "写入文件时出错"
+
+#~ msgid "Unknown error during file write: "
+#~ msgstr "在写文件时发生未知错误:"
+
+#~ msgid "<b>Files</b>"
+#~ msgstr "<b>文件</b>"
+
+#~ msgid "<b>General</b>"
+#~ msgstr "<b>全局</b>"
+
+#~ msgid ""
+#~ "The maximum width of tasks that is displayed. Longer tasks will be "
+#~ "truncated"
+#~ msgstr "显示的最大任务宽度,更长的任务将被截断"
+
+#~ msgid "Templates can contain the following patterns:"
+#~ msgstr "模板可以包含以下模式:"
+
+#~ msgid "number of tasks that are not completed yet"
+#~ msgstr "尚未完成的任务数"
+
+#~ msgid "number of tasks that are not archived yet"
+#~ msgstr "还没有存档的任务数"
+
+#~ msgid "You can also use a prefix to pad a number."
+#~ msgstr "你也可以使用一个前缀来标记数字."
+
+#~ msgid "The prefix consists of three elements:"
+#~ msgstr "前缀由三个元素组成:"
+
+#~ msgid ""
+#~ "A number indicating the desired width. If the number is wider, no padding "
+#~ "will be done"
+#~ msgstr "指示数字所需的宽度,如果该数字是宽泛的将不做填充"
+
+#~ msgid "A letter indicating the padding direction:"
+#~ msgstr "指示填充方向的一个字母:"
+
+#~ msgid "Pad left"
+#~ msgstr "靠左"
+
+#~ msgid "Pad right"
+#~ msgstr "靠右"
+
+#~ msgid "Examples:"
+#~ msgstr "示例:"
+
+#~ msgid "will render as"
+#~ msgstr "将呈现为"
+
+#~ msgid "for 2 undone tasks"
+#~ msgstr " 2 个未完成的任务"
+
+#~ msgid "if there are 3 unarchived tasks"
+#~ msgstr "如果有 3 未存档的任务"
+
+#~ msgid "Note that padding cannot be used for the zero-matching pattern"
+#~ msgstr "注意，不能用零填充模式"
+
+#~ msgid "<b>Priorities display</b>"
+#~ msgstr "<b>优先显示</b>"
