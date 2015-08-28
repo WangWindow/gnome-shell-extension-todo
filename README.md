@@ -70,6 +70,13 @@ Parts of this extension are based on:
 * [Todo list](https://extensions.gnome.org/extension/162/todo-list/) by bsaleil
 * [SettingsCenter](https://extensions.gnome.org/extension/341/settingscenter/) by Xes
 
+Additional code was contributed by:
+Nneko Branche
+Larissa Reis
+
+Translators:
+gmg137 (Chinese)
+
 Thank you!
 
 ##Licence
