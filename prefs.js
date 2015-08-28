@@ -5,13 +5,14 @@ const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Section = Extension.imports.preferences.subCategorySection.SubCategorySection;
 const Settings = Extension.imports.settings.Settings;
 const Subcategory = Extension.imports.preferences.subCategoryTab.SubCategoryTab;
+const Utils = Extension.imports.utils;
 
-const Gettext = imports.gettext.domain('todotxt');
-const _ = Gettext.gettext;
 
 const schema = 'org.gnome.shell.extensions.TodoTxt';
 
-function init() {}
+function init() {
+    Utils.initTranslations(Extension);
+}
 
 function buildPrefsWidget() {
     let prefs = new Prefs(schema);
@@ -34,10 +35,10 @@ const Prefs = new Lang.Class({
     buildSubCategorySection: function(category, subcategory) {
         let section = null;
         if (this.settings.getType(subcategory, category) == 'subsection') {
-            section = new Section(_(subcategory), this.settings.getHelp(subcategory));
+            section = new Section(subcategory, this.settings.getHelp(subcategory));
         }
         else {
-            section = new Subcategory(_(subcategory), this.settings.getHelp(subcategory));
+            section = new Subcategory(subcategory, this.settings.getHelp(subcategory));
         }
         for (let setting of this.settings.getAllInSubcontainer(category, subcategory)) {
             section.add(this.creator.getWidget(setting[0]));
@@ -46,7 +47,7 @@ const Prefs = new Lang.Class({
     },
 
     buildCategoryTab: function(category) {
-        let page = this.creator.getCategoryWidget(_(category));
+        let page = this.creator.getCategoryWidget(category);
         for (let subCategory of this.settings.getAllSubContainers(category)) {
             page.add(this.buildSubCategorySection(category, subCategory));
         }

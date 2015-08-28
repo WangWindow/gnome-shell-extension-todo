@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-04-16 10:38+0200\n"
-"PO-Revision-Date: 2015-04-16 10:39+0200\n"
+"POT-Creation-Date: 2015-08-28 15:49+0200\n"
+"PO-Revision-Date: 2015-08-28 15:50+0200\n"
 "Last-Translator: Bart Libert <bart.libert@gmail.com>\n"
 "Language-Team: English\n"
 "Language: en\n"
@@ -11,576 +11,460 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ../confirmDialog.js:42
-msgid "No"
-msgstr "No"
-
-#: ../confirmDialog.js:47
-msgid "Yes"
-msgstr "Yes"
-
-#: ../editDialog.js:24
-msgid "Edit task:"
-msgstr "Edit task:"
-
-#: ../editDialog.js:43
-msgid "Cancel"
-msgstr "Cancel"
-
-#: ../editDialog.js:48 ../messageDialog.js:41
-msgid "Ok"
-msgstr "Ok"
-
-#: ../errors.js:35
-msgid " cannot be written. Please check its permissions"
-msgstr " cannot be written. Please check its permissions"
-
-#: ../errors.js:45
-msgid "An error occured while writing to "
-msgstr "An error occured while writing to "
-
-#: ../extension.js:192
-msgid "[...]"
-msgstr "[...]"
-
-#: ../extension.js:254
-msgid "New task..."
-msgstr "New task..."
-
-#: ../extension.js:446
-msgid "Confirm removal"
-msgstr "Confirm removal"
-
-#: ../extension.js:447
-msgid "Really delete the following task?"
-msgstr "Really delete the following task?"
-
-#: ../extension.js:645
-msgid "Open todo.txt file in text editor"
-msgstr "Open todo.txt file in text editor"
-
-#: ../extension.js:653
-msgid "Cannot open file"
-msgstr "Cannot open file"
-
-#: ../extension.js:654
-msgid "An error occured while trying to launch the default text editor: "
-msgstr "An error occured while trying to launch the default text editor: "
-
-#: ../extension.js:688
-msgid "Ungrouped"
-msgstr "Ungrouped"
-
-#: ../extension.js:783
-msgid "No valid todo.txt file specified"
-msgstr "No valid todo.txt file specified"
-
-#: ../extension.js:784
-msgid "Select location in settings"
-msgstr "Select location in settings"
-
-#: ../extension.js:790
-msgid "Create todo.txt and done.txt file in "
-msgstr "Create todo.txt and done.txt file in "
-
-#: ../extension.js:973 ../extension.js:1026
-msgid "Error writing file"
-msgstr "Error writing file"
-
-#: ../extension.js:980 ../extension.js:1033
-msgid "Unknown error during file write: "
-msgstr "Unknown error during file write: "
-
-#: ../prefs.js:27
-msgid "Open task list"
-msgstr "Open task list"
-
-#: ../prefs.js:28
-msgid "Open task list and focus new task entry"
-msgstr "Open task list and focus new task entry"
-
-#: ../prefs.js:54
+#: ../preferences/pathWidget.js:17
 msgid "Select file"
 msgstr "Select file"
 
-#: ../prefs.js:91
-msgid "Duplicate priority: "
-msgstr "Duplicate priority: "
-
-#: ../prefs.js:107
-msgid "Wrong priority"
-msgstr "Wrong priority"
-
-#: ../prefs.js:208
+#: ../preferences/pathWidget.js:50
 msgid "Browse"
 msgstr "Browse"
 
-#: ../prefs.js:236
-msgid "<b>Files</b>"
-msgstr "<b>Files</b>"
-
-#: ../prefs.js:246
-msgid "Todo.txt location"
-msgstr "Todo.txt location"
-
-#: ../prefs.js:247
-msgid "Select location of todo.txt file"
-msgstr "Select location of todo.txt file"
-
-#: ../prefs.js:248
-msgid "Location of the text file that contains the tasks in todo.txt syntax"
-msgstr "Location of the text file that contains the tasks in todo.txt syntax"
-
-#: ../prefs.js:249
-msgid "Done.txt location"
-msgstr "Done.txt location"
-
-#: ../prefs.js:250
-msgid "Select location of done.txt file"
-msgstr "Select location of done.txt file"
-
-#: ../prefs.js:251
-msgid "Location of the text file that contains completed (archived) tasks"
-msgstr "Location of the text file that contains completed (archived) tasks"
-
-#: ../prefs.js:380
-msgid "<b>Shortcuts</b>"
-msgstr "<b>Shortcuts</b>"
-
-#: ../prefs.js:405
-msgid "Function"
-msgstr "Function"
-
-#: ../prefs.js:448
-msgid "Key"
-msgstr "Key"
-
-#: ../prefs.js:463
-msgid "<b>General</b>"
-msgstr "<b>General</b>"
-
-#: ../prefs.js:473
-msgid "Auto-archive done tasks"
-msgstr "Auto-archive done tasks"
-
-#: ../prefs.js:474
-msgid ""
-"Whether completed tasks will be automatically archived (i.e. moved to the "
-"done.txt file)"
-msgstr ""
-"Whether completed tasks will be automatically archived (i.e. moved to the "
-"done.txt file)"
-
-#: ../prefs.js:475
-msgid "Auto-add creation date to new tasks"
-msgstr "Auto-add creation date to new tasks"
-
-#: ../prefs.js:476
-msgid "Whether a creation date is automatically added to newly created tasks"
-msgstr "Whether a creation date is automatically added to newly created tasks"
-
-#: ../prefs.js:478
-msgid "Edit task"
-msgstr "Edit task"
-
-#: ../prefs.js:479
-msgid "Mark task as done or archive task"
-msgstr "Mark task as done or archive task"
-
-#: ../prefs.js:480
-msgid "Nothing"
-msgstr "Nothing"
-
-#: ../prefs.js:481
-msgid "Action on clicking task"
-msgstr "Action on clicking task"
-
-#: ../prefs.js:482
-msgid "What to do when a task is clicked"
-msgstr "What to do when a task is clicked"
-
-#: ../prefs.js:483
-msgid "Confirm task deletion"
-msgstr "Confirm task deletion"
-
-#: ../prefs.js:484
-msgid "Whether a confirmation dialog is shown before deleting a task"
-msgstr "Whether a confirmation dialog is shown before deleting a task"
-
-#: ../prefs.js:491
-msgid "Debug level"
-msgstr "Debug level"
-
-#: ../prefs.js:492
-msgid "Level of debug information"
-msgstr "Level of debug information"
-
-#: ../prefs.js:500
-msgid "Grouping"
-msgstr "Grouping"
-
-#: ../prefs.js:511
-msgid "No grouping"
-msgstr "No grouping"
-
-#: ../prefs.js:512
-msgid "Projects"
-msgstr "Projects"
-
-#: ../prefs.js:513
-msgid "Contexts"
-msgstr "Contexts"
-
-#: ../prefs.js:514
-msgid "Group tasks by"
-msgstr "Group tasks by"
-
-#: ../prefs.js:515
-msgid "Task can be grouped together based on the selected property"
-msgstr "Task can be grouped together based on the selected property"
-
-#: ../prefs.js:516
-msgid "Put ungrouped tasks in seperate group"
-msgstr "Put ungrouped tasks in seperate group"
-
-#: ../prefs.js:518
-msgid ""
-"Tasks that don't have the grouping priority can be put in a special "
-"'ungrouped' group, or shown outside any groups"
-msgstr ""
-"Tasks that don't have the grouping priority can be put in a special "
-"'ungrouped' group, or shown outside any groups"
-
-#: ../prefs.js:526
-msgid "Interface Elements"
-msgstr "Interface Elements"
-
-#: ../prefs.js:536
-msgid "Show done/archive task button"
-msgstr "Show done/archive task button"
-
-#: ../prefs.js:538
-msgid ""
-"Whether a button is shown to mark active tasks as completed or to archive "
-"completed tasks, if auto-archive is off"
-msgstr ""
-"Whether a button is shown to mark active tasks as completed or to archive "
-"completed tasks, if auto-archive is off"
-
-#: ../prefs.js:540
-msgid "Show delete task button"
-msgstr "Show delete task button"
-
-#: ../prefs.js:541
-msgid "Whether a button is shown to delete a task"
-msgstr "Whether a button is shown to delete a task"
-
-#: ../prefs.js:542
-msgid "Show edit task button"
-msgstr "Show edit task button"
-
-#: ../prefs.js:543
-msgid "Whether a button is shown to edit a task"
-msgstr "Whether a button is shown to edit a task"
-
-#: ../prefs.js:544
-msgid "Show change task priority buttons"
-msgstr "Show change task priority buttons"
-
-#: ../prefs.js:545
-msgid "Whether arrows are shown to increase or decrease the task priority"
-msgstr "Whether arrows are shown to increase or decrease the task priority"
-
-#: ../prefs.js:546
-msgid "Show projects"
-msgstr "Show projects"
-
-#: ../prefs.js:547
-msgid "Whether projects are shown in the interface (does not affect grouping)"
-msgstr "Whether projects are shown in the interface (does not affect grouping)"
-
-#: ../prefs.js:548
-msgid "Show contexts"
-msgstr "Show contexts"
-
-#: ../prefs.js:549
-msgid "Whether contexts are shown in the interace (does not affect grouping)"
-msgstr "Whether contexts are shown in the interace (does not affect grouping)"
-
-#: ../prefs.js:550
-msgid "Show new task entry"
-msgstr "Show new task entry"
-
-#: ../prefs.js:552
-msgid ""
-"Whether an entry field is shown to create new tasks (new tasks can also be "
-"added by modifying the todo.txt file)"
-msgstr ""
-"Whether an entry field is shown to create new tasks (new tasks can also be "
-"added by modifying the todo.txt file)"
-
-#: ../prefs.js:554
-msgid "Show 'open in text editor'"
-msgstr "Show 'open in text editor'"
-
-#: ../prefs.js:555
-msgid ""
-"Whether a menu element is shown to open the todo.txt file in the default "
-"text editor"
-msgstr ""
-"Whether a menu element is shown to open the todo.txt file in the default "
-"text editor"
-
-#: ../prefs.js:562
-msgid "Truncating"
-msgstr "Truncating"
-
-#: ../prefs.js:572
-msgid "Truncate long tasks"
-msgstr "Truncate long tasks"
-
-#: ../prefs.js:573
-msgid "Whether long tasks are truncated if they exceed a specified width"
-msgstr "Whether long tasks are truncated if they exceed a specified width"
-
-#: ../prefs.js:575
-msgid "Maximum task width in pixels"
-msgstr "Maximum task width in pixels"
-
-#: ../prefs.js:576
-msgid ""
-"The maximum width of tasks that is displayed. Longer tasks will be truncated"
-msgstr ""
-"The maximum width of tasks that is displayed. Longer tasks will be truncated"
-
-#: ../prefs.js:579
-msgid "Scroll up/down to contract/expand"
-msgstr "Scroll up/down to contract/expand"
-
-#: ../prefs.js:580
-msgid "Dedicated button"
-msgstr "Dedicated button"
-
-#: ../prefs.js:581
-msgid "Both"
-msgstr "Both"
-
-#: ../prefs.js:582
-msgid "Method to expand/contract truncated tasks"
-msgstr "Method to expand/contract truncated tasks"
-
-#: ../prefs.js:583
-msgid "The action that will initiate expansion and contraction of tasks"
-msgstr "The action that will initiate expansion and contraction of tasks"
-
-#: ../prefs.js:586
-msgid "Start"
-msgstr "Start"
-
-#: ../prefs.js:587
-msgid "Middle"
-msgstr "Middle"
-
-#: ../prefs.js:588
-msgid "End"
-msgstr "End"
-
-#: ../prefs.js:589
-msgid "Location to truncate long tasks"
-msgstr "Location to truncate long tasks"
-
-#: ../prefs.js:590
-msgid "The location in the task text where the ellipsization will occur"
-msgstr "The location in the task text where the ellipsization will occur"
-
-#: ../prefs.js:597
-msgid "Help"
-msgstr "Help"
-
-#: ../prefs.js:652
-msgid "Top Bar"
-msgstr "Top Bar"
-
-#: ../prefs.js:663
-msgid "Hide if pattern is zero"
-msgstr "Hide if pattern is zero"
-
-#: ../prefs.js:664
-msgid ""
-"Whether the top bar interface should be hidden if the pattern below equals "
-"zero"
-msgstr ""
-"Whether the top bar interface should be hidden if the pattern below equals "
-"zero"
-
-#: ../prefs.js:667
-msgid "Templates can contain the following patterns:"
-msgstr "Templates can contain the following patterns:"
-
-#: ../prefs.js:669
-msgid "number of tasks that are not completed yet"
-msgstr "number of tasks that are not completed yet"
-
-#: ../prefs.js:671
-msgid "number of tasks that are not archived yet"
-msgstr "number of tasks that are not archived yet"
-
-#: ../prefs.js:673
-msgid "You can also use a prefix to pad a number."
-msgstr "You can also use a prefix to pad a number."
-
-#: ../prefs.js:675
-msgid "The prefix consists of three elements:"
-msgstr "The prefix consists of three elements:"
-
-#: ../prefs.js:677
-msgid ""
-"A number indicating the desired width. If the number is wider, no padding "
-"will be done"
-msgstr ""
-"A number indicating the desired width. If the number is wider, no padding "
-"will be done"
-
-#: ../prefs.js:679
-msgid "A letter indicating the padding direction:"
-msgstr "A letter indicating the padding direction:"
-
-#: ../prefs.js:681
-msgid "Pad left"
-msgstr "Pad left"
-
-#: ../prefs.js:683
-msgid "Pad right"
-msgstr "Pad right"
-
-#: ../prefs.js:685
-msgid "Pad at both sides, but more at left side if uneven padding"
-msgstr "Pad at both sides, but more at left side if uneven padding"
-
-#: ../prefs.js:687
-msgid "Pad at both sides, but more at right side if uneven padding"
-msgstr "Pad at both sides, but more at right side if uneven padding"
-
-#: ../prefs.js:689
-msgid "The character to pad with (optional, default is a space)"
-msgstr "The character to pad with (optional, default is a space)"
-
-#: ../prefs.js:691
-msgid "A ':' to split the prefix and the wildcard"
-msgstr "A ':' to split the prefix and the wildcard"
-
-#: ../prefs.js:693
-msgid "Examples:"
-msgstr "Examples:"
-
-#: ../prefs.js:695 ../prefs.js:697
-msgid "will render as"
-msgstr "will render as"
-
-#: ../prefs.js:695
-msgid "for 2 undone tasks"
-msgstr "for 2 undone tasks"
-
-#: ../prefs.js:697
-msgid "if there are 3 unarchived tasks"
-msgstr "if there are 3 unarchived tasks"
-
-#: ../prefs.js:699
-msgid "Note that padding cannot be used for the zero-matching pattern"
-msgstr "Note that padding cannot be used for the zero-matching pattern"
-
-#: ../prefs.js:705
-msgid "URL Color"
-msgstr "URL Color"
-
-#: ../prefs.js:715
-msgid "Same as task"
-msgstr "Same as task"
-
-#: ../prefs.js:716
-msgid "Get color from theme"
-msgstr "Get color from theme"
-
-#: ../prefs.js:717
-msgid "Custom color"
-msgstr "Custom color"
-
-#: ../prefs.js:724
-msgid "Custom color for URLs"
-msgstr "Custom color for URLs"
-
-#: ../prefs.js:734 ../prefs.js:736
-msgid "This color will be used for URLs if 'Custom color' was selected above"
-msgstr "This color will be used for URLs if 'Custom color' was selected above"
-
-#: ../prefs.js:744
-msgid "Color for detected URLs"
-msgstr "Color for detected URLs"
-
-#: ../prefs.js:745
-msgid "When URLs are detected in a task, they will be displayed in this color"
-msgstr "When URLs are detected in a task, they will be displayed in this color"
-
-#: ../prefs.js:759
-msgid "<b>Priorities display</b>"
-msgstr "<b>Priorities display</b>"
-
-#: ../prefs.js:768
-msgid "Style priorities"
-msgstr "Style priorities"
-
-#: ../prefs.js:769
-msgid "Whether tasks with a certain priority are shown in a specific style"
-msgstr "Whether tasks with a certain priority are shown in a specific style"
-
-#: ../prefs.js:783
-msgid "General"
-msgstr "General"
-
-#: ../prefs.js:802
-msgid "Display"
-msgstr "Display"
-
-#: ../prefs.js:863
-msgid "<b>Styles</b>"
-msgstr "<b>Styles</b>"
-
-#: ../prefs.js:881
+#: ../preferences/pathWidget.js:53
+msgid "No description"
+msgstr "No description"
+
+#: ../preferences/priorityMarkupWidget.js:93
+msgid "Wrong priority"
+msgstr "Wrong priority"
+
+#: ../preferences/priorityMarkupWidget.js:107
+msgid "Duplicate priority: "
+msgstr "Duplicate priority: "
+
+#: ../preferences/priorityMarkupWidget.js:204
 msgid "Priority"
 msgstr "Priority"
 
-#: ../prefs.js:908
+#: ../preferences/priorityMarkupWidget.js:228
+msgid "Change color"
+msgstr "Change color"
+
+#: ../preferences/priorityMarkupWidget.js:231
 msgid "Color"
 msgstr "Color"
 
-#: ../prefs.js:954
-msgid "Add style"
-msgstr "Add style"
-
-#: ../prefs.js:961
-msgid "Please enter the priority"
-msgstr "Please enter the priority"
-
-#: ../prefs.js:963
-msgid "New priority style"
-msgstr "New priority style"
-
-#: ../prefs.js:983
-msgid "Delete"
-msgstr "Delete"
-
-#: ../prefs.js:1004
-msgid "Priorities"
-msgstr "Priorities"
-
-msgid "Select OK to delete item or cancel to abort"
-msgstr "Select OK to delete item or cancel to abort"
-
-msgid "Apply"
-msgstr "Apply"
-
+#: ../preferences/priorityMarkupWidget.js:265
 msgid "Bold"
 msgstr "Bold"
 
+#: ../preferences/priorityMarkupWidget.js:266
 msgid "Italic"
 msgstr "Italic"
+
+#: ../preferences/priorityMarkupWidget.js:277
+msgid "Add style"
+msgstr "Add style"
+
+#: ../preferences/priorityMarkupWidget.js:284
+msgid "Please enter the priority"
+msgstr "Please enter the priority"
+
+#: ../preferences/priorityMarkupWidget.js:286
+msgid "New priority style"
+msgstr "New priority style"
+
+#: ../preferences/priorityMarkupWidget.js:307
+msgid "Delete"
+msgstr "Delete"
+
+#: ../preferences/shortcutWidget.js:41
+msgid "Function"
+msgstr "Function"
+
+#: ../preferences/shortcutWidget.js:83
+msgid "Key"
+msgstr "Key"
+
+#: ../preferences/subCategoryTab.js:27
+msgid "Help"
+msgstr "Help"
+
+msgid "Location of the text file that contains completed (archived) tasks"
+msgstr "Location of the text file that contains completed (archived) tasks"
+
+msgid "Auto-add creation date to new tasks"
+msgstr "Auto-add creation date to new tasks"
+
+msgid "Whether a button is shown to edit a task"
+msgstr "Whether a button is shown to edit a task"
+
+msgid "Open task list"
+msgstr "Open task list"
+
+msgid "Top Bar"
+msgstr "Top Bar"
+
+msgid "Files"
+msgstr "Files"
+
+msgid "Whether a confirmation dialog is shown before deleting a task"
+msgstr "Whether a confirmation dialog is shown before deleting a task"
+
+msgid "Scroll up/down to contract/expand"
+msgstr "Scroll up/down to contract/expand"
+
+msgid "Icon"
+msgstr "Icon"
+
+msgid "Put ungrouped tasks in separate group"
+msgstr "Put ungrouped tasks in separate group"
+
+msgid "Both"
+msgstr "Both"
+
+msgid "Mark task as done or archive task"
+msgstr "Mark task as done or archive task"
+
+msgid "Whether projects are shown in the interface (does not affect grouping)"
+msgstr "Whether projects are shown in the interface (does not affect grouping)"
+
+msgid "Debug"
+msgstr "Debug"
+
+msgid "Display"
+msgstr "Display"
+
+msgid "Open task list and focus new task entry"
+msgstr "Open task list and focus new task entry"
+
+msgid "Show projects"
+msgstr "Show projects"
+
+msgid "Pattern to match for zero"
+msgstr "Pattern to match for zero"
+
+msgid "Select location of done.txt file"
+msgstr "Select location of done.txt file"
+
+msgid "Truncate long tasks"
+msgstr "Truncate long tasks"
+
+msgid "This color will be used for URLs if 'Custom color' was selected above"
+msgstr "This color will be used for URLs if 'Custom color' was selected above"
+
+msgid "Warning"
+msgstr "Warning"
+
+msgid "Same as task"
+msgstr "Same as task"
+
+msgid "Interface elements"
+msgstr "Interface elements"
+
+msgid "Show change task priority buttons"
+msgstr "Show change task priority buttons"
+
+msgid "What to do when a task is clicked"
+msgstr "What to do when a task is clicked"
+
+msgid "Info"
+msgstr "Info"
+
+msgid "End"
+msgstr "End"
+
+msgid "Style priorities"
+msgstr "Style priorities"
+
+msgid "Whether arrows are shown to increase or decrease the task priority"
+msgstr "Whether arrows are shown to increase or decrease the task priority"
+
+msgid "The way that tasks with different priorities are displayed"
+msgstr "The way that tasks with different priorities are displayed"
+
+msgid "Location of the text file that contains the tasks in todo.txt syntax"
+msgstr "Location of the text file that contains the tasks in todo.txt syntax"
+
+msgid "Whether long tasks are truncated if they exceed a specified width"
+msgstr "Whether long tasks are truncated if they exceed a specified width"
+
+msgid "Styles"
+msgstr "Styles"
+
+msgid "Whether contexts are shown in the interface (does not affect grouping)"
+msgstr "Whether contexts are shown in the interface (does not affect grouping)"
+
+msgid "Template string for display"
+msgstr "Template string for display"
+
+msgid "Nothing"
+msgstr "Nothing"
+
+msgid "Action on clicking task"
+msgstr "Action on clicking task"
+
+msgid "Projects"
+msgstr "Projects"
+
+msgid ""
+"Tasks will be truncated to this width (specified in pixels) if truncating is "
+"enabled"
+msgstr ""
+"Tasks will be truncated to this width (specified in pixels) if truncating is "
+"enabled"
+
+msgid "Select location of todo.txt file"
+msgstr "Select location of todo.txt file"
+
+msgid "Priority on task completion"
+msgstr "Priority on task completion"
+
+msgid ""
+"Whether a menu element is shown to open the todo.txt file in the default "
+"text editor"
+msgstr ""
+"Whether a menu element is shown to open the todo.txt file in the default "
+"text editor"
+
+msgid "Method to expand/contract truncated tasks"
+msgstr "Method to expand/contract truncated tasks"
+
+msgid "Grouping"
+msgstr "Grouping"
+
+msgid "Debug level"
+msgstr "Debug level"
+
+msgid "Custom color for URLS"
+msgstr "Custom color for URLS"
+
+msgid "Truncating"
+msgstr "Truncating"
+
+msgid "Show done/archive task button"
+msgstr "Show done/archive task button"
+
+msgid "Whether tasks with a certain priority are shown in a specific style"
+msgstr "Whether tasks with a certain priority are shown in a specific style"
+
+msgid "Detail"
+msgstr "Detail"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Whether a creation date is automatically added to newly created tasks"
+msgstr "Whether a creation date is automatically added to newly created tasks"
+
+msgid "Hide if pattern is zero"
+msgstr "Hide if pattern is zero"
+
+msgid "Priority markup"
+msgstr "Priority markup"
+
+msgid "Confirm task deletion"
+msgstr "Confirm task deletion"
+
+msgid ""
+"Whether a button is shown to mark active tasks as completed or to archive "
+"completed tasks, if auto-archive is off"
+msgstr ""
+"Whether a button is shown to mark active tasks as completed or to archive "
+"completed tasks, if auto-archive is off"
+
+msgid "Keep with pri: prefix"
+msgstr "Keep with pri: prefix"
+
+msgid "Keep as is (non-standard)"
+msgstr "Keep as is (non-standard)"
+
+msgid "Custom color"
+msgstr "Custom color"
+
+msgid "When URLs are detected in a task, they will be displayed in this color"
+msgstr "When URLs are detected in a task, they will be displayed in this color"
+
+msgid "No grouping"
+msgstr "No grouping"
+
+msgid "If this is true, an icon will be shown in the top bar"
+msgstr "If this is true, an icon will be shown in the top bar"
+
+msgid "Todo.txt location"
+msgstr "Todo.txt location"
+
+msgid ""
+"Tasks that don't have the grouping priority can be put in a special "
+"'ungrouped' group, or shown outside any groups"
+msgstr ""
+"Tasks that don't have the grouping priority can be put in a special "
+"'ungrouped' group, or shown outside any groups"
+
+msgid "Color for detected URLs"
+msgstr "Color for detected URLs"
+
+msgid "Flow"
+msgstr "Flow"
+
+msgid "Template that determines what is displayed in the top bar"
+msgstr "Template that determines what is displayed in the top bar"
+
+msgid "Priorities"
+msgstr "Priorities"
+
+msgid "Auto-archive done tasks"
+msgstr "Auto-archive done tasks"
+
+msgid "Error"
+msgstr "Error"
+
+msgid "Maximum task width in pixels"
+msgstr "Maximum task width in pixels"
+
+msgid "Edit task"
+msgstr "Edit task"
+
+msgid "Shortcuts"
+msgstr "Shortcuts"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "General"
+msgstr "General"
+
+msgid "Location to truncate long tasks"
+msgstr "Location to truncate long tasks"
+
+msgid "Show icon"
+msgstr "Show icon"
+
+msgid "Show delete task button"
+msgstr "Show delete task button"
+
+msgid "Show new task entry"
+msgstr "Show new task entry"
+
+msgid "What to hide in the top bar the specified pattern equals zero"
+msgstr "What to hide in the top bar the specified pattern equals zero"
+
+msgid "Level of debug information"
+msgstr "Level of debug information"
+
+msgid "The location in the task text where the ellipsization will occur"
+msgstr "The location in the task text where the ellipsization will occur"
+
+msgid "Show 'open in text editor'"
+msgstr "Show 'open in text editor'"
+
+msgid "Done.txt location"
+msgstr "Done.txt location"
+
+msgid ""
+"Whether an entry field is shown to create new tasks (new tasks can also be "
+"added by modifying the todo.txt file)"
+msgstr ""
+"Whether an entry field is shown to create new tasks (new tasks can also be "
+"added by modifying the todo.txt file)"
+
+msgid "Tasks can be grouped together based on the selected property"
+msgstr "Tasks can be grouped together based on the selected property"
+
+msgid ""
+"Whether completed tasks will be automatically archived (i.e. moved to the "
+"done.txt file)"
+msgstr ""
+"Whether completed tasks will be automatically archived (i.e. moved to the "
+"done.txt file)"
+
+msgid ""
+"Templates can contain the following patterns: \n"
+"\t{undone}: number of tasks that are not completed yet\n"
+"\t{unarchived}: number of tasks that are not archived yet\n"
+"\n"
+"You can also use a prefix to pad a number.\n"
+"The prefix consists of three elements:\n"
+"\tA number indicating the desired width. If the number is wider, no padding "
+"will be done\n"
+"\tA letter indicating the padding direction:\n"
+"\t\tl: Pad left\n"
+"\t\tr: Pad right\n"
+"\t\tL: Pad at both sides, but more at left side if uneven padding\n"
+"\t\tR: Pad at both sides, but more at right side if uneven padding\n"
+"\tThe character to pad with (optional, default is a space)\n"
+"\tA ':' to split the prefix and the wildcard\n"
+"\n"
+"Examples:\n"
+"\t{3lx:undone} will render as [xx2] for 2 undone tasks\n"
+"\t{4R0:unarchived} will render as [0300] if there are 3 unarchived tasks\n"
+"\n"
+"Note that padding cannot be used for the zero-matching pattern"
+msgstr ""
+"Templates can contain the following patterns: \n"
+"\t{undone}: number of tasks that are not completed yet\n"
+"\t{unarchived}: number of tasks that are not archived yet\n"
+"\n"
+"You can also use a prefix to pad a number.\n"
+"The prefix consists of three elements:\n"
+"\tA number indicating the desired width. If the number is wider, no padding "
+"will be done\n"
+"\tA letter indicating the padding direction:\n"
+"\t\tl: Pad left\n"
+"\t\tr: Pad right\n"
+"\t\tL: Pad at both sides, but more at left side if uneven padding\n"
+"\t\tR: Pad at both sides, but more at right side if uneven padding\n"
+"\tThe character to pad with (optional, default is a space)\n"
+"\tA ':' to split the prefix and the wildcard\n"
+"\n"
+"Examples:\n"
+"\t{3lx:undone} will render as [xx2] for 2 undone tasks\n"
+"\t{4R0:unarchived} will render as [0300] if there are 3 unarchived tasks\n"
+"\n"
+"Note that padding cannot be used for the zero-matching patternTemplates can "
+"contain the following patterns: \t{undone}: number of tasks that are not "
+"completed yet\t{unarchived}: number of tasks that are not archived yetYou "
+"can also use a prefix to pad a number.The prefix consists of three elements:"
+"\tA number indicating the desired width. If the number is wider, no padding "
+"will be done\tA letter indicating the padding direction:\t\tl: Pad left\t"
+"\tr: Pad right\t\tL: Pad at both sides, but more at left side if uneven "
+"padding\t\tR: Pad at both sides, but more at right side if uneven padding"
+"\tThe character to pad with (optional, default is a space)\tA ':' to split "
+"the prefix and the wildcardExamples:\t{3lx:undone} will render as [xx2] for "
+"2 undone tasks\t{4R0:unarchived} will render as [0300] if there are 3 "
+"unarchived tasksNote that padding cannot be used for the zero-matching "
+"pattern"
+
+msgid "Whether a button is shown to delete a task"
+msgstr "Whether a button is shown to delete a task"
+
+msgid ""
+"What should be done with the priority of a task when that task is completed"
+msgstr ""
+"What should be done with the priority of a task when that task is completed"
+
+msgid "Show edit task button"
+msgstr "Show edit task button"
+
+msgid "Group tasks by"
+msgstr "Group tasks by"
+
+msgid "Contexts"
+msgstr "Contexts"
+
+msgid "Show contexts"
+msgstr "Show contexts"
+
+msgid "Remove"
+msgstr "Remove"
+
+msgid "Dedicated button"
+msgstr "Dedicated button"
+
+msgid "URL Color"
+msgstr "URL Color"
+
+msgid "Middle"
+msgstr "Middle"
+
+msgid "The action that will initiate expansion and contraction of tasks"
+msgstr "The action that will initiate expansion and contraction of tasks"
+
+msgid ""
+"If this template evaluates to zero, the top bar element will be hidden. "
+"Shortcuts still work."
+msgstr ""
+"If this template evaluates to zero, the top bar element will be hidden. "
+"Shortcuts still work."
+
+msgid "Get color from theme"
+msgstr "Get color from theme"

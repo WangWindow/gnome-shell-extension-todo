@@ -2,9 +2,6 @@ const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Tab = Extension.imports.preferences.categoryTab.CategoryTab;
 const TabWithSubtabs = Extension.imports.preferences.categoryTabWithSubtabs.CategoryTabWithSubtabs;
 
-const Gettext = imports.gettext;
-const _ = Gettext.domain('todotxt').gettext;
-
 const PrefsCreator = new imports.lang.Class({
     Name: 'PrefsCreator',
     _settings: null,
@@ -29,9 +26,9 @@ const PrefsCreator = new imports.lang.Class({
 
     getCategoryWidget: function(category) {
         if (this._settings.hasSubcategories(category)) {
-            return new TabWithSubtabs(_(category));
+            return new TabWithSubtabs(category);
         }
-        return new Tab(_(category));
+        return new Tab(category);
     },
 });
 

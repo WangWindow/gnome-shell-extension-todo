@@ -1,3 +1,6 @@
+const GLib = imports.gi.GLib;
+const Gettext = imports.gettext;
+
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Logger = Extension.imports.third_party.logger.logger.Logger;
 const Shared = Extension.imports.sharedConstants;
@@ -40,4 +43,18 @@ function getDefaultIfInvalid(object, defaultValue) {
     }
     return object;
 }
+
+function initTranslations(extension) {
+    let localeDir = extension.dir.get_child('locale').get_path();
+
+    // Extension installed in .local
+    if (GLib.file_test(localeDir, GLib.FileTest.EXISTS)) {
+        Gettext.bindtextdomain('todotxt', localeDir);
+    }
+    // Extension installed system-wide
+    else {
+        Gettext.bindtextdomain('todotxt', extension.metadata.locale);
+    }
+}
+
 /* vi: set expandtab tabstop=4 shiftwidth=4: */

@@ -6,6 +6,8 @@ const Params = imports.misc.params;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Utils = Extension.imports.utils;
 
+const _ = imports.gettext.domain('todotxt').gettext;
+
 const COL_COMBO_VALUE = 0;
 const COL_COMBO_TEXT = 1;
 
@@ -37,7 +39,7 @@ const IntegerWidget = new GObject.Class({
                     continue;
                 }
                 let row = model.insert(parseInt(i));
-                model.set(row, [COL_COMBO_VALUE, COL_COMBO_TEXT], [parseInt(i), indexedOptions[i]]);
+                model.set(row, [COL_COMBO_VALUE, COL_COMBO_TEXT], [parseInt(i), _(indexedOptions[i])]);
                 if (model.get_value(row, COL_COMBO_VALUE) === this._settings.get(setting)) {
                     comboBox.set_active_iter(row);
                 }

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-04-16 10:38+0200\n"
+"POT-Creation-Date: 2015-08-28 15:53+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,549 +17,498 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../confirmDialog.js:42
-msgid "No"
-msgstr ""
-
-#: ../confirmDialog.js:47
-msgid "Yes"
-msgstr ""
-
-#: ../editDialog.js:24
-msgid "Edit task:"
-msgstr ""
-
-#: ../editDialog.js:43
-msgid "Cancel"
-msgstr ""
-
-#: ../editDialog.js:48 ../messageDialog.js:41
-msgid "Ok"
-msgstr ""
-
-#: ../errors.js:35
-msgid " cannot be written. Please check its permissions"
-msgstr ""
-
-#: ../errors.js:45
-msgid "An error occured while writing to "
-msgstr ""
-
-#: ../extension.js:192
-msgid "[...]"
-msgstr ""
-
-#: ../extension.js:254
-msgid "New task..."
-msgstr ""
-
-#: ../extension.js:446
-msgid "Confirm removal"
-msgstr ""
-
-#: ../extension.js:447
-msgid "Really delete the following task?"
-msgstr ""
-
-#: ../extension.js:645
-msgid "Open todo.txt file in text editor"
-msgstr ""
-
-#: ../extension.js:653
-msgid "Cannot open file"
-msgstr ""
-
-#: ../extension.js:654
-msgid "An error occured while trying to launch the default text editor: "
-msgstr ""
-
-#: ../extension.js:688
-msgid "Ungrouped"
-msgstr ""
-
-#: ../extension.js:783
-msgid "No valid todo.txt file specified"
-msgstr ""
-
-#: ../extension.js:784
-msgid "Select location in settings"
-msgstr ""
-
-#: ../extension.js:790
-msgid "Create todo.txt and done.txt file in "
-msgstr ""
-
-#: ../extension.js:973 ../extension.js:1026
-msgid "Error writing file"
-msgstr ""
-
-#: ../extension.js:980 ../extension.js:1033
-msgid "Unknown error during file write: "
-msgstr ""
-
-#: ../prefs.js:27
-msgid "Open task list"
-msgstr ""
-
-#: ../prefs.js:28
-msgid "Open task list and focus new task entry"
-msgstr ""
-
-#: ../prefs.js:54
+#: ../preferences/pathWidget.js:17
 msgid "Select file"
 msgstr ""
 
-#: ../prefs.js:91
-msgid "Duplicate priority: "
-msgstr ""
-
-#: ../prefs.js:107
-msgid "Wrong priority"
-msgstr ""
-
-#: ../prefs.js:208
+#: ../preferences/pathWidget.js:50
 msgid "Browse"
 msgstr ""
 
-#: ../prefs.js:236
-msgid "<b>Files</b>"
+#: ../preferences/pathWidget.js:53
+msgid "No description"
 msgstr ""
 
-#: ../prefs.js:246
-msgid "Todo.txt location"
+#: ../preferences/priorityMarkupWidget.js:93
+msgid "Wrong priority"
 msgstr ""
 
-#: ../prefs.js:247
-msgid "Select location of todo.txt file"
+#: ../preferences/priorityMarkupWidget.js:107
+msgid "Duplicate priority: "
 msgstr ""
 
-#: ../prefs.js:248
-msgid "Location of the text file that contains the tasks in todo.txt syntax"
-msgstr ""
-
-#: ../prefs.js:249
-msgid "Done.txt location"
-msgstr ""
-
-#: ../prefs.js:250
-msgid "Select location of done.txt file"
-msgstr ""
-
-#: ../prefs.js:251
-msgid "Location of the text file that contains completed (archived) tasks"
-msgstr ""
-
-#: ../prefs.js:380
-msgid "<b>Shortcuts</b>"
-msgstr ""
-
-#: ../prefs.js:405
-msgid "Function"
-msgstr ""
-
-#: ../prefs.js:448
-msgid "Key"
-msgstr ""
-
-#: ../prefs.js:463
-msgid "<b>General</b>"
-msgstr ""
-
-#: ../prefs.js:473
-msgid "Auto-archive done tasks"
-msgstr ""
-
-#: ../prefs.js:474
-msgid ""
-"Whether completed tasks will be automatically archived (i.e. moved to the "
-"done.txt file)"
-msgstr ""
-
-#: ../prefs.js:475
-msgid "Auto-add creation date to new tasks"
-msgstr ""
-
-#: ../prefs.js:476
-msgid "Whether a creation date is automatically added to newly created tasks"
-msgstr ""
-
-#: ../prefs.js:478
-msgid "Edit task"
-msgstr ""
-
-#: ../prefs.js:479
-msgid "Mark task as done or archive task"
-msgstr ""
-
-#: ../prefs.js:480
-msgid "Nothing"
-msgstr ""
-
-#: ../prefs.js:481
-msgid "Action on clicking task"
-msgstr ""
-
-#: ../prefs.js:482
-msgid "What to do when a task is clicked"
-msgstr ""
-
-#: ../prefs.js:483
-msgid "Confirm task deletion"
-msgstr ""
-
-#: ../prefs.js:484
-msgid "Whether a confirmation dialog is shown before deleting a task"
-msgstr ""
-
-#: ../prefs.js:491
-msgid "Debug level"
-msgstr ""
-
-#: ../prefs.js:492
-msgid "Level of debug information"
-msgstr ""
-
-#: ../prefs.js:500
-msgid "Grouping"
-msgstr ""
-
-#: ../prefs.js:511
-msgid "No grouping"
-msgstr ""
-
-#: ../prefs.js:512
-msgid "Projects"
-msgstr ""
-
-#: ../prefs.js:513
-msgid "Contexts"
-msgstr ""
-
-#: ../prefs.js:514
-msgid "Group tasks by"
-msgstr ""
-
-#: ../prefs.js:515
-msgid "Task can be grouped together based on the selected property"
-msgstr ""
-
-#: ../prefs.js:516
-msgid "Put ungrouped tasks in seperate group"
-msgstr ""
-
-#: ../prefs.js:518
-msgid ""
-"Tasks that don't have the grouping priority can be put in a special "
-"'ungrouped' group, or shown outside any groups"
-msgstr ""
-
-#: ../prefs.js:526
-msgid "Interface Elements"
-msgstr ""
-
-#: ../prefs.js:536
-msgid "Show done/archive task button"
-msgstr ""
-
-#: ../prefs.js:538
-msgid ""
-"Whether a button is shown to mark active tasks as completed or to archive "
-"completed tasks, if auto-archive is off"
-msgstr ""
-
-#: ../prefs.js:540
-msgid "Show delete task button"
-msgstr ""
-
-#: ../prefs.js:541
-msgid "Whether a button is shown to delete a task"
-msgstr ""
-
-#: ../prefs.js:542
-msgid "Show edit task button"
-msgstr ""
-
-#: ../prefs.js:543
-msgid "Whether a button is shown to edit a task"
-msgstr ""
-
-#: ../prefs.js:544
-msgid "Show change task priority buttons"
-msgstr ""
-
-#: ../prefs.js:545
-msgid "Whether arrows are shown to increase or decrease the task priority"
-msgstr ""
-
-#: ../prefs.js:546
-msgid "Show projects"
-msgstr ""
-
-#: ../prefs.js:547
-msgid "Whether projects are shown in the interface (does not affect grouping)"
-msgstr ""
-
-#: ../prefs.js:548
-msgid "Show contexts"
-msgstr ""
-
-#: ../prefs.js:549
-msgid "Whether contexts are shown in the interace (does not affect grouping)"
-msgstr ""
-
-#: ../prefs.js:550
-msgid "Show new task entry"
-msgstr ""
-
-#: ../prefs.js:552
-msgid ""
-"Whether an entry field is shown to create new tasks (new tasks can also be "
-"added by modifying the todo.txt file)"
-msgstr ""
-
-#: ../prefs.js:554
-msgid "Show 'open in text editor'"
-msgstr ""
-
-#: ../prefs.js:555
-msgid ""
-"Whether a menu element is shown to open the todo.txt file in the default "
-"text editor"
-msgstr ""
-
-#: ../prefs.js:562
-msgid "Truncating"
-msgstr ""
-
-#: ../prefs.js:572
-msgid "Truncate long tasks"
-msgstr ""
-
-#: ../prefs.js:573
-msgid "Whether long tasks are truncated if they exceed a specified width"
-msgstr ""
-
-#: ../prefs.js:575
-msgid "Maximum task width in pixels"
-msgstr ""
-
-#: ../prefs.js:576
-msgid ""
-"The maximum width of tasks that is displayed. Longer tasks will be truncated"
-msgstr ""
-
-#: ../prefs.js:579
-msgid "Scroll up/down to contract/expand"
-msgstr ""
-
-#: ../prefs.js:580
-msgid "Dedicated button"
-msgstr ""
-
-#: ../prefs.js:581
-msgid "Both"
-msgstr ""
-
-#: ../prefs.js:582
-msgid "Method to expand/contract truncated tasks"
-msgstr ""
-
-#: ../prefs.js:583
-msgid "The action that will initiate expansion and contraction of tasks"
-msgstr ""
-
-#: ../prefs.js:586
-msgid "Start"
-msgstr ""
-
-#: ../prefs.js:587
-msgid "Middle"
-msgstr ""
-
-#: ../prefs.js:588
-msgid "End"
-msgstr ""
-
-#: ../prefs.js:589
-msgid "Location to truncate long tasks"
-msgstr ""
-
-#: ../prefs.js:590
-msgid "The location in the task text where the ellipsization will occur"
-msgstr ""
-
-#: ../prefs.js:597
-msgid "Help"
-msgstr ""
-
-#: ../prefs.js:652
-msgid "Top Bar"
-msgstr ""
-
-#: ../prefs.js:663
-msgid "Hide if pattern is zero"
-msgstr ""
-
-#: ../prefs.js:664
-msgid ""
-"Whether the top bar interface should be hidden if the pattern below equals "
-"zero"
-msgstr ""
-
-#: ../prefs.js:667
-msgid "Templates can contain the following patterns:"
-msgstr ""
-
-#: ../prefs.js:669
-msgid "number of tasks that are not completed yet"
-msgstr ""
-
-#: ../prefs.js:671
-msgid "number of tasks that are not archived yet"
-msgstr ""
-
-#: ../prefs.js:673
-msgid "You can also use a prefix to pad a number."
-msgstr ""
-
-#: ../prefs.js:675
-msgid "The prefix consists of three elements:"
-msgstr ""
-
-#: ../prefs.js:677
-msgid ""
-"A number indicating the desired width. If the number is wider, no padding "
-"will be done"
-msgstr ""
-
-#: ../prefs.js:679
-msgid "A letter indicating the padding direction:"
-msgstr ""
-
-#: ../prefs.js:681
-msgid "Pad left"
-msgstr ""
-
-#: ../prefs.js:683
-msgid "Pad right"
-msgstr ""
-
-#: ../prefs.js:685
-msgid "Pad at both sides, but more at left side if uneven padding"
-msgstr ""
-
-#: ../prefs.js:687
-msgid "Pad at both sides, but more at right side if uneven padding"
-msgstr ""
-
-#: ../prefs.js:689
-msgid "The character to pad with (optional, default is a space)"
-msgstr ""
-
-#: ../prefs.js:691
-msgid "A ':' to split the prefix and the wildcard"
-msgstr ""
-
-#: ../prefs.js:693
-msgid "Examples:"
-msgstr ""
-
-#: ../prefs.js:695 ../prefs.js:697
-msgid "will render as"
-msgstr ""
-
-#: ../prefs.js:695
-msgid "for 2 undone tasks"
-msgstr ""
-
-#: ../prefs.js:697
-msgid "if there are 3 unarchived tasks"
-msgstr ""
-
-#: ../prefs.js:699
-msgid "Note that padding cannot be used for the zero-matching pattern"
-msgstr ""
-
-#: ../prefs.js:705
-msgid "URL Color"
-msgstr ""
-
-#: ../prefs.js:715
-msgid "Same as task"
-msgstr ""
-
-#: ../prefs.js:716
-msgid "Get color from theme"
-msgstr ""
-
-#: ../prefs.js:717
-msgid "Custom color"
-msgstr ""
-
-#: ../prefs.js:724
-msgid "Custom color for URLs"
-msgstr ""
-
-#: ../prefs.js:734 ../prefs.js:736
-msgid "This color will be used for URLs if 'Custom color' was selected above"
-msgstr ""
-
-#: ../prefs.js:744
-msgid "Color for detected URLs"
-msgstr ""
-
-#: ../prefs.js:745
-msgid "When URLs are detected in a task, they will be displayed in this color"
-msgstr ""
-
-#: ../prefs.js:759
-msgid "<b>Priorities display</b>"
-msgstr ""
-
-#: ../prefs.js:768
-msgid "Style priorities"
-msgstr ""
-
-#: ../prefs.js:769
-msgid "Whether tasks with a certain priority are shown in a specific style"
-msgstr ""
-
-#: ../prefs.js:783
-msgid "General"
-msgstr ""
-
-#: ../prefs.js:802
-msgid "Display"
-msgstr ""
-
-#: ../prefs.js:863
-msgid "<b>Styles</b>"
-msgstr ""
-
-#: ../prefs.js:881
+#: ../preferences/priorityMarkupWidget.js:204
 msgid "Priority"
 msgstr ""
 
-#: ../prefs.js:908
+#: ../preferences/priorityMarkupWidget.js:228
+msgid "Change color"
+msgstr ""
+
+#: ../preferences/priorityMarkupWidget.js:231
 msgid "Color"
 msgstr ""
 
-#: ../prefs.js:954
+#: ../preferences/priorityMarkupWidget.js:265
+msgid "Bold"
+msgstr ""
+
+#: ../preferences/priorityMarkupWidget.js:266
+msgid "Italic"
+msgstr ""
+
+#: ../preferences/priorityMarkupWidget.js:277
 msgid "Add style"
 msgstr ""
 
-#: ../prefs.js:961
+#: ../preferences/priorityMarkupWidget.js:284
 msgid "Please enter the priority"
 msgstr ""
 
-#: ../prefs.js:963
+#: ../preferences/priorityMarkupWidget.js:286
 msgid "New priority style"
 msgstr ""
 
-#: ../prefs.js:983
+#: ../preferences/priorityMarkupWidget.js:307
 msgid "Delete"
 msgstr ""
 
-#: ../prefs.js:1004
+#: ../preferences/shortcutWidget.js:41
+msgid "Function"
+msgstr ""
+
+#: ../preferences/shortcutWidget.js:83
+msgid "Key"
+msgstr ""
+
+#: ../preferences/subCategoryTab.js:27
+msgid "Help"
+msgstr ""
+# settings.json
+msgid "Location of the text file that contains completed (archived) tasks"
+msgstr ""
+
+# settings.json
+msgid "Auto-add creation date to new tasks"
+msgstr ""
+
+# settings.json
+msgid "Whether a button is shown to edit a task"
+msgstr ""
+
+# settings.json
+msgid "Open task list"
+msgstr ""
+
+# settings.json
+msgid "Top Bar"
+msgstr ""
+
+# settings.json
+msgid "Files"
+msgstr ""
+
+# settings.json
+msgid "Whether a confirmation dialog is shown before deleting a task"
+msgstr ""
+
+# settings.json
+msgid "Scroll up/down to contract/expand"
+msgstr ""
+
+# settings.json
+msgid "Icon"
+msgstr ""
+
+# settings.json
+msgid "Put ungrouped tasks in separate group"
+msgstr ""
+
+# settings.json
+msgid "Both"
+msgstr ""
+
+# settings.json
+msgid "Mark task as done or archive task"
+msgstr ""
+
+# settings.json
+msgid "Whether projects are shown in the interface (does not affect grouping)"
+msgstr ""
+
+# settings.json
+msgid "Debug"
+msgstr ""
+
+# settings.json
+msgid "Display"
+msgstr ""
+
+# settings.json
+msgid "Open task list and focus new task entry"
+msgstr ""
+
+# settings.json
+msgid "Show projects"
+msgstr ""
+
+# settings.json
+msgid "Pattern to match for zero"
+msgstr ""
+
+# settings.json
+msgid "Select location of done.txt file"
+msgstr ""
+
+# settings.json
+msgid "Truncate long tasks"
+msgstr ""
+
+# settings.json
+msgid "This color will be used for URLs if 'Custom color' was selected above"
+msgstr ""
+
+# settings.json
+msgid "Warning"
+msgstr ""
+
+# settings.json
+msgid "Same as task"
+msgstr ""
+
+# settings.json
+msgid "Interface elements"
+msgstr ""
+
+# settings.json
+msgid "Show change task priority buttons"
+msgstr ""
+
+# settings.json
+msgid "What to do when a task is clicked"
+msgstr ""
+
+# settings.json
+msgid "Info"
+msgstr ""
+
+# settings.json
+msgid "End"
+msgstr ""
+
+# settings.json
+msgid "Style priorities"
+msgstr ""
+
+# settings.json
+msgid "Whether arrows are shown to increase or decrease the task priority"
+msgstr ""
+
+# settings.json
+msgid "The way that tasks with different priorities are displayed"
+msgstr ""
+
+# settings.json
+msgid "Location of the text file that contains the tasks in todo.txt syntax"
+msgstr ""
+
+# settings.json
+msgid "Whether long tasks are truncated if they exceed a specified width"
+msgstr ""
+
+# settings.json
+msgid "Styles"
+msgstr ""
+
+# settings.json
+msgid "Whether contexts are shown in the interface (does not affect grouping)"
+msgstr ""
+
+# settings.json
+msgid "Template string for display"
+msgstr ""
+
+# settings.json
+msgid "Nothing"
+msgstr ""
+
+# settings.json
+msgid "Action on clicking task"
+msgstr ""
+
+# settings.json
+msgid "Projects"
+msgstr ""
+
+# settings.json
+msgid "Tasks will be truncated to this width (specified in pixels) if truncating is enabled"
+msgstr ""
+
+# settings.json
+msgid "Select location of todo.txt file"
+msgstr ""
+
+# settings.json
+msgid "Priority on task completion"
+msgstr ""
+
+# settings.json
+msgid "Whether a menu element is shown to open the todo.txt file in the default text editor"
+msgstr ""
+
+# settings.json
+msgid "Method to expand/contract truncated tasks"
+msgstr ""
+
+# settings.json
+msgid "Grouping"
+msgstr ""
+
+# settings.json
+msgid "Debug level"
+msgstr ""
+
+# settings.json
+msgid "Custom color for URLS"
+msgstr ""
+
+# settings.json
+msgid "Truncating"
+msgstr ""
+
+# settings.json
+msgid "Show done/archive task button"
+msgstr ""
+
+# settings.json
+msgid "Whether tasks with a certain priority are shown in a specific style"
+msgstr ""
+
+# settings.json
+msgid "Detail"
+msgstr ""
+
+# settings.json
+msgid "Start"
+msgstr ""
+
+# settings.json
+msgid "Whether a creation date is automatically added to newly created tasks"
+msgstr ""
+
+# settings.json
+msgid "Hide if pattern is zero"
+msgstr ""
+
+# settings.json
+msgid "Priority markup"
+msgstr ""
+
+# settings.json
+msgid "Confirm task deletion"
+msgstr ""
+
+# settings.json
+msgid "Whether a button is shown to mark active tasks as completed or to archive completed tasks, if auto-archive is off"
+msgstr ""
+
+# settings.json
+msgid "Keep with pri: prefix"
+msgstr ""
+
+# settings.json
+msgid "Keep as is (non-standard)"
+msgstr ""
+
+# settings.json
+msgid "Custom color"
+msgstr ""
+
+# settings.json
+msgid "When URLs are detected in a task, they will be displayed in this color"
+msgstr ""
+
+# settings.json
+msgid "No grouping"
+msgstr ""
+
+# settings.json
+msgid "If this is true, an icon will be shown in the top bar"
+msgstr ""
+
+# settings.json
+msgid "Todo.txt location"
+msgstr ""
+
+# settings.json
+msgid "Tasks that don't have the grouping priority can be put in a special 'ungrouped' group, or shown outside any groups"
+msgstr ""
+
+# settings.json
+msgid "Color for detected URLs"
+msgstr ""
+
+# settings.json
+msgid "Flow"
+msgstr ""
+
+# settings.json
+msgid "Template that determines what is displayed in the top bar"
+msgstr ""
+
+# settings.json
 msgid "Priorities"
 msgstr ""
+
+# settings.json
+msgid "Auto-archive done tasks"
+msgstr ""
+
+# settings.json
+msgid "Error"
+msgstr ""
+
+# settings.json
+msgid "Maximum task width in pixels"
+msgstr ""
+
+# settings.json
+msgid "Edit task"
+msgstr ""
+
+# settings.json
+msgid "Shortcuts"
+msgstr ""
+
+# settings.json
+msgid "Text"
+msgstr ""
+
+# settings.json
+msgid "General"
+msgstr ""
+
+# settings.json
+msgid "Location to truncate long tasks"
+msgstr ""
+
+# settings.json
+msgid "Show icon"
+msgstr ""
+
+# settings.json
+msgid "Show delete task button"
+msgstr ""
+
+# settings.json
+msgid "Show new task entry"
+msgstr ""
+
+# settings.json
+msgid "What to hide in the top bar the specified pattern equals zero"
+msgstr ""
+
+# settings.json
+msgid "Level of debug information"
+msgstr ""
+
+# settings.json
+msgid "The location in the task text where the ellipsization will occur"
+msgstr ""
+
+# settings.json
+msgid "Show 'open in text editor'"
+msgstr ""
+
+# settings.json
+msgid "Done.txt location"
+msgstr ""
+
+# settings.json
+msgid "Whether an entry field is shown to create new tasks (new tasks can also be added by modifying the todo.txt file)"
+msgstr ""
+
+# settings.json
+msgid "Tasks can be grouped together based on the selected property"
+msgstr ""
+
+# settings.json
+msgid "Whether completed tasks will be automatically archived (i.e. moved to the done.txt file)"
+msgstr ""
+
+# settings.json
+msgid ""
+"Templates can contain the following patterns: \n"
+"\t{undone}: number of tasks that are not completed yet\n"
+"\t{unarchived}: number of tasks that are not archived yet\n"
+"\n"
+"You can also use a prefix to pad a number.\n"
+"The prefix consists of three elements:\n"
+"\tA number indicating the desired width. If the number is wider, no padding will be done\n"
+"\tA letter indicating the padding direction:\n"
+"\t\tl: Pad left\n"
+"\t\tr: Pad right\n"
+"\t\tL: Pad at both sides, but more at left side if uneven padding\n"
+"\t\tR: Pad at both sides, but more at right side if uneven padding\n"
+"\tThe character to pad with (optional, default is a space)\n"
+"\tA ':' to split the prefix and the wildcard\n"
+"\n"
+"Examples:\n"
+"\t{3lx:undone} will render as [xx2] for 2 undone tasks\n"
+"\t{4R0:unarchived} will render as [0300] if there are 3 unarchived tasks\n"
+"\n"
+"Note that padding cannot be used for the zero-matching pattern"
+msgstr ""
+
+# settings.json
+msgid "Whether a button is shown to delete a task"
+msgstr ""
+
+# settings.json
+msgid "What should be done with the priority of a task when that task is completed"
+msgstr ""
+
+# settings.json
+msgid "Show edit task button"
+msgstr ""
+
+# settings.json
+msgid "Group tasks by"
+msgstr ""
+
+# settings.json
+msgid "Contexts"
+msgstr ""
+
+# settings.json
+msgid "Show contexts"
+msgstr ""
+
+# settings.json
+msgid "Remove"
+msgstr ""
+
+# settings.json
+msgid "Dedicated button"
+msgstr ""
+
+# settings.json
+msgid "URL Color"
+msgstr ""
+
+# settings.json
+msgid "Middle"
+msgstr ""
+
+# settings.json
+msgid "The action that will initiate expansion and contraction of tasks"
+msgstr ""
+
+# settings.json
+msgid "If this template evaluates to zero, the top bar element will be hidden. Shortcuts still work."
+msgstr ""
+
+# settings.json
+msgid "Get color from theme"
+msgstr ""
+

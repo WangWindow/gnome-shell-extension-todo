@@ -929,8 +929,8 @@ function enable() {
     let theme = imports.gi.Gtk.IconTheme.get_default();
     theme.append_search_path(path + '/icons');
 
-    let locales = path + '/locale';
-    Gettext.bindtextdomain('todotxt', locales);
+    Utils.initTranslations(Extension);
+
     todoTxt = new TodoTxtManager(logger);
     let decorator = new Decorator();
     decorator.setLogger(logger.flow);

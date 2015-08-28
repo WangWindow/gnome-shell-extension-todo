@@ -1,6 +1,8 @@
 const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
 
+const _ = imports.gettext.domain('todotxt').gettext;
+
 const CategoryTabWithSubtabs = new GObject.Class({
     Name: 'CategoryTabWithSubtabs',
     GTypeName: 'CategoryTabWithSubtabs',
@@ -10,7 +12,7 @@ const CategoryTabWithSubtabs = new GObject.Class({
         this.parent();
 
         this.titleLabel = new Gtk.Label({
-            label: title,
+            label: _(title),
             xalign: 0,
             margin_top: 0
         });

@@ -50,9 +50,9 @@ const PathWidget = new GObject.Class({
             label: _('Browse')
         });
         let params = Params.parse(settings.getExtraParams(setting), {
-            description: 'No description'
+            description: _('No description')
         });
-        locationBrowse.connect('clicked', Lang.bind(this, this.launchFileChooser, locationValue, params.description,
+        locationBrowse.connect('clicked', Lang.bind(this, this.launchFileChooser, locationValue, _(params.description),
             setting, settings));
         locationValue.connect('focus-out-event', Lang.bind(this, function(object) {
             log('Setting ' + setting + ' to ' + locationValue.get_text());

@@ -1,6 +1,8 @@
 const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
 
+const _ = imports.gettext.domain('todotxt').gettext;
+
 const SubCategorySection = new GObject.Class({
     Name: 'SubCategorySection',
     GTypeName: 'SubCategorySection',
@@ -9,7 +11,7 @@ const SubCategorySection = new GObject.Class({
     _init: function(title) {
         this.parent();
         let label = new Gtk.Label({
-            label: '<b>' + title + '</b>',
+            label: '<b>' + _(title) + '</b>',
             use_markup: true,
             xalign: 0
         });

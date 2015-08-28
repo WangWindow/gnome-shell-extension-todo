@@ -27,7 +27,7 @@ const ShortcutWidget = new GObject.Class({
             if (params.shortcuts.hasOwnProperty(shortcut)) {
                 let row = model.insert(10);
                 let [key, mods] = Gtk.accelerator_parse(settings.get(shortcut));
-                model.set(row, [0, 1, 2, 3], [shortcut, params.shortcuts[shortcut], mods, key]);
+                model.set(row, [0, 1, 2, 3], [shortcut, _(params.shortcuts[shortcut]), mods, key]);
             }
         }
 

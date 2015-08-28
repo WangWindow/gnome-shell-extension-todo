@@ -84,7 +84,7 @@ const PreferenceWidget = new GObject.Class({
         }
 
         let preferenceLabel = new Gtk.Label({
-            label: settings.getHumanName(this._settingName),
+            label: _(settings.getHumanName(this._settingName)),
             xalign: 0
         });
 

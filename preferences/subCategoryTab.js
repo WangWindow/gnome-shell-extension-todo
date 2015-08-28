@@ -2,8 +2,7 @@ const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
 const Lang = imports.lang;
 
-const Gettext = imports.gettext.domain('todotxt');
-const _ = Gettext.gettext;
+const _ = imports.gettext.domain('todotxt').gettext;
 
 const SubCategoryTab = new GObject.Class({
     Name: 'SubCategoryTab',
@@ -13,7 +12,7 @@ const SubCategoryTab = new GObject.Class({
     _init: function(title, help) {
         this.parent();
         this.label = new Gtk.Label({
-            label: title,
+            label: _(title),
             margin_top: 0
         });
         this.orientation = Gtk.Orientation.VERTICAL;
@@ -35,7 +34,7 @@ const SubCategoryTab = new GObject.Class({
             helpButton.connect('clicked', Lang.bind(this, function(object) {
                 let dialog = new Gtk.MessageDialog({
                     buttons: Gtk.ButtonsType.OK,
-                    text: help,
+                    text: _(help),
                     message_type: Gtk.MessageType.INFO
                 });
                 dialog.run();

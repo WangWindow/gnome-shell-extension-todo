@@ -225,7 +225,7 @@ const PriorityMarkupWidget = new GObject.Class({
 
         treeview.append_column(prioCol);
 
-        treeview.append_column(this._buildToggleColumn('Change color', COL_CHANGE_COLOR, model));
+        treeview.append_column(this._buildToggleColumn(_('Change color'), COL_CHANGE_COLOR, model));
 
         let colorCol = new Gtk.TreeViewColumn({
             'title': _('Color'),
@@ -262,8 +262,8 @@ const PriorityMarkupWidget = new GObject.Class({
         colorCol.add_attribute(colorRend, 'sensitive', COL_CHANGE_COLOR);
         treeview.append_column(colorCol);
 
-        treeview.append_column(this._buildToggleColumn('Bold', COL_BOLD, model));
-        treeview.append_column(this._buildToggleColumn('Italic', COL_ITALIC, model));
+        treeview.append_column(this._buildToggleColumn(_('Bold'), COL_BOLD, model));
+        treeview.append_column(this._buildToggleColumn(_('Italic'), COL_ITALIC, model));
 
         model.set_sort_column_id(COL_PRIORITY, Gtk.SortType.ASCENDING);
         scroller.add(treeview);
