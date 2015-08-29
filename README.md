@@ -61,6 +61,15 @@ If you cannot use that site or want to use the latest code, you can follow these
 * Enable the extension with gnome-tweak-tool
 * Configure the extension with gnome-shell-extension-preferences
 
+
+##Contributing
+If you want to contribute to the extension, you have several options:
+
+* Use the extension and report bugs or requests for new features at the [issue tracker]*(https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com/issues?status=new&status=open)
+* Contibute code by forking the repo at the [homepage](https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com) and
+  issueing a pull request
+* Translate the extension by going to [transifex](https://www.transifex.com/bart-libert/todotxt-gnome-shell-extension/)
+
 ##Credits
 This extension uses [jsTodoTxt](https://github.com/jmhobbs/jsTodoTxt "jsTodoTxt homepage") by John Hobbs and [JavaScript
 Expression Evaluator](https://github.com/silentmatt/js-expression-eval) by Matthew Crumley
