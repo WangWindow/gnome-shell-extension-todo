@@ -391,7 +391,7 @@ const TodoTxtManager = new Lang.Class({
     _connectSettingsSignals: function() {
         this.settings.registerForChange('auto-archive', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('todotxt-location', Lang.bind(this, this.onTodoFileChanged));
-        this.settings.registerForChange('donetxt-location', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('donetxt-location', Lang.bind(this, this.onTodoFileChanged));
         this.settings.registerForChange('debug-level', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('group-by', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('group-ungrouped', Lang.bind(this, this.onParamChanged));
@@ -431,7 +431,7 @@ const TodoTxtManager = new Lang.Class({
         }
         catch (exception) {
             this.logger.info('File could not be read, showing \'no file\' menu');
-            this._createNoFileMenu();
+            this._createNoFileMenu('todo.txt');
             return false;
         }
 
@@ -606,27 +606,40 @@ const TodoTxtManager = new Lang.Class({
         return gFile;
     },
 
-    _createNoFileMenu: function() {
+    _launchPreferences: function() {
+        let runPrefs = 'gnome-shell-extension-prefs ' + Extension.metadata.uuid;
+        Main.Util.trySpawnCommandLine(runPrefs);
+    },
+
+    _getDefaultConfigPath: function() {
+        return GLib.build_pathv('/', [GLib.get_user_data_dir(), 'todo.txt']);
+    },
+
+    _createDefaultFiles: function() {
+        let createPath = this._getDefaultConfigPath();
+        GLib.mkdir_with_parents(createPath, 493);
+        let todoPath = GLib.build_filenamev([createPath, 'todo.txt']);
+        let donePath = GLib.build_filenamev([createPath, 'done.txt']);
+        GLib.file_set_contents(todoPath, '');
+        GLib.file_set_contents(donePath, '');
+        this.settings.set('todotxt-location', todoPath);
+        this.settings.set('donetxt-location', donePath);
+    },
+
+    _createNoFileMenu: function(file) {
         this.topbar.update({
             error: true
         });
-        let errorItem = new PopupMenu.PopupMenuItem(_('No valid todo.txt file specified'));
+        let errorItem = new PopupMenu.PopupMenuItem(
+            _('No valid %(filename) file specified').replace('%(filename)', file));
         let chooseItem = new PopupMenu.PopupMenuItem('> ' + _('Select location in settings'));
         chooseItem.connect('activate', Lang.bind(this, function() {
-            var runPrefs = 'gnome-shell-extension-prefs ' + Extension.metadata.uuid;
-            Main.Util.trySpawnCommandLine(runPrefs);
+            this._launchPreferences();
         }));
-        let createPath = GLib.build_pathv('/', [GLib.get_user_data_dir(), 'todo.txt']);
         let createItem = new PopupMenu.PopupMenuItem('> ' + _('Create todo.txt and done.txt file in ') +
-            createPath);
+            this._getDefaultConfigPath());
         createItem.connect('activate', Lang.bind(this, function() {
-            GLib.mkdir_with_parents(createPath, 493);
-            let todoPath = GLib.build_filenamev([createPath, 'todo.txt']);
-            let donePath = GLib.build_filenamev([createPath, 'done.txt']);
-            GLib.file_set_contents(todoPath, '');
-            GLib.file_set_contents(donePath, '');
-            this.settings.set('todotxt-location', todoPath);
-            this.settings.set('donetxt-location', donePath);
+            this._createDefaultFiles();
         }));
         this.menu.removeAll();
         this.menu.clearBottomSection();
@@ -649,7 +662,7 @@ const TodoTxtManager = new Lang.Class({
         }
         catch (exception) {
             this.logger.info('File could not be monitored, showing \'no file\' menu');
-            this._createNoFileMenu();
+            this._createNoFileMenu('todo.txt');
             return false;
         }
     },
@@ -829,12 +842,13 @@ const TodoTxtManager = new Lang.Class({
             this.logger.debug('archiveTask: trying to archive task that is not done');
             return false;
         }
-        let jsTextFile = new JsTextFile.JsTextFile(this.donefile, this.logger);
-        this.decorator.addLoggingToNamespace(jsTextFile);
-        if (!jsTextFile.addLine(task.toString())) {
-            this.logger.debug('Could not add task to done file');
-        }
         try {
+            let jsTextFile = new JsTextFile.JsTextFile(this.donefile, this.logger);
+
+            this.decorator.addLoggingToNamespace(jsTextFile);
+            if (!jsTextFile.addLine(task.toString())) {
+                this.logger.debug('Could not add task to done file');
+            }
             jsTextFile.saveFile(true);
             return this.removeTask(task);
         }
@@ -844,6 +858,9 @@ const TodoTxtManager = new Lang.Class({
             if (exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_PERMISSION_ERROR ||
                 exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_ERROR) {
                 message = new Message(title, exception.message);
+            }
+            else if (exception instanceof Errors.IoError) {
+                this._createNoFileMenu('done.txt');
             }
             else {
                 message = new Message(title, _('Unknown error during file write: ' + exception.toString()));

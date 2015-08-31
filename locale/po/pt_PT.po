@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-09-01 09:04+0200\n"
+"POT-Creation-Date: 2015-09-01 09:17+0200\n"
 "PO-Revision-Date: 2015-09-01 03:22+0000\n"
 "Last-Translator: Nuno Martins <nc.martins@campus.fct.unl.pt>\n"
 "Language-Team: Portuguese (Portugal) (http://www.transifex.com/bart-libert/"
@@ -79,25 +79,25 @@ msgstr ""
 msgid "Ungrouped"
 msgstr ""
 
-#: ../extension.js:613
-msgid "No valid todo.txt file specified"
+#: ../extension.js:634
+msgid "No valid %(filename) file specified"
 msgstr ""
 
 # settings.json
-#: ../extension.js:614
+#: ../extension.js:635
 #, fuzzy
 msgid "Select location in settings"
 msgstr "Selecionar localização do ficheiro done.txt"
 
-#: ../extension.js:620
+#: ../extension.js:639
 msgid "Create todo.txt and done.txt file in "
 msgstr ""
 
-#: ../extension.js:842 ../extension.js:895
+#: ../extension.js:856 ../extension.js:912
 msgid "Error writing file"
 msgstr ""
 
-#: ../extension.js:849 ../extension.js:902
+#: ../extension.js:866 ../extension.js:919
 msgid "Unknown error during file write: "
 msgstr ""
 

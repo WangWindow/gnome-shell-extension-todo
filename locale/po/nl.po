@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-09-01 09:04+0200\n"
-"PO-Revision-Date: 2015-09-01 09:12+0200\n"
+"POT-Creation-Date: 2015-09-01 09:17+0200\n"
+"PO-Revision-Date: 2015-09-01 09:20+0200\n"
 "Last-Translator: Bart Libert <lapino@gmail.com>\n"
 "Language-Team: Dutch\n"
 "Language: nl\n"
@@ -61,29 +61,30 @@ msgstr "Kan bestand niet openen"
 
 #: ../extension.js:472
 msgid "An error occured while trying to launch the default text editor: "
-msgstr "Er is een fout opgetreden bij het starten van de standaardtekstbewerker: "
+msgstr ""
+"Er is een fout opgetreden bij het starten van de standaardtekstbewerker: "
 
 #: ../extension.js:532
 msgid "Ungrouped"
 msgstr "Ongegroepeerd"
 
-#: ../extension.js:613
-msgid "No valid todo.txt file specified"
-msgstr "Geen geldig todo.txt bestand opgegeven"
+#: ../extension.js:634
+msgid "No valid %(filename) file specified"
+msgstr "Geen geldig %(filename) bestand opgegeven"
 
-#: ../extension.js:614
+#: ../extension.js:635
 msgid "Select location in settings"
 msgstr "Locatie selecteren in de installingen"
 
-#: ../extension.js:620
+#: ../extension.js:639
 msgid "Create todo.txt and done.txt file in "
 msgstr "Maak todo.txt en done.txt bestanden aan in de map "
 
-#: ../extension.js:842 ../extension.js:895
+#: ../extension.js:856 ../extension.js:912
 msgid "Error writing file"
 msgstr "Fout bij het schrijven van een bestand"
 
-#: ../extension.js:849 ../extension.js:902
+#: ../extension.js:866 ../extension.js:919
 msgid "Unknown error during file write: "
 msgstr "Onbekende fout bij het schrijven van een bestand: "
 
