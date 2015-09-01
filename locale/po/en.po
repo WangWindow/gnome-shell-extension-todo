@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-08-28 16:24+0200\n"
-"PO-Revision-Date: 2015-08-28 16:25+0200\n"
+"POT-Creation-Date: 2015-09-01 09:04+0200\n"
+"PO-Revision-Date: 2015-09-01 09:06+0200\n"
 "Last-Translator: Bart Libert <bart.libert@gmail.com>\n"
 "Language-Team: English\n"
 "Language: en\n"
@@ -10,6 +10,82 @@ msgstr ""
 "Content-Type: text/plain; charset=ASCII\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ../confirmDialog.js:40
+msgid "No"
+msgstr "No"
+
+#: ../confirmDialog.js:45
+msgid "Yes"
+msgstr "Yes"
+
+#: ../editDialog.js:22
+msgid "Edit task:"
+msgstr "Edit task:"
+
+#: ../editDialog.js:41
+msgid "Cancel"
+msgstr "Cancel"
+
+#: ../editDialog.js:46 ../messageDialog.js:40
+msgid "Ok"
+msgstr "Ok"
+
+#: ../errors.js:34
+msgid " cannot be written. Please check its permissions"
+msgstr " cannot be written. Please check its permissions"
+
+#: ../errors.js:44
+msgid "An error occured while writing to "
+msgstr "An error occured while writing to "
+
+#: ../extension.js:127
+msgid "New task..."
+msgstr "New task..."
+
+#: ../extension.js:318
+msgid "Confirm removal"
+msgstr "Confirm removal"
+
+#: ../extension.js:319
+msgid "Really delete the following task?"
+msgstr "Really delete the following task?"
+
+#: ../extension.js:463
+msgid "Open todo.txt file in text editor"
+msgstr "Show 'open in text editor'"
+
+#: ../extension.js:470
+msgid "Cannot open file"
+msgstr "Cannot open file"
+
+#: ../extension.js:472
+msgid "An error occured while trying to launch the default text editor: "
+msgstr "An error occured while trying to launch the default text editor: "
+
+#: ../extension.js:532
+msgid "Ungrouped"
+msgstr "Ungrouped"
+
+#: ../extension.js:613
+msgid "No valid todo.txt file specified"
+msgstr "No valid todo.txt file specified"
+
+#: ../extension.js:614
+msgid "Select location in settings"
+msgstr "Select location in settings"
+
+#: ../extension.js:620
+msgid "Create todo.txt and done.txt file in "
+msgstr "Create todo.txt and done.txt file in "
+
+#: ../extension.js:842 ../extension.js:895
+msgid "Error writing file"
+msgstr "Error writing file"
+
+#: ../extension.js:849 ../extension.js:902
+msgid "Unknown error during file write: "
+msgstr "Unknown error during file write: "
 
 #: ../preferences/pathWidget.js:17
 msgid "Select file"

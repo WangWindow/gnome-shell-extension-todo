@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-08-28 16:24+0200\n"
+"POT-Creation-Date: 2015-09-01 09:04+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,82 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#: ../confirmDialog.js:40
+msgid "No"
+msgstr ""
+
+#: ../confirmDialog.js:45
+msgid "Yes"
+msgstr ""
+
+#: ../editDialog.js:22
+msgid "Edit task:"
+msgstr ""
+
+#: ../editDialog.js:41
+msgid "Cancel"
+msgstr ""
+
+#: ../editDialog.js:46 ../messageDialog.js:40
+msgid "Ok"
+msgstr ""
+
+#: ../errors.js:34
+msgid " cannot be written. Please check its permissions"
+msgstr ""
+
+#: ../errors.js:44
+msgid "An error occured while writing to "
+msgstr ""
+
+#: ../extension.js:127
+msgid "New task..."
+msgstr ""
+
+#: ../extension.js:318
+msgid "Confirm removal"
+msgstr ""
+
+#: ../extension.js:319
+msgid "Really delete the following task?"
+msgstr ""
+
+#: ../extension.js:463
+msgid "Open todo.txt file in text editor"
+msgstr ""
+
+#: ../extension.js:470
+msgid "Cannot open file"
+msgstr ""
+
+#: ../extension.js:472
+msgid "An error occured while trying to launch the default text editor: "
+msgstr ""
+
+#: ../extension.js:532
+msgid "Ungrouped"
+msgstr ""
+
+#: ../extension.js:613
+msgid "No valid todo.txt file specified"
+msgstr ""
+
+#: ../extension.js:614
+msgid "Select location in settings"
+msgstr ""
+
+#: ../extension.js:620
+msgid "Create todo.txt and done.txt file in "
+msgstr ""
+
+#: ../extension.js:842 ../extension.js:895
+msgid "Error writing file"
+msgstr ""
+
+#: ../extension.js:849 ../extension.js:902
+msgid "Unknown error during file write: "
+msgstr ""
 
 #: ../preferences/pathWidget.js:17
 msgid "Select file"

@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-08-28 16:24+0200\n"
-"PO-Revision-Date: 2015-08-28 16:25+0200\n"
+"POT-Creation-Date: 2015-09-01 09:04+0200\n"
+"PO-Revision-Date: 2015-09-01 09:12+0200\n"
 "Last-Translator: Bart Libert <lapino@gmail.com>\n"
 "Language-Team: Dutch\n"
 "Language: nl\n"
@@ -10,6 +10,82 @@ msgstr ""
 "Content-Type: text/plain; charset=ASCII\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ../confirmDialog.js:40
+msgid "No"
+msgstr "Nee"
+
+#: ../confirmDialog.js:45
+msgid "Yes"
+msgstr "Ja"
+
+#: ../editDialog.js:22
+msgid "Edit task:"
+msgstr "Bewerk taak:"
+
+#: ../editDialog.js:41
+msgid "Cancel"
+msgstr "Annuleren"
+
+#: ../editDialog.js:46 ../messageDialog.js:40
+msgid "Ok"
+msgstr "Ok"
+
+#: ../errors.js:34
+msgid " cannot be written. Please check its permissions"
+msgstr " kan niet geschreven worden. Controleer zijn permissies"
+
+#: ../errors.js:44
+msgid "An error occured while writing to "
+msgstr "Er is een fout opgetreden bij het schrijven naar "
+
+#: ../extension.js:127
+msgid "New task..."
+msgstr "Nieuwe taak..."
+
+#: ../extension.js:318
+msgid "Confirm removal"
+msgstr "Bevestig verwijderen"
+
+#: ../extension.js:319
+msgid "Really delete the following task?"
+msgstr "Ben je zeker dat je de volgende taak wil verwijderen?"
+
+#: ../extension.js:463
+msgid "Open todo.txt file in text editor"
+msgstr "Open todo.txt file in tekstbewerker"
+
+#: ../extension.js:470
+msgid "Cannot open file"
+msgstr "Kan bestand niet openen"
+
+#: ../extension.js:472
+msgid "An error occured while trying to launch the default text editor: "
+msgstr "Er is een fout opgetreden bij het starten van de standaardtekstbewerker: "
+
+#: ../extension.js:532
+msgid "Ungrouped"
+msgstr "Ongegroepeerd"
+
+#: ../extension.js:613
+msgid "No valid todo.txt file specified"
+msgstr "Geen geldig todo.txt bestand opgegeven"
+
+#: ../extension.js:614
+msgid "Select location in settings"
+msgstr "Locatie selecteren in de installingen"
+
+#: ../extension.js:620
+msgid "Create todo.txt and done.txt file in "
+msgstr "Maak todo.txt en done.txt bestanden aan in de map "
+
+#: ../extension.js:842 ../extension.js:895
+msgid "Error writing file"
+msgstr "Fout bij het schrijven van een bestand"
+
+#: ../extension.js:849 ../extension.js:902
+msgid "Unknown error during file write: "
+msgstr "Onbekende fout bij het schrijven van een bestand: "
 
 #: ../preferences/pathWidget.js:17
 msgid "Select file"
