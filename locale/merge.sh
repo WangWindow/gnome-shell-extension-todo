@@ -1,4 +1,2 @@
 #!/bin/sh
-for lang in en nl zh_CN; do
-	msgmerge -U po/${lang}.po messages.pot;
-done
+find po -name "*.po" -exec msgmerge -U {} messages.pot \;
