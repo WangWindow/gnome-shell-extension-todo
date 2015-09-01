@@ -84,7 +84,7 @@ Nneko Branche
 Larissa Reis
 
 Translators:
-gmg137 (Chinese)
+gmg (Chinese)
 Nuno Martins (Portuguese)
 
 Thank you!
