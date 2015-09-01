@@ -1,0 +1,9 @@
+[main]
+host = http://www.transifex.com
+
+[todotxt-gnome-shell-extension.ext-and-prefs]
+file_filter = locale/po/<lang>.po
+host = http://www.transifex.com
+source_lang = en
+type = PO
+source_file = locale/messages.pot
