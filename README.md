@@ -85,6 +85,7 @@ Larissa Reis
 
 Translators:
 gmg137 (Chinese)
+Nuno Martins (Portuguese)
 
 Thank you!
 
