@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2015-09-01 14:49+0200\n"
-"PO-Revision-Date: 2015-09-01 14:56+0200\n"
+"PO-Revision-Date: 2015-09-03 08:59+0200\n"
 "Last-Translator: Nuno Martins <nc.martins@campus.fct.unl.pt>\n"
 "Language-Team: Portuguese (Portugal) (http://www.transifex.com/bart-libert/todotxt-gnome-shell-extension/language/pt_PT/)\n"
 "MIME-Version: 1.0\n"
@@ -18,11 +18,11 @@ msgstr ""
 
 #: ../confirmDialog.js:40
 msgid "No"
-msgstr ""
+msgstr "Não"
 
 #: ../confirmDialog.js:45
 msgid "Yes"
-msgstr ""
+msgstr "Sim"
 
 #: ../editDialog.js:22
 msgid "Edit task:"
@@ -30,67 +30,67 @@ msgstr "Editar tarefa:"
 
 #: ../editDialog.js:41
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #: ../editDialog.js:46 ../messageDialog.js:40
 msgid "Ok"
-msgstr ""
+msgstr "Confirmar"
 
 #: ../errors.js:34
 msgid " cannot be written. Please check its permissions"
-msgstr ""
+msgstr " não pode ser escrito. Por favor verifique as suas permissões"
 
 #: ../errors.js:44
 msgid "An error occured while writing to "
-msgstr ""
+msgstr "Um erro ocorreu ao tentar"
 
 #: ../extension.js:127
 msgid "New task..."
-msgstr ""
+msgstr "Nova tarefa..."
 
 #: ../extension.js:318
 msgid "Confirm removal"
-msgstr ""
+msgstr "Confirmar eliminação"
 
 #: ../extension.js:319
 msgid "Really delete the following task?"
-msgstr ""
+msgstr "Tem a certeza que pretende eliminar a seguinte tarefa?"
 
 #: ../extension.js:463
 msgid "Open todo.txt file in text editor"
-msgstr ""
+msgstr "Abrir ficheiro todo.txt no editor de texto"
 
 #: ../extension.js:470
 msgid "Cannot open file"
-msgstr ""
+msgstr "Não é possível abrir o ficheiro"
 
 #: ../extension.js:472
 msgid "An error occured while trying to launch the default text editor: "
-msgstr ""
+msgstr "Erro ao tentar iniciar o editor de texto pré-definido: "
 
 #: ../extension.js:532
 msgid "Ungrouped"
-msgstr ""
+msgstr "Desagrupadas"
 
 #: ../extension.js:634
 msgid "No valid %(filename) file specified"
-msgstr ""
+msgstr "Não foi especificado um ficheiro %(filename) válido"
 
 #: ../extension.js:635
 msgid "Select location in settings"
-msgstr ""
+msgstr "Selecionar localização nas definições"
 
 #: ../extension.js:639
 msgid "Create todo.txt and done.txt file in "
-msgstr ""
+msgstr "Criar ficheiros todo.txt e done.txt em"
 
 #: ../extension.js:856 ../extension.js:912
 msgid "Error writing file"
-msgstr ""
+msgstr "Erro ao escrever ficheiro"
 
 #: ../extension.js:866 ../extension.js:919
 msgid "Unknown error during file write: "
-msgstr ""
+msgstr "Erro desconhecido durante escrita de ficheio: "
 
 #: ../preferences/pathWidget.js:17
 msgid "Select file"
@@ -410,7 +410,7 @@ msgstr "Marcação da prioridade"
 
 # settings.json
 msgid "Confirm task deletion"
-msgstr "Confirmar eliminação de tarefa"
+msgstr "Confirmar eliminação da tarefa"
 
 # settings.json
 msgid ""
@@ -498,7 +498,7 @@ msgstr "Geral"
 
 # settings.json
 msgid "Location to truncate long tasks"
-msgstr "Localização para truncar tarefas longas"
+msgstr "Localização do truncar de tarefas longas"
 
 # settings.json
 msgid "Show icon"
@@ -602,4 +602,4 @@ msgstr "Se o padrão especificado for zero, os elementos aqui especificados ser�
 
 # settings.json
 msgid "Get color from theme"
-msgstr "Selecionar cor pelo tema"
+msgstr "Obter cor através do tema"
