@@ -22,6 +22,7 @@ const EditDialog = Extension.imports.editDialog;
 const Errors = Extension.imports.errors;
 const JsTextFile = Extension.imports.jsTextFile;
 const Message = Extension.imports.messageDialog.MessageDialog;
+const MultiButtonDialog = Extension.imports.multiButtonDialog;
 const ScrollablePopupMenu = Extension.imports.scrollablePopupMenu.ScrollablePopupMenu;
 const Settings = Extension.imports.settings.Settings;
 const Shared = Extension.imports.sharedConstants;
@@ -615,15 +616,48 @@ const TodoTxtManager = new Lang.Class({
         return GLib.build_pathv('/', [GLib.get_user_data_dir(), 'todo.txt']);
     },
 
+    _fileExists: function(file) {
+        if (GLib.file_test(file, GLib.FileTest.EXISTS)) {
+            return true;
+        }
+        return false;
+    },
+
+    _createDefaultFileOrReuseExisting: function(path, fileName, setting) {
+        let file = GLib.build_filenamev([path, fileName]);
+        if (!this._fileExists(file)) {
+            GLib.file_set_contents(file, '');
+            this.settings.set(setting, file);
+            return;
+        }
+        let useExistingButton = new MultiButtonDialog.ButtonMapping(_('Use existing file'), null,
+                Lang.bind(this, function(){
+                    this.settings.set(setting, file);
+                }));
+        let overwriteExistingButton = new MultiButtonDialog.ButtonMapping(_('Create new file'), null,
+                Lang.bind(this, function(){
+                    GLib.file_set_contents(file, '');
+                    this.settings.set(setting, file);
+                }));
+        let openSettingsButton = new MultiButtonDialog.ButtonMapping(_('Open settings'), Clutter.Return,
+                Lang.bind(this, function(){
+                    this._launchPreferences();
+                }));
+        let cancelButton = new MultiButtonDialog.ButtonMapping(_('Cancel'), Clutter.Escape, null);
+        let buttons = [useExistingButton, overwriteExistingButton, openSettingsButton, cancelButton];
+        let dialog = new MultiButtonDialog.MultiButtonDialog(
+            _('%(file) exists already').replace('%(file)', file),
+            _('Please choose what you want to do'),
+            buttons
+        );
+        dialog.open();
+    },
+
     _createDefaultFiles: function() {
         let createPath = this._getDefaultConfigPath();
         GLib.mkdir_with_parents(createPath, 493);
-        let todoPath = GLib.build_filenamev([createPath, 'todo.txt']);
-        let donePath = GLib.build_filenamev([createPath, 'done.txt']);
-        GLib.file_set_contents(todoPath, '');
-        GLib.file_set_contents(donePath, '');
-        this.settings.set('todotxt-location', todoPath);
-        this.settings.set('donetxt-location', donePath);
+        this._createDefaultFileOrReuseExisting(createPath, 'todo.txt', 'todotxt-location');
+        this._createDefaultFileOrReuseExisting(createPath, 'done.txt', 'donetxt-location');
     },
 
     _createNoFileMenu: function(file) {
