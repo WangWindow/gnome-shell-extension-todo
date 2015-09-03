@@ -17,6 +17,7 @@ locale/nl/LC_MESSAGES/
 locale/nl/LC_MESSAGES/todotxt.mo
 markup.js
 messageDialog.js
+multiButtonDialog.js
 metadata.json
 preferences/booleanWidget.js
 preferences/categoryTab.js
