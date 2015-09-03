@@ -31,7 +31,8 @@ const FileWritePermissionError = new Lang.Class({
     Extends: TodoTxtError,
 
     _init: function(filename, logFunction) {
-        this.parent(filename + _(' cannot be written. Please check its permissions'), logFunction);
+        this.parent(_('%(file) cannot be written. Please check its permissions').replace(
+            '%(file)', filename), logFunction);
     }
 });
 
@@ -41,7 +42,8 @@ const FileWriteError = new Lang.Class({
     Extends: TodoTxtError,
 
     _init: function(error, filename, logFunction) {
-        this.parent(_('An error occured while writing to ') + filename + ': ' + error, logFunction);
+        this.parent(_('An error occured while writing to %(file): %(error)').replace(
+            '%(file)', filename).replace('%(error)', error), logFunction);
     }
 });
 

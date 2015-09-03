@@ -470,9 +470,8 @@ const TodoTxtManager = new Lang.Class({
                 catch (exception) {
                     let message = new Message(_('Cannot open file'),
                         _(
-                            'An error occured while trying to launch the default text editor: '
-                        ) +
-                        exception.message);
+                            'An error occured while trying to launch the default text editor: %(error)'
+                        ).replace('%(error)', exception.message));
                     message.open();
                 }
             }));
@@ -631,18 +630,18 @@ const TodoTxtManager = new Lang.Class({
             return;
         }
         let useExistingButton = new MultiButtonDialog.ButtonMapping(_('Use existing file'), null,
-                Lang.bind(this, function(){
-                    this.settings.set(setting, file);
-                }));
+            Lang.bind(this, function() {
+                this.settings.set(setting, file);
+            }));
         let overwriteExistingButton = new MultiButtonDialog.ButtonMapping(_('Create new file'), null,
-                Lang.bind(this, function(){
-                    GLib.file_set_contents(file, '');
-                    this.settings.set(setting, file);
-                }));
+            Lang.bind(this, function() {
+                GLib.file_set_contents(file, '');
+                this.settings.set(setting, file);
+            }));
         let openSettingsButton = new MultiButtonDialog.ButtonMapping(_('Open settings'), Clutter.Return,
-                Lang.bind(this, function(){
-                    this._launchPreferences();
-                }));
+            Lang.bind(this, function() {
+                this._launchPreferences();
+            }));
         let cancelButton = new MultiButtonDialog.ButtonMapping(_('Cancel'), Clutter.Escape, null);
         let buttons = [useExistingButton, overwriteExistingButton, openSettingsButton, cancelButton];
         let dialog = new MultiButtonDialog.MultiButtonDialog(
@@ -670,8 +669,9 @@ const TodoTxtManager = new Lang.Class({
         chooseItem.connect('activate', Lang.bind(this, function() {
             this._launchPreferences();
         }));
-        let createItem = new PopupMenu.PopupMenuItem('> ' + _('Create todo.txt and done.txt file in ') +
-            this._getDefaultConfigPath());
+        let createItem = new PopupMenu.PopupMenuItem('> ' + _(
+            'Create todo.txt and done.txt file in %(path)').replace(
+            '%(path)', this._getDefaultConfigPath()));
         createItem.connect('activate', Lang.bind(this, function() {
             this._createDefaultFiles();
         }));
@@ -897,7 +897,9 @@ const TodoTxtManager = new Lang.Class({
                 this._createNoFileMenu('done.txt');
             }
             else {
-                message = new Message(title, _('Unknown error during file write: ' + exception.toString()));
+                message = new Message(title,
+                    _('Unknown error during file write: %(error)').replace('%(error)', exception.toString())
+                );
             }
             message.open();
         }
@@ -950,7 +952,8 @@ const TodoTxtManager = new Lang.Class({
                 message = new Message(title, exception.message);
             }
             else {
-                message = new Message(title, _('Unknown error during file write: ' + exception.toString()));
+                message = new Message(title, _('Unknown error during file write: %(error)').replace(
+                    '%(error)', exception.toString()));
             }
             message.open();
         }

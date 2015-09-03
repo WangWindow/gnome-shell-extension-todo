@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-09-01 14:49+0200\n"
-"PO-Revision-Date: 2015-09-01 12:27+0000\n"
+"POT-Creation-Date: 2015-09-03 14:50+0200\n"
+"PO-Revision-Date: 2015-09-03 13:04+0000\n"
 "Last-Translator: Bart Libert <bart.libert@gmail.com>\n"
 "Language-Team: Dutch (http://www.transifex.com/bart-libert/todotxt-gnome-shell-extension/language/nl/)\n"
 "MIME-Version: 1.0\n"
@@ -16,11 +16,11 @@ msgstr ""
 "Language: nl\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ../confirmDialog.js:40
+#: ../confirmDialog.js:18
 msgid "No"
 msgstr "Nee"
 
-#: ../confirmDialog.js:45
+#: ../confirmDialog.js:19
 msgid "Yes"
 msgstr "Ja"
 
@@ -28,7 +28,7 @@ msgstr "Ja"
 msgid "Edit task:"
 msgstr "Bewerk taak:"
 
-#: ../editDialog.js:41
+#: ../editDialog.js:41 ../extension.js:645
 msgid "Cancel"
 msgstr "Annuleren"
 
@@ -37,60 +37,81 @@ msgid "Ok"
 msgstr "Ok"
 
 #: ../errors.js:34
-msgid " cannot be written. Please check its permissions"
-msgstr " kan niet geschreven worden. Controleer zijn permissies"
+msgid "%(file) cannot be written. Please check its permissions"
+msgstr "%(file) kan niet geschreven worden. Controleer zijn permissies"
 
-#: ../errors.js:44
-msgid "An error occured while writing to "
-msgstr "Er is een fout opgetreden bij het schrijven naar "
+#: ../errors.js:45
+msgid "An error occured while writing to %(file): %(error)"
+msgstr "Er is een fout opgetreden bij het schrijven naar %(file): %(error)"
 
-#: ../extension.js:127
+#: ../extension.js:128
 msgid "New task..."
 msgstr "Nieuwe taak..."
 
-#: ../extension.js:318
+#: ../extension.js:319
 msgid "Confirm removal"
 msgstr "Bevestig verwijderen"
 
-#: ../extension.js:319
+#: ../extension.js:320
 msgid "Really delete the following task?"
 msgstr "Ben je zeker dat je de volgende taak wil verwijderen?"
 
-#: ../extension.js:463
+#: ../extension.js:464
 msgid "Open todo.txt file in text editor"
 msgstr "Open todo.txt file in tekstbewerker"
 
-#: ../extension.js:470
+#: ../extension.js:471
 msgid "Cannot open file"
 msgstr "Kan bestand niet openen"
 
-#: ../extension.js:472
-msgid "An error occured while trying to launch the default text editor: "
-msgstr "Er is een fout opgetreden bij het starten van de standaardtekstbewerker: "
+#: ../extension.js:473
+msgid ""
+"An error occured while trying to launch the default text editor: %(error)"
+msgstr "Er is een fout opgetreden bij het starten van de standaardtekstbewerker: %(error)"
 
 #: ../extension.js:532
 msgid "Ungrouped"
 msgstr "Ongegroepeerd"
 
-#: ../extension.js:634
+#: ../extension.js:632
+msgid "Use existing file"
+msgstr "Gebruik bestaand bestand"
+
+#: ../extension.js:636
+msgid "Create new file"
+msgstr "Maak nieuw bestand"
+
+#: ../extension.js:641
+msgid "Open settings"
+msgstr "Open instellingen"
+
+#: ../extension.js:648
+msgid "%(file) exists already"
+msgstr "%(file) bestaat al"
+
+#: ../extension.js:649
+msgid "Please choose what you want to do"
+msgstr "Kies wat je wil doen"
+
+#: ../extension.js:667
 msgid "No valid %(filename) file specified"
 msgstr "Geen geldig %(filename) bestand opgegeven"
 
-#: ../extension.js:635
+#: ../extension.js:668
 msgid "Select location in settings"
 msgstr "Locatie selecteren in de installingen"
 
-#: ../extension.js:639
-msgid "Create todo.txt and done.txt file in "
-msgstr "Maak todo.txt en done.txt bestanden aan in de map "
+#: ../extension.js:672
+msgid "Create todo.txt and done.txt file in %(path)"
+msgstr "Maak todo.txt en done.txt bestanden aan in de map %(path)"
 
-#: ../extension.js:856 ../extension.js:912
+#: ../extension.js:889 ../extension.js:946
 msgid "Error writing file"
 msgstr "Fout bij het schrijven van een bestand"
 
-#: ../extension.js:866 ../extension.js:919
-msgid "Unknown error during file write: "
-msgstr "Onbekende fout bij het schrijven van een bestand: "
+#: ../extension.js:900 ../extension.js:953
+msgid "Unknown error during file write: %(error)"
+msgstr "Onbekende fout bij het schrijven van een bestand: %(error)"
 
 #: ../preferences/pathWidget.js:17
 msgid "Select file"
@@ -109,8 +130,8 @@ msgid "Wrong priority"
 msgstr "Ongeldige prioriteit"
 
 #: ../preferences/priorityMarkupWidget.js:107
-msgid "Duplicate priority: "
-msgstr "Prioriteit is al gedefineerd: "
+msgid "Duplicate priority: %(priority)"
+msgstr "Prioriteit is al gedefineerd: %(priority)"
 
 #: ../preferences/priorityMarkupWidget.js:204
 msgid "Priority"
