@@ -446,6 +446,8 @@ const TodoTxtManager = new Lang.Class({
 
         this._createTasksMenu();
 
+        this.topbar.update();
+
         if (!this.showNewTaskEntry && !this.showOpenInTextEditor) {
             return true;
         }
@@ -480,7 +482,6 @@ const TodoTxtManager = new Lang.Class({
             this.menu.bottomSection.add(editorSection.actor);
         }
 
-        this.topbar.update();
         return true;
     },
 
