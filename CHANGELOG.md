@@ -5,8 +5,9 @@
 * Update installation instructions to reflect internal changes
 * Make task list scrollable
 * Enable showing an icon in the top bar
-* Better handling of missing or wrongly specified todo.txt file paths
+* Better handling of missing or wrongly specified todo.txt and done.txt file paths
 * Don't force the square brackets in the top bar interface
+* Fix translations and add some new languages (big thanks to gmg and Nuno Martins)
 * Bugfix: Debug level was not correctly applied at boot
 * Bugfix: Extension path was not always correctly detected
 * Enable earlier debugging
