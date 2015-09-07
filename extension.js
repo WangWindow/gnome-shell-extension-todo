@@ -93,6 +93,7 @@ const TodoTxtManager = new Lang.Class({
             taskInfoProvider: this,
             settings: this.settings
         });
+        this.decorator.addLoggingToNamespace(this.topbar);
 
         this.topbar.update({
             busy: true
