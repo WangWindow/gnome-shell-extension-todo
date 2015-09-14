@@ -393,7 +393,7 @@ const TodoTxtManager = new Lang.Class({
     _connectSettingsSignals: function() {
         this.settings.registerForChange('auto-archive', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('todotxt-location', Lang.bind(this, this.onTodoFileChanged));
-        this.settings.registerForChange('donetxt-location', Lang.bind(this, this.onTodoFileChanged));
+        this.settings.registerForChange('donetxt-location', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('debug-level', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('group-by', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('group-ungrouped', Lang.bind(this, this.onParamChanged));
@@ -752,6 +752,7 @@ const TodoTxtManager = new Lang.Class({
         }
         if (key == 'donetxt-location') {
             this.donefile = this.settings.get('donetxt-location');
+            this._refresh();
             return;
         }
         if (key == 'debug-level') {
