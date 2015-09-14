@@ -275,6 +275,7 @@ const Settings = new Lang.Class({
     },
 
     registerForChange: function(setting, callback) {
+        this.logger.debug('Registering ' + callback + ' for ' + setting);
         try {
             this._connectedSignals.push(this._settings.connect('changed::' + setting, callback));
         }

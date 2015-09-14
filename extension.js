@@ -633,10 +633,12 @@ const TodoTxtManager = new Lang.Class({
         }
         let useExistingButton = new MultiButtonDialog.ButtonMapping(_('Use existing file'), null,
             Lang.bind(this, function() {
+                this.logger.debug('Using existing file');
                 this.settings.set(setting, file);
             }));
         let overwriteExistingButton = new MultiButtonDialog.ButtonMapping(_('Create new file'), null,
             Lang.bind(this, function() {
+                this.logger.debug('Creating new file');
                 GLib.file_set_contents(file, '');
                 this.settings.set(setting, file);
             }));
@@ -735,7 +737,6 @@ const TodoTxtManager = new Lang.Class({
             this.monitor.cancel();
         }
         if (this._monitorFile()) {
-            this.logger.debug('Refresh');
             this._refresh();
             return;
         }
