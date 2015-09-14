@@ -687,10 +687,10 @@ const TodoTxtManager = new Lang.Class({
     },
 
     _monitorFile: function() {
+        this._cancel_monitors();
         try {
             let jsTextFile = new JsTextFile.JsTextFile(this.todofile, this.logger);
             this.decorator.addLoggingToNamespace(jsTextFile);
-            this._cancel_monitors();
             this.logger.debug('File found: ' + this.todofile);
             let fileM = this._get_g_file_for_path(this.todofile);
             this.logger.debug('Monitoring ' + fileM.get_path());
@@ -715,10 +715,16 @@ const TodoTxtManager = new Lang.Class({
 
     _cancel_monitors: function() {
         if (this.monitor !== null) {
-            this.monitor.cancel();
+            if (!this.monitor.cancel()) {
+                this.debug.error('Could not cancel file monitor');
+            }
+            this.monitor = null;
         }
         if (this.linkMonitor !== null) {
-            this.linkMonitor.cancel();
+            if (!this.linkMonitor.cancel()) {
+                this.debug.error('Could not cancel link monitor');
+            }
+            this.linkMonitor = null;
         }
     },
 
@@ -733,9 +739,7 @@ const TodoTxtManager = new Lang.Class({
 
     onTodoFileChanged: function() {
         this._loadSettings();
-        if (this.monitor !== null) {
-            this.monitor.cancel();
-        }
+        this._cancel_monitors();
         if (this._monitorFile()) {
             this._refresh();
             return;
