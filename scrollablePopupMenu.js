@@ -42,6 +42,7 @@ const ScrollablePopupMenu = new Lang.Class({
         this._boxPointer.bin.set_child(this.boxlayout);
         this.actor.add_style_class_name('popup-menu');
 
+        this.box.set_style('padding-bottom: 0');
         global.focus_manager.add_group(this.actor);
         this.actor.reactive = true;
 
@@ -51,7 +52,6 @@ const ScrollablePopupMenu = new Lang.Class({
     _addBottomSection: function() {
         this.bottomSection = new St.BoxLayout({
             vertical: true,
-            style_class: 'bottomSection'
         });
         this.boxlayout.add(this.bottomSection);
     },
