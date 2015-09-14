@@ -744,8 +744,6 @@ const TodoTxtManager = new Lang.Class({
             this._refresh();
             return;
         }
-        // If the file is invalid, connect to the signals to cover change to valid one
-        this._connectSettingsSignals();
     },
 
 
