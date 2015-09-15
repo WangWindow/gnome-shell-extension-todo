@@ -52,6 +52,7 @@ const ScrollablePopupMenu = new Lang.Class({
     _addBottomSection: function() {
         this.bottomSection = new St.BoxLayout({
             vertical: true,
+            style_class: 'bottomSection'
         });
         this.boxlayout.add(this.bottomSection);
     },
