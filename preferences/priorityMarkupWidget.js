@@ -291,7 +291,7 @@ const PriorityMarkupWidget = new GObject.Class({
             dialog.show_all();
             let response = dialog.run();
             let priority = userentry.get_text();
-            if (response && (priority !== '')) {
+            if ((response == Gtk.ResponseType.OK) && (priority !== '')) {
                 let newRow = model.insert(10);
                 model.set(newRow, [COL_PRIORITY, COL_CHANGE_COLOR, COL_COLOR, COL_BOLD,
                     COL_ITALIC], [
