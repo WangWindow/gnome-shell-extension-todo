@@ -104,7 +104,7 @@ const PriorityMarkupWidget = new GObject.Class({
             else {
                 let dialog = new Gtk.MessageDialog({
                     buttons: Gtk.ButtonsType.OK,
-                    text: _('Duplicate priority: %(priority)').replace('%priority', priority),
+                    text: _('Duplicate priority: %(priority)').replace('%(priority)', priority),
                     message_type: Gtk.MessageType.ERROR
                 });
                 dialog.run();
