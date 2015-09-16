@@ -40,16 +40,22 @@ const Prefs = new Lang.Class({
         else {
             section = new Subcategory(subcategory, this.settings.getHelp(subcategory));
         }
-        for (let setting of this.settings.getAllInSubcontainer(category, subcategory)) {
-            section.add(this.creator.getWidget(setting[0]));
+        let allInSubContainer = this.settings.getAllInSubcontainer(category, subcategory);
+        for (let setting in allInSubContainer) {
+            if (allInSubContainer.hasOwnProperty(setting)) {
+                section.add(this.creator.getWidget(allInSubContainer[setting][0]));
+            }
         }
         return section;
     },
 
     buildCategoryTab: function(category) {
         let page = this.creator.getCategoryWidget(category);
-        for (let subCategory of this.settings.getAllSubContainers(category)) {
-            page.add(this.buildSubCategorySection(category, subCategory));
+        let allSubContainers = this.settings.getAllSubContainers(category);
+        for (let subCategory in allSubContainers) {
+            if (allSubContainers.hasOwnProperty(subCategory)) {
+                page.add(this.buildSubCategorySection(category, allSubContainers[subCategory]));
+            }
         }
         return page;
     },
@@ -57,9 +63,12 @@ const Prefs = new Lang.Class({
     buildPrefsWidget: function() {
         let notebook = new Gtk.Notebook();
         notebook.set_tab_pos(Gtk.PositionType.TOP);
-        for (let category of this.settings.getAllCategories()) {
-            let tab = this.buildCategoryTab(category);
-            notebook.append_page(tab, tab.getTitle());
+        let allCategories = this.settings.getAllCategories();
+        for (let category in allCategories) {
+            if (allCategories.hasOwnProperty(category)) {
+                let tab = this.buildCategoryTab(allCategories[category]);
+                notebook.append_page(tab, tab.getTitle());
+            }
         }
         let frame = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,

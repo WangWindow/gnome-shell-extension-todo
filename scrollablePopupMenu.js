@@ -47,6 +47,7 @@ const ScrollablePopupMenu = new Lang.Class({
         this.actor.reactive = true;
 
         this._openedSubMenu = null;
+        this._childMenus = [];
     },
 
     _addBottomSection: function() {
