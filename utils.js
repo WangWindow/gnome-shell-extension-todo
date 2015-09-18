@@ -1,5 +1,6 @@
 const GLib = imports.gi.GLib;
 const Gettext = imports.gettext;
+const Gtk = imports.gi.Gtk;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Logger = Extension.imports.third_party.logger.logger.Logger;
@@ -55,6 +56,19 @@ function initTranslations(extension) {
     else {
         Gettext.bindtextdomain('todotxt', extension.metadata.locale);
     }
+}
+
+function getFirstExistingIcon(names) {
+    if (!isValid(names)) {
+        return '';
+    }
+    let theme = Gtk.IconTheme.get_default();
+    for (let i = 0, len = names.length; i < len; i++) {
+        if (theme.has_icon(names[i])) {
+            return names[i];
+        }
+    }
+    return '';
 }
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */

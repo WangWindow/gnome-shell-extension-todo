@@ -218,7 +218,18 @@ const TodoTxtManager = new Lang.Class({
     },
 
     _addExpandButton: function(task, item) {
-        let expandButton = this._createButton('content-loading-symbolic');
+        let iconNames = [
+            'view-more-symbolic',
+            'content-loading-symbolic',
+            'zoom-in-symbolic',
+            'zoom-original-symbolic',
+            'view-more',
+            'content-loading',
+            'zoom-in',
+            'zoom-original'
+        ];
+
+        let expandButton = this._createButton(Utils.getFirstExistingIcon(iconNames));
         expandButton.connect('clicked', function() {
             if (item.labelExpanded) {
                 item.contractLabel();

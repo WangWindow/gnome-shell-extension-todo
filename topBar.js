@@ -117,7 +117,17 @@ const TopBar = new Lang.Class({
             'unarchived': '...',
             'undone': '...'
         });
-        this._changeIcon('content-loading-symbolic');
+
+        let iconNames = [
+            'content-loading-symbolic',
+            'content-loading',
+            'emblem-synchronizing-symbolic',
+            'emblem-synchronizing',
+            'action-unavailable-symbolic',
+            'action-unavailable'
+        ];
+
+        this._changeIcon(Utils.getFirstExistingIcon(iconNames));
     },
 
     _setError: function(error) {
