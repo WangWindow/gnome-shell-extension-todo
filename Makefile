@@ -24,7 +24,7 @@ export GJS_PATH
 export GI_TYPELIB_PATH
 export LD_LIBRARY_PATH
 
-.PHONY: test
+.PHONY: test check
 test:
 	@${DEBUGCOMMAND} ${JHBUILD_HOME}/checkout/gnome-shell/src/run-js-test ./unit/run.js --gjsunit_filter ${FILTER} ${STOP_ON_FAIL}
 
