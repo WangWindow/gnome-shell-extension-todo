@@ -114,3 +114,4 @@ const TodoMenuItem = new Lang.Class({
         this.label.set_style('max-width: ' + maxWidth + 'px');
     },
 });
+/* vi: set expandtab tabstop=4 shiftwidth=4: */

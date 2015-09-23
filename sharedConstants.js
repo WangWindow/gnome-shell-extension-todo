@@ -39,3 +39,5 @@ const HIDE_ON_PATTERN_ZERO_NOTHING = 0;
 const HIDE_ON_PATTERN_ZERO_TEXT = 1;
 const HIDE_ON_PATTERN_ZERO_ICON = 2;
 const HIDE_ON_PATTERN_ZERO_BOTH = 3;
+
+/* vi: set expandtab tabstop=4 shiftwidth=4: */

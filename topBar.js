@@ -241,3 +241,4 @@ const TopBar = new Lang.Class({
         this.update();
     },
 });
+/* vi: set expandtab tabstop=4 shiftwidth=4: */
