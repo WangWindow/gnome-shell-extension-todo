@@ -759,7 +759,7 @@ const TodoTxtManager = new Lang.Class({
 
 
     onParamChanged: function(self, key) {
-        this.logger.debug(key + ' has changed');
+        this.logger.debug(key + ' has changed to ' + this.settings.get(key));
         if (key == 'auto-archive') {
             this.autoarchive = this.settings.get('auto-archive');
             return;
