@@ -8,6 +8,7 @@
 * Better handling of missing or wrongly specified todo.txt and done.txt file paths
 * Don't force the square brackets in the top bar interface
 * Fix translations and add some new languages (big thanks to gmg and Nuno Martins)
+* Gnome 3.18 compatibility
 * Bugfix: Debug level was not correctly applied at boot
 * Bugfix: Extension path was not always correctly detected
 * Enable earlier debugging
