@@ -73,7 +73,7 @@ const ScrollablePopupMenu = new Lang.Class({
     },
 
     _getHeight: function(preferred, parent_before, parent_after) {
-        if (preferred < parent_after) {
+        if ((preferred < parent_after) && (parent_before != parent_after)) {
             this._logger.debug('Using preferred height ' + preferred);
             return preferred;
         }
@@ -86,6 +86,10 @@ const ScrollablePopupMenu = new Lang.Class({
             }
             this._logger.debug('Using parent diff ' + diff);
             return diff;
+        }
+        if (preferred < third) {
+            this._logger.debug('Using preferred height ' + preferred + ' because it is smaller than third');
+            return preferred;
         }
         this._logger.debug('Using third of parent ' + third);
         return third;
