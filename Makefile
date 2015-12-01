@@ -25,12 +25,10 @@ export GI_TYPELIB_PATH
 export LD_LIBRARY_PATH
 
 .PHONY: test check
-test:
-	@${DEBUGCOMMAND} ${JHBUILD_HOME}/checkout/gnome-shell/src/run-js-test ./unit/run.js --gjsunit_filter ${FILTER} ${STOP_ON_FAIL}
-
 help:
 	@echo "Following targets are available:"
-	@echo "\ttest      run unit tests (default action if no target specified)"
+	@echo "\thelp      show this help (default action if no target specified)"
+	@echo "\ttest      run unit tests"
 	@echo "\tcheck     perform jshint checks on project code"
 	@echo "\tbeautify  style the code with js-beautify"
 	@echo "\tdep       download and setup external depencies"
@@ -41,6 +39,9 @@ help:
 	@echo "\txml       creates settings xml file, based on json file"
 	@echo "\tschema    compiles settings xml into schema"
 	@echo "\tinstall   prepares directory to be used as extension in gnome-shell"
+
+test:
+	@${DEBUGCOMMAND} ${JHBUILD_HOME}/checkout/gnome-shell/src/run-js-test ./unit/run.js --gjsunit_filter ${FILTER} ${STOP_ON_FAIL}
 
 clean:
 	@find \( -name '*.rej' -or -name '*.orig' -or -name '*.porig' -or -name '*~' \) -exec rm -v '{}' \;
