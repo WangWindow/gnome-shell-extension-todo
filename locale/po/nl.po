@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-09-03 14:50+0200\n"
-"PO-Revision-Date: 2015-09-03 13:04+0000\n"
+"POT-Creation-Date: 2016-01-18 15:02+0100\n"
+"PO-Revision-Date: 2016-01-18 15:26+0100\n"
 "Last-Translator: Bart Libert <bart.libert@gmail.com>\n"
 "Language-Team: Dutch (http://www.transifex.com/bart-libert/todotxt-gnome-shell-extension/language/nl/)\n"
 "MIME-Version: 1.0\n"
@@ -28,7 +28,7 @@ msgstr "Ja"
 msgid "Edit task:"
 msgstr "Bewerk taak:"
 
-#: ../editDialog.js:41 ../extension.js:645
+#: ../editDialog.js:41 ../extension.js:691
 msgid "Cancel"
 msgstr "Annuleren"
 
@@ -44,72 +44,103 @@ msgstr "%(file) kan niet geschreven worden. Controleer zijn permissies"
 msgid "An error occured while writing to %(file): %(error)"
 msgstr "Er is een fout opgetreden bij het schrijven naar %(file): %(error)"
 
-#: ../extension.js:128
+#: ../extension.js:131
 msgid "New task..."
 msgstr "Nieuwe taak..."
 
-#: ../extension.js:319
+#: ../extension.js:216
+msgid "Mark %(task) as done"
+msgstr "Markeer %(task) als gedaan"
+
+# settings.json
+#: ../extension.js:239
+msgid "Expand %(task)"
+msgstr "Vouw %(task) uit"
+
+# settings.json
+#: ../extension.js:253
+msgid "Archive %(task)"
+msgstr "Archiveer %(task)"
+
+#: ../extension.js:266
+msgid "Delete %(task)"
+msgstr "Verwijder %(task)"
+
+# settings.json
+#: ../extension.js:284
+msgid "Edit %(task)"
+msgstr "Bewerk %(task)"
+
+#: ../extension.js:295
+msgid "Increase %(task) priority"
+msgstr "Verhoog prioriteit van %(task)"
+
+#: ../extension.js:296
+msgid "Decrease %(task) priority"
+msgstr "Verlaag prioriteit %(task)"
+
+#: ../extension.js:344
 msgid "Confirm removal"
 msgstr "Bevestig verwijderen"
 
-#: ../extension.js:320
+#: ../extension.js:345
 msgid "Really delete the following task?"
 msgstr "Ben je zeker dat je de volgende taak wil verwijderen?"
 
-#: ../extension.js:464
+#: ../extension.js:491
 msgid "Open todo.txt file in text editor"
 msgstr "Open todo.txt file in tekstbewerker"
 
-#: ../extension.js:471
+#: ../extension.js:498
 msgid "Cannot open file"
 msgstr "Kan bestand niet openen"
 
-#: ../extension.js:473
+#: ../extension.js:500
 msgid ""
 "An error occured while trying to launch the default text editor: %(error)"
 msgstr "Er is een fout opgetreden bij het starten van de standaardtekstbewerker: %(error)"
 
-#: ../extension.js:532
+#: ../extension.js:558
 msgid "Ungrouped"
 msgstr "Ongegroepeerd"
 
-#: ../extension.js:632
+#: ../extension.js:676
 msgid "Use existing file"
 msgstr "Gebruik bestaand bestand"
 
-#: ../extension.js:636
+#: ../extension.js:681
 msgid "Create new file"
 msgstr "Maak nieuw bestand"
 
-#: ../extension.js:641
+#: ../extension.js:687
 msgid "Open settings"
 msgstr "Open instellingen"
 
-#: ../extension.js:648
+#: ../extension.js:694
 msgid "%(file) exists already"
 msgstr "%(file) bestaat al"
 
-#: ../extension.js:649
+#: ../extension.js:695
 msgid "Please choose what you want to do"
 msgstr "Kies wat je wil doen"
 
-#: ../extension.js:667
+#: ../extension.js:713
 msgid "No valid %(filename) file specified"
 msgstr "Geen geldig %(filename) bestand opgegeven"
 
-#: ../extension.js:668
+#: ../extension.js:714
 msgid "Select location in settings"
 msgstr "Locatie selecteren in de installingen"
 
-#: ../extension.js:672
+#: ../extension.js:719
 msgid "Create todo.txt and done.txt file in %(path)"
 msgstr "Maak todo.txt en done.txt bestanden aan in de map %(path)"
 
-#: ../extension.js:889 ../extension.js:946
+#: ../extension.js:971 ../extension.js:1029
 msgid "Error writing file"
 msgstr "Fout bij het schrijven van een bestand"
 
-#: ../extension.js:900 ../extension.js:953
+#: ../extension.js:982 ../extension.js:1036
 msgid "Unknown error during file write: %(error)"
 msgstr "Onbekende fout bij het schrijven van een bestand: %(error)"
 
