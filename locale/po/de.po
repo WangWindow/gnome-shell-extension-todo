@@ -1,0 +1,626 @@
+# todo.txt gnome-shell extension translation file
+# This file is distributed under the same license as the todo.txt gnome-shell extension.
+# Translators:
+# jonnius <jonatan_zeidler@gmx.de>, 2015
+msgid ""
+msgstr ""
+"Project-Id-Version: todo.txt gnome-shell extension\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2015-09-03 14:50+0200\n"
+"PO-Revision-Date: 2015-12-07 13:48+0000\n"
+"Last-Translator: jonnius <jonatan_zeidler@gmx.de>\n"
+"Language-Team: German (http://www.transifex.com/bart-libert/todotxt-gnome-shell-extension/language/de/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ../confirmDialog.js:18
+msgid "No"
+msgstr "Nein"
+
+#: ../confirmDialog.js:19
+msgid "Yes"
+msgstr "Ja"
+
+#: ../editDialog.js:22
+msgid "Edit task:"
+msgstr "Aufgabe bearbeiten:"
+
+#: ../editDialog.js:41 ../extension.js:645
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: ../editDialog.js:46 ../messageDialog.js:40
+msgid "Ok"
+msgstr "Ok"
+
+#: ../errors.js:34
+msgid "%(file) cannot be written. Please check its permissions"
+msgstr "%(file) konnte nicht geschrieben werden. Bitte Berechtigungen überprüfen"
+
+#: ../errors.js:45
+msgid "An error occured while writing to %(file): %(error)"
+msgstr "Es ist ein Fehler aufgetreten beim Schreiben in %(file): %(error)"
+
+#: ../extension.js:128
+msgid "New task..."
+msgstr "Neue Aufgabe"
+
+#: ../extension.js:319
+msgid "Confirm removal"
+msgstr "Entfernen bestätigen"
+
+#: ../extension.js:320
+msgid "Really delete the following task?"
+msgstr "Wirklich die folgende Aufgabe löschen?"
+
+#: ../extension.js:464
+msgid "Open todo.txt file in text editor"
+msgstr "Die todo.txt-Datei in einem Texteditor öffnen"
+
+#: ../extension.js:471
+msgid "Cannot open file"
+msgstr "Datei konnte nicht geöffnet werden"
+
+#: ../extension.js:473
+msgid ""
+"An error occured while trying to launch the default text editor: %(error)"
+msgstr "Ein Fehler ist aufgetreten während des Öffnens des Texteditors: %(error)"
+
+#: ../extension.js:532
+msgid "Ungrouped"
+msgstr "Nicht gruppiert"
+
+#: ../extension.js:632
+msgid "Use existing file"
+msgstr "Existierende Datei nutzen"
+
+#: ../extension.js:636
+msgid "Create new file"
+msgstr "Neue Datei erstellen"
+
+#: ../extension.js:641
+msgid "Open settings"
+msgstr "Einstellungen öffnen"
+
+#: ../extension.js:648
+msgid "%(file) exists already"
+msgstr "%(file) existiert bereits"
+
+#: ../extension.js:649
+msgid "Please choose what you want to do"
+msgstr "Bitte eine Aktion wählen"
+
+#: ../extension.js:667
+msgid "No valid %(filename) file specified"
+msgstr "Keine gültige %(filename)-Datei angegeben"
+
+#: ../extension.js:668
+msgid "Select location in settings"
+msgstr "Speicherort in den Einstellungen konfigurieren"
+
+#: ../extension.js:672
+msgid "Create todo.txt and done.txt file in %(path)"
+msgstr "Die Dateien todo.txt und done.txt in %(path) erstellen"
+
+#: ../extension.js:889 ../extension.js:946
+msgid "Error writing file"
+msgstr "Fehler beim Schreiben der Datei"
+
+#: ../extension.js:900 ../extension.js:953
+msgid "Unknown error during file write: %(error)"
+msgstr "Unbekannter Fehler beim Schreiben der Datei: %(error)"
+
+#: ../preferences/pathWidget.js:17
+msgid "Select file"
+msgstr "Datei auswählen"
+
+#: ../preferences/pathWidget.js:50
+msgid "Browse"
+msgstr "Durchsuchen"
+
+#: ../preferences/pathWidget.js:53
+msgid "No description"
+msgstr "Keine Beschreibung"
+
+#: ../preferences/priorityMarkupWidget.js:93
+msgid "Wrong priority"
+msgstr "Falsche Priorität"
+
+#: ../preferences/priorityMarkupWidget.js:107
+msgid "Duplicate priority: %(priority)"
+msgstr "Überflüssige zweite Priorität: %(priority)"
+
+#: ../preferences/priorityMarkupWidget.js:204
+msgid "Priority"
+msgstr "Priorität"
+
+#: ../preferences/priorityMarkupWidget.js:228
+msgid "Change color"
+msgstr "Farbe ändern"
+
+#: ../preferences/priorityMarkupWidget.js:231
+msgid "Color"
+msgstr "Farbe"
+
+#: ../preferences/priorityMarkupWidget.js:265
+msgid "Bold"
+msgstr "Fett"
+
+#: ../preferences/priorityMarkupWidget.js:266
+msgid "Italic"
+msgstr "Kursiv"
+
+#: ../preferences/priorityMarkupWidget.js:277
+msgid "Add style"
+msgstr "Stil hinzufügen"
+
+#: ../preferences/priorityMarkupWidget.js:284
+msgid "Please enter the priority"
+msgstr "Bitte die Priorität eingeben"
+
+#: ../preferences/priorityMarkupWidget.js:286
+msgid "New priority style"
+msgstr "Neuer Prioritätenstil"
+
+#: ../preferences/priorityMarkupWidget.js:307
+msgid "Delete"
+msgstr "Löschen"
+
+#: ../preferences/shortcutWidget.js:41
+msgid "Function"
+msgstr "Funktion"
+
+#: ../preferences/shortcutWidget.js:83
+msgid "Key"
+msgstr "Schlüssel"
+
+#: ../preferences/subCategoryTab.js:27
+msgid "Help"
+msgstr "Hilfe"
+
+# settings.json
+msgid "Location of the text file that contains completed (archived) tasks"
+msgstr "Speicherort der Textdatei, die abgeschlossene (archivierte) Aufgaben enthält"
+
+# settings.json
+msgid "Auto-add creation date to new tasks"
+msgstr "Automatisch Erstellungsdatum zu neuen Aufgaben hinzufügen"
+
+# settings.json
+msgid "Whether a button is shown to edit a task"
+msgstr "Legt fest, ob eine Schaltfläche zum Bearbeiten einer Aufgabe angezeigt wird"
+
+# settings.json
+msgid "Open task list"
+msgstr "Aufgabenliste öffnen"
+
+# settings.json
+msgid "Top Bar"
+msgstr "Kopfleiste"
+
+# settings.json
+msgid "Files"
+msgstr "Dateien"
+
+# settings.json
+msgid "Whether a confirmation dialog is shown before deleting a task"
+msgstr "Legt fest, ob vor dem Löschen einer Aufgabe ein Bestätigungsdialog angezeigt wird"
+
+# settings.json
+msgid "Scroll up/down to contract/expand"
+msgstr "Auf-/zuklappen durch Scrollen"
+
+# settings.json
+msgid "Icon"
+msgstr "Symbol"
+
+# settings.json
+msgid "Put ungrouped tasks in separate group"
+msgstr "Nicht gruppierte Aufgaben separat gruppieren"
+
+# settings.json
+msgid "Both"
+msgstr "Beide"
+
+# settings.json
+msgid "Mark task as done or archive task"
+msgstr "Aufgabe als erledigt markieren oder archivieren"
+
+# settings.json
+msgid "Whether projects are shown in the interface (does not affect grouping)"
+msgstr "Legt fest, ob Projekte angezeigt werden (beeinflusst nicht Gruppierung)"
+
+# settings.json
+msgid "Debug"
+msgstr "Fehlerbehebung"
+
+# settings.json
+msgid "Display"
+msgstr "Anzeige"
+
+# settings.json
+msgid "Open task list and focus new task entry"
+msgstr "Aufgabenliste öffnen und Fokus auf Neue Aufgabe"
+
+# settings.json
+msgid "Show projects"
+msgstr "Projekte anzeigen"
+
+# settings.json
+msgid "Pattern to match for zero"
+msgstr "Muster, das null ergeben muss"
+
+# settings.json
+msgid "Select location of done.txt file"
+msgstr "Speicherort der done.txt-Datei"
+
+# settings.json
+msgid "Truncate long tasks"
+msgstr "Lange Aufgabennamen kürzen"
+
+# settings.json
+msgid "This color will be used for URLs if 'Custom color' was selected above"
+msgstr "Diese Farbe wird für Internetadressen genutzt, falls eine Angepasste Farbe ausgewählt wurde"
+
+# settings.json
+msgid "Warning"
+msgstr "Warnung"
+
+# settings.json
+msgid "Same as task"
+msgstr "Gleiche wie bei Aufgaben"
+
+# settings.json
+msgid "Interface elements"
+msgstr "Anzeigeelemente"
+
+# settings.json
+msgid "Show change task priority buttons"
+msgstr "Schaltflächen zum Ändern der Priorität anzeigen"
+
+# settings.json
+msgid "What to do when a task is clicked"
+msgstr "Aktion beim Klick auf eine Aufgabe"
+
+# settings.json
+msgid "Info"
+msgstr "Info"
+
+# settings.json
+msgid "End"
+msgstr "Ende"
+
+# settings.json
+msgid "Style priorities"
+msgstr "Stil abhängig von Priorität"
+
+# settings.json
+msgid "Whether arrows are shown to increase or decrease the task priority"
+msgstr "Legt fest, ob Pfeile zum erhöhen bzw. verringern der Priorität angezeigt werden"
+
+# settings.json
+msgid "The way that tasks with different priorities are displayed"
+msgstr "Die Art, wie Aufgaben unterschiedlicher Priorität angezeigt werden"
+
+# settings.json
+msgid "Location of the text file that contains the tasks in todo.txt syntax"
+msgstr "Speicherort der Textdatei, welche die Aufgaben in todo.txt-Syntax enthält"
+
+# settings.json
+msgid "Whether long tasks are truncated if they exceed a specified width"
+msgstr "Legt fest, ob lange Aufgabennamen am Ende abgeschnitten werden, falls sie eine bestimmte Länge überschreiten"
+
+# settings.json
+msgid "Styles"
+msgstr "Stile"
+
+# settings.json
+msgid "Whether contexts are shown in the interface (does not affect grouping)"
+msgstr "Legt fest, ob Kontext angezeigt wird (beeinflusst nicht Gruppierung)"
+
+# settings.json
+msgid "Template string for display"
+msgstr "Vorlage für die Anzeige"
+
+# settings.json
+msgid "Nothing"
+msgstr "Nichts"
+
+# settings.json
+msgid "Action on clicking task"
+msgstr "Aktion beim Klick auf Aufgabe"
+
+# settings.json
+msgid "Projects"
+msgstr "Projekte"
+
+# settings.json
+msgid ""
+"Tasks will be truncated to this width (specified in pixels) if truncating is"
+" enabled"
+msgstr "Aufgabennamen werden auf diese Länge gekürzt (Angabe in Pixel), falls das Beschneiden aktiviert ist"
+
+# settings.json
+msgid "Select location of todo.txt file"
+msgstr "Speicherort der todo.txt-Datei"
+
+# settings.json
+msgid "Priority on task completion"
+msgstr "Priorität bei Erledigung der Aufgabe"
+
+# settings.json
+msgid ""
+"Whether a menu element is shown to open the todo.txt file in the default "
+"text editor"
+msgstr "Legt fest, ob ein Menüelement zum Öffnen der todo.txt im Vorgabetexteditor angezeigt wird"
+
+# settings.json
+msgid "Method to expand/contract truncated tasks"
+msgstr "Methode zum ein-/ausklappen von gekürzten Aufgabenamen"
+
+# settings.json
+msgid "Grouping"
+msgstr "Gruppierungen"
+
+# settings.json
+msgid "Debug level"
+msgstr "Fehlerausgabelevel"
+
+# settings.json
+msgid "Custom color for URLS"
+msgstr "Angepasste Farbe für Internetadressen"
+
+# settings.json
+msgid "Truncating"
+msgstr "Beschneiden"
+
+# settings.json
+msgid "Show done/archive task button"
+msgstr "Schaltfläche für erledigt/archivieren anzeigen"
+
+# settings.json
+msgid "Whether tasks with a certain priority are shown in a specific style"
+msgstr "Legt fest, ob Aufgaben mit einer bestimmten Priorität in einem bestimmten Stil angezeigt werden"
+
+# settings.json
+msgid "Detail"
+msgstr "Detail"
+
+# settings.json
+msgid "Start"
+msgstr "Start"
+
+# settings.json
+msgid "Whether a creation date is automatically added to newly created tasks"
+msgstr "Legt fest, ob das Erstellungsdatum automatisch zur neu erstellen Aufgabe hinzugefügt wird"
+
+# settings.json
+msgid "Hide if pattern is zero"
+msgstr "Ausblenden, falls Muster null ergibt"
+
+# settings.json
+msgid ""
+"Templates can contain the following patterns: \n"
+"\t{undone}: number of tasks that are not completed yet\n"
+"\t{unarchived}: number of tasks that are not archived yet\n"
+"\n"
+"You can also use a prefix to pad a number.\n"
+"The prefix consists of three elements:\n"
+"\tA number indicating the desired width. If the number is wider, no padding will be done\n"
+"\tA letter indicating the padding direction:\n"
+"\t\tl: Pad left\n"
+"\t\tr: Pad right\n"
+"\t\tL: Pad at both sides, but more at left side if uneven padding\n"
+"\t\tR: Pad at both sides, but more at right side if uneven padding\n"
+"\tThe character to pad with (optional, default is a space)\n"
+"\tA ':' to split the prefix and the wildcard\n"
+"\n"
+"Examples:\n"
+"\t{3lx:undone} will render as xx2 for 2 undone tasks\n"
+"\t{4R0:unarchived} will render as 0300 if there are 3 unarchived tasks\n"
+"\n"
+"Note that padding cannot be used for the zero-matching pattern"
+msgstr "Vorlagen können die folgenden Muster enthalten: \n\t{undone}: Anzahl der offenen Aufgaben\n\t{unarchived}: Anzahl der nicht archivierten Aufgaben\n\nDie Breite einer Nummer kann auch definiert und mit Freiraum aufgefüllt werden.\nDer Präfix hierfür besteht aus drei Elementen:\n\tEine Nummer, welche die gewünschte Breite angibt. Falls die angezeigt Zahl breiter ist, wird kein zusätzlicher Freiraum eingefügt.\n\tEin Buchstabe, der die Seite des Freiraums angibt:\n\t\tl: Freiraum links\n\t\tr: Freiraum rechts\n\t\tL: Freiraum auf beiden Seiten, aber mehr links, falls ungerade Pixelzahl\n\t\tR: Freiraum auf beiden Seiten, aber mehr rechts, falls ungerade Pixelzahl\n\tDas Zeichen, mit dem der Freiraum aufgefüllt wird (optional, Vorgabewert ist das Leerzeichen)\n\tEin ':' trennt Präfix vom Platzhalter\n\nBeispiele:\n\t{3lx:undone} wird xx2 anzeigen bei 2 offenen Aufgaben\n\t{4R0:unarchived} wird 0300 anzeigen, falls es 3 nicht archivierte Aufgaben gibt\n\nHinweis: Dieses Freiraum füllen kann nicht für das null-Muster verwendet werden"
+
+# settings.json
+msgid "Priority markup"
+msgstr "Prioritätenmarkierung"
+
+# settings.json
+msgid "Confirm task deletion"
+msgstr "Aufgabe löschen bestätigen"
+
+# settings.json
+msgid ""
+"Whether a button is shown to mark active tasks as completed or to archive "
+"completed tasks, if auto-archive is off"
+msgstr "Legt fest, ob eine Schaltfläche angezeigt wird, um aktive Aufgaben zu markieren oder erledigte Aufgaben zu archivieren, falls automatisches Archivieren ausgeschaltet ist"
+
+# settings.json
+msgid "Keep with pri: prefix"
+msgstr "Behalten mit Präfix pri:"
+
+# settings.json
+msgid "Keep as is (non-standard)"
+msgstr "Behalten wie es ist (nicht normgerecht)"
+
+# settings.json
+msgid "Custom color"
+msgstr "Angepasste Farbe"
+
+# settings.json
+msgid "When URLs are detected in a task, they will be displayed in this color"
+msgstr "Wenn Internetadressen in einer Aufgabe erkannt werden, werden sie in dieser Farbe angezeigt"
+
+# settings.json
+msgid "No grouping"
+msgstr "Kein Gruppieren"
+
+# settings.json
+msgid "If this is true, an icon will be shown in the top bar"
+msgstr "Falls dies aktiviert ist, wird ein Symbol in der Kopfleiste angezeigt"
+
+# settings.json
+msgid "Todo.txt location"
+msgstr "Speicherort der todo.txt"
+
+# settings.json
+msgid ""
+"Tasks that don't have the grouping priority can be put in a special "
+"'ungrouped' group, or shown outside any groups"
+msgstr "Aufgaben ohne Gruppierung können in einer speziellen 'nicht gruppiert'-Gruppe gruppiert oder außerhalb jeglicher Gruppe angezeigt werden"
+
+# settings.json
+msgid "Color for detected URLs"
+msgstr "Farbe für gefundene Internetadressen"
+
+# settings.json
+msgid "Flow"
+msgstr "Fluss"
+
+# settings.json
+msgid "Template that determines what is displayed in the top bar"
+msgstr "Vorlage, die angibt, was in der Kopfleiste angezeigt werden soll"
+
+# settings.json
+msgid "Priorities"
+msgstr "Prioritäten"
+
+# settings.json
+msgid "Auto-archive done tasks"
+msgstr "Erledigte Aufgaben automatisch archivieren"
+
+# settings.json
+msgid "Error"
+msgstr "Fehler"
+
+# settings.json
+msgid "Maximum task width in pixels"
+msgstr "Maximale Aufgabenbreite in Pixel"
+
+# settings.json
+msgid "Edit task"
+msgstr "Aufgabe bearbeiten"
+
+# settings.json
+msgid "Shortcuts"
+msgstr "Tastenkürzel"
+
+# settings.json
+msgid "Text"
+msgstr "Text"
+
+# settings.json
+msgid "General"
+msgstr "Allgemein"
+
+# settings.json
+msgid "Location to truncate long tasks"
+msgstr "Stelle zum Kürzen langer Aufgabennamen"
+
+# settings.json
+msgid "Show icon"
+msgstr "Symbol anzeigen"
+
+# settings.json
+msgid "Show delete task button"
+msgstr "Schaltfläche zum Aufgabe löschen anzeigen"
+
+# settings.json
+msgid "Show new task entry"
+msgstr "Eingabefeld Neue Aufgabe anzeigen"
+
+# settings.json
+msgid "Level of debug information"
+msgstr "Level der Fehlerbehebungsinformationen"
+
+# settings.json
+msgid "The location in the task text where the ellipsization will occur"
+msgstr "Die Stelle im Aufgabentext, wo der Text beschnitten wird"
+
+# settings.json
+msgid "Show 'open in text editor'"
+msgstr "'In Texteditor öffnen' anzeigen"
+
+# settings.json
+msgid "Done.txt location"
+msgstr "Speicherort der done.txt"
+
+# settings.json
+msgid ""
+"Whether an entry field is shown to create new tasks (new tasks can also be "
+"added by modifying the todo.txt file)"
+msgstr "Legt fest, ob ein Eingabefeld zum Erstellen neuer Aufgaben angezeigt wird (neue Aufgaben können auch durch Bearbeiten der todo.txt-Datei hinzugefügt werden)"
+
+# settings.json
+msgid "Tasks can be grouped together based on the selected property"
+msgstr "Aufgaben können basierend auf der Priorität gruppiert werden"
+
+# settings.json
+msgid ""
+"Whether completed tasks will be automatically archived (i.e. moved to the "
+"done.txt file)"
+msgstr "Legt fest, ob erledigte Aufgaben automatisch archiviert werden (z.B. durch Verschieben in die done.txt-Datei)"
+
+# settings.json
+msgid "Whether a button is shown to delete a task"
+msgstr "Legt fest, ob eine Schaltfläche zum Löschen einer Aufgabe angezeigt wird"
+
+# settings.json
+msgid ""
+"What should be done with the priority of a task when that task is completed"
+msgstr "Legt fest, was mit einer Priorität geschehen soll, wenn die Aufgabe erledigt ist"
+
+# settings.json
+msgid "Show edit task button"
+msgstr "Schaltfläche zum Bearbeiten einer Aufgabe anzeigen"
+
+# settings.json
+msgid "Group tasks by"
+msgstr "Aufgaben gruppieren nach"
+
+# settings.json
+msgid "Contexts"
+msgstr "Kontext"
+
+# settings.json
+msgid ""
+"If this template evaluates to zero, the top bar element will be hidden. "
+"Shortcuts still work."
+msgstr "Falls diese Vorlage null ergibt, wird das Element in der Kopfleiste ausgeblendet. Tastenkürzel funktionieren weiterhin."
+
+# settings.json
+msgid "Show contexts"
+msgstr "Kontext anzeigen"
+
+# settings.json
+msgid "Remove"
+msgstr "Entfernen"
+
+# settings.json
+msgid "Dedicated button"
+msgstr "Eigene Schaltfläche"
+
+# settings.json
+msgid "URL Color"
+msgstr "Farbe für Internetadressen"
+
+# settings.json
+msgid "Middle"
+msgstr "Mitte"
+
+# settings.json
+msgid "The action that will initiate expansion and contraction of tasks"
+msgstr "Die Aktion, welche das Aus-/Einklappen der Aufgaben auslöst"
+
+# settings.json
+msgid ""
+"If the specified pattern is zero, the elements specified here will be hidden"
+msgstr "Falls das angegebene Muster null ergibt, werden die hier festgelegten Elemente ausgeblendet"
+
+# settings.json
+msgid "Get color from theme"
+msgstr "Farbe vom System-Thema nutzen"

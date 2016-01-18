@@ -86,6 +86,7 @@ Larissa Reis
 Translators:
 gmg (Chinese)
 Nuno Martins (Portuguese)
+jonnius (German)
 
 Thank you!
 
