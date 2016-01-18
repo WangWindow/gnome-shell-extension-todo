@@ -1,5 +1,8 @@
 # Changelog
 
+## v20 "Olivia"
+* Changes to file monitoring: removed files, files on drives that only become available after boot,... are detected now
+
 ## v19 "Lola"
 * Priority for archived tasks is now handled according to todo.txt standard (legacy behaviour still available)
 * Update installation instructions to reflect internal changes
