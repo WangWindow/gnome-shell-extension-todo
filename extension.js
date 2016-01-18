@@ -54,6 +54,7 @@ const TodoTxtManager = new Lang.Class({
     groupBy: null,
     groupUngrouped: false,
     monitor: null,
+    volumeMonitor: null,
     linkMonitor: null,
     confirmDelete: true,
     expansionMode: Shared.TASK_EXPAND_SCROLL,
@@ -62,6 +63,7 @@ const TodoTxtManager = new Lang.Class({
     ellipsizeMode: Shared.TASK_ELLIPSIZE_MIDDLE,
     decorator: null,
     logger: null,
+    fileLoaded: false,
 
     _init: function(logger) {
         PanelMenu.Button.prototype._init.call(this, St.Align.START, 'todo.txt', true);
@@ -609,12 +611,30 @@ const TodoTxtManager = new Lang.Class({
         }
     },
 
-    _get_g_file_for_path: function(path) {
+    _create_link_monitor_if_necessary: function(path) {
+        if (!Utils.isValid(path)) {
+            return null;
+        }
         let gFile = Gio.file_new_for_path(path);
         if (gFile.query_info('standard::is-symlink', 0, null).get_is_symlink()) {
+            if (this.linkMonitor !== null) {
+                this.linkMonitor.cancel();
+            }
             this.linkMonitor = gFile.monitor(Gio.FileMonitorFlags.NONE, null);
             this.linkMonitor.connect('changed', Lang.bind(this, this._linkChanged));
             return this._get_symlink_target_absolute(gFile);
+        }
+        return null;
+    },
+
+    _get_g_file_for_path: function(path) {
+        let gFile = Gio.file_new_for_path(path);
+        if (!gFile.query_exists(null)) {
+            return gFile;
+        }
+        let hardLink = this._create_link_monitor_if_necessary(path);
+        if (hardLink !== null) {
+            return hardLink;
         }
         return gFile;
     },
@@ -697,22 +717,53 @@ const TodoTxtManager = new Lang.Class({
         this.menu.addMenuItem(createItem);
     },
 
-    _monitorFile: function() {
-        this._cancel_monitors();
+    _monitored: function(monitor, file, other_file, event) {
+        if (this._checkForFile()) {
+            this._refresh();
+        }
+    },
+
+    _mountChanged: function() {
+        this.logger.debug('Mount changed, checking if file exists');
+        if (this._checkForFile()) {
+            this._refresh();
+        }
+    },
+
+    _monitorMounts: function() {
+        this.volumeMonitor = Gio.VolumeMonitor.get();
+        this.volumeMonitor.connect('mount-added', Lang.bind(this, this._mountChanged));
+        this.volumeMonitor.connect('mount-removed', Lang.bind(this, this._mountChanged));
+    },
+
+    _checkForFile: function() {
         try {
             let jsTextFile = new JsTextFile.JsTextFile(this.todofile, this.logger);
             this.decorator.addLoggingToNamespace(jsTextFile);
             this.logger.debug('File found: ' + this.todofile);
-            let fileM = this._get_g_file_for_path(this.todofile);
-            this.logger.debug('Monitoring ' + fileM.get_path());
-            this.monitor = fileM.monitor(Gio.FileMonitorFlags.NONE, null);
-            this.monitor.connect('changed', Lang.bind(this, this._refresh));
+            if (this.fileLoaded === false) {
+                this._create_link_monitor_if_necessary(this.todofile);
+            }
+            this.fileLoaded = true;
             return true;
         }
         catch (exception) {
             this.logger.info('File could not be monitored, showing \'no file\' menu');
             this._createNoFileMenu('todo.txt');
+            this.fileLoaded = false;
             return false;
+        }
+    },
+
+    _monitorFile: function() {
+        this._cancel_monitors();
+        let fileM = this._get_g_file_for_path(this.todofile);
+        this.logger.debug('Monitoring ' + fileM.get_path());
+        this.monitor = fileM.monitor(Gio.FileMonitorFlags.WATCH_MOUNTS | Gio.FileMonitorFlags.WATCH_MOVES,
+            null);
+        this.monitor.connect('changed', Lang.bind(this, this._monitored));
+        if (this._checkForFile()) {
+            this._refresh();
         }
     },
 
@@ -721,6 +772,7 @@ const TodoTxtManager = new Lang.Class({
         menuManager.addMenu(this.menu);
 
         this._monitorFile();
+        this._monitorMounts();
         this._connectSettingsSignals();
     },
 
@@ -743,6 +795,7 @@ const TodoTxtManager = new Lang.Class({
         let menuManager = Main.panel._menus || Main.panel.menuManager;
         menuManager.removeMenu(this.menu);
         this._cancel_monitors();
+        this.volumeMonitor.cancel();
         global.display.remove_keybinding(openKey);
         global.display.remove_keybinding(focusKey);
         this.settings.unregisterCallbacks();
