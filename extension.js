@@ -197,7 +197,7 @@ const TodoTxtManager = new Lang.Class({
         }
     },
 
-    _createButton: function(icon) {
+    _createButton: function(icon, accessible_name) {
         let button = new St.Button({
             child: new St.Icon({
                 icon_name: icon,
@@ -205,11 +205,15 @@ const TodoTxtManager = new Lang.Class({
             }),
             y_align: St.Align.START
         });
+        if (Utils.isValid(accessible_name)) {
+            button.set_accessible_name(accessible_name);
+        }
         return button;
     },
 
     _addDoneButton: function(task, item) {
-        let doneButton = this._createButton('object-select-symbolic');
+        let doneButton = this._createButton('object-select-symbolic',
+            _('Mark %(task) as done'.replace('%(task)', task.text)));
         doneButton.connect('clicked', Lang.bind(this, function() {
             this.topbar.update({
                 busy: true
@@ -231,7 +235,8 @@ const TodoTxtManager = new Lang.Class({
             'zoom-original'
         ];
 
-        let expandButton = this._createButton(Utils.getFirstExistingIcon(iconNames));
+        let expandButton = this._createButton(Utils.getFirstExistingIcon(iconNames),
+            _('Expand %(task)'.replace('%(task)', task.text)));
         expandButton.connect('clicked', function() {
             if (item.labelExpanded) {
                 item.contractLabel();
@@ -244,7 +249,8 @@ const TodoTxtManager = new Lang.Class({
     },
 
     _addArchiveButton: function(task, item) {
-        let archiveButton = this._createButton('document-save-symbolic');
+        let archiveButton = this._createButton('document-save-symbolic',
+            _('Archive %(task)'.replace('%(task)', task.text)));
         archiveButton.connect('clicked', Lang.bind(this, function() {
             this.topbar.update({
                 busy: true
@@ -256,7 +262,8 @@ const TodoTxtManager = new Lang.Class({
     },
 
     _addDeleteButton: function(task, item) {
-        let deleteButton = this._createButton('edit-delete-symbolic');
+        let deleteButton = this._createButton('edit-delete-symbolic',
+            _('Delete %(task)'.replace('%(task)', task.text)));
         deleteButton.connect('clicked', Lang.bind(this, function() {
             if (this.confirmDelete) {
                 this.menu.close();
@@ -273,7 +280,8 @@ const TodoTxtManager = new Lang.Class({
     },
 
     _addEditButton: function(task, item) {
-        let editButton = this._createButton('input-keyboard-symbolic');
+        let editButton = this._createButton('input-keyboard-symbolic',
+            _('Edit %(task)'.replace('%(task)', task.text)));
         editButton.connect('clicked', Lang.bind(this, function() {
             this.menu.close();
             this._launchEditDialog(task);
@@ -282,7 +290,10 @@ const TodoTxtManager = new Lang.Class({
     },
 
     _addPriorityButton: function(task, item, up) {
-        let prioButton = this._createButton('go-' + ((up === true) ? 'up' : 'down') + '-symbolic');
+        let prioButton = this._createButton('go-' + ((up === true) ? 'up' : 'down') + '-symbolic', (up ===
+                true) ?
+            _('Increase %(task) priority'.replace('%(task)', task.text)) :
+            _('Decrease %(task) priority'.replace('%(task)', task.text)));
         prioButton.connect('clicked', Lang.bind(this, function() {
             this.topbar.update({
                 busy: true

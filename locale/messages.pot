@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-09-03 14:50+0200\n"
+"POT-Creation-Date: 2016-01-18 15:02+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -25,7 +25,7 @@ msgstr ""
 msgid "Edit task:"
 msgstr ""
 
-#: ../editDialog.js:41 ../extension.js:645
+#: ../editDialog.js:41 ../extension.js:691
 msgid "Cancel"
 msgstr ""
 
@@ -41,71 +41,99 @@ msgstr ""
 msgid "An error occured while writing to %(file): %(error)"
 msgstr ""
 
-#: ../extension.js:128
+#: ../extension.js:131
 msgid "New task..."
 msgstr ""
 
-#: ../extension.js:319
+#: ../extension.js:216
+msgid "Mark %(task) as done"
+msgstr ""
+
+#: ../extension.js:239
+msgid "Expand %(task)"
+msgstr ""
+
+#: ../extension.js:253
+msgid "Archive %(task)"
+msgstr ""
+
+#: ../extension.js:266
+msgid "Delete %(task)"
+msgstr ""
+
+#: ../extension.js:284
+msgid "Edit %(task)"
+msgstr ""
+
+#: ../extension.js:295
+msgid "Increase %(task) priority"
+msgstr ""
+
+#: ../extension.js:296
+msgid "Decrease %(task) priority"
+msgstr ""
+
+#: ../extension.js:344
 msgid "Confirm removal"
 msgstr ""
 
-#: ../extension.js:320
+#: ../extension.js:345
 msgid "Really delete the following task?"
 msgstr ""
 
-#: ../extension.js:464
+#: ../extension.js:491
 msgid "Open todo.txt file in text editor"
 msgstr ""
 
-#: ../extension.js:471
+#: ../extension.js:498
 msgid "Cannot open file"
 msgstr ""
 
-#: ../extension.js:473
+#: ../extension.js:500
 msgid "An error occured while trying to launch the default text editor: %(error)"
 msgstr ""
 
-#: ../extension.js:532
+#: ../extension.js:558
 msgid "Ungrouped"
 msgstr ""
 
-#: ../extension.js:632
+#: ../extension.js:676
 msgid "Use existing file"
 msgstr ""
 
-#: ../extension.js:636
+#: ../extension.js:681
 msgid "Create new file"
 msgstr ""
 
-#: ../extension.js:641
+#: ../extension.js:687
 msgid "Open settings"
 msgstr ""
 
-#: ../extension.js:648
+#: ../extension.js:694
 msgid "%(file) exists already"
 msgstr ""
 
-#: ../extension.js:649
+#: ../extension.js:695
 msgid "Please choose what you want to do"
 msgstr ""
 
-#: ../extension.js:667
+#: ../extension.js:713
 msgid "No valid %(filename) file specified"
 msgstr ""
 
-#: ../extension.js:668
+#: ../extension.js:714
 msgid "Select location in settings"
 msgstr ""
 
-#: ../extension.js:672
+#: ../extension.js:719
 msgid "Create todo.txt and done.txt file in %(path)"
 msgstr ""
 
-#: ../extension.js:889 ../extension.js:946
+#: ../extension.js:971 ../extension.js:1029
 msgid "Error writing file"
 msgstr ""
 
-#: ../extension.js:900 ../extension.js:953
+#: ../extension.js:982 ../extension.js:1036
 msgid "Unknown error during file write: %(error)"
 msgstr ""
 
