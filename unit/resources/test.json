@@ -13,7 +13,8 @@
                 "extra_params":
                 {
                     "changing": "not currently"
-                }
+                },
+                "level":"0"
             }
         },
         "sub2":
@@ -22,14 +23,16 @@
             "carrot":{
                 "type":"string",
                 "human_name":"Carrot",
-                "summary":"Dwarf"
+                "summary":"Dwarf",
+                "level":"100"
             }
         },
         "nobby":{
             "type":"path",
             "human_name":"Nobby",
             "summary":"Undefined path",
-            "help": "No help available"
+            "help": "No help available",
+            "level":"250"
         }
     },
     "category2":
@@ -41,13 +44,15 @@
             "cheery":{
                 "type":"integer",
                 "human_name":"Cheery",
-                "summary":"Littlebottom"
+                "summary":"Littlebottom",
+                "level":"0"
             },
             "detritus":{
                 "type":"dictionary",
                 "human_name":"Detritus",
                 "signature":"a{s(bsbb)}",
-                "summary":"Hard Rock"
+                "summary":"Hard Rock",
+                "level":"100"
             }
         },
         "sub2":
@@ -58,7 +63,8 @@
                 "human_name":"Dorfl",
                 "signature":"a{s(bsbb)}",
                 "value_object":"markup.Markup",
-                "summary":"Clay"
+                "summary":"Clay",
+                "level":"0"
             }
         }
     },
@@ -71,13 +77,15 @@
                 "type":"boolean",
                 "human_name":"Plinge",
                 "help": "I need somebody",
-                "widget":"none"
+                "widget":"none",
+                "level":"100"
             },
             "walter":{
                 "type":"integer",
                 "human_name":"Walter",
                 "default_value":42,
-                "help": "Heeeeeeelp"
+                "help": "Heeeeeeelp",
+                "level":"250"
             }
         },
         "sub3":{
@@ -85,7 +93,8 @@
             "mazda":{
                 "type":"shortcut",
                 "default_value":"[<Super>f]",
-                "summary":"fingers"
+                "summary":"fingers",
+                "level":"100"
             }
         }
     },

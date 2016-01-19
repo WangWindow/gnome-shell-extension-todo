@@ -67,6 +67,10 @@
                 "summary": {
                     "type":"string"
                 },
+                "level": {
+                    "type": "string",
+                    "enum": ["0", "100", "250"]
+                },
                 "extra_params": {
                     "type":"object"
                 },
@@ -81,7 +85,7 @@
                 }
             },
             "additionalProperties": false,
-            "required": ["type", "help", "human_name", "default_value", "summary"]
+            "required": ["type", "help", "human_name", "default_value", "summary", "level"]
         },
         "integer_setting" :{
             "type":"object",
@@ -111,10 +115,14 @@
                 "required":["options"],
                 "widget": {
                     "type": "string"
+                },
+                "level": {
+                    "type": "string",
+                    "enum": ["0", "100", "250"]
                 }
             },
             "additionalProperties": false,
-            "required": ["type", "help", "human_name", "default_value", "summary", "extra_params"]
+            "required": ["type", "help", "human_name", "default_value", "summary", "extra_params", "level"]
         },
         "shortcut_setting" :{
             "type":"object",
@@ -134,10 +142,14 @@
                 },
                 "widget": {
                     "type": "string"
+                },
+                "level": {
+                    "type": "string",
+                    "enum": ["0", "100", "250"]
                 }
             },
             "additionalProperties": false,
-            "required": ["type", "default_value", "summary"]
+            "required": ["type", "default_value", "summary", "level"]
         }
     }
 }

@@ -29,6 +29,10 @@ const PreferenceWidget = new GObject.Class({
         return true;
     },
 
+    _shouldBeShown: function() {
+        return (this._settings.getLevel(this._settingName) <= this._settings.get('settings-level'));
+    },
+
     _registerSensitivity: function(sensitivityArray, callback) {
         if (sensitivityArray === null) {
             return;

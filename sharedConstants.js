@@ -39,5 +39,9 @@ const HIDE_ON_PATTERN_ZERO_NOTHING = 0;
 const HIDE_ON_PATTERN_ZERO_TEXT = 1;
 const HIDE_ON_PATTERN_ZERO_ICON = 2;
 const HIDE_ON_PATTERN_ZERO_BOTH = 3;
+// Settings level
+const SETTINGS_BASIC = 0;
+const SETTINGS_ADVANCED = 100;
+const SETTINGS_EXPERT = 250;
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */

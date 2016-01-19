@@ -418,6 +418,10 @@ const Settings = new Lang.Class({
         return this._getProperty(setting, 'widget', 'default');
     },
 
+    getLevel: function(setting) {
+        return this._getProperty(setting, 'level', '0');
+    },
+
     _isContainer: function(element) {
         if (element.type == 'category') {
             return true;

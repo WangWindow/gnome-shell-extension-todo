@@ -505,4 +505,16 @@ validSuite.addTest('has subcategory', function() {
     Unit.assertFalse(validSuite.settings.hasSubcategories('category3'));
 });
 
+validSuite.addTest('get level', function() {
+    Unit.assertEquals('0', validSuite.settings.getLevel('angua'));
+    Unit.assertEquals('100', validSuite.settings.getLevel('carrot'));
+    Unit.assertEquals('250', validSuite.settings.getLevel('nobby'));
+    Unit.assertEquals('0', validSuite.settings.getLevel('cheery'));
+    Unit.assertEquals('100', validSuite.settings.getLevel('detritus'));
+    Unit.assertEquals('0', validSuite.settings.getLevel('dorfl'));
+    Unit.assertEquals('100', validSuite.settings.getLevel('plinge'));
+    Unit.assertEquals('250', validSuite.settings.getLevel('walter'));
+    Unit.assertEquals('100', validSuite.settings.getLevel('mazda'));
+});
+
 /* vi: set expandtab tabstop=4 shiftwidth=4: */

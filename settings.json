@@ -15,13 +15,15 @@
                 "extra_params":
                 {
                     "description": "Select location of todo.txt file"
-                }
+                },
+                "level":"0"
             },
             "donetxt-location":
             {
                 "type": "path",
                 "default_value": "~/done.txt",
                 "summary": "Location of the done.txt file",
+                "level":"0",
                 "human_name": "Done.txt location",
                 "help": "Location of the text file that contains completed (archived) tasks",
                 "extra_params":
@@ -39,7 +41,8 @@
                 "default_value": "false",
                 "summary": "Auto-archive done tasks to the done.txt file or not",
                 "human_name": "Auto-archive done tasks",
-                "help":"Whether completed tasks will be automatically archived (i.e. moved to the done.txt file)"
+                "help":"Whether completed tasks will be automatically archived (i.e. moved to the done.txt file)",
+                "level":"100"
             },
             "add-creation-date":
             {
@@ -47,7 +50,8 @@
                 "default_value": "false",
                 "summary": "Whether the creation date should be automatically added to new tasks",
                 "human_name":"Auto-add creation date to new tasks",
-                "help":"Whether a creation date is automatically added to newly created tasks"
+                "help":"Whether a creation date is automatically added to newly created tasks",
+                "level":"100"
             },
             "click-action":
             {
@@ -64,7 +68,8 @@
                         "#SharedConstants.CLICK_ACTION_DONE#":"Mark task as done or archive task",
                         "#SharedConstants.CLICK_ACTION_NONE#":"Nothing"
                     }
-                }
+                },
+                "level":"250"
             },
             "confirm-delete":
             {
@@ -72,7 +77,8 @@
                 "default_value": "true",
                 "summary": "Show confirmation dialog before deleting item",
                 "human_name":"Confirm task deletion",
-                "help":"Whether a confirmation dialog is shown before deleting a task"
+                "help":"Whether a confirmation dialog is shown before deleting a task",
+                "level":"0"
             },
             "debug-level":
             {
@@ -92,7 +98,26 @@
                         "#SharedConstants.LOG_WARNING#":"Warning",
                         "#SharedConstants.LOG_ERROR#":"Error"
                     }
-                }
+                },
+                "level":"0"
+            },
+            "settings-level":
+            {
+                "type":"integer",
+                "default_value":"0",
+                "summary":"Settings level. Depending on this setting, more settings will be available. Valid values: 0 (basic), 100 (advanced), 250 (expert)",
+                "human_name": "Settings level",
+                "help":"Level of settings that is shown",
+                "extra_params":
+                {
+                    "options":
+                    {
+                        "#SharedConstants.SETTINGS_BASIC#":"Basic",
+                        "#SharedConstants.SETTINGS_ADVANCED#":"Advanced",
+                        "#SharedConstants.SETTINGS_EXPERT#":"Expert"
+                    }
+                },
+                "level":"0"
             }
         },
         "Shortcuts":
@@ -103,7 +128,8 @@
                 "type": "shortcut",
                 "default_value": "['<Super>t']",
                 "summary":"Shortcut key to open the todo.txt extension and focus the new task entry field",
-                "widget":"none"
+                "widget":"none",
+                "level":"0"
             },
             "open-key":
             {
@@ -117,7 +143,8 @@
                         "open-key":"Open task list",
                         "open-and-focus-key":"Open task list and focus new task entry"
                     }
-                }
+                },
+                "level":"0"
             }
         }
     },
@@ -142,7 +169,8 @@
                         "#SharedConstants.GROUP_BY_PROJECTS#":"Projects",
                         "#SharedConstants.GROUP_BY_CONTEXTS#":"Contexts"
                     }
-                }
+                },
+                "level":"0"
             },
             "group-ungrouped":
             {
@@ -150,7 +178,8 @@
                 "default_value": "false",
                 "summary": "When using grouping, should parameters without a group be put in a separate group or not?",
                 "human_name":"Put ungrouped tasks in separate group",
-                "help":"Tasks that don't have the grouping priority can be put in a special 'ungrouped' group, or shown outside any groups"
+                "help":"Tasks that don't have the grouping priority can be put in a special 'ungrouped' group, or shown outside any groups",
+                "level":"0"
             }
         },
         "Interface elements":
@@ -162,7 +191,8 @@
                 "default_value": "true",
                 "summary": "Whether the 'mark as done' or 'archive' button is visible",
                 "human_name":"Show done/archive task button",
-                "help":"Whether a button is shown to mark active tasks as completed or to archive completed tasks, if auto-archive is off"
+                "help":"Whether a button is shown to mark active tasks as completed or to archive completed tasks, if auto-archive is off",
+                "level":"0"
             },
             "show-delete-button":
             {
@@ -170,7 +200,8 @@
                 "default_value": "true",
                 "summary": "Whether the 'delete' button is visible",
                 "human_name":"Show delete task button",
-                "help":"Whether a button is shown to delete a task"
+                "help":"Whether a button is shown to delete a task",
+                "level":"0"
             },
             "show-edit-button":
             {
@@ -178,7 +209,8 @@
                 "default_value": "false",
                 "summary": "Whether the 'edit' button is visible",
                 "human_name":"Show edit task button",
-                "help":"Whether a button is shown to edit a task"
+                "help":"Whether a button is shown to edit a task",
+                "level":"100"
             },
             "show-priority-buttons":
             {
@@ -186,7 +218,8 @@
                 "default_value": "false",
                 "summary": "Wether the 'priority up' and 'priority down' buttons are visible",
                 "human_name":"Show change task priority buttons",
-                "help":"Whether arrows are shown to increase or decrease the task priority"
+                "help":"Whether arrows are shown to increase or decrease the task priority",
+                "level":"100"
             },
             "show-projects-label":
             {
@@ -194,7 +227,8 @@
                 "default_value": "true",
                 "summary": "Whether the projects are visible",
                 "human_name":"Show projects",
-                "help":"Whether projects are shown in the interface (does not affect grouping)"
+                "help":"Whether projects are shown in the interface (does not affect grouping)",
+                "level":"100"
             },
             "show-contexts-label":
             {
@@ -202,7 +236,8 @@
                 "default_value": "true",
                 "summary": "Whether the contexts are visible",
                 "human_name":"Show contexts",
-                "help":"Whether contexts are shown in the interface (does not affect grouping)"
+                "help":"Whether contexts are shown in the interface (does not affect grouping)",
+                "level":"100"
             },
             "show-new-task-entry":
             {
@@ -210,7 +245,8 @@
                 "default_value": "true",
                 "summary": "Whether the 'new task' entry is visible",
                 "human_name":"Show new task entry",
-                "help":"Whether an entry field is shown to create new tasks (new tasks can also be added by modifying the todo.txt file)"
+                "help":"Whether an entry field is shown to create new tasks (new tasks can also be added by modifying the todo.txt file)",
+                "level":"250"
             },
             "show-open-in-text-editor":
             {
@@ -218,7 +254,8 @@
                 "default_value": "false",
                 "summary": "Whether 'open todo.txt file in text editor' is shown",
                 "human_name":"Show 'open in text editor'",
-                "help":"Whether a menu element is shown to open the todo.txt file in the default text editor"
+                "help":"Whether a menu element is shown to open the todo.txt file in the default text editor",
+                "level":"250"
             }
         },
         "URL Color":
@@ -239,7 +276,8 @@
                         "#SharedConstants.URL_COLOR_THEME#":"Get color from theme",
                         "#SharedConstants.URL_COLOR_CUSTOM#":"Custom color"
                     }
-                }
+                },
+                "level":"100"
             },
             "custom-url-color":
             {
@@ -260,7 +298,8 @@
                             "#SharedConstants.URL_COLOR_CUSTOM#":true
                         }
                     }
-                }
+                },
+                "level":"100"
             }
         },
         "Truncating":
@@ -272,7 +311,8 @@
                 "default_value": "false",
                 "summary": "Whether long tasks are shown truncated instead of full width",
                 "human_name":"Truncate long tasks",
-                "help":"Whether long tasks are truncated if they exceed a specified width"
+                "help":"Whether long tasks are truncated if they exceed a specified width",
+                "level":"100"
             },
             "long-tasks-max-width":
             {
@@ -290,7 +330,8 @@
                         "max": 65535,
                         "step": 1
                     }
-                }
+                },
+                "level":"100"
             },
             "long-tasks-expansion-mode":
             {
@@ -307,7 +348,8 @@
                         "#SharedConstants.TASK_EXPAND_BUTTON#":"Dedicated button",
                         "#SharedConstants.TASK_EXPAND_BOTH#":"Both"
                     }
-                }
+                },
+                "level":"100"
             },
             "long-tasks-ellipsize-mode":
             {
@@ -324,7 +366,8 @@
                         "#SharedConstants.TASK_ELLIPSIZE_MIDDLE#":"Middle",
                         "#SharedConstants.TASK_ELLIPSIZE_END#":"End"
                     }
-                }
+                },
+                "level":"100"
             }
         },
         "Top Bar":
@@ -337,7 +380,8 @@
                 "default_value": "false",
                 "summary": "Whether to show an icon in the top bar",
                 "human_name": "Show icon",
-                "help": "If this is true, an icon will be shown in the top bar"
+                "help": "If this is true, an icon will be shown in the top bar",
+                "level":"0"
             },
             "display-format-string":
             {
@@ -345,7 +389,8 @@
                 "default_value": "[{unarchived}]",
                 "summary": "Format string that specifies what is displayed in the top bar. Supported tokens: {unarchived} to show the number of tasks that were not yet archived and {undone} to show the number of tasks that are not yet completed.",
                 "human_name":"Template string for display",
-                "help":"Template that determines what is displayed in the top bar"
+                "help":"Template that determines what is displayed in the top bar",
+                "level":"100"
             },
             "hide-if-pattern-zero":
             {
@@ -363,7 +408,8 @@
                         "#SharedConstants.HIDE_ON_PATTERN_ZERO_ICON#":"Icon",
                         "#SharedConstants.HIDE_ON_PATTERN_ZERO_BOTH#":"Both"
                     }
-                }
+                },
+                "level":"250"
             },
             "hide-pattern":
             {
@@ -384,7 +430,8 @@
                             "#SharedConstants.HIDE_ON_PATTERN_ZERO_BOTH#":true
                         }
                     }
-                }
+                },
+                "level":"250"
             }
         }
     },
@@ -400,7 +447,8 @@
                 "default_value": "false",
                 "summary": "Whether tasks should be styled according to their priority",
                 "human_name":"Style priorities",
-                "help":"Whether tasks with a certain priority are shown in a specific style"
+                "help":"Whether tasks with a certain priority are shown in a specific style",
+                "level":"0"
             },
             "priority-on-done":
             {
@@ -417,7 +465,8 @@
                         "#SharedConstants.TASK_DONE_PRIORITY_KEEP_PRI#":"Keep with pri: prefix",
                         "#SharedConstants.TASK_DONE_PRIORITY_KEEP_NON_STANDARD#":"Keep as is (non-standard)"
                     }
-                }
+                },
+                "level":"250"
             }
         },
         "Styles":
@@ -432,7 +481,8 @@
                 "summary": "How to display different priorities. Format: '(priority: change_color, color, bold, italic)'",
                 "help":"The way that tasks with different priorities are displayed",
                 "human_name":"Priority markup",
-                "widget":"priorityMarkup"
+                "widget":"priorityMarkup",
+                "level":"0"
             }
         }
     }
