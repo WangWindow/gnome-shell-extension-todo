@@ -52,12 +52,10 @@ msgstr "Nieuwe taak..."
 msgid "Mark %(task) as done"
 msgstr "Markeer %(task) als gedaan"
 
-# settings.json
 #: ../extension.js:239
 msgid "Expand %(task)"
 msgstr "Vouw %(task) uit"
 
-# settings.json
 #: ../extension.js:253
 msgid "Archive %(task)"
 msgstr "Archiveer %(task)"
@@ -66,7 +64,6 @@ msgstr "Archiveer %(task)"
 msgid "Delete %(task)"
 msgstr "Verwijder %(task)"
 
-# settings.json
 #: ../extension.js:284
 msgid "Edit %(task)"
 msgstr "Bewerk %(task)"
