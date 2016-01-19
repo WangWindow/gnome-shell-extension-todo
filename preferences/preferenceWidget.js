@@ -70,6 +70,16 @@ const PreferenceWidget = new GObject.Class({
         }
     },
 
+    _getLabel: function() {
+        let preferenceLabel = new Gtk.Label({
+            label: _(this._settings.getHumanName(this._settingName)),
+            xalign: 0
+        });
+
+        this._addHelp(preferenceLabel);
+        return preferenceLabel;
+    },
+
     _init: function(settingName, settings, noLabel) {
         this.parent();
         this._settingName = settingName;
@@ -83,13 +93,7 @@ const PreferenceWidget = new GObject.Class({
             return;
         }
 
-        let preferenceLabel = new Gtk.Label({
-            label: _(settings.getHumanName(this._settingName)),
-            xalign: 0
-        });
-
-        this._addHelp(preferenceLabel);
-        this.pack_start(preferenceLabel, true, true, 0);
+        this.pack_start(this._getLabel(), true, true, 0);
     }
 
 });
