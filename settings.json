@@ -99,7 +99,7 @@
                         "#SharedConstants.LOG_ERROR#":"Error"
                     }
                 },
-                "level":"0"
+                "level":"250"
             },
             "settings-level":
             {
@@ -129,7 +129,7 @@
                 "default_value": "['<Super>t']",
                 "summary":"Shortcut key to open the todo.txt extension and focus the new task entry field",
                 "widget":"none",
-                "level":"0"
+                "level":"100"
             },
             "open-key":
             {
@@ -144,7 +144,7 @@
                         "open-and-focus-key":"Open task list and focus new task entry"
                     }
                 },
-                "level":"0"
+                "level":"100"
             }
         }
     },
@@ -351,7 +351,7 @@
                         }
                     }
                 },
-                "level":"100"
+                "level":"250"
             },
             "long-tasks-expansion-mode":
             {
@@ -403,7 +403,7 @@
                         }
                     }
                 },
-                "level":"100"
+                "level":"250"
             }
         },
         "Top Bar":
