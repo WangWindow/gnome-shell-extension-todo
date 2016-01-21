@@ -3,6 +3,7 @@ const Gtk = imports.gi.Gtk;
 const Lang = imports.lang;
 const Params = imports.misc.params;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
+const Utils = Extension.imports.utils;
 const _ = imports.gettext.domain('todotxt').gettext;
 
 const PreferenceWidget = new GObject.Class({
@@ -37,9 +38,17 @@ const PreferenceWidget = new GObject.Class({
         return (this._settings.getLevel(this._settingName) <= this._settings.get('settings-level'));
     },
 
+    _updateRevealerVisibility: function() {
+        if (Utils.isValid(Gtk.Revealer) && (this.revealer instanceof Gtk.Revealer)) {
+            this.revealer.set_reveal_child(this._shouldBeShown() && this._isSensitive(this._params.sensitivity));
+            return;
+        }
+        this.revealer.set_visible(this._shouldBeShown() && this._isSensitive(this._params.sensitivity));
+    },
+
     _registerLevel: function() {
         this._settings.registerForChange('settings-level', Lang.bind(this, function() {
-            this.revealer.set_reveal_child(this._shouldBeShown() && this._isSensitive(this._params.sensitivity));
+            this._updateRevealerVisibility();
         }));
     },
 
@@ -114,20 +123,29 @@ const PreferenceWidget = new GObject.Class({
             }
         });
 
-        this.revealer = new Gtk.Revealer({
-            reveal_child: this._shouldBeShown() && this._isSensitive(this._params.sensitivity)
-        });
         this.box = new Gtk.Box({
             orientation: Gtk.Orientation.HORIZONTAL,
             margin: 3
         });
 
-        this.revealer.add(this.box);
+        if (Utils.isValid(Gtk.Revealer)) {
+            this.revealer = new Gtk.Revealer({
+                reveal_child: this._shouldBeShown() && this._isSensitive(this._params.sensitivity)
+            });
+            this.revealer.add(this.box);
+        }
+        else {
+            this.revealer = new Gtk.Box({
+                visible:  this._shouldBeShown() && this._isSensitive(this._params.sensitivity)
+            });
+            this.revealer.pack_start(this.box, true, true, 0);
+        }
+
         this.pack_start(this.revealer, true, true, 0);
         this._registerLevel();
         this._registerSensitivity(this._params.sensitivity, Lang.bind(this, function() {
             this.revealer.sensitive  = this._isSensitive(this._params.sensitivity) && this._shouldBeShown();
-            this.revealer.set_reveal_child(this._isSensitive(this._params.sensitivity) && this._shouldBeShown());
+            this._updateRevealerVisibility();
         }));
 
         if (noLabel === true) {
