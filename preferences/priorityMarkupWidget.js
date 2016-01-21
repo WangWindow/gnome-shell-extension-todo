@@ -281,11 +281,11 @@ const PriorityMarkupWidget = new GObject.Class({
         toolbar.get_style_context().add_class(Gtk.STYLE_CLASS_INLINE_TOOLBAR);
         toolbar.sensitive = this._isSensitive(params.sensitivity);
 
-        this.revealer.set_reveal_child(this._isSensitive(params.sensitivity));
+        this.revealer.set_reveal_child(this._isSensitive(params.sensitivity) && this._shouldBeShown());
         this._registerSensitivity(params.sensitivity, Lang.bind(this, function() {
             scroller.sensitive = this._isSensitive(params.sensitivity);
             toolbar.sensitive = this._isSensitive(params.sensitivity);
-            this.revealer.set_reveal_child(this._isSensitive(params.sensitivity));
+            this.revealer.set_reveal_child(this._isSensitive(params.sensitivity) && this._shouldBeShown());
         }));
 
         let addButton = new Gtk.ToolButton({

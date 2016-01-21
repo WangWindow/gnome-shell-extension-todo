@@ -26,11 +26,11 @@ const ColorWidget = new GObject.Class({
             'rgba': oldColor
         });
 
-        this.revealer.set_reveal_child(this._isSensitive(params.sensitivity));
+        this.revealer.set_reveal_child(this._isSensitive(params.sensitivity) && this._shouldBeShown());
 
         this._registerSensitivity(params.sensitivity, Lang.bind(this, function() {
             customColorButton.set_sensitive(this._isSensitive(params.sensitivity));
-            this.revealer.set_reveal_child(this._isSensitive(params.sensitivity));
+            this.revealer.set_reveal_child(this._isSensitive(params.sensitivity) && this._shouldBeShown());
         }));
 
         customColorButton.connect('color-set', Lang.bind(this, function(object) {
