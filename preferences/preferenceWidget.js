@@ -19,8 +19,10 @@ const PreferenceWidget = new GObject.Class({
         }
         for (let checkSetting in sensitivityArray) {
             if (sensitivityArray.hasOwnProperty(checkSetting)) {
-                let checkSettingArray = this._convertOptionArrayToIndexedArray(sensitivityArray[
-                    checkSetting]);
+                let checkSettingArray = sensitivityArray[checkSetting];
+                if (this._settings.getType(checkSetting) == 'integer') {
+                    checkSettingArray = this._convertOptionArrayToIndexedArray(sensitivityArray[checkSetting]);
+                }
                 let currentCheckSettingValue = this._settings.get(checkSetting);
                 if (typeof checkSettingArray[currentCheckSettingValue] != 'undefined') {
                     return checkSettingArray[currentCheckSettingValue];
