@@ -67,7 +67,7 @@ const IntegerWidget = new GObject.Class({
         }));
 
         this._addHelp(comboBox);
-        this.add(comboBox);
+        this.box.add(comboBox);
     }
 });
 

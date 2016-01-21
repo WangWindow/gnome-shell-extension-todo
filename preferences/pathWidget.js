@@ -65,8 +65,8 @@ const PathWidget = new GObject.Class({
 
         this._addHelp(locationValue);
 
-        this.add(locationValue);
-        this.add(locationBrowse);
+        this.box.add(locationValue);
+        this.box.add(locationBrowse);
     }
 });
 

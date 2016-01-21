@@ -36,7 +36,7 @@ const StringWidget = new GObject.Class({
             this._settings.set(setting, textFieldValue.get_text());
         }));
         this._addHelp(textFieldValue);
-        this.add(textFieldValue);
+        this.box.add(textFieldValue);
     }
 });
 

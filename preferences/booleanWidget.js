@@ -22,7 +22,7 @@ const BooleanWidget = new GObject.Class({
             settings.set(setting, object.active);
         }));
 
-        this.add(settingsSwitch);
+        this.box.add(settingsSwitch);
     }
 });
 

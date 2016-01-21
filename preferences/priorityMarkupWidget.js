@@ -267,7 +267,7 @@ const PriorityMarkupWidget = new GObject.Class({
 
         model.set_sort_column_id(COL_PRIORITY, Gtk.SortType.ASCENDING);
         scroller.add(treeview);
-        this.add(scroller);
+        this.box.add(scroller);
 
         let toolbar = new Gtk.Toolbar();
         toolbar.get_style_context().add_class(Gtk.STYLE_CLASS_INLINE_TOOLBAR);
@@ -314,7 +314,7 @@ const PriorityMarkupWidget = new GObject.Class({
                 model.remove(iter);
             }
         }));
-        this.add(toolbar);
+        this.box.add(toolbar);
     }
 
 

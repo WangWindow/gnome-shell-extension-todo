@@ -88,7 +88,7 @@ const ShortcutWidget = new GObject.Class({
         col.add_attribute(cellrend, 'accel-key', 3);
 
         treeview.append_column(col);
-        this.add(treeview);
+        this.box.add(treeview);
     }
 });
 

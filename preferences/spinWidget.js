@@ -39,7 +39,7 @@ const SpinWidget = new GObject.Class({
         }));
 
         this._addHelp(spinButton);
-        this.add(spinButton);
+        this.box.add(spinButton);
     }
 });
 

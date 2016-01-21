@@ -1,5 +1,6 @@
 const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
+const Lang = imports.lang;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const _ = imports.gettext.domain('todotxt').gettext;
 
@@ -31,6 +32,12 @@ const PreferenceWidget = new GObject.Class({
 
     _shouldBeShown: function() {
         return (this._settings.getLevel(this._settingName) <= this._settings.get('settings-level'));
+    },
+
+    _registerLevel: function() {
+        this._settings.registerForChange('settings-level', Lang.bind(this, function() {
+            this.revealer.set_reveal_child(this._shouldBeShown());
+        }));
     },
 
     _registerSensitivity: function(sensitivityArray, callback) {
@@ -90,14 +97,25 @@ const PreferenceWidget = new GObject.Class({
         this._settings = settings;
         this._help = this._settings.getHelp(this._settingName);
         this.spacing = 6;
-
         this.orientation = Gtk.Orientation.HORIZONTAL;
+
+        this.revealer = new Gtk.Revealer({
+            reveal_child: this._shouldBeShown()
+        });
+        this.box = new Gtk.Box({
+            orientation: Gtk.Orientation.HORIZONTAL,
+            spacing: 6
+        });
+
+        this.revealer.add(this.box);
+        this.pack_start(this.revealer, true, true, 0);
+        this._registerLevel();
 
         if (noLabel === true) {
             return;
         }
 
-        this.pack_start(this._getLabel(), true, true, 0);
+        this.box.pack_start(this._getLabel(), true, true, 0);
     }
 
 });

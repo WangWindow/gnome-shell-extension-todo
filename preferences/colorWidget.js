@@ -38,7 +38,7 @@ const ColorWidget = new GObject.Class({
 
         this._addHelp(customColorButton);
 
-        this.add(customColorButton);
+        this.box.add(customColorButton);
     }
 });
 
