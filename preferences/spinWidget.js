@@ -17,7 +17,8 @@ const SpinWidget = new GObject.Class({
                 'min': 1,
                 'max': 65535,
                 'step': 1
-            }
+            },
+            sensitivity: null
         });
 
         let adjustment = new Gtk.Adjustment({
@@ -28,8 +29,16 @@ const SpinWidget = new GObject.Class({
 
         let spinButton = new Gtk.SpinButton({
             adjustment: adjustment,
-            snap_to_ticks: true
+            snap_to_ticks: true,
+            sensitive: this._isSensitive(params.sensitivity)
         });
+
+        this.revealer.set_reveal_child(this._isSensitive(params.sensitivity));
+
+        this._registerSensitivity(params.sensitivity, Lang.bind(this, function() {
+            spinButton.sensitive = this._isSensitive(params.sensitivity);
+            this.revealer.set_reveal_child(this._isSensitive(params.sensitivity));
+        }));
 
         spinButton.set_value(this._settings.get(setting));
 
