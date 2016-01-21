@@ -189,6 +189,7 @@ const PriorityMarkupWidget = new GObject.Class({
         this.parent(setting, settings, true);
         this.spacing = 6;
         this.orientation = Gtk.Orientation.VERTICAL;
+        this.box.orientation = Gtk.Orientation.VERTICAL;
         let scroller = new Gtk.ScrolledWindow();
         let model = new Gtk.ListStore();
         model.set_column_types([

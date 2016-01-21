@@ -19,7 +19,6 @@ const SubCategorySection = new GObject.Class({
         this.vbox = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,
             margin_left: 20,
-            spacing: 6
         });
         Gtk.Box.prototype.add.call(this, label);
         Gtk.Box.prototype.add.call(this, this.vbox);

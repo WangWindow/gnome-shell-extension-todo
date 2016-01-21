@@ -104,7 +104,7 @@ const PreferenceWidget = new GObject.Class({
         });
         this.box = new Gtk.Box({
             orientation: Gtk.Orientation.HORIZONTAL,
-            spacing: 6
+            margin: 3
         });
 
         this.revealer.add(this.box);

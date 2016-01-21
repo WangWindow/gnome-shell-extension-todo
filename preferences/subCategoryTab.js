@@ -20,7 +20,6 @@ const SubCategoryTab = new GObject.Class({
             orientation: Gtk.Orientation.VERTICAL,
             border_width: 10,
             vexpand: true,
-            spacing: 6
         });
         if (typeof help != 'undefined' && help !== null && help.length !== 0) {
             let helpButton = new Gtk.Button({
