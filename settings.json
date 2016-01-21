@@ -179,7 +179,19 @@
                 "summary": "When using grouping, should parameters without a group be put in a separate group or not?",
                 "human_name":"Put ungrouped tasks in separate group",
                 "help":"Tasks that don't have the grouping priority can be put in a special 'ungrouped' group, or shown outside any groups",
-                "level":"0"
+                "level":"0",
+                "extra_params":
+                {
+                    "sensitivity":
+                    {
+                        "group-by":
+                        {
+                            "#SharedConstants.NO_GROUPING#":false,
+                            "#SharedConstants.GROUP_BY_PROJECTS#":true,
+                            "#SharedConstants.GROUP_BY_CONTEXTS#":true
+                        }
+                    }
+                }
             }
         },
         "Interface elements":
@@ -329,6 +341,14 @@
                         "min": 1,
                         "max": 65535,
                         "step": 1
+                    },
+                    "sensitivity":
+                    {
+                        "truncate-long-tasks":
+                        {
+                            "false":false,
+                            "true":true
+                        }
                     }
                 },
                 "level":"100"
@@ -347,6 +367,14 @@
                         "#SharedConstants.TASK_EXPAND_SCROLL#":"Scroll up/down to contract/expand",
                         "#SharedConstants.TASK_EXPAND_BUTTON#":"Dedicated button",
                         "#SharedConstants.TASK_EXPAND_BOTH#":"Both"
+                    },
+                    "sensitivity":
+                    {
+                        "truncate-long-tasks":
+                        {
+                            "false":false,
+                            "true":true
+                        }
                     }
                 },
                 "level":"100"
@@ -365,6 +393,14 @@
                         "#SharedConstants.TASK_ELLIPSIZE_START#":"Start",
                         "#SharedConstants.TASK_ELLIPSIZE_MIDDLE#":"Middle",
                         "#SharedConstants.TASK_ELLIPSIZE_END#":"End"
+                    },
+                    "sensitivity":
+                    {
+                        "truncate-long-tasks":
+                        {
+                            "false":false,
+                            "true":true
+                        }
                     }
                 },
                 "level":"100"
@@ -482,7 +518,18 @@
                 "help":"The way that tasks with different priorities are displayed",
                 "human_name":"Priority markup",
                 "widget":"priorityMarkup",
-                "level":"0"
+                "level":"0",
+                "extra_params":
+                {
+                    "sensitivity":
+                    {
+                        "style-priorities":
+                        {
+                            "false":false,
+                            "true":true
+                        }
+                    }
+                }
             }
         }
     }
