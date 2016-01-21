@@ -23,7 +23,8 @@ const PreferenceWidget = new GObject.Class({
             if (sensitivityArray.hasOwnProperty(checkSetting)) {
                 let checkSettingArray = sensitivityArray[checkSetting];
                 if (this._settings.getType(checkSetting) == 'integer') {
-                    checkSettingArray = this._convertOptionArrayToIndexedArray(sensitivityArray[checkSetting]);
+                    checkSettingArray = this._convertOptionArrayToIndexedArray(sensitivityArray[
+                        checkSetting]);
                 }
                 let currentCheckSettingValue = this._settings.get(checkSetting);
                 if (typeof checkSettingArray[currentCheckSettingValue] != 'undefined') {
@@ -136,7 +137,7 @@ const PreferenceWidget = new GObject.Class({
         }
         else {
             this.revealer = new Gtk.Box({
-                visible:  this._shouldBeShown() && this._isSensitive(this._params.sensitivity)
+                visible: this._shouldBeShown() && this._isSensitive(this._params.sensitivity)
             });
             this.revealer.pack_start(this.box, true, true, 0);
         }
@@ -144,7 +145,7 @@ const PreferenceWidget = new GObject.Class({
         this.pack_start(this.revealer, true, true, 0);
         this._registerLevel();
         this._registerSensitivity(this._params.sensitivity, Lang.bind(this, function() {
-            this.revealer.sensitive  = this._isSensitive(this._params.sensitivity) && this._shouldBeShown();
+            this.revealer.sensitive = this._isSensitive(this._params.sensitivity) && this._shouldBeShown();
             this._updateRevealerVisibility();
         }));
 
