@@ -21,9 +21,11 @@ const StringWidget = new GObject.Class({
             editable: this._isSensitive(params.sensitivity),
             hexpand: true
         });
+        this.revealer.set_reveal_child(this._isSensitive(params.sensitivity));
 
         this._registerSensitivity(params.sensitivity, Lang.bind(this, function() {
             textFieldValue.editable = this._isSensitive(params.sensitivity);
+            this.revealer.set_reveal_child(this._isSensitive(params.sensitivity));
         }));
 
         textFieldValue.set_text(this._settings.get(setting));
