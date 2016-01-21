@@ -21,11 +21,14 @@ const IntegerWidget = new GObject.Class({
 
         let model = new Gtk.ListStore();
         model.set_column_types([GObject.TYPE_INT, GObject.TYPE_STRING]);
-        let comboBox = new Gtk.ComboBox({
-            model: model
-        });
         let params = Params.parse(settings.getExtraParams(setting), {
-            options: ['No options defined']
+            options: ['No options defined'],
+            sensitivity: null
+        });
+
+        let comboBox = new Gtk.ComboBox({
+            model: model,
+            sensitive: this._isSensitive(params.sensitivity)
         });
 
         if (params.options.length === 0) {
@@ -64,6 +67,13 @@ const IntegerWidget = new GObject.Class({
                     null)) {
                 extraFunctionOnChange(activeValue);
             }
+        }));
+
+        this.revealer.set_reveal_child(this._isSensitive(params.sensitivity));
+
+        this._registerSensitivity(params.sensitivity, Lang.bind(this, function() {
+            comboBox.sensitive = this._isSensitive(params.sensitivity);
+            this.revealer.set_reveal_child(this._isSensitive(params.sensitivity));
         }));
 
         this._addHelp(comboBox);
