@@ -2,7 +2,6 @@ const GObject = imports.gi.GObject;
 const Gdk = imports.gi.Gdk;
 const Gtk = imports.gi.Gtk;
 const Lang = imports.lang;
-const Params = imports.misc.params;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const ButtonCellRenderer = Extension.imports.buttonCellRenderer;
@@ -192,10 +191,6 @@ const PriorityMarkupWidget = new GObject.Class({
         this.orientation = Gtk.Orientation.VERTICAL;
         this.box.orientation = Gtk.Orientation.VERTICAL;
 
-        let params = Params.parse(settings.getExtraParams(setting), {
-            sensitivity: null
-        });
-
         let scroller = new Gtk.ScrolledWindow();
         let model = new Gtk.ListStore();
         model.set_column_types([
@@ -274,19 +269,10 @@ const PriorityMarkupWidget = new GObject.Class({
 
         model.set_sort_column_id(COL_PRIORITY, Gtk.SortType.ASCENDING);
         scroller.add(treeview);
-        scroller.sensitive = this._isSensitive(params.sensitivity);
         this.box.add(scroller);
 
         let toolbar = new Gtk.Toolbar();
         toolbar.get_style_context().add_class(Gtk.STYLE_CLASS_INLINE_TOOLBAR);
-        toolbar.sensitive = this._isSensitive(params.sensitivity);
-
-        this.revealer.set_reveal_child(this._isSensitive(params.sensitivity) && this._shouldBeShown());
-        this._registerSensitivity(params.sensitivity, Lang.bind(this, function() {
-            scroller.sensitive = this._isSensitive(params.sensitivity);
-            toolbar.sensitive = this._isSensitive(params.sensitivity);
-            this.revealer.set_reveal_child(this._isSensitive(params.sensitivity) && this._shouldBeShown());
-        }));
 
         let addButton = new Gtk.ToolButton({
             stock_id: Gtk.STOCK_ADD,

@@ -1,6 +1,7 @@
 const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
 const Lang = imports.lang;
+const Params = imports.misc.params;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const _ = imports.gettext.domain('todotxt').gettext;
 
@@ -38,7 +39,7 @@ const PreferenceWidget = new GObject.Class({
 
     _registerLevel: function() {
         this._settings.registerForChange('settings-level', Lang.bind(this, function() {
-            this.revealer.set_reveal_child(this._shouldBeShown());
+            this.revealer.set_reveal_child(this._shouldBeShown() && this._isSensitive(this._params.sensitivity));
         }));
     },
 
@@ -101,8 +102,20 @@ const PreferenceWidget = new GObject.Class({
         this.spacing = 6;
         this.orientation = Gtk.Orientation.HORIZONTAL;
 
+        this._params = Params.parse(settings.getExtraParams(settingName), {
+            sensitivity: null,
+            description: '_(No description)',
+            options: ['No options defined'],
+            shortcuts: [],
+            range: {
+                'min': 1,
+                'max': 65535,
+                'step': 1
+            }
+        });
+
         this.revealer = new Gtk.Revealer({
-            reveal_child: this._shouldBeShown()
+            reveal_child: this._shouldBeShown() && this._isSensitive(this._params.sensitivity)
         });
         this.box = new Gtk.Box({
             orientation: Gtk.Orientation.HORIZONTAL,
@@ -112,6 +125,10 @@ const PreferenceWidget = new GObject.Class({
         this.revealer.add(this.box);
         this.pack_start(this.revealer, true, true, 0);
         this._registerLevel();
+        this._registerSensitivity(this._params.sensitivity, Lang.bind(this, function() {
+            this.revealer.sensitive  = this._isSensitive(this._params.sensitivity) && this._shouldBeShown();
+            this.revealer.set_reveal_child(this._isSensitive(this._params.sensitivity) && this._shouldBeShown());
+        }));
 
         if (noLabel === true) {
             return;

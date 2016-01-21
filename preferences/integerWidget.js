@@ -1,7 +1,6 @@
 const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
 const Lang = imports.lang;
-const Params = imports.misc.params;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Utils = Extension.imports.utils;
@@ -21,21 +20,15 @@ const IntegerWidget = new GObject.Class({
 
         let model = new Gtk.ListStore();
         model.set_column_types([GObject.TYPE_INT, GObject.TYPE_STRING]);
-        let params = Params.parse(settings.getExtraParams(setting), {
-            options: ['No options defined'],
-            sensitivity: null
-        });
-
         let comboBox = new Gtk.ComboBox({
-            model: model,
-            sensitive: this._isSensitive(params.sensitivity)
+            model: model
         });
 
-        if (params.options.length === 0) {
+        if (this._params.options.length === 0) {
             comboBox.sensitive = false;
         }
 
-        let indexedOptions = this._convertOptionArrayToIndexedArray(params.options);
+        let indexedOptions = this._convertOptionArrayToIndexedArray(this._params.options);
         for (let i in indexedOptions) {
             if (indexedOptions.hasOwnProperty(i)) {
                 if (!Utils.isValid(indexedOptions[i])) {
@@ -67,13 +60,6 @@ const IntegerWidget = new GObject.Class({
                     null)) {
                 extraFunctionOnChange(activeValue);
             }
-        }));
-
-        this.revealer.set_reveal_child(this._isSensitive(params.sensitivity) && this._shouldBeShown());
-
-        this._registerSensitivity(params.sensitivity, Lang.bind(this, function() {
-            comboBox.sensitive = this._isSensitive(params.sensitivity);
-            this.revealer.set_reveal_child(this._isSensitive(params.sensitivity) && this._shouldBeShown());
         }));
 
         this._addHelp(comboBox);

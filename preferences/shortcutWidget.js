@@ -1,6 +1,5 @@
 const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
-const Params = imports.misc.params;
 
 const _ = imports.gettext.domain('todotxt').gettext;
 
@@ -19,15 +18,11 @@ const ShortcutWidget = new GObject.Class({
             GObject.TYPE_STRING, GObject.TYPE_STRING, GObject.TYPE_INT, GObject.TYPE_INT
         ]);
 
-        let params = Params.parse(settings.getExtraParams(setting), {
-            shortcuts: []
-        });
-
-        for (let shortcut in params.shortcuts) {
-            if (params.shortcuts.hasOwnProperty(shortcut)) {
+        for (let shortcut in this._params.shortcuts) {
+            if (this._params.shortcuts.hasOwnProperty(shortcut)) {
                 let row = model.insert(10);
                 let [key, mods] = Gtk.accelerator_parse(settings.get(shortcut));
-                model.set(row, [0, 1, 2, 3], [shortcut, _(params.shortcuts[shortcut]), mods, key]);
+                model.set(row, [0, 1, 2, 3], [shortcut, _(this._params.shortcuts[shortcut]), mods, key]);
             }
         }
 

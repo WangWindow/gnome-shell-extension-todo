@@ -1,7 +1,6 @@
 const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
 const Lang = imports.lang;
-const Params = imports.misc.params;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 
@@ -12,33 +11,17 @@ const SpinWidget = new GObject.Class({
 
     _init: function(setting, settings) {
         this.parent(setting, settings);
-        let params = Params.parse(settings.getExtraParams(setting), {
-            range: {
-                'min': 1,
-                'max': 65535,
-                'step': 1
-            },
-            sensitivity: null
-        });
 
         let adjustment = new Gtk.Adjustment({
-            lower: params.range.min,
-            upper: params.range.max,
-            step_increment: params.range.step
+            lower: this._params.range.min,
+            upper: this._params.range.max,
+            step_increment: this._params.range.step
         });
 
         let spinButton = new Gtk.SpinButton({
             adjustment: adjustment,
             snap_to_ticks: true,
-            sensitive: this._isSensitive(params.sensitivity)
         });
-
-        this.revealer.set_reveal_child(this._isSensitive(params.sensitivity) && this._shouldBeShown());
-
-        this._registerSensitivity(params.sensitivity, Lang.bind(this, function() {
-            spinButton.sensitive = this._isSensitive(params.sensitivity);
-            this.revealer.set_reveal_child(this._isSensitive(params.sensitivity) && this._shouldBeShown());
-        }));
 
         spinButton.set_value(this._settings.get(setting));
 
