@@ -806,7 +806,6 @@ const TodoTxtManager = new Lang.Class({
         let menuManager = Main.panel._menus || Main.panel.menuManager;
         menuManager.removeMenu(this.menu);
         this._cancel_monitors();
-        this.volumeMonitor.cancel();
         global.display.remove_keybinding(openKey);
         global.display.remove_keybinding(focusKey);
         this.settings.unregisterCallbacks();
