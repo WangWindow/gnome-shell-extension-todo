@@ -8,7 +8,7 @@
             "todotxt-location":
             {
                 "type": "path",
-                "default_value": "~/todo.txt",
+                "default_value": "~/.local/share/todo.txt/todo.txt",
                 "summary": "Location of the todo.txt file",
                 "human_name": "Todo.txt location",
                 "help": "Location of the text file that contains the tasks in todo.txt syntax",
@@ -21,7 +21,7 @@
             "donetxt-location":
             {
                 "type": "path",
-                "default_value": "~/done.txt",
+                "default_value": "~/.local/share/todo.txt/done.txt",
                 "summary": "Location of the done.txt file",
                 "level":"0",
                 "human_name": "Done.txt location",
@@ -413,7 +413,7 @@
             "show-status-icon":
             {
                 "type": "boolean",
-                "default_value": "false",
+                "default_value": "true",
                 "summary": "Whether to show an icon in the top bar",
                 "human_name": "Show icon",
                 "help": "If this is true, an icon will be shown in the top bar",
@@ -422,7 +422,7 @@
             "display-format-string":
             {
                 "type": "string",
-                "default_value": "[{unarchived}]",
+                "default_value": "{unarchived}",
                 "summary": "Format string that specifies what is displayed in the top bar. Supported tokens: {unarchived} to show the number of tasks that were not yet archived and {undone} to show the number of tasks that are not yet completed.",
                 "human_name":"Template string for display",
                 "help":"Template that determines what is displayed in the top bar",
