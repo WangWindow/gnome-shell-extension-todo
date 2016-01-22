@@ -2,6 +2,8 @@ const Gtk = imports.gi.Gtk;
 const Lang = imports.lang;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
+const CategoryTab = Extension.imports.preferences.categoryTab.CategoryTab;
+const CategoryTabWithSubtabs = Extension.imports.preferences.categoryTabWithSubtabs.CategoryTabWithSubtabs;
 const Section = Extension.imports.preferences.subCategorySection.SubCategorySection;
 const Settings = Extension.imports.settings.Settings;
 const Subcategory = Extension.imports.preferences.subCategoryTab.SubCategoryTab;
@@ -22,6 +24,60 @@ function buildPrefsWidget() {
 const Prefs = new Lang.Class({
     Name: 'Prefs',
     settings: null,
+    hiddenTabs: [],
+    hiddenSections: [],
+    shownSections: [],
+
+    _removeFromArray: function(array, toRemove) {
+        for (let remove in toRemove) {
+            if (toRemove.hasOwnProperty(remove)) {
+                let index = array.indexOf(toRemove[remove]);
+                if (index > -1) {
+                    array.splice(index, 1);
+                }
+            }
+        }
+    },
+
+    _showHiddenSectionsIfApplicable: function() {
+        let updated = false;
+        let removeMe = [];
+        for (let section in this.hiddenSections) {
+            if (this.hiddenSections[section][1].isVisible()) {
+                this.hiddenSections[section][0].add(this.hiddenSections[section][1]);
+                updated = true;
+                removeMe.push(this.hiddenSections[section]);
+                this.shownSections.push(this.hiddenSections[section]);
+            }
+        }
+        this._removeFromArray(this.hiddenSections, removeMe);
+        return updated;
+    },
+
+    _hideSectionsIfApplicable: function() {
+        let updated = false;
+        let removeMe = [];
+        for (let section in this.shownSections) {
+            if (this.shownSections.hasOwnProperty(section)) {
+                if (this.shownSections[section][1].isVisible() === false) {
+                    this.shownSections[section][0].remove(this.shownSections[section][1]);
+                    updated = true;
+                    removeMe.push(this.shownSections[section]);
+                    this.hiddenSections.push(this.shownSections[section]);
+                }
+            }
+        }
+        this._removeFromArray(this.shownSections, removeMe);
+        return updated;
+    },
+
+    _levelHasChanged: function() {
+        let updated = this._showHiddenSectionsIfApplicable();
+        updated = updated || this._hideSectionsIfApplicable();
+        if (updated) {
+            this.frame.show_all();
+        }
+    },
 
     _init: function(schema) {
         let params = {
@@ -30,6 +86,7 @@ const Prefs = new Lang.Class({
         };
         this.settings = new Settings(params);
         this.creator = new Extension.imports.prefsCreator.PrefsCreator(this.settings);
+        this.settings.registerForChange('settings-level', Lang.bind(this, this._levelHasChanged));
     },
 
     buildSubCategorySection: function(category, subcategory) {
@@ -54,32 +111,44 @@ const Prefs = new Lang.Class({
         let allSubContainers = this.settings.getAllSubContainers(category);
         for (let subCategory in allSubContainers) {
             if (allSubContainers.hasOwnProperty(subCategory)) {
-                page.add(this.buildSubCategorySection(category, allSubContainers[subCategory]));
+                let section = this.buildSubCategorySection(category, allSubContainers[subCategory]);
+                if (section.isVisible()) {
+                    page.add(section);
+                    this.shownSections.push([page, section]);
+                }
+                else {
+                    this.hiddenSections.push([page, section]);
+                }
             }
         }
         return page;
     },
 
     buildPrefsWidget: function() {
-        let notebook = new Gtk.Notebook();
-        notebook.set_tab_pos(Gtk.PositionType.TOP);
+        this.notebook = new Gtk.Notebook();
+        this.notebook.set_tab_pos(Gtk.PositionType.TOP);
         let allCategories = this.settings.getAllCategories();
         for (let category in allCategories) {
             if (allCategories.hasOwnProperty(category)) {
                 let tab = this.buildCategoryTab(allCategories[category]);
-                notebook.append_page(tab, tab.getTitle());
+                if (tab.isVisible()) {
+                    this.notebook.append_page(tab, tab.getTitle());
+                }
+                else {
+                    this.hiddenTabs.push(tab);
+                }
             }
         }
-        let frame = new Gtk.Box({
+        this.frame = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,
             border_width: 10,
         });
 
-        frame.add(notebook);
+        this.frame.add(this.notebook);
 
-        frame.show_all();
+        this.frame.show_all();
 
-        return frame;
+        return this.frame;
     }
 });
 

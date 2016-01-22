@@ -1,12 +1,15 @@
 const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
 
+const Extension = imports.misc.extensionUtils.getCurrentExtension();
+const Utils = Extension.imports.utils;
 const _ = imports.gettext.domain('todotxt').gettext;
 
 const CategoryTab = new GObject.Class({
     Name: 'CategoryTab',
     GTypeName: 'CategoryTab',
     Extends: Gtk.Box,
+    _visible: false,
 
     _init: function(title) {
         this.parent();
@@ -22,8 +25,29 @@ const CategoryTab = new GObject.Class({
         });
     },
 
+    _updateVisibility: function() {
+        this._visible = false;
+        for (let child in this.get_children()) {
+            if (this.get_children().hasOwnProperty(child)) {
+                if (Utils.isValid(this.get_children()[child].isVisible)) {
+                    this._visible = this._visible || this.get_children()[child].isVisible();
+                }
+            }
+        }
+    },
+
+    isVisible: function() {
+        this._updateVisibility();
+        return this._visible;
+    },
+
     getTitle: function() {
         return this.titleLabel;
+    },
+
+    add: function(child) {
+        this.parent(child);
+        this._updateVisibility();
     }
 });
 
