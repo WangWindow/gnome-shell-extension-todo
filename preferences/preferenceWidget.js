@@ -35,16 +35,20 @@ const PreferenceWidget = new GObject.Class({
         return true;
     },
 
-    _shouldBeShown: function() {
+    _hasVisibleLevel: function() {
         return (this._settings.getLevel(this._settingName) <= this._settings.get('settings-level'));
+    },
+
+    isVisible: function() {
+        return this._hasVisibleLevel() && this._isSensitive(this._params.sensitivity);
     },
 
     _updateRevealerVisibility: function() {
         if (Utils.isValid(Gtk.Revealer) && (this.revealer instanceof Gtk.Revealer)) {
-            this.revealer.set_reveal_child(this._shouldBeShown() && this._isSensitive(this._params.sensitivity));
+            this.revealer.set_reveal_child(this.isVisible());
             return;
         }
-        this.revealer.set_visible(this._shouldBeShown() && this._isSensitive(this._params.sensitivity));
+        this.revealer.set_visible(this.isVisible());
     },
 
     _registerLevel: function() {
@@ -131,13 +135,13 @@ const PreferenceWidget = new GObject.Class({
 
         if (Utils.isValid(Gtk.Revealer)) {
             this.revealer = new Gtk.Revealer({
-                reveal_child: this._shouldBeShown() && this._isSensitive(this._params.sensitivity)
+                reveal_child: this.isVisible()
             });
             this.revealer.add(this.box);
         }
         else {
             this.revealer = new Gtk.Box({
-                visible: this._shouldBeShown() && this._isSensitive(this._params.sensitivity)
+                visible: this.isVisible()
             });
             this.revealer.pack_start(this.box, true, true, 0);
         }
@@ -145,7 +149,7 @@ const PreferenceWidget = new GObject.Class({
         this.pack_start(this.revealer, true, true, 0);
         this._registerLevel();
         this._registerSensitivity(this._params.sensitivity, Lang.bind(this, function() {
-            this.revealer.sensitive = this._isSensitive(this._params.sensitivity) && this._shouldBeShown();
+            this.revealer.sensitive = this.isVisible();
             this._updateRevealerVisibility();
         }));
 
