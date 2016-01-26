@@ -2,6 +2,7 @@ const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
 const Lang = imports.lang;
 const Params = imports.misc.params;
+const Signals = imports.signals;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Utils = Extension.imports.utils;
 const _ = imports.gettext.domain('todotxt').gettext;
@@ -44,6 +45,7 @@ const PreferenceWidget = new GObject.Class({
     },
 
     _updateRevealerVisibility: function() {
+        this.emit('visibility-changed');
         if (Utils.isValid(Gtk.Revealer) && (this.revealer instanceof Gtk.Revealer)) {
             this.revealer.set_reveal_child(this.isVisible());
             return;
@@ -161,4 +163,6 @@ const PreferenceWidget = new GObject.Class({
     }
 
 });
+Signals.addSignalMethods(PreferenceWidget.prototype);
+
 /* vi: set expandtab tabstop=4 shiftwidth=4: */

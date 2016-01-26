@@ -71,7 +71,7 @@ const Prefs = new Lang.Class({
         return updated;
     },
 
-    _levelHasChanged: function() {
+    _visibilityHasChanged: function() {
         let updated = this._showHiddenSectionsIfApplicable();
         updated = updated || this._hideSectionsIfApplicable();
         if (updated) {
@@ -86,7 +86,6 @@ const Prefs = new Lang.Class({
         };
         this.settings = new Settings(params);
         this.creator = new Extension.imports.prefsCreator.PrefsCreator(this.settings);
-        this.settings.registerForChange('settings-level', Lang.bind(this, this._levelHasChanged));
     },
 
     buildSubCategorySection: function(category, subcategory) {
@@ -100,7 +99,11 @@ const Prefs = new Lang.Class({
         let allInSubContainer = this.settings.getAllInSubcontainer(category, subcategory);
         for (let setting in allInSubContainer) {
             if (allInSubContainer.hasOwnProperty(setting)) {
-                section.add(this.creator.getWidget(allInSubContainer[setting][0]));
+                let widget = this.creator.getWidget(allInSubContainer[setting][0]);
+                section.add(widget);
+                if (widget !== null) {
+                    widget.connect('visibility-changed', Lang.bind(this, this._visibilityHasChanged));
+                }
             }
         }
         return section;
