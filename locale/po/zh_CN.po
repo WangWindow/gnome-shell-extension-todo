@@ -1,15 +1,15 @@
 # todo.txt gnome-shell extension translation file
 # This file is distributed under the same license as the todo.txt gnome-shell extension.
 # Translators:
-# gmg137 <gmg137@live.com>, 2015
+# gmg137 <gmg137@live.com>, 2015-2016
 # gmg137 <gmg137@live.com>, 2015
 msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-09-03 14:50+0200\n"
-"PO-Revision-Date: 2015-09-03 12:59+0000\n"
-"Last-Translator: Bart Libert <bart.libert@gmail.com>\n"
+"POT-Creation-Date: 2016-01-18 15:02+0100\n"
+"PO-Revision-Date: 2016-01-27 05:02+0000\n"
+"Last-Translator: gmg137 <gmg137@live.com>\n"
 "Language-Team: Chinese (China) (http://www.transifex.com/bart-libert/todotxt-gnome-shell-extension/language/zh_CN/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -19,100 +19,128 @@ msgstr ""
 
 #: ../confirmDialog.js:18
 msgid "No"
-msgstr ""
+msgstr "不"
 
 #: ../confirmDialog.js:19
 msgid "Yes"
-msgstr ""
+msgstr "好的"
 
 #: ../editDialog.js:22
 msgid "Edit task:"
 msgstr "编辑任务:"
 
-#: ../editDialog.js:41 ../extension.js:645
+#: ../editDialog.js:41 ../extension.js:691
 msgid "Cancel"
-msgstr ""
+msgstr "取消"
 
 #: ../editDialog.js:46 ../messageDialog.js:40
 msgid "Ok"
-msgstr ""
+msgstr "好"
 
 #: ../errors.js:34
 msgid "%(file) cannot be written. Please check its permissions"
-msgstr ""
+msgstr "%(file) 不能写入。请检查其权限"
 
 #: ../errors.js:45
 msgid "An error occured while writing to %(file): %(error)"
-msgstr ""
+msgstr "写入时发生错误 %(file): %(error)"
 
-#: ../extension.js:128
+#: ../extension.js:131
 msgid "New task..."
-msgstr ""
+msgstr "新任务..."
 
-#: ../extension.js:319
+#: ../extension.js:216
+msgid "Mark %(task) as done"
+msgstr "标记 %(task) 为已完成"
+
+#: ../extension.js:239
+msgid "Expand %(task)"
+msgstr "展开 %(task)"
+
+#: ../extension.js:253
+msgid "Archive %(task)"
+msgstr "归档 %(task)"
+
+#: ../extension.js:266
+msgid "Delete %(task)"
+msgstr "删除 %(task)"
+
+#: ../extension.js:284
+msgid "Edit %(task)"
+msgstr "编辑 %(task)"
+
+#: ../extension.js:295
+msgid "Increase %(task) priority"
+msgstr "提高 %(task) 优先级"
+
+#: ../extension.js:296
+msgid "Decrease %(task) priority"
+msgstr "降低 %(task) 优先级"
+
+#: ../extension.js:344
 msgid "Confirm removal"
-msgstr ""
+msgstr "确认删除"
 
-#: ../extension.js:320
+#: ../extension.js:345
 msgid "Really delete the following task?"
-msgstr ""
+msgstr "确定要删除下面的任务？"
 
-#: ../extension.js:464
+#: ../extension.js:491
 msgid "Open todo.txt file in text editor"
-msgstr ""
+msgstr "在文本编辑器中打开todo.txt文件"
 
-#: ../extension.js:471
+#: ../extension.js:498
 msgid "Cannot open file"
-msgstr ""
+msgstr "不能打开文件"
 
-#: ../extension.js:473
+#: ../extension.js:500
 msgid ""
 "An error occured while trying to launch the default text editor: %(error)"
-msgstr ""
+msgstr "在试图启动默认的文本编辑器时发生错误：%(error)"
 
-#: ../extension.js:532
+#: ../extension.js:558
 msgid "Ungrouped"
-msgstr ""
+msgstr "未分组"
 
-#: ../extension.js:632
+#: ../extension.js:676
 msgid "Use existing file"
-msgstr ""
+msgstr "使用现有的文件"
 
-#: ../extension.js:636
+#: ../extension.js:681
 msgid "Create new file"
-msgstr ""
+msgstr "创建新文件"
 
-#: ../extension.js:641
+#: ../extension.js:687
 msgid "Open settings"
-msgstr ""
+msgstr "打开设置"
 
-#: ../extension.js:648
+#: ../extension.js:694
 msgid "%(file) exists already"
-msgstr ""
+msgstr "%(file) 已经存在"
 
-#: ../extension.js:649
+#: ../extension.js:695
 msgid "Please choose what you want to do"
-msgstr ""
+msgstr "请选择您想要做什么"
 
-#: ../extension.js:667
+#: ../extension.js:713
 msgid "No valid %(filename) file specified"
-msgstr ""
+msgstr "没有指定有效的 %(filename) 文件"
 
-#: ../extension.js:668
+#: ../extension.js:714
 msgid "Select location in settings"
-msgstr ""
+msgstr "在设置中选择位置"
 
-#: ../extension.js:672
+#: ../extension.js:719
 msgid "Create todo.txt and done.txt file in %(path)"
-msgstr ""
+msgstr "在 %(path) 创建 todo.txt 和 done.txt 文件"
 
-#: ../extension.js:889 ../extension.js:946
+#: ../extension.js:971 ../extension.js:1029
 msgid "Error writing file"
-msgstr ""
+msgstr "写入文件时出错"
 
-#: ../extension.js:900 ../extension.js:953
+#: ../extension.js:982 ../extension.js:1036
 msgid "Unknown error during file write: %(error)"
-msgstr ""
+msgstr "文件写入时发生未知错误：%(error)"
 
 #: ../preferences/pathWidget.js:17
 msgid "Select file"
@@ -132,7 +160,7 @@ msgstr "错误的优先"
 
 #: ../preferences/priorityMarkupWidget.js:107
 msgid "Duplicate priority: %(priority)"
-msgstr ""
+msgstr "重复的优先级：%(priority)"
 
 #: ../preferences/priorityMarkupWidget.js:204
 msgid "Priority"
