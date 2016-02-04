@@ -39,7 +39,6 @@ const _ = Gettext.domain('todotxt').gettext;
 
 const schema = 'org.gnome.shell.extensions.TodoTxt';
 const openKey = 'open-key';
-const focusKey = 'open-and-focus-key';
 
 let todoTxt;
 
@@ -434,7 +433,6 @@ const TodoTxtManager = new Lang.Class({
         this.settings.registerForChange('show-priority-buttons', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('click-action', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('open-key', Lang.bind(this, this.onShortcutChanged));
-        this.settings.registerForChange('open-and-focus-key', Lang.bind(this, this.onShortcutChanged));
         this.settings.registerForChange('confirm-delete', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('url-color', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('custom-url-color', Lang.bind(this, this.onParamChanged));
@@ -812,7 +810,6 @@ const TodoTxtManager = new Lang.Class({
         menuManager.removeMenu(this.menu);
         this._cancel_monitors();
         global.display.remove_keybinding(openKey);
-        global.display.remove_keybinding(focusKey);
         this.settings.unregisterCallbacks();
     },
 
@@ -881,15 +878,10 @@ const TodoTxtManager = new Lang.Class({
         this._addKeyBinding(openKey, Lang.bind(this, function() {
             this.menu.open();
         }));
-        this._addKeyBinding(focusKey, Lang.bind(this, function() {
-            this.menu.open();
-            this.newTask.grab_key_focus();
-        }));
     },
 
     onShortcutChanged: function() {
         this._removeKeyBinding(openkey);
-        this._removeKeyBinding(focusKey);
         this._loadSettings();
     },
 

@@ -3,6 +3,7 @@
 ## v20 "Olivia"
 * Changes to file monitoring: removed files, files on drives that only become available after boot,... are detected now
 * New task entry is now always focussed on opening the extension
+* Removed "open and focus" shortcut, as it is now obsolete
 
 ## v19 "Lola"
 * Priority for archived tasks is now handled according to todo.txt standard (legacy behaviour still available)

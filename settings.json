@@ -123,28 +123,19 @@
         "Shortcuts":
         {
             "type":"subsection",
-            "open-and-focus-key":
+            "open-key":
             {
                 "type": "shortcut",
                 "default_value": "['<Super>t']",
                 "summary":"Shortcut key to open the todo.txt extension and focus the new task entry field",
-                "widget":"none",
-                "level":"100"
-            },
-            "open-key":
-            {
-                "type": "shortcut",
-                "default_value": "['']",
-                "summary":"Shortcut key to open the todo.txt extension",
+                "level":"100",
                 "extra_params":
                 {
                     "shortcuts":
                     {
-                        "open-key":"Open task list",
-                        "open-and-focus-key":"Open task list and focus new task entry"
+                        "open-key":"Open task list"
                     }
-                },
-                "level":"100"
+                }
             }
         }
     },
