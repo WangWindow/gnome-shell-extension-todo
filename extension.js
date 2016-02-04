@@ -483,6 +483,11 @@ const TodoTxtManager = new Lang.Class({
             newTaskSection.actor.add_actor(this.newTask);
             newTaskSection.actor.add_style_class_name('newTaskSection');
             this.menu.bottomSection.add(newTaskSection.actor);
+            this.menu.connect('open-state-changed', Lang.bind(this, function(open) {
+                if (open) {
+                    this.newTask.grab_key_focus();
+                }
+            }));
         }
 
         if (this.showOpenInTextEditor) {
