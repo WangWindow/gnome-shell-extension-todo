@@ -45,12 +45,13 @@ const PreferenceWidget = new GObject.Class({
     },
 
     _updateRevealerVisibility: function() {
-        this.emit('visibility-changed');
         if (Utils.isValid(Gtk.Revealer) && (this.revealer instanceof Gtk.Revealer)) {
             this.revealer.set_reveal_child(this.isVisible());
-            return;
         }
-        this.revealer.set_visible(this.isVisible());
+        else {
+            this.revealer.set_visible(this.isVisible());
+        }
+        this.emit('visibility-changed');
     },
 
     _registerLevel: function() {
