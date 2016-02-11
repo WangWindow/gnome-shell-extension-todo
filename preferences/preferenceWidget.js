@@ -152,8 +152,8 @@ const PreferenceWidget = new GObject.Class({
         this.pack_start(this.revealer, true, true, 0);
         this._registerLevel();
         this._registerSensitivity(this._params.sensitivity, Lang.bind(this, function() {
-            this.revealer.sensitive = this.isVisible();
             this._updateRevealerVisibility();
+            this.revealer.sensitive = this._isSensitive(this._params.sensitivity);
         }));
 
         if (noLabel === true) {
