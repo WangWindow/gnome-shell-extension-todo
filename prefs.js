@@ -2,11 +2,7 @@ const Gtk = imports.gi.Gtk;
 const Lang = imports.lang;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const CategoryTab = Extension.imports.preferences.categoryTab.CategoryTab;
-const CategoryTabWithSubtabs = Extension.imports.preferences.categoryTabWithSubtabs.CategoryTabWithSubtabs;
-const Section = Extension.imports.preferences.subCategorySection.SubCategorySection;
 const Settings = Extension.imports.settings.Settings;
-const Subcategory = Extension.imports.preferences.subCategoryTab.SubCategoryTab;
 const Utils = Extension.imports.utils;
 
 
