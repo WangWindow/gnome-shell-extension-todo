@@ -1,4 +1,6 @@
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
+const Section = Extension.imports.preferences.subCategorySection.SubCategorySection;
+const Subcategory = Extension.imports.preferences.subCategoryTab.SubCategoryTab;
 const Tab = Extension.imports.preferences.categoryTab.CategoryTab;
 const TabWithSubtabs = Extension.imports.preferences.categoryTabWithSubtabs.CategoryTabWithSubtabs;
 
@@ -30,6 +32,13 @@ const PrefsCreator = new imports.lang.Class({
         }
         return new Tab(category);
     },
+
+    getSubCategoryWidget: function(category, subcategory) {
+        if (this._settings.getType(subcategory, category) == 'subsection') {
+            return new Section(subcategory, this._settings.getHelp(subcategory));
+        }
+        return new Subcategory(subcategory, this._settings.getHelp(subcategory));
+    }
 });
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */

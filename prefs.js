@@ -89,13 +89,7 @@ const Prefs = new Lang.Class({
     },
 
     buildSubCategorySection: function(category, subcategory) {
-        let section = null;
-        if (this.settings.getType(subcategory, category) == 'subsection') {
-            section = new Section(subcategory, this.settings.getHelp(subcategory));
-        }
-        else {
-            section = new Subcategory(subcategory, this.settings.getHelp(subcategory));
-        }
+        let section = this.creator.getSubCategoryWidget(category, subcategory);
         let allInSubContainer = this.settings.getAllInSubcontainer(category, subcategory);
         for (let setting in allInSubContainer) {
             if (allInSubContainer.hasOwnProperty(setting)) {
