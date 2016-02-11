@@ -9,7 +9,7 @@ const PrefsCreator = new imports.lang.Class({
         this._settings = settings;
     },
 
-    getWidget: function(setting, label, help, params) {
+    getWidget: function(setting) {
         let widgetType = this._settings.getType(setting);
         if (widgetType === null || typeof widgetType == 'undefined') {
             return null;
