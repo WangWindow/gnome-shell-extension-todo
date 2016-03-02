@@ -204,6 +204,8 @@ const TodoTxtManager = new Lang.Class({
             }),
             y_align: St.Align.START
         });
+        button.add_style_class_name('todo-txt-task-button');
+        button.set_track_hover(true);
         if (Utils.isValid(accessible_name)) {
             button.set_accessible_name(accessible_name);
         }

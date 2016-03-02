@@ -88,6 +88,9 @@ gmg (Chinese)
 Nuno Martins (Portuguese)
 jonnius (German)
 
+Interface mock-ups:
+Stephen Michel
+
 Thank you!
 
 ##Licence

@@ -5,6 +5,7 @@
 * New task entry is now always focussed on opening the extension
 * Removed "open and focus" shortcut, as it is now obsolete
 * Added "levels" to preferences interface to make it less cluttered for first-time users
+* Add extra "hover" highlights in menu to make clearer what will be clicked
 
 ## v19 "Lola"
 * Priority for archived tasks is now handled according to todo.txt standard (legacy behaviour still available)

@@ -80,3 +80,7 @@
     padding: 0 2px;
     icon-shadow: black 0px 2px 2px;
 }
+
+.todo-txt-task-label:hover, .todo-txt-task-button:hover {
+    background-color: rgba(255,255,255,0.2);
+}
