@@ -10,7 +10,9 @@ else
 fi
 rm "${ZIP_FILE}"
 json -I -f metadata.json -E "this.version = ${NEW_VERSION}"
-hg commit -m "Update metadata"
-hg tag "v${NEW_VERSION}"
+if [ -z "${NO_COMMIT}" ]; then
+    hg commit -m "Update metadata"
+    hg tag "v${NEW_VERSION}"
+fi
 glib-compile-schemas schemas
 zip "${ZIP_FILE}" -MM -T -@ < dist_files.lst
