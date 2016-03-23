@@ -2,10 +2,12 @@ function getParentHighlighter() {
     if (typeof imports.ui.messageTray.URLHighlighter != 'undefined') {
         return imports.ui.messageTray.URLHighlighter;
     }
-    if (typeof imports.ui.messageList.URLHighlighter != 'undefined') {
+    try {
         return imports.ui.messageList.URLHighlighter;
     }
-    return imports.ui.calendar.URLHighlighter;
+    catch (err) {
+        return imports.ui.calendar.URLHighlighter;
+    }
 }
 const Highlighter = getParentHighlighter();
 const Lang = imports.lang;
