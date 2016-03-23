@@ -415,6 +415,7 @@ const TodoTxtManager = new Lang.Class({
         this.longTasksMaxWidth = this.settings.get('long-tasks-max-width');
         this.ellipsizeMode = this.settings.get('long-tasks-ellipsize-mode');
         this.priorityOnDone = this.settings.get('priority-on-done');
+        this.showNumberOfGroupElements = this.settings.get('show-number-of-group-elements');
     },
 
     _connectSettingsSignals: function() {
@@ -445,6 +446,7 @@ const TodoTxtManager = new Lang.Class({
         this.settings.registerForChange('long-tasks-max-width', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('long-tasks-ellipsize-mode', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('priority-on-done', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('show-number-of-group-elements', Lang.bind(this, this.onParamChanged));
     },
 
     _refresh: function() {
@@ -572,6 +574,9 @@ const TodoTxtManager = new Lang.Class({
                 else {
                     groupItem = this._createGroupSubMenu(group.replace(/^"/, '').replace(/"$/, ''),
                         groupedTasks[group]);
+                }
+                if (this.showNumberOfGroupElements) {
+                    groupItem.label.text += ' (' + groupedTasks[group].length + ')';
                 }
                 this.menu.addMenuItem(groupItem);
             }

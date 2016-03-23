@@ -183,6 +183,27 @@
                         }
                     }
                 }
+            },
+            "show-number-of-group-elements":
+            {
+                "type": "boolean",
+                "default_value":"true",
+                "summary": "Should the total number of elements in a group be shown or not?",
+                "human_name":"Show number of tasks in group",
+                "help":"The number of tasks in a subgroup can be shown in the interface",
+                "level":"100",
+                "extra_params":
+                {
+                    "sensitivity":
+                    {
+                        "group-by":
+                        {
+                            "#SharedConstants.NO_GROUPING#":false,
+                            "#SharedConstants.GROUP_BY_PROJECTS#":true,
+                            "#SharedConstants.GROUP_BY_CONTEXTS#":true
+                        }
+                    }
+                }
             }
         },
         "Interface elements":
