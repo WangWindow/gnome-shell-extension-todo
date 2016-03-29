@@ -266,7 +266,7 @@ const TodoMenuItem = new Lang.Class({
         if (!this.settings.get('style-priorities')) {
             return;
         }
-        let markup = this.settings.get('priorities-markup')[task.priority];
+        let markup = this.settings.get('priorities-markup')[this.task.priority];
         if (!Utils.isValid(markup)) {
             return;
         }
@@ -323,6 +323,7 @@ const TodoMenuItem = new Lang.Class({
         this._addContextsLabel();
         this._addButtons();
         this._setClickAction();
+        this._applyPriorityStyling();
 
         if (settings.get('truncate-long-tasks')) {
             this._truncate(settings.get('long-tasks-expansion-mode'));
