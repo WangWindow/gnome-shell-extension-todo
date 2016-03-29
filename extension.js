@@ -56,10 +56,6 @@ const TodoTxtManager = new Lang.Class({
     volumeMonitor: null,
     linkMonitor: null,
     confirmDelete: true,
-    expansionMode: Shared.TASK_EXPAND_SCROLL,
-    truncateLongTasks: false,
-    longTasksMaxWidth: 300,
-    ellipsizeMode: Shared.TASK_ELLIPSIZE_MIDDLE,
     decorator: null,
     logger: null,
     fileLoaded: false,
@@ -154,186 +150,6 @@ const TodoTxtManager = new Lang.Class({
         }));
     },
 
-    _applyPriorityStyling: function(task, item) {
-        if (!this.stylePriorities) {
-            return;
-        }
-        let markup = this.prioritiesMarkup[task.priority];
-        if (typeof markup == 'undefined' || markup === null) {
-            return;
-        }
-        let style = '';
-        if (markup.changeColor === true) {
-            style = style + 'color:' + markup.color.to_string() + ';';
-        }
-        if (markup.bold === true) {
-            style = style + 'font-weight: bold;';
-        }
-        if (markup.italic === true) {
-            style = style + 'font-style: italic;';
-        }
-        item.actor.set_style(style);
-    },
-
-    _addLabel: function(task, labelSource, item) {
-        let label = new St.Label({
-            text: '',
-            x_align: St.Align.END
-        });
-        if (task[labelSource] !== null) {
-            label.set_text(task[labelSource].join());
-            item.addActor(label);
-        }
-    },
-
-    _addProjectsLabel: function(task, item) {
-        if (this.showProjectsLabel) {
-            this._addLabel(task, 'projects', item);
-        }
-    },
-
-    _addContextsLabel: function(task, item) {
-        if (this.showContextsLabel) {
-            this._addLabel(task, 'contexts', item);
-        }
-    },
-
-    _createButton: function(icon, accessible_name) {
-        let button = new St.Button({
-            child: new St.Icon({
-                icon_name: icon,
-                icon_size: 16
-            }),
-            y_align: St.Align.START
-        });
-        button.add_style_class_name('todo-txt-task-button');
-        button.set_track_hover(true);
-        if (Utils.isValid(accessible_name)) {
-            button.set_accessible_name(accessible_name);
-        }
-        return button;
-    },
-
-    _addDoneButton: function(task, item) {
-        let doneButton = this._createButton('object-select-symbolic',
-            _('Mark %(task) as done'.replace('%(task)', task.text)));
-        doneButton.connect('clicked', Lang.bind(this, function() {
-            this.topbar.update({
-                busy: true
-            });
-            this.completeTask(task);
-        }));
-        item.addActor(doneButton);
-    },
-
-    _addExpandButton: function(task, item) {
-        let iconNames = [
-            'view-more-symbolic',
-            'content-loading-symbolic',
-            'zoom-in-symbolic',
-            'zoom-original-symbolic',
-            'view-more',
-            'content-loading',
-            'zoom-in',
-            'zoom-original'
-        ];
-
-        let expandButton = this._createButton(Utils.getFirstExistingIcon(iconNames),
-            _('Expand %(task)'.replace('%(task)', task.text)));
-        expandButton.connect('clicked', function() {
-            if (item.labelExpanded) {
-                item.contractLabel();
-            }
-            else {
-                item.expandLabel();
-            }
-        });
-        item.addActor(expandButton);
-    },
-
-    _addArchiveButton: function(task, item) {
-        let archiveButton = this._createButton('document-save-symbolic',
-            _('Archive %(task)'.replace('%(task)', task.text)));
-        archiveButton.connect('clicked', Lang.bind(this, function() {
-            this.topbar.update({
-                busy: true
-            });
-            this.archiveTask(task);
-        }));
-        item.actor.add_style_class_name('doneTaskItem');
-        item.addActor(archiveButton);
-    },
-
-    _addDeleteButton: function(task, item) {
-        let deleteButton = this._createButton('edit-delete-symbolic',
-            _('Delete %(task)'.replace('%(task)', task.text)));
-        deleteButton.connect('clicked', Lang.bind(this, function() {
-            if (this.confirmDelete) {
-                this.menu.close();
-                this._launchDeleteDialog(task);
-            }
-            else {
-                this.topbar.update({
-                    busy: true
-                });
-                this.removeTask(task);
-            }
-        }));
-        item.addActor(deleteButton);
-    },
-
-    _addEditButton: function(task, item) {
-        let editButton = this._createButton('input-keyboard-symbolic',
-            _('Edit %(task)'.replace('%(task)', task.text)));
-        editButton.connect('clicked', Lang.bind(this, function() {
-            this.menu.close();
-            this._launchEditDialog(task);
-        }));
-        item.addActor(editButton);
-    },
-
-    _addPriorityButton: function(task, item, up) {
-        let prioButton = this._createButton('go-' + ((up === true) ? 'up' : 'down') + '-symbolic', (up ===
-                true) ?
-            _('Increase %(task) priority'.replace('%(task)', task.text)) :
-            _('Decrease %(task) priority'.replace('%(task)', task.text)));
-        prioButton.connect('clicked', Lang.bind(this, function() {
-            this.topbar.update({
-                busy: true
-            });
-            this.modifyTaskPriority(task, up);
-        }));
-        item.addActor(prioButton);
-    },
-
-    _addPriorityButtons: function(task, item) {
-        this._addPriorityButton(task, item, true);
-        this._addPriorityButton(task, item, false);
-    },
-
-    _addButtons: function(task, item) {
-        if (this.expansionMode == Shared.TASK_EXPAND_BUTTON || this.expansionMode == Shared.TASK_EXPAND_BOTH) {
-            this._addExpandButton(task, item);
-        }
-        if (this.showDoneButton) {
-            if (!task.complete) {
-                this._addDoneButton(task, item);
-            }
-            else {
-                this._addArchiveButton(task, item);
-            }
-        }
-        if (this.showDeleteButton) {
-            this._addDeleteButton(task, item);
-        }
-        if (this.showEditButton) {
-            this._addEditButton(task, item);
-        }
-        if (this.showPriorityButtons) {
-            this._addPriorityButtons(task, item);
-        }
-    },
-
     _launchEditDialog: function(task) {
         let oldTask = task;
         let editDialog = new EditDialog.EditDialog(Lang.bind(this, function(newTask) {
@@ -356,26 +172,43 @@ const TodoTxtManager = new Lang.Class({
     },
 
     _createTodoItem: function(task) {
-        let item = new TodoMenuItem(task.text, this.urlColor, this.customUrlColor, this.truncateLongTasks,
-            this.expansionMode, this.longTasksMaxWidth, this.ellipsizeMode);
-        this._addProjectsLabel(task, item);
-        this._addContextsLabel(task, item);
-        this._addButtons(task, item);
-        this._applyPriorityStyling(task, item);
-        if (this.clickAction == Shared.CLICK_ACTION_NONE) {
-            return item;
-        }
-        item.connect('activate', Lang.bind(this, function() {
-            switch (this.clickAction) {
-                case Shared.CLICK_ACTION_EDIT:
-                    this._launchEditDialog(task);
-                    break;
-                case Shared.CLICK_ACTION_DONE:
-                    this.completeTask(task);
-                    break;
-            }
-        }));
-        return item;
+        let actions = {
+            doneAction: Lang.bind(this, function(task) {
+                this.topbar.update({
+                    busy: true
+                });
+                this.completeTask(task);
+            }),
+            archiveAction: Lang.bind(this, function(task) {
+                this.topbar.update({
+                    busy: true
+                });
+                this.archiveTask(task);
+            }),
+            deleteAction: Lang.bind(this, function(task) {
+                if (this.confirmDelete) {
+                    this.menu.close();
+                    this._launchDeleteDialog(task);
+                }
+                else {
+                    this.topbar.update({
+                        busy: true
+                    });
+                    this.removeTask(task);
+                }
+            }),
+            editAction: Lang.bind(this, function(task) {
+                this.menu.close();
+                this._launchEditDialog(task);
+            }),
+            priorityAction: Lang.bind(this, function(task, up) {
+                this.topbar.update({
+                    busy: true
+                });
+                this.modifyTaskPriority(task, up);
+            })
+        };
+        return new TodoMenuItem(task, this.settings, actions);
     },
 
     _initSettings: function() {
@@ -395,25 +228,10 @@ const TodoTxtManager = new Lang.Class({
         this.debugLevel = this.settings.get('debug-level');
         this.groupBy = this.settings.get('group-by');
         this.groupUngrouped = this.settings.get('group-ungrouped');
-        this.prioritiesMarkup = this.settings.get('priorities-markup');
-        this.showDoneButton = this.settings.get('show-done-or-archive-button');
-        this.showDeleteButton = this.settings.get('show-delete-button');
-        this.showProjectsLabel = this.settings.get('show-projects-label');
-        this.showContextsLabel = this.settings.get('show-contexts-label');
         this.showNewTaskEntry = this.settings.get('show-new-task-entry');
-        this.stylePriorities = this.settings.get('style-priorities');
         this.addCreationDate = this.settings.get('add-creation-date');
-        this.showEditButton = this.settings.get('show-edit-button');
-        this.showPriorityButtons = this.settings.get('show-priority-buttons');
         this.showOpenInTextEditor = this.settings.get('show-open-in-text-editor');
-        this.clickAction = this.settings.get('click-action');
         this.confirmDelete = this.settings.get('confirm-delete');
-        this.urlColor = this.settings.get('url-color');
-        this.customUrlColor = this.settings.get('custom-url-color');
-        this.expansionMode = this.settings.get('long-tasks-expansion-mode');
-        this.truncateLongTasks = this.settings.get('truncate-long-tasks');
-        this.longTasksMaxWidth = this.settings.get('long-tasks-max-width');
-        this.ellipsizeMode = this.settings.get('long-tasks-ellipsize-mode');
         this.priorityOnDone = this.settings.get('priority-on-done');
         this.showNumberOfGroupElements = this.settings.get('show-number-of-group-elements');
     },
