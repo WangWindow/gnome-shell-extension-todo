@@ -45,6 +45,10 @@ const TodoMenuItem = new Lang.Class({
             this.label.set_height(numberOfLinesNeeded * singleLineHeight);
 
             this.labelExpanded = true;
+            for (let i = 0, len = this.buttons.length; i < len; i++) {
+                this.buttons[i].set_style('margin-bottom: ' + (numberOfLinesNeeded - 1) * singleLineHeight +
+                    'px;');
+            }
         }
     },
 
@@ -65,6 +69,9 @@ const TodoMenuItem = new Lang.Class({
             this.label.clutter_text.set_line_wrap_mode(imports.gi.Pango.WrapMode.WORD_CHAR);
             this.label.set_height(-1);
             this.labelExpanded = false;
+            for (let i = 0, len = this.buttons.length; i < len; i++) {
+                this.buttons[i].set_style('margin-bottom: 0px;');
+            }
         }
     },
 
@@ -214,14 +221,14 @@ const TodoMenuItem = new Lang.Class({
 
         let expandButton = this._createButton(Utils.getFirstExistingIcon(iconNames),
             _('Expand %(task)'.replace('%(task)', this.task.text)));
-        expandButton.connect('clicked', function() {
+        expandButton.connect('clicked', Lang.bind(this, function() {
             if (this.labelExpanded) {
                 this.contractLabel();
             }
             else {
                 this.expandLabel();
             }
-        });
+        }));
         this.addActor(expandButton);
     },
 
@@ -238,12 +245,16 @@ const TodoMenuItem = new Lang.Class({
         let button = new St.Button({
             child: new St.Icon({
                 icon_name: icon,
-                icon_size: 16
+                y_expand: false
             }),
-            y_align: St.Align.START
+            y_align: St.Align.START,
+            reactive: true,
+            can_focus: true,
+            track_hover: true,
+            style_class: 'todo-txt-task-button',
+            y_expand: false,
+            y_fill: false
         });
-        button.add_style_class_name('todo-txt-task-button');
-        button.set_track_hover(true);
         if (Utils.isValid(accessible_name)) {
             button.set_accessible_name(accessible_name);
         }
