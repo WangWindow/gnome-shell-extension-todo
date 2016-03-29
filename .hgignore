@@ -7,3 +7,4 @@ syntax: glob
 third_party/*
 schemas/*
 .venv
+testing/*
