@@ -5,7 +5,11 @@
 * New task entry is now always focussed on opening the extension
 * Removed "open and focus" shortcut, as it is now obsolete
 * Added "levels" to preferences interface to make it less cluttered for first-time users
-* Add extra "hover" highlights in menu to make clearer what will be clicked
+* Redesign buttons to make it clearer what will be clicked
+* Add accessible names to some UI elements
+* Make "new task entry" style follow gnome overview search box styling
+* Show number of tasks in subgroups
+* Gnome 3.20 compatibility
 
 ## v19 "Lola"
 * Priority for archived tasks is now handled according to todo.txt standard (legacy behaviour still available)
