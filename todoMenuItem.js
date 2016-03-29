@@ -100,7 +100,7 @@ const TodoMenuItem = new Lang.Class({
         });
         if (this.task[labelSource] !== null) {
             label.set_text(this.task[labelSource].join());
-            this.actor.add(label);
+            this.addActor(label);
         }
     },
 
@@ -318,7 +318,7 @@ const TodoMenuItem = new Lang.Class({
             };
         }
         this._createTextLabel();
-        this.actor.add(this.label);
+        this.addActor(this.label);
         this._addProjectsLabel();
         this._addContextsLabel();
         this._addButtons();
