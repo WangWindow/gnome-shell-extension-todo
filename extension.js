@@ -150,15 +150,6 @@ const TodoTxtManager = new Lang.Class({
         }));
     },
 
-    _launchEditDialog: function(task) {
-        let oldTask = task;
-        let editDialog = new EditDialog.EditDialog(Lang.bind(this, function(newTask) {
-            this.modifyTask(oldTask, newTask, true);
-        }));
-        this.decorator.addLoggingToNamespace(editDialog);
-        editDialog.open(task.toString());
-    },
-
     _launchDeleteDialog: function(task) {
         let confirmDialog = new ConfirmDialog.ConfirmDialog(_('Confirm removal'), _(
             'Really delete the following task?') + '\n' + task.text, Lang.bind(this, function() {
@@ -197,9 +188,8 @@ const TodoTxtManager = new Lang.Class({
                     this.removeTask(task);
                 }
             }),
-            editAction: Lang.bind(this, function(task) {
-                this.menu.close();
-                this._launchEditDialog(task);
+            editAction: Lang.bind(this, function(oldTask, newTask) {
+                this.modifyTask(oldTask, newTask, true);
             }),
             priorityAction: Lang.bind(this, function(task, up) {
                 this.topbar.update({

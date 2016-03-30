@@ -11,6 +11,9 @@ const Shared = Extension.imports.sharedConstants;
 const UrlHighlighter = Extension.imports.urlHighlighter;
 const Utils = Extension.imports.utils;
 
+const Third = Extension.imports.third_party;
+const JsTodo = Third.jsTodoTxt.jsTodoTxt;
+
 const TodoMenuItem = new Lang.Class({
     Name: 'TodoMenuItem',
     Extends: PopupMenu.PopupBaseMenuItem,
@@ -18,6 +21,7 @@ const TodoMenuItem = new Lang.Class({
     ellipsizeMode: Shared.TASK_ELLIPSIZE_MIDDLE,
     maxWidth: undefined,
     buttons: [],
+    labels: [],
     settings: null,
     task: null,
 
@@ -101,6 +105,7 @@ const TodoMenuItem = new Lang.Class({
         if (this.task[labelSource] !== null) {
             label.set_text(this.task[labelSource].join());
             this.addActor(label);
+            this.labels.push(label);
         }
     },
 
@@ -132,8 +137,8 @@ const TodoMenuItem = new Lang.Class({
                 return '<span foreground="' + hexColor + '"><u>' + url + '</u></span>';
             };
         }
-        let highlighter = new UrlHighlighter.TaskURLHighlighter(this.task.text, false, true, markupFunction);
-        this.label = highlighter.actor;
+        this.highlighter = new UrlHighlighter.TaskURLHighlighter(this.task.text, false, true, markupFunction);
+        this.label = this.highlighter.actor;
         this.label.x_expand = true;
     },
 
@@ -165,7 +170,7 @@ const TodoMenuItem = new Lang.Class({
         let editButton = this._createButton('input-keyboard-symbolic',
             _('Edit %(task)'.replace('%(task)', this.task.text)));
         editButton.connect('clicked', Lang.bind(this, function() {
-            this.taskActions.editAction(this.task);
+            this.enterEditMode();
         }));
         this.addActor(editButton);
     },
@@ -287,7 +292,7 @@ const TodoMenuItem = new Lang.Class({
         this.connect('activate', Lang.bind(this, function() {
             switch (this.settings.get('click-action')) {
                 case Shared.CLICK_ACTION_EDIT:
-                    this.taskActions.editAction(this.task);
+                    this.enterEditMode();
                     break;
                 case Shared.CLICK_ACTION_DONE:
                     this.taskActions.doneAction(this.task);
@@ -299,8 +304,9 @@ const TodoMenuItem = new Lang.Class({
     },
 
     _init: function(task, settings, actions, params) {
-        this.buttons = [];
         this.parent(params);
+        this.buttons = [];
+        this.labels = [];
         this.taskActions = Params.parse(actions, {
             'doneAction': null,
             'archiveAction': null,
@@ -332,5 +338,50 @@ const TodoMenuItem = new Lang.Class({
         this.label.set_track_hover(true);
         this.label.add_style_class_name('todo-txt-task-label');
     },
+
+    exitEditMode: function() {
+        this.highlighter.actor.set_text(this.task.text);
+        this.label = this.highlighter.actor;
+        this.actor.remove_child(this.editTask);
+        this.actor.insert_child_at_index(this.label, 1);
+        for (let i = 0, len = this.labels.length; i < len; i++) {
+            this.actor.insert_child_at_index(this.labels[i], i + 2);
+        }
+        for (let i = 0, len = this.buttons.length; i < len; i++) {
+            this.actor.insert_child_at_index(this.buttons[i], i + 2 + this.labels.length);
+        }
+        this.setSensitive(true);
+        this.editTask = null;
+    },
+
+    enterEditMode: function() {
+        let oldTask = this.task;
+        this.actor.remove_child(this.label);
+        for (let i = 0, len = this.labels.length; i < len; i++) {
+            this.actor.remove_child(this.labels[i]);
+        }
+        for (let i = 0, len = this.buttons.length; i < len; i++) {
+            this.actor.remove_child(this.buttons[i]);
+        }
+        this.setSensitive(false);
+        this.editTask = new St.Entry({
+            name: 'editTask',
+            text: this.task.toString(),
+            track_hover: true,
+            can_focus: true,
+            x_expand: true
+        });
+        this.editTask.set_primary_icon(new St.Icon({icon_name: 'document-save-symbolic', icon_size: 14}));
+        this.editTask.set_secondary_icon(new St.Icon({icon_name: 'edit-delete-symbolic', icon_size: 14}));
+        this.editTask.connect('primary-icon-clicked', Lang.bind(this, function() {
+            this.taskActions.editAction(oldTask, new JsTodo.TodoTxtItem(this.editTask.get_text()));
+            this.exitEditMode();
+        }));
+        this.editTask.connect('secondary-icon-clicked', Lang.bind(this, function() {
+            this.exitEditMode();
+        }));
+        this.actor.insert_child_at_index(this.editTask, 1);
+        this.editTask.clutter_text.grab_key_focus();
+    }
 });
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
