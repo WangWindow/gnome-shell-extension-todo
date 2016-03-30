@@ -380,6 +380,14 @@ const TodoMenuItem = new Lang.Class({
         this.editTask.connect('secondary-icon-clicked', Lang.bind(this, function() {
             this.exitEditMode();
         }));
+        this.editTask.clutter_text.connect('key-press-event', Lang.bind(this, function(o, e) {
+            let symbol = e.get_key_symbol();
+            if (symbol == Clutter.Return || symbol == Clutter.KP_Enter) {
+                this.taskActions.editAction(oldTask, new JsTodo.TodoTxtItem(this.editTask.get_text()));
+                return Clutter.EVENT_STOP;
+            }
+            return Clutter.EVENT_PROPAGATE;
+        }));
         this.actor.insert_child_at_index(this.editTask, 1);
         this.editTask.clutter_text.grab_key_focus();
     }
