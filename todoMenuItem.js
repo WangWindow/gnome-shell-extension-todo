@@ -397,7 +397,6 @@ const TodoMenuItem = new Lang.Class({
             }
             let isCtrlModifier = (modifiers & Clutter.ModifierType.CONTROL_MASK) !== 0;
             if (isCtrlModifier && (symbol == Clutter.KEY_c)) {
-                print('bla');
                 this.exitEditMode();
                 return Clutter.EVENT_STOP;
             }
