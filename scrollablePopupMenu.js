@@ -95,8 +95,7 @@ const ScrollablePopupMenu = new Lang.Class({
         return third;
     },
 
-    itemActivated: function(animate) {
-    },
+    itemActivated: function(animate) {},
 
     addMenuItem: function(menuItem, position) {
         this.parent(menuItem, position);
@@ -115,7 +114,7 @@ const ScrollablePopupMenu = new Lang.Class({
                         parent_preferred_height_before, parent_preferred_height));
                 }
             }));
-            menu.itemActivated = function(animate){};
+            menu.itemActivated = function(animate) {};
         }
     }
 });

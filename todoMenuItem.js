@@ -137,7 +137,8 @@ const TodoMenuItem = new Lang.Class({
                 return '<span foreground="' + hexColor + '"><u>' + url + '</u></span>';
             };
         }
-        this.highlighter = new UrlHighlighter.TaskURLHighlighter(this.task.text, false, true, markupFunction);
+        this.highlighter = new UrlHighlighter.TaskURLHighlighter(this.task.text, false, true,
+            markupFunction);
         this.label = this.highlighter.actor;
         this.label.x_expand = true;
     },
@@ -371,8 +372,14 @@ const TodoMenuItem = new Lang.Class({
             can_focus: true,
             x_expand: true
         });
-        this.editTask.set_primary_icon(new St.Icon({icon_name: 'document-save-symbolic', icon_size: 14}));
-        this.editTask.set_secondary_icon(new St.Icon({icon_name: 'edit-delete-symbolic', icon_size: 14}));
+        this.editTask.set_primary_icon(new St.Icon({
+            icon_name: 'document-save-symbolic',
+            icon_size: 14
+        }));
+        this.editTask.set_secondary_icon(new St.Icon({
+            icon_name: 'edit-delete-symbolic',
+            icon_size: 14
+        }));
         this.editTask.connect('primary-icon-clicked', Lang.bind(this, function() {
             this.taskActions.editAction(oldTask, new JsTodo.TodoTxtItem(this.editTask.get_text()));
             this.exitEditMode();
@@ -383,15 +390,16 @@ const TodoMenuItem = new Lang.Class({
         this.editTask.clutter_text.connect('key-press-event', Lang.bind(this, function(actor, event) {
             let symbol = event.get_key_symbol();
             let modifiers = event.get_state();
-            if (symbol == Clutter.KEY_Return || symbol == Clutter.KEY_KP_Enter || symbol == Clutter.KEY_ISO_Enter) {
+            if (symbol == Clutter.KEY_Return || symbol == Clutter.KEY_KP_Enter || symbol ==
+                Clutter.KEY_ISO_Enter) {
                 this.taskActions.editAction(oldTask, new JsTodo.TodoTxtItem(this.editTask.get_text()));
                 return Clutter.EVENT_STOP;
             }
             let isCtrlModifier = (modifiers & Clutter.ModifierType.CONTROL_MASK) !== 0;
             if (isCtrlModifier && (symbol == Clutter.KEY_c)) {
                 print('bla');
-                    this.exitEditMode();
-                    return Clutter.EVENT_STOP;
+                this.exitEditMode();
+                return Clutter.EVENT_STOP;
             }
             return Clutter.EVENT_PROPAGATE;
         }));
