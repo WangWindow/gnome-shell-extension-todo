@@ -121,7 +121,7 @@ const PreferenceWidget = new GObject.Class({
 
         this._params = Params.parse(settings.getExtraParams(settingName), {
             sensitivity: null,
-            description: '_(No description)',
+            description: _('No description'),
             options: ['No options defined'],
             shortcuts: [],
             range: {
