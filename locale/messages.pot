@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2016-01-18 15:02+0100\n"
+"POT-Creation-Date: 2016-04-25 15:03+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -13,19 +13,11 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../confirmDialog.js:18
-msgid "No"
-msgstr ""
-
-#: ../confirmDialog.js:19
-msgid "Yes"
-msgstr ""
-
 #: ../editDialog.js:22
 msgid "Edit task:"
 msgstr ""
 
-#: ../editDialog.js:41 ../extension.js:691
+#: ../editDialog.js:41 ../extension.js:489
 msgid "Cancel"
 msgstr ""
 
@@ -41,111 +33,111 @@ msgstr ""
 msgid "An error occured while writing to %(file): %(error)"
 msgstr ""
 
-#: ../extension.js:131
+#: ../extension.js:123
 msgid "New task..."
 msgstr ""
 
-#: ../extension.js:216
-msgid "Mark %(task) as done"
-msgstr ""
-
-#: ../extension.js:239
-msgid "Expand %(task)"
-msgstr ""
-
-#: ../extension.js:253
-msgid "Archive %(task)"
-msgstr ""
-
-#: ../extension.js:266
-msgid "Delete %(task)"
-msgstr ""
-
-#: ../extension.js:284
-msgid "Edit %(task)"
-msgstr ""
-
-#: ../extension.js:295
-msgid "Increase %(task) priority"
-msgstr ""
-
-#: ../extension.js:296
-msgid "Decrease %(task) priority"
-msgstr ""
-
-#: ../extension.js:344
-msgid "Confirm removal"
-msgstr ""
-
-#: ../extension.js:345
-msgid "Really delete the following task?"
-msgstr ""
-
-#: ../extension.js:491
+#: ../extension.js:286
 msgid "Open todo.txt file in text editor"
 msgstr ""
 
-#: ../extension.js:498
+#: ../extension.js:293
 msgid "Cannot open file"
 msgstr ""
 
-#: ../extension.js:500
+#: ../extension.js:295
 msgid "An error occured while trying to launch the default text editor: %(error)"
 msgstr ""
 
-#: ../extension.js:558
+#: ../extension.js:353
 msgid "Ungrouped"
 msgstr ""
 
-#: ../extension.js:676
+#: ../extension.js:474
 msgid "Use existing file"
 msgstr ""
 
-#: ../extension.js:681
+#: ../extension.js:479
 msgid "Create new file"
 msgstr ""
 
-#: ../extension.js:687
+#: ../extension.js:485
 msgid "Open settings"
 msgstr ""
 
-#: ../extension.js:694
+#: ../extension.js:492
 msgid "%(file) exists already"
 msgstr ""
 
-#: ../extension.js:695
+#: ../extension.js:493
 msgid "Please choose what you want to do"
 msgstr ""
 
-#: ../extension.js:713
+#: ../extension.js:511
 msgid "No valid %(filename) file specified"
 msgstr ""
 
-#: ../extension.js:714
+#: ../extension.js:512
 msgid "Select location in settings"
 msgstr ""
 
-#: ../extension.js:719
+#: ../extension.js:517
 msgid "Create todo.txt and done.txt file in %(path)"
 msgstr ""
 
-#: ../extension.js:971 ../extension.js:1029
+#: ../extension.js:762 ../extension.js:820
 msgid "Error writing file"
 msgstr ""
 
-#: ../extension.js:982 ../extension.js:1036
+#: ../extension.js:773 ../extension.js:827
 msgid "Unknown error during file write: %(error)"
 msgstr ""
 
-#: ../preferences/pathWidget.js:17
+#: ../todoMenuItem.js:175
+msgid "Edit %(task)"
+msgstr ""
+
+#: ../todoMenuItem.js:185
+msgid "Increase %(task) priority"
+msgstr ""
+
+#: ../todoMenuItem.js:186
+msgid "Decrease %(task) priority"
+msgstr ""
+
+#: ../todoMenuItem.js:201
+msgid "Archive %(task)"
+msgstr ""
+
+#: ../todoMenuItem.js:211 ../todoMenuItem.js:436
+msgid "Delete %(task)"
+msgstr ""
+
+#: ../todoMenuItem.js:232
+msgid "Expand %(task)"
+msgstr ""
+
+#: ../todoMenuItem.js:246
+msgid "Mark %(task) as done"
+msgstr ""
+
+#: ../todoMenuItem.js:458
+msgid "Undo delete %(task)"
+msgstr ""
+
+#: ../todoMenuItem.js:468
+msgid "Are you sure?"
+msgstr ""
+
+#: ../preferences/pathWidget.js:16
 msgid "Select file"
 msgstr ""
 
-#: ../preferences/pathWidget.js:50
+#: ../preferences/pathWidget.js:49
 msgid "Browse"
 msgstr ""
 
-#: ../preferences/pathWidget.js:53
+#: ../preferences/preferenceWidget.js:124
 msgid "No description"
 msgstr ""
 
@@ -157,51 +149,51 @@ msgstr ""
 msgid "Duplicate priority: %(priority)"
 msgstr ""
 
-#: ../preferences/priorityMarkupWidget.js:204
+#: ../preferences/priorityMarkupWidget.js:206
 msgid "Priority"
 msgstr ""
 
-#: ../preferences/priorityMarkupWidget.js:228
+#: ../preferences/priorityMarkupWidget.js:230
 msgid "Change color"
 msgstr ""
 
-#: ../preferences/priorityMarkupWidget.js:231
+#: ../preferences/priorityMarkupWidget.js:233
 msgid "Color"
 msgstr ""
 
-#: ../preferences/priorityMarkupWidget.js:265
+#: ../preferences/priorityMarkupWidget.js:267
 msgid "Bold"
 msgstr ""
 
-#: ../preferences/priorityMarkupWidget.js:266
+#: ../preferences/priorityMarkupWidget.js:268
 msgid "Italic"
 msgstr ""
 
-#: ../preferences/priorityMarkupWidget.js:277
+#: ../preferences/priorityMarkupWidget.js:279
 msgid "Add style"
 msgstr ""
 
-#: ../preferences/priorityMarkupWidget.js:284
+#: ../preferences/priorityMarkupWidget.js:286
 msgid "Please enter the priority"
 msgstr ""
 
-#: ../preferences/priorityMarkupWidget.js:286
+#: ../preferences/priorityMarkupWidget.js:288
 msgid "New priority style"
 msgstr ""
 
-#: ../preferences/priorityMarkupWidget.js:307
+#: ../preferences/priorityMarkupWidget.js:309
 msgid "Delete"
 msgstr ""
 
-#: ../preferences/shortcutWidget.js:41
+#: ../preferences/shortcutWidget.js:36
 msgid "Function"
 msgstr ""
 
-#: ../preferences/shortcutWidget.js:83
+#: ../preferences/shortcutWidget.js:78
 msgid "Key"
 msgstr ""
 
-#: ../preferences/subCategoryTab.js:27
+#: ../preferences/subCategoryTab.js:30
 msgid "Help"
 msgstr ""
 # settings.json
@@ -210,6 +202,10 @@ msgstr ""
 
 # settings.json
 msgid "Auto-add creation date to new tasks"
+msgstr ""
+
+# settings.json
+msgid "Expert"
 msgstr ""
 
 # settings.json
@@ -265,11 +261,11 @@ msgid "Display"
 msgstr ""
 
 # settings.json
-msgid "Open task list and focus new task entry"
+msgid "Show projects"
 msgstr ""
 
 # settings.json
-msgid "Show projects"
+msgid "Level of settings that is shown"
 msgstr ""
 
 # settings.json
@@ -293,6 +289,10 @@ msgid "Warning"
 msgstr ""
 
 # settings.json
+msgid "Advanced"
+msgstr ""
+
+# settings.json
 msgid "Same as task"
 msgstr ""
 
@@ -310,6 +310,10 @@ msgstr ""
 
 # settings.json
 msgid "Info"
+msgstr ""
+
+# settings.json
+msgid "Settings level"
 msgstr ""
 
 # settings.json
@@ -421,6 +425,10 @@ msgid "Hide if pattern is zero"
 msgstr ""
 
 # settings.json
+msgid "Basic"
+msgstr ""
+
+# settings.json
 msgid ""
 "Templates can contain the following patterns: \n"
 "\t{undone}: number of tasks that are not completed yet\n"
@@ -461,6 +469,10 @@ msgid "Keep with pri: prefix"
 msgstr ""
 
 # settings.json
+msgid "When URLs are detected in a task, they will be displayed in this color"
+msgstr ""
+
+# settings.json
 msgid "Keep as is (non-standard)"
 msgstr ""
 
@@ -469,7 +481,7 @@ msgid "Custom color"
 msgstr ""
 
 # settings.json
-msgid "When URLs are detected in a task, they will be displayed in this color"
+msgid "Show number of tasks in group"
 msgstr ""
 
 # settings.json
@@ -506,6 +518,10 @@ msgstr ""
 
 # settings.json
 msgid "Auto-archive done tasks"
+msgstr ""
+
+# settings.json
+msgid "The number of tasks in a subgroup can be shown in the interface"
 msgstr ""
 
 # settings.json

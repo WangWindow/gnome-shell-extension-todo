@@ -17,8 +17,6 @@ const Shell = imports.gi.Shell;
 const St = imports.gi.St;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const ConfirmDialog = Extension.imports.confirmDialog;
-const EditDialog = Extension.imports.editDialog;
 const Errors = Extension.imports.errors;
 const JsTextFile = Extension.imports.jsTextFile;
 const Message = Extension.imports.messageDialog.MessageDialog;
@@ -55,7 +53,6 @@ const TodoTxtManager = new Lang.Class({
     monitor: null,
     volumeMonitor: null,
     linkMonitor: null,
-    confirmDelete: true,
     decorator: null,
     logger: null,
     fileLoaded: false,
@@ -150,18 +147,6 @@ const TodoTxtManager = new Lang.Class({
         }));
     },
 
-    _launchDeleteDialog: function(task) {
-        let confirmDialog = new ConfirmDialog.ConfirmDialog(_('Confirm removal'), _(
-            'Really delete the following task?') + '\n' + task.text, Lang.bind(this, function() {
-            this.topbar.update({
-                busy: true
-            });
-            this.removeTask(task);
-        }));
-        this.decorator.addLoggingToNamespace(confirmDialog);
-        confirmDialog.open();
-    },
-
     _createTodoItem: function(task) {
         let actions = {
             doneAction: Lang.bind(this, function(task) {
@@ -177,16 +162,10 @@ const TodoTxtManager = new Lang.Class({
                 this.archiveTask(task);
             }),
             deleteAction: Lang.bind(this, function(task) {
-                if (this.confirmDelete) {
-                    this.menu.close();
-                    this._launchDeleteDialog(task);
-                }
-                else {
-                    this.topbar.update({
-                        busy: true
-                    });
-                    this.removeTask(task);
-                }
+                this.topbar.update({
+                    busy: true
+                });
+                this.removeTask(task);
             }),
             editAction: Lang.bind(this, function(oldTask, newTask) {
                 this.modifyTask(oldTask, newTask, true);
@@ -221,7 +200,6 @@ const TodoTxtManager = new Lang.Class({
         this.showNewTaskEntry = this.settings.get('show-new-task-entry');
         this.addCreationDate = this.settings.get('add-creation-date');
         this.showOpenInTextEditor = this.settings.get('show-open-in-text-editor');
-        this.confirmDelete = this.settings.get('confirm-delete');
         this.priorityOnDone = this.settings.get('priority-on-done');
         this.showNumberOfGroupElements = this.settings.get('show-number-of-group-elements');
     },

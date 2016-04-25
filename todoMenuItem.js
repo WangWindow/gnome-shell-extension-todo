@@ -14,6 +14,9 @@ const Utils = Extension.imports.utils;
 const Third = Extension.imports.third_party;
 const JsTodo = Third.jsTodoTxt.jsTodoTxt;
 
+const Gettext = imports.gettext;
+const _ = Gettext.domain('todotxt').gettext;
+
 const TodoMenuItem = new Lang.Class({
     Name: 'TodoMenuItem',
     Extends: PopupMenu.PopupBaseMenuItem,
@@ -207,7 +210,7 @@ const TodoMenuItem = new Lang.Class({
         let deleteButton = this._createButton('edit-delete-symbolic',
             _('Delete %(task)'.replace('%(task)', this.task.text)));
         deleteButton.connect('clicked', Lang.bind(this, function() {
-            this.taskActions.deleteAction(this.task);
+            this.enterDeleteMode();
         }));
         this.addActor(deleteButton);
     },
@@ -247,7 +250,7 @@ const TodoMenuItem = new Lang.Class({
         this.addActor(doneButton);
     },
 
-    _createButton: function(icon, accessible_name) {
+    _createButton: function(icon, accessible_name, dont_store = false) {
         let button = new St.Button({
             child: new St.Icon({
                 icon_name: icon,
@@ -264,7 +267,9 @@ const TodoMenuItem = new Lang.Class({
         if (Utils.isValid(accessible_name)) {
             button.set_accessible_name(accessible_name);
         }
-        this.buttons.push(button);
+        if (!dont_store) {
+            this.buttons.push(button);
+        }
         return button;
     },
 
@@ -412,6 +417,82 @@ const TodoMenuItem = new Lang.Class({
         }));
         this.actor.insert_child_at_index(this.editTask, 1);
         this.editTask.clutter_text.grab_key_focus();
+    },
+
+    _createYesButton: function() {
+        let iconNames = [
+            'emblem-ok-symbolic',
+            'stock_yes-symbolic',
+            'gtk-yes-symbolic',
+            'dialog-yes-symbolic',
+            'gtk-ok-symbolic',
+            'stock_yes',
+            'gtk-yes',
+            'dialog-yes',
+            'gtk-ok'
+        ];
+
+        return this._createButton(Utils.getFirstExistingIcon(iconNames),
+            _('Delete %(task)'.replace('%(task)', this.task.text)), true);
+    },
+
+    _createNoButton: function() {
+        let iconNames = [
+            'cancel-symbolic',
+            'gtk-cancel-symbolic',
+            'button_cancel-symbolic',
+            'gtk-no-symbolic',
+            'dialog-no-symbolic',
+            'edit-undo-symbolic',
+            'edit-clear-symbolic',
+            'cancel',
+            'gtk-cancel',
+            'button_cancel',
+            'gtk-no',
+            'dialog-no',
+            'edit-undo',
+            'edit-clear'
+        ];
+
+        return this._createButton(Utils.getFirstExistingIcon(iconNames),
+            _('Undo delete %(task)'.replace('%(task)', this.task.text)), true);
+    },
+
+
+    enterDeleteMode: function() {
+        if (this.settings.get('confirm-delete')) {
+            this.removeButtonsAndLabels();
+            this.actor.remove_child(this.label);
+            this.setSensitive(false);
+            this.deleteLabel = new St.Label({
+                text: _('Are you sure?'),
+                x_expand: true
+            });
+            let confirmStyle = 'color: #F00; font-weight: bold; font-style: italic';
+            this.deleteLabel.set_style(confirmStyle);
+            this.yesButton = this._createYesButton();
+            this.noButton = this._createNoButton();
+            this.yesButton.set_style(confirmStyle);
+            this.noButton.set_style(confirmStyle);
+            this.yesButton.connect('clicked', Lang.bind(this, function() {
+                this.taskActions.deleteAction(this.task);
+                return;
+            }));
+            this.noButton.connect('clicked', Lang.bind(this, function() {
+                this.actor.remove_child(this.yesButton);
+                this.actor.remove_child(this.noButton);
+                this.actor.remove_child(this.deleteLabel);
+                this.actor.insert_child_at_index(this.label, 1);
+                this.restoreButtonsAndLabels();
+                this.setSensitive(true);
+                return;
+            }));
+            this.addActor(this.deleteLabel);
+            this.addActor(this.yesButton);
+            this.addActor(this.noButton);
+            return;
+        }
+        this.taskActions.deleteAction(this.task);
     }
 });
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
