@@ -340,30 +340,38 @@ const TodoMenuItem = new Lang.Class({
         this.label.add_style_class_name('todo-txt-task-label');
     },
 
-    exitEditMode: function() {
-        this.highlighter.actor.set_text(this.task.text);
-        this.label = this.highlighter.actor;
-        this.actor.remove_child(this.editTask);
-        this.actor.insert_child_at_index(this.label, 1);
-        for (let i = 0, len = this.labels.length; i < len; i++) {
-            this.actor.insert_child_at_index(this.labels[i], i + 2);
-        }
-        for (let i = 0, len = this.buttons.length; i < len; i++) {
-            this.actor.insert_child_at_index(this.buttons[i], i + 2 + this.labels.length);
-        }
-        this.setSensitive(true);
-        this.editTask = null;
-    },
-
-    enterEditMode: function() {
-        let oldTask = this.task;
-        this.actor.remove_child(this.label);
+    removeButtonsAndLabels: function() {
         for (let i = 0, len = this.labels.length; i < len; i++) {
             this.actor.remove_child(this.labels[i]);
         }
         for (let i = 0, len = this.buttons.length; i < len; i++) {
             this.actor.remove_child(this.buttons[i]);
         }
+    },
+
+    restoreButtonsAndLabels: function() {
+        for (let i = 0, len = this.labels.length; i < len; i++) {
+            this.actor.insert_child_at_index(this.labels[i], i + 2);
+        }
+        for (let i = 0, len = this.buttons.length; i < len; i++) {
+            this.actor.insert_child_at_index(this.buttons[i], i + 2 + this.labels.length);
+        }
+    },
+
+    exitEditMode: function() {
+        this.highlighter.actor.set_text(this.task.text);
+        this.label = this.highlighter.actor;
+        this.actor.remove_child(this.editTask);
+        this.actor.insert_child_at_index(this.label, 1);
+        this.restoreButtonsAndLabels();
+        this.setSensitive(true);
+        this.editTask = null;
+    },
+
+    enterEditMode: function() {
+        let oldTask = this.task;
+        this.removeButtonsAndLabels();
+        this.actor.remove_child(this.label);
         this.setSensitive(false);
         this.editTask = new St.Entry({
             name: 'editTask',
