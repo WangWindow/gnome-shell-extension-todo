@@ -30,6 +30,8 @@ def is_translatable(key, value):
             return False
         if key == 'signature':
             return False
+        if key == 'level':
+            return False
         return True
         pass
     if not (isinstance(value, str) or isinstance(value, unicode)):
@@ -45,6 +47,8 @@ def is_translatable(key, value):
     if key == 'value_object':
         return False
     if key == 'signature':
+        return False
+    if key == 'level':
         return False
     return True
 
