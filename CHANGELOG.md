@@ -2,6 +2,7 @@
 
 ## v21 "Carla"
 * In-line editing of tasks added
+* In-line removal of tasks added
 
 ## v20 "Olivia"
 * Changes to file monitoring: removed files, files on drives that only become available after boot,... are detected now
