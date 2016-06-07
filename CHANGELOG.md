@@ -3,6 +3,7 @@
 ## v21 "Carla"
 * In-line editing of tasks added
 * In-line removal of tasks added
+* Bugfix: Text editor now opens on current workspace
 
 ## v20 "Olivia"
 * Changes to file monitoring: removed files, files on drives that only become available after boot,... are detected now
