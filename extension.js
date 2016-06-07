@@ -287,7 +287,7 @@ const TodoTxtManager = new Lang.Class({
             editorButton.connect('activate', Lang.bind(this, function(object, event) {
                 try {
                     Gio.AppInfo.launch_default_for_uri(GLib.filename_to_uri(this.todofile, null),
-                        global.create_app_launch_context(event.get_time(), 0));
+                        global.create_app_launch_context(event.get_time(), -1));
                 }
                 catch (exception) {
                     let message = new Message(_('Cannot open file'),
