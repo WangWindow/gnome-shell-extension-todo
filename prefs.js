@@ -23,6 +23,7 @@ const Prefs = new Lang.Class({
     hiddenTabs: [],
     hiddenSections: [],
     shownSections: [],
+    shownTabs: [],
 
     _removeFromArray: function(array, toRemove) {
         for (let remove in toRemove) {
@@ -50,6 +51,21 @@ const Prefs = new Lang.Class({
         return updated;
     },
 
+    _showHiddenCategoriesIfApplicable: function() {
+        let updated = false;
+        let removeMe = [];
+        for (let category in this.hiddenTabs) {
+            if (this.hiddenTabs[category].isVisible()) {
+                this.notebook.append_page(this.hiddenTabs[category], this.hiddenTabs[category].getTitle());
+                updated = true;
+                removeMe.push(this.hiddenTabs[category]);
+                this.shownTabs.push(this.hiddenTabs[category]);
+            }
+        }
+        this._removeFromArray(this.hiddenTabs, removeMe);
+        return updated;
+    },
+
     _hideSectionsIfApplicable: function() {
         let updated = false;
         let removeMe = [];
@@ -67,9 +83,30 @@ const Prefs = new Lang.Class({
         return updated;
     },
 
+    _hideCategoriesIfApplicable: function() {
+        let updated = false;
+        let removeMe = [];
+        for (let category in this.shownTabs) {
+            if (this.shownTabs.hasOwnProperty(category)) {
+                if (this.shownTabs[category].isVisible() === false) {
+                    let page = this.notebook.page_num(this.shownTabs[category]);
+                    this.notebook.remove_page(page);
+                    updated = true;
+                    removeMe.push(this.shownTabs[category]);
+                    this.hiddenTabs.push(this.shownTabs[category]);
+                }
+            }
+        }
+        this._removeFromArray(this.shownTabs, removeMe);
+        return updated;
+    },
+
+
     _visibilityHasChanged: function() {
         let updated = this._showHiddenSectionsIfApplicable();
         updated = updated || this._hideSectionsIfApplicable();
+        updated = updated || this._showHiddenCategoriesIfApplicable();
+        updated = updated || this._hideCategoriesIfApplicable();
         if (updated) {
             this.frame.show_all();
         }
