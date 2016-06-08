@@ -106,7 +106,7 @@ const TopBar = new Lang.Class({
 
     _createIcon: function() {
         this.icon = new St.Icon({
-            style_class: 'todo-txt-status-icon',
+            style_class: 'system-status-icon',
             icon_name: 'object-select-symbolic'
         });
         this.insert_child_below(this.icon, this.buttonText);

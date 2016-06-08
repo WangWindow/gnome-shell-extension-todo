@@ -30,12 +30,6 @@
     width: 28em;
 }
 
-.todo-txt-status-icon {
-    icon-size: 1.09em;
-    padding: 0 2px;
-    icon-shadow: black 0px 2px 2px;
-}
-
 .todo-txt-task-button {
     color: #eeeeec;
     border-radius: 32px;
