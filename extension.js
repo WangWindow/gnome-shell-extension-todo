@@ -31,6 +31,7 @@ const Utils = Extension.imports.utils;
 const Third = Extension.imports.third_party;
 const Decorator = Third.logDecorator.logDecorator.LogDecorator;
 const JsTodo = Third.jsTodoTxt.jsTodoTxt;
+const JsTodoExtensions = Third.jsTodoTxt.jsTodoExtensions;
 
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
@@ -56,6 +57,7 @@ const TodoTxtManager = new Lang.Class({
     decorator: null,
     logger: null,
     fileLoaded: false,
+    enabledExtensions: [],
 
     _init: function(logger) {
         PanelMenu.Button.prototype._init.call(this, St.Align.START, 'todo.txt', true);
@@ -140,7 +142,7 @@ const TodoTxtManager = new Lang.Class({
                 this.topbar.update({
                     busy: true
                 });
-                let newTask = new JsTodo.TodoTxtItem(o.get_text());
+                let newTask = new JsTodo.TodoTxtItem(o.get_text(), this.enabledExtensions);
                 this.decorator.addLoggingToNamespace(newTask);
                 this.addTask(newTask);
             }
@@ -235,6 +237,10 @@ const TodoTxtManager = new Lang.Class({
         this.settings.registerForChange('show-number-of-group-elements', Lang.bind(this, this.onParamChanged));
     },
 
+    _loadExtensions: function() {
+        this.enabledExtensions = [];
+    },
+
     _refresh: function() {
         // Clear
         this.menu.removeAll();
@@ -255,6 +261,8 @@ const TodoTxtManager = new Lang.Class({
         if (!todoFile.exists()) {
             return false;
         }
+
+        this._loadExtensions();
 
         this._createTasksFromFile(todoFile.getLines());
 
@@ -374,7 +382,7 @@ const TodoTxtManager = new Lang.Class({
         for (let i = 0; i < lines.length; i++) {
             if (lines[i] !== '' && lines[i] != '\n') {
                 try {
-                    let task = new JsTodo.TodoTxtItem(lines[i]);
+                    let task = new JsTodo.TodoTxtItem(lines[i], this.enabledExtensions);
                     this.decorator.addLoggingToNamespace(task);
                     this.tasks.push(task);
                 }
@@ -724,7 +732,7 @@ const TodoTxtManager = new Lang.Class({
     },
 
     completeTask: function(task) {
-        let doneTask = new JsTodo.TodoTxtItem(task.toString());
+        let doneTask = new JsTodo.TodoTxtItem(task.toString(), this.enabledExtensions);
         this.decorator.addLoggingToNamespace(doneTask);
         doneTask.complete = true;
         doneTask.completed = new Date();
@@ -798,7 +806,7 @@ const TodoTxtManager = new Lang.Class({
     },
 
     modifyTaskPriority: function(task, higher) {
-        let newTask = new JsTodo.TodoTxtItem(task.toString());
+        let newTask = new JsTodo.TodoTxtItem(task.toString(), this.enabledExtensions);
         this.decorator.addLoggingToNamespace(newTask);
         this.logger.debug('Modify' + task.toString() + ', higher:' + higher);
         newTask.priority = this._traverseChars(task.priority, higher);
