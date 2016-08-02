@@ -53,7 +53,7 @@ check:
 	@jshint -c .jshintrc $(FILES)
 
 beautify:
-	@find \( -name '*.js' -and -not \( -name 'run.js' -or -path ./third_party/\* \) \) -exec js-beautify -r --indent-size 4 --brace-style end-expand --indent-char ' ' --keep-array-indentation --wrap-line-length 120 --end-with-newline  '{}' \;
+	@find \( -name '*.js' -and -not \( -name 'run.js' -or -path ./third_party/\* \) \) -exec python jsbeautify.py '{}' \;
 
 release:
 	@./make_release.sh

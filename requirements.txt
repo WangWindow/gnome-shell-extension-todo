@@ -1,3 +1,4 @@
 vcs-repo-mgr
 jsonschema
 lxml
+jsbeautifier
