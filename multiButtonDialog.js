@@ -52,6 +52,7 @@ const MultiButtonDialog = new Lang.Class({
 
         let buttons = [];
         for (let i in buttonMappings) {
+            /*jshint loopfunc: true */
             if (buttonMappings.hasOwnProperty(i)) {
                 let mapping = buttonMappings[i];
                 buttons.push({
