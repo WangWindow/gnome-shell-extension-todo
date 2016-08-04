@@ -17,12 +17,9 @@ endif
 
 FILES=$(shell find -iname '*.js' -and -not \( -name 'run.js' -or -path ./third_party/\* \))
 
-GJS_PATH=.:unit/jsOverride/:${JHBUILD_HOME}/checkout/gnome-shell/js/
-GI_TYPELIB_PATH=${JHBUILD_HOME}/checkout/gnome-shell/src/:${JHBUILD_HOME}/checkout/mutter/src:/usr/lib/x86_64-linux-gnu/girepository-1.0/
-LD_LIBRARY_PATH=${JHBUILD_HOME}/install/lib/gnome-shell/
-export GJS_PATH
-export GI_TYPELIB_PATH
-export LD_LIBRARY_PATH
+GJS_PATH=.
+GI_TYPELIB_PATH=${JHBUILD_HOME}/install/lib/gnome-shell:${JHBUILD_HOME}/install/lib/mutter
+LD_LIBRARY_PATH=${JHBUILD_HOME}/install/lib/
 
 .PHONY: test check
 help:
@@ -41,7 +38,7 @@ help:
 	@echo "\tinstall   prepares directory to be used as extension in gnome-shell"
 
 test:
-	@${DEBUGCOMMAND} ${JHBUILD_HOME}/checkout/gnome-shell/src/run-js-test ./unit/run.js --gjsunit_filter ${FILTER} ${STOP_ON_FAIL}
+	@LD_LIBRARY_PATH=${LD_LIBRARY_PATH} GJS_PATH=${GJS_PATH} GI_TYPELIB_PATH=${GI_TYPELIB_PATH} ${DEBUGCOMMAND} ${JHBUILD_HOME}/checkout/gnome-shell/src/run-js-test ./unit/run.js --gjsunit_filter ${FILTER} ${STOP_ON_FAIL}
 
 clean:
 	@find \( -name '*.rej' -or -name '*.orig' -or -name '*.porig' -or -name '*~' \) -exec rm -v '{}' \;
