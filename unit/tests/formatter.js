@@ -28,6 +28,9 @@ suite.addTest('initialization', function() {
     Unit.assertEquals(suite.formatter._leftDelimiter, '%');
     Unit.assertEquals(suite.formatter._rightDelimiter, '');
     Unit.assertEquals(suite.formatter._tokenLength, 1);
+    Unit.assertEquals(suite.formatter._externalParserLeftDelimiter, '|');
+    Unit.assertEquals(suite.formatter._externalParserRightDelimiter, '|');
+    Unit.assertNull(suite.formatter._externalParser);
     let formatterInit = new Formatter.Formatter('{tasks}');
     Unit.assertEquals(formatterInit._format, '{tasks}');
 });
@@ -86,6 +89,12 @@ suite.addTest('set invalid replacements', function() {
 suite.addTest('get string - invalid combination of settings', function() {
     suite.formatter.setTokenLength(0);
     suite.formatter.setRightDelimiter('');
+    Helper.assertThrows(function() {
+        suite.formatter.getString();
+    }, 'ConfigurationError');
+    suite.formatter.setRightDelimiter('}');
+    suite.formatter.setExternalParserLeftDelimiter('');
+    suite.formatter.setExternalParserRightDelimiter('|');
     Helper.assertThrows(function() {
         suite.formatter.getString();
     }, 'ConfigurationError');
@@ -342,4 +351,59 @@ suite.addTest('get string with replacements - bracket replacement with overrides
         }
     }), 'is four actually 4?');
     Unit.assertEquals(suite.formatter.getString(), 'a number: 3, a string: three');
+});
+
+suite.addTest('set external parser delimiters', function() {
+    suite.formatter.setExternalParserLeftDelimiter('[');
+    suite.formatter.setExternalParserRightDelimiter(']');
+    Unit.assertEquals(suite.formatter._externalParserLeftDelimiter, '[');
+    Unit.assertEquals(suite.formatter._externalParserRightDelimiter, ']');
+    suite.formatter.setExternalParserLeftDelimiter();
+    suite.formatter.setExternalParserRightDelimiter();
+    Unit.assertEquals(suite.formatter._externalParserLeftDelimiter, '|');
+    Unit.assertEquals(suite.formatter._externalParserRightDelimiter, '|');
+});
+
+suite.addTest('set external parser', function() {
+    suite.formatter.setExternalParser(3);
+    Unit.assertNull(suite.formatter._externalParser);
+    let parser = function(string) {
+        return string;
+    };
+    suite.formatter.setExternalParser(parser);
+    Unit.assertEquals(suite.formatter._externalParser, parser);
+    suite.formatter.setExternalParser(null);
+    Unit.assertNull(suite.formatter._externalParser);
+});
+
+suite.addTest('get string with replacements - external parsing function', function() {
+    suite.formatter.setExternalParser(function(string) {
+        return string.toUpperCase();
+    });
+    suite.formatter.setFormatString('a number: %d, a string: |%s|');
+    suite.formatter.setReplacement('d', 5);
+    suite.formatter.setReplacement('s', 'lowercase');
+    Unit.assertEquals(suite.formatter.getString(), 'a number: 5, a string: LOWERCASE');
+    Unit.assertEquals(suite.formatter.getString({
+        formatString: 'is uppercase really |%s|?',
+        overrideReplacements: {
+            's': 'uppercase'
+        }
+    }), 'is uppercase really UPPERCASE?');
+});
+
+suite.addTest('get string with replacements - parse multiple elements', function() {
+    suite.formatter.setExternalParser(function(string) {
+        return string.toUpperCase();
+    });
+    suite.formatter.setLeftDelimiter('{');
+    suite.formatter.setRightDelimiter('}');
+    suite.formatter.setTokenLength(0);
+    suite.formatter.setFormatString('{stringone} |{stringtwo}||{stringthree}| {number} |{stringfour}');
+    suite.formatter.setReplacement('stringone', 'first');
+    suite.formatter.setReplacement('stringtwo', 'second');
+    suite.formatter.setReplacement('stringthree', 'third');
+    suite.formatter.setReplacement('stringfour', 'fourth');
+    suite.formatter.setReplacement('number', 41);
+    Unit.assertEquals(suite.formatter.getString(), 'first SECONDTHIRD 41 |fourth');
 });

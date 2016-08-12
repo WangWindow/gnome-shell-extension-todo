@@ -80,6 +80,11 @@ const TopBar = new Lang.Class({
         }
         this.formatter.setLeftDelimiter('{');
         this.formatter.setRightDelimiter('}');
+        this.formatter.setExternalParserLeftDelimiter('|');
+        this.formatter.setExternalParserRightDelimiter('|');
+        this.formatter.setExternalParser(Lang.bind(this, function(string) {
+            return Parser.evaluate(string);
+        }));
         this.formatter.setTokenLength(0);
         this.formatter.setReplacement('unarchived', Lang.bind(this, function() {
             return this.taskInfoProvider.getNbOfUnarchivedTasks();

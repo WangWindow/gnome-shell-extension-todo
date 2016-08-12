@@ -8,6 +8,8 @@ const Utils = Extension.imports.utils;
 const DEFAULT_LEFT_DELIMITER = '%';
 const DEFAULT_RIGHT_DELIMITER = '';
 const DEFAULT_TOKEN_LENGTH = 1;
+const DEFAULT_EXTERNAL_PARSER_LEFT_DELIMITER = '|';
+const DEFAULT_EXTERNAL_PARSER_RIGHT_DELIMITER = '|';
 
 const ORIG_REGEX_POSITION = 0;
 const PAD_LENGTH_POSTION = 2;
@@ -20,8 +22,11 @@ const Formatter = new Class({
     _format: null,
     _leftDelimiter: DEFAULT_LEFT_DELIMITER,
     _rightDelimiter: DEFAULT_RIGHT_DELIMITER,
+    _externalParserLeftDelimiter: DEFAULT_EXTERNAL_PARSER_LEFT_DELIMITER,
+    _externalParserRightDelimiter: DEFAULT_EXTERNAL_PARSER_RIGHT_DELIMITER,
     _replacements: {},
     _tokenLength: DEFAULT_TOKEN_LENGTH,
+    _externalParser: null,
 
     _init: function(format, logger) {
         this.setFormatString(format);
@@ -53,6 +58,16 @@ const Formatter = new Class({
         this._rightDelimiter = right;
     },
 
+    setExternalParserLeftDelimiter: function(left) {
+        this._externalParserLeftDelimiter = Utils.getDefaultIfInvalid(left,
+            DEFAULT_EXTERNAL_PARSER_LEFT_DELIMITER);
+    },
+
+    setExternalParserRightDelimiter: function(left) {
+        this._externalParserRightDelimiter = Utils.getDefaultIfInvalid(left,
+            DEFAULT_EXTERNAL_PARSER_RIGHT_DELIMITER);
+    },
+
     setFormatString: function(string) {
         if (typeof string != 'undefined') {
             this._format = string;
@@ -64,6 +79,13 @@ const Formatter = new Class({
     _verifyConfiguration: function() {
         if (this._rightDelimiter.length === 0 && this._tokenLength === 0) {
             throw new Errors.ConfigurationError('No end delimiter and no token length specified!',
+                this.logger.error);
+        }
+        // If one externalParser delimiter is set, they should both be set
+        if ((this._externalParserLeftDelimiter.length + this._externalParserRightDelimiter.length) > 0 &&
+            (this._externalParserLeftDelimiter.length * this._externalParserRightDelimiter.length) === 0) {
+            throw new Errors.ConfigurationError(
+                'Either both or none of the delimiters for the external parser should be defined!',
                 this.logger.error);
         }
     },
@@ -186,6 +208,18 @@ const Formatter = new Class({
             resultString = this._parseMatch(match, resultString, parameters.overrideReplacements);
             match = tokenPattern.exec(format);
         }
+        if (this._externalParser === null) {
+            return resultString;
+        }
+        let externalPattern = new RegExp('(\\|.+?\\|)');
+        match = externalPattern.exec(resultString);
+        while ((match !== null) && (typeof match != 'undefined')) {
+            let stripped = match[1].replace(this._externalParserLeftDelimiter, '').replace(
+                this._externalParserRightDelimiter, '');
+            resultString = resultString.replace(match[1], this._externalParser(stripped));
+            match = externalPattern.exec(resultString);
+        }
+
         return resultString;
     },
 
@@ -206,6 +240,12 @@ const Formatter = new Class({
 
     setTokenLength: function(length) {
         this._tokenLength = length;
+    },
+
+    setExternalParser: function(parser) {
+        if (typeof parser == 'function' || parser === null) {
+            this._externalParser = parser;
+        }
     }
 
 });

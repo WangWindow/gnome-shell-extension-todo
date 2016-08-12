@@ -3,6 +3,7 @@
 ## v21 "Carla"
 * In-line editing of tasks added
 * In-line removal of tasks added
+* Allow "top bar" patterns to be mathematically parsed
 * Bugfix: Text editor now opens on current workspace
 
 ## v20 "Olivia"
