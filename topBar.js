@@ -92,6 +92,9 @@ const TopBar = new Lang.Class({
         this.formatter.setReplacement('undone', Lang.bind(this, function() {
             return this.taskInfoProvider.getNbOfUndoneTasks();
         }));
+        this.formatter.setReplacement('hidden', Lang.bind(this, function() {
+            return this.taskInfoProvider.getNbOfHiddenTasks();
+        }));
     },
 
     _createText: function(initialText) {
@@ -120,7 +123,8 @@ const TopBar = new Lang.Class({
     _setBusy: function(busy) {
         this._updateButtonText({
             'unarchived': '...',
-            'undone': '...'
+            'undone': '...',
+            'hidden': '...'
         });
 
         let iconNames = [
@@ -138,7 +142,8 @@ const TopBar = new Lang.Class({
     _setError: function(error) {
         this._updateButtonText({
             'unarchived': ' X ',
-            'undone': ' X '
+            'undone': ' X ',
+            'hidden': ' X '
         });
         this._changeIcon('dialog-error-symbolic');
     },

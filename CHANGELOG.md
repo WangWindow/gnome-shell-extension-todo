@@ -4,6 +4,7 @@
 * In-line editing of tasks added
 * In-line removal of tasks added
 * Allow "top bar" patterns to be mathematically parsed
+* Add support for the "hidden tasks" extension
 * Bugfix: Text editor now opens on current workspace
 
 ## v20 "Olivia"

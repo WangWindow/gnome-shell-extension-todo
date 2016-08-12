@@ -119,6 +119,16 @@ const TodoTxtManager = new Lang.Class({
         return count;
     },
 
+    getNbOfHiddenTasks: function() {
+        let count = 0;
+        for (let i = 0, len = this.tasks.length; i < len; i++) {
+            if (this.tasks[i].hidden) {
+                count++;
+            }
+        }
+        return count;
+    },
+
     _createNewTaskEntry: function() {
         this.newTask = new St.Entry({
             name: 'newTaskEntry',
@@ -150,6 +160,9 @@ const TodoTxtManager = new Lang.Class({
     },
 
     _createTodoItem: function(task) {
+        if (task.hidden) {
+            return null;
+        }
         let actions = {
             doneAction: Lang.bind(this, function(task) {
                 this.topbar.update({
@@ -204,6 +217,7 @@ const TodoTxtManager = new Lang.Class({
         this.showOpenInTextEditor = this.settings.get('show-open-in-text-editor');
         this.priorityOnDone = this.settings.get('priority-on-done');
         this.showNumberOfGroupElements = this.settings.get('show-number-of-group-elements');
+        this.hiddenExtension = this.settings.get('enable-hidden-extension');
     },
 
     _connectSettingsSignals: function() {
@@ -235,10 +249,14 @@ const TodoTxtManager = new Lang.Class({
         this.settings.registerForChange('long-tasks-ellipsize-mode', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('priority-on-done', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('show-number-of-group-elements', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('enable-hidden-extension', Lang.bind(this, this.onParamChanged));
     },
 
     _loadExtensions: function() {
         this.enabledExtensions = [];
+        if (this.hiddenExtension) {
+            this.enabledExtensions.push(new JsTodoExtensions.HiddenExtension());
+        }
     },
 
     _refresh: function() {
@@ -316,7 +334,9 @@ const TodoTxtManager = new Lang.Class({
         tasks.sort(this.sortByPriority);
         for (let i = 0; i < tasks.length; i++) {
             let item = this._createTodoItem(tasks[i]);
-            this.menu.addMenuItem(item);
+            if (item !== null) {
+                this.menu.addMenuItem(item);
+            }
         }
         return;
     },
@@ -341,7 +361,9 @@ const TodoTxtManager = new Lang.Class({
         let groupItem = new PopupMenu.PopupSubMenuMenuItem(name);
         for (let i = 0; i < tasks.length; i++) {
             let item = this._createTodoItem(tasks[i]);
-            groupItem.menu.addMenuItem(item);
+            if (item !== null) {
+                groupItem.menu.addMenuItem(item);
+            }
         }
         return groupItem;
     },

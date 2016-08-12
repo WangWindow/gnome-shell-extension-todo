@@ -1,10 +1,14 @@
-# todo.txt gnome-shell extension translation file
-# This file is distributed under the same license as the todo.txt gnome-shell extension.
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the todo.txt gnome-shell extension package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2016-04-25 15:03+0200\n"
+"POT-Creation-Date: 2016-08-12 15:02+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -12,18 +16,6 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: ../editDialog.js:22
-msgid "Edit task:"
-msgstr ""
-
-#: ../editDialog.js:41 ../extension.js:489
-msgid "Cancel"
-msgstr ""
-
-#: ../editDialog.js:46 ../messageDialog.js:40
-msgid "Ok"
-msgstr ""
 
 #: ../errors.js:34
 msgid "%(file) cannot be written. Please check its permissions"
@@ -33,64 +25,72 @@ msgstr ""
 msgid "An error occured while writing to %(file): %(error)"
 msgstr ""
 
-#: ../extension.js:123
+#: ../extension.js:135
 msgid "New task..."
 msgstr ""
 
-#: ../extension.js:286
+#: ../extension.js:312
 msgid "Open todo.txt file in text editor"
 msgstr ""
 
-#: ../extension.js:293
+#: ../extension.js:319
 msgid "Cannot open file"
 msgstr ""
 
-#: ../extension.js:295
+#: ../extension.js:321
 msgid "An error occured while trying to launch the default text editor: %(error)"
 msgstr ""
 
-#: ../extension.js:353
+#: ../extension.js:383
 msgid "Ungrouped"
 msgstr ""
 
-#: ../extension.js:474
+#: ../extension.js:504
 msgid "Use existing file"
 msgstr ""
 
-#: ../extension.js:479
+#: ../extension.js:509
 msgid "Create new file"
 msgstr ""
 
-#: ../extension.js:485
+#: ../extension.js:515
 msgid "Open settings"
 msgstr ""
 
-#: ../extension.js:492
+#: ../extension.js:519
+msgid "Cancel"
+msgstr ""
+
+#: ../extension.js:522
 msgid "%(file) exists already"
 msgstr ""
 
-#: ../extension.js:493
+#: ../extension.js:523
 msgid "Please choose what you want to do"
 msgstr ""
 
-#: ../extension.js:511
+#: ../extension.js:541
 msgid "No valid %(filename) file specified"
 msgstr ""
 
-#: ../extension.js:512
+#: ../extension.js:542
 msgid "Select location in settings"
 msgstr ""
 
-#: ../extension.js:517
+#: ../extension.js:547
 msgid "Create todo.txt and done.txt file in %(path)"
 msgstr ""
 
-#: ../extension.js:762 ../extension.js:820
+#: ../extension.js:792 ../extension.js:850
 msgid "Error writing file"
 msgstr ""
 
-#: ../extension.js:773 ../extension.js:827
+#: ../extension.js:803 ../extension.js:857
 msgid "Unknown error during file write: %(error)"
+msgstr ""
+
+#: ../messageDialog.js:40
+msgid "Ok"
 msgstr ""
 
 #: ../todoMenuItem.js:175
@@ -193,7 +193,7 @@ msgstr ""
 msgid "Key"
 msgstr ""
 
-#: ../preferences/subCategoryTab.js:30
+#: ../preferences/subCategoryTab.js:50
 msgid "Help"
 msgstr ""
 # settings.json
@@ -225,7 +225,7 @@ msgid "Files"
 msgstr ""
 
 # settings.json
-msgid "Whether a confirmation dialog is shown before deleting a task"
+msgid "Hide if pattern is zero"
 msgstr ""
 
 # settings.json
@@ -250,6 +250,10 @@ msgstr ""
 
 # settings.json
 msgid "Whether projects are shown in the interface (does not affect grouping)"
+msgstr ""
+
+# settings.json
+msgid "Extensions"
 msgstr ""
 
 # settings.json
@@ -333,6 +337,10 @@ msgid "The way that tasks with different priorities are displayed"
 msgstr ""
 
 # settings.json
+msgid "If the hidden extension is enabled, tasks containing 'h:1' will not be shown"
+msgstr ""
+
+# settings.json
 msgid "Location of the text file that contains the tasks in todo.txt syntax"
 msgstr ""
 
@@ -405,6 +413,13 @@ msgid "Show done/archive task button"
 msgstr ""
 
 # settings.json
+msgid ""
+"\n"
+"\n"
+"Note that padding and | cannot be used for the zero-matching pattern"
+msgstr ""
+
+# settings.json
 msgid "Whether tasks with a certain priority are shown in a specific style"
 msgstr ""
 
@@ -421,35 +436,11 @@ msgid "Whether a creation date is automatically added to newly created tasks"
 msgstr ""
 
 # settings.json
-msgid "Hide if pattern is zero"
+msgid "Whether a confirmation dialog is shown before deleting a task"
 msgstr ""
 
 # settings.json
 msgid "Basic"
-msgstr ""
-
-# settings.json
-msgid ""
-"Templates can contain the following patterns: \n"
-"\t{undone}: number of tasks that are not completed yet\n"
-"\t{unarchived}: number of tasks that are not archived yet\n"
-"\n"
-"You can also use a prefix to pad a number.\n"
-"The prefix consists of three elements:\n"
-"\tA number indicating the desired width. If the number is wider, no padding will be done\n"
-"\tA letter indicating the padding direction:\n"
-"\t\tl: Pad left\n"
-"\t\tr: Pad right\n"
-"\t\tL: Pad at both sides, but more at left side if uneven padding\n"
-"\t\tR: Pad at both sides, but more at right side if uneven padding\n"
-"\tThe character to pad with (optional, default is a space)\n"
-"\tA ':' to split the prefix and the wildcard\n"
-"\n"
-"Examples:\n"
-"\t{3lx:undone} will render as xx2 for 2 undone tasks\n"
-"\t{4R0:unarchived} will render as 0300 if there are 3 unarchived tasks\n"
-"\n"
-"Note that padding cannot be used for the zero-matching pattern"
 msgstr ""
 
 # settings.json
@@ -469,10 +460,6 @@ msgid "Keep with pri: prefix"
 msgstr ""
 
 # settings.json
-msgid "When URLs are detected in a task, they will be displayed in this color"
-msgstr ""
-
-# settings.json
 msgid "Keep as is (non-standard)"
 msgstr ""
 
@@ -481,11 +468,11 @@ msgid "Custom color"
 msgstr ""
 
 # settings.json
-msgid "Show number of tasks in group"
+msgid "When URLs are detected in a task, they will be displayed in this color"
 msgstr ""
 
 # settings.json
-msgid "No grouping"
+msgid "Color for detected URLs"
 msgstr ""
 
 # settings.json
@@ -493,7 +480,38 @@ msgid "If this is true, an icon will be shown in the top bar"
 msgstr ""
 
 # settings.json
+msgid "Hidden tasks extension"
+msgstr ""
+
+# settings.json
 msgid "Todo.txt location"
+msgstr ""
+
+# settings.json
+msgid ""
+"Templates can contain the following patterns: \n"
+"\t{undone}: number of tasks that are not completed yet\n"
+"\t{unarchived}: number of tasks that are not archived yet\n"
+"\t{hidden}: number of hidden tasks\n"
+"\n"
+"If you surround an expression with pipe characters (|), the pattern will be mathematically evaluated after the replacements have been done.\n"
+"For example: '{unarchived}-{hidden}' will render as '3-2' for 3 unarchived and 2 hidden tasks, but '|{unarchived}-{hidden}| will render as '1'\n"
+"\n"
+"\n"
+"You can also use a prefix to pad a number.\n"
+"The prefix consists of three elements:\n"
+"\tA number indicating the desired width. If the number is wider, no padding will be done\n"
+"\tA letter indicating the padding direction:\n"
+"\t\tl: Pad left\n"
+"\t\tr: Pad right\n"
+"\t\tL: Pad at both sides, but more at left side if uneven padding\n"
+"\t\tR: Pad at both sides, but more at right side if uneven padding\n"
+"\tThe character to pad with (optional, default is a space)\n"
+"\tA ':' to split the prefix and the wildcard\n"
+"\n"
+"Examples:\n"
+"\t{3lx:undone} will render as xx2 for 2 undone tasks\n"
+"\t{4R0:unarchived} will render as 0300 if there are 3 unarchived tasks"
 msgstr ""
 
 # settings.json
@@ -501,7 +519,11 @@ msgid "Tasks that don't have the grouping priority can be put in a special 'ungr
 msgstr ""
 
 # settings.json
-msgid "Color for detected URLs"
+msgid "Show number of tasks in group"
+msgstr ""
+
+# settings.json
+msgid "No grouping"
 msgstr ""
 
 # settings.json
@@ -613,7 +635,7 @@ msgid "Contexts"
 msgstr ""
 
 # settings.json
-msgid "If this template evaluates to zero, the top bar element will be hidden. Shortcuts still work."
+msgid "If the specified pattern is zero, the elements specified here will be hidden"
 msgstr ""
 
 # settings.json
@@ -641,7 +663,7 @@ msgid "The action that will initiate expansion and contraction of tasks"
 msgstr ""
 
 # settings.json
-msgid "If the specified pattern is zero, the elements specified here will be hidden"
+msgid "If this template evaluates to zero, the top bar element will be hidden. Shortcuts still work."
 msgstr ""
 
 # settings.json
