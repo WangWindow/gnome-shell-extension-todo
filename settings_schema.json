@@ -31,17 +31,15 @@
                 "type": {
                     "type":"string",
                     "enum":["subcategory", "subsection"]
-                },
-                "help": {
-                    "type":"string"
                 }
             },
             "patternProperties": {
-                "^(?!(type|help)$)([A-Za-z \\-_])+$": {
+                "^(?!(type)$)([A-Za-z \\-_])+$": {
                     "oneOf": [
                         { "$ref":"#/definitions/setting" },
                         { "$ref":"#/definitions/integer_setting" },
-                        { "$ref":"#/definitions/shortcut_setting" }
+                        { "$ref":"#/definitions/shortcut_setting" },
+                        { "$ref":"#/definitions/help_setting" }
                     ]
                 }
             },
@@ -150,6 +148,27 @@
             },
             "additionalProperties": false,
             "required": ["type", "default_value", "summary", "level"]
+        },
+        "help_setting" :{
+            "type":"object",
+            "properties": {
+                "type": {
+                    "type": "string",
+                    "enum": ["help"]
+                },
+                "help": {
+                    "type":"string"
+                },
+                "widget": {
+                    "type": "string"
+                },
+                "level": {
+                    "type": "string",
+                    "enum": ["0", "100", "250"]
+                }
+            },
+            "additionalProperties": false,
+            "required": ["type", "help", "level"]
         }
     }
 }

@@ -35,9 +35,9 @@ const PrefsCreator = new imports.lang.Class({
 
     getSubCategoryWidget: function(category, subcategory) {
         if (this._settings.getType(subcategory, category) == 'subsection') {
-            return new Section(subcategory, this._settings.getHelp(subcategory));
+            return new Section(subcategory);
         }
-        return new Subcategory(subcategory, this._settings.getHelp(subcategory));
+        return new Subcategory(subcategory);
     }
 });
 
