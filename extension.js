@@ -359,6 +359,25 @@ const TodoTxtManager = new Lang.Class({
 
     _createGroupSubMenu: function(name, tasks) {
         let groupItem = new PopupMenu.PopupSubMenuMenuItem(name);
+        groupItem.setActive = Lang.bind(groupItem, function(active) {
+            let activeChanged = active != this.active;
+            if (activeChanged) {
+                this.active = active;
+                if (active) {
+                    this.actor.add_style_class_name('selected');
+                } else {
+                    this.actor.remove_style_class_name('selected');
+                    // Remove the CSS active state if the user press the button and
+                    // while holding moves to another menu item, so we don't paint all items.
+                    // The correct behaviour would be to set the new item with the CSS
+                    // active state as well, but button-press-event is not trigered,
+                    // so we should track it in our own, which would involve some work
+                    // in the container
+                    this.actor.remove_style_pseudo_class ('active');
+                }
+                this.emit('active-changed', active);
+            }
+        });
         for (let i = 0; i < tasks.length; i++) {
             let item = this._createTodoItem(tasks[i]);
             if (item !== null) {
