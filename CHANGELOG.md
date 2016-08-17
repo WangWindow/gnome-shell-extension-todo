@@ -6,6 +6,7 @@
 * Allow "top bar" patterns to be mathematically parsed
 * Add support for the "hidden tasks" extension
 * Bugfix: Text editor now opens on current workspace
+* Bugfix: "New entry" field stays focused when hovering over other tasks
 
 ## v20 "Olivia"
 * Changes to file monitoring: removed files, files on drives that only become available after boot,... are detected now
