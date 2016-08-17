@@ -365,7 +365,8 @@ const TodoTxtManager = new Lang.Class({
                 this.active = active;
                 if (active) {
                     this.actor.add_style_class_name('selected');
-                } else {
+                }
+                else {
                     this.actor.remove_style_class_name('selected');
                     // Remove the CSS active state if the user press the button and
                     // while holding moves to another menu item, so we don't paint all items.
@@ -373,7 +374,7 @@ const TodoTxtManager = new Lang.Class({
                     // active state as well, but button-press-event is not trigered,
                     // so we should track it in our own, which would involve some work
                     // in the container
-                    this.actor.remove_style_pseudo_class ('active');
+                    this.actor.remove_style_pseudo_class('active');
                 }
                 this.emit('active-changed', active);
             }

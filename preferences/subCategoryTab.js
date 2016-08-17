@@ -83,7 +83,7 @@ const SubCategoryTab = new GObject.Class({
             }
         }
         if (buttonBoxVisible) {
-            if (! this._helpCreated) {
+            if (!this._helpCreated) {
                 this._createHelp();
                 this._helpCreated = true;
             }
