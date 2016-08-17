@@ -424,13 +424,29 @@
             "help-format":
             {
                 "type": "help",
-                "help": "Templates can contain the following patterns: \n\t{undone}: number of tasks that are not completed yet\n\t{unarchived}: number of tasks that are not archived yet\n\t{hidden}: number of hidden tasks\n\nIf you surround an expression with pipe characters (|), the pattern will be mathematically evaluated after the replacements have been done.\nFor example: '{unarchived}-{hidden}' will render as '3-2' for 3 unarchived and 2 hidden tasks, but '|{unarchived}-{hidden}| will render as '1'\n\n\nYou can also use a prefix to pad a number.\nThe prefix consists of three elements:\n\tA number indicating the desired width. If the number is wider, no padding will be done\n\tA letter indicating the padding direction:\n\t\tl: Pad left\n\t\tr: Pad right\n\t\tL: Pad at both sides, but more at left side if uneven padding\n\t\tR: Pad at both sides, but more at right side if uneven padding\n\tThe character to pad with (optional, default is a space)\n\tA ':' to split the prefix and the wildcard\n\nExamples:\n\t{3lx:undone} will render as xx2 for 2 undone tasks\n\t{4R0:unarchived} will render as 0300 if there are 3 unarchived tasks",
+                "help": "Templates can contain the following patterns: \n\t{undone}: number of tasks that are not completed yet\n\t{unarchived}: number of tasks that are not archived yet\n\nIf you surround an expression with pipe characters (|), the pattern will be mathematically evaluated after the replacements have been done.\nFor example: '{unarchived}-{undone}' will render as '3-2' for 3 unarchived and 2 undone tasks, but '|{unarchived}-{undone}| will render as '1'\n\n\nYou can also use a prefix to pad a number.\nThe prefix consists of three elements:\n\tA number indicating the desired width. If the number is wider, no padding will be done\n\tA letter indicating the padding direction:\n\t\tl: Pad left\n\t\tr: Pad right\n\t\tL: Pad at both sides, but more at left side if uneven padding\n\t\tR: Pad at both sides, but more at right side if uneven padding\n\tThe character to pad with (optional, default is a space)\n\tA ':' to split the prefix and the wildcard\n\nExamples:\n\t{3lx:undone} will render as xx2 for 2 undone tasks\n\t{4R0:unarchived} will render as 0300 if there are 3 unarchived tasks",
                 "level":"100"
             },
             "help-hide":{
                 "type": "help",
                 "help": "\n\nNote that padding and | cannot be used for the zero-matching pattern",
                 "level":"250"
+            },
+            "help-hidden-pattern": {
+                "type":"help",
+                "help": "\n\nWhen using the 'hidden' extension, an extra pattern is available:\n\t{hidden}: number of hidden tasks",
+                "level":"100",
+                "extra_params":
+                {
+                    "sensitivity":
+                    {
+                        "enable-hidden-extension":
+                        {
+                            "false":false,
+                            "true":true
+                        }
+                    }
+                }
             },
             "show-status-icon":
             {

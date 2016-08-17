@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2016-08-12 15:02+0200\n"
+"POT-Creation-Date: 2016-08-17 14:35+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -41,51 +41,51 @@ msgstr ""
 msgid "An error occured while trying to launch the default text editor: %(error)"
 msgstr ""
 
-#: ../extension.js:383
+#: ../extension.js:403
 msgid "Ungrouped"
 msgstr ""
 
-#: ../extension.js:504
+#: ../extension.js:524
 msgid "Use existing file"
 msgstr ""
 
-#: ../extension.js:509
+#: ../extension.js:529
 msgid "Create new file"
 msgstr ""
 
-#: ../extension.js:515
+#: ../extension.js:535
 msgid "Open settings"
 msgstr ""
 
-#: ../extension.js:519
+#: ../extension.js:539
 msgid "Cancel"
 msgstr ""
 
-#: ../extension.js:522
+#: ../extension.js:542
 msgid "%(file) exists already"
 msgstr ""
 
-#: ../extension.js:523
+#: ../extension.js:543
 msgid "Please choose what you want to do"
 msgstr ""
 
-#: ../extension.js:541
+#: ../extension.js:561
 msgid "No valid %(filename) file specified"
 msgstr ""
 
-#: ../extension.js:542
+#: ../extension.js:562
 msgid "Select location in settings"
 msgstr ""
 
-#: ../extension.js:547
+#: ../extension.js:567
 msgid "Create todo.txt and done.txt file in %(path)"
 msgstr ""
 
-#: ../extension.js:792 ../extension.js:850
+#: ../extension.js:812 ../extension.js:870
 msgid "Error writing file"
 msgstr ""
 
-#: ../extension.js:803 ../extension.js:857
+#: ../extension.js:823 ../extension.js:877
 msgid "Unknown error during file write: %(error)"
 msgstr ""
 
@@ -109,7 +109,7 @@ msgstr ""
 msgid "Archive %(task)"
 msgstr ""
 
-#: ../todoMenuItem.js:211 ../todoMenuItem.js:436
+#: ../todoMenuItem.js:211 ../todoMenuItem.js:456
 msgid "Delete %(task)"
 msgstr ""
 
@@ -121,11 +121,11 @@ msgstr ""
 msgid "Mark %(task) as done"
 msgstr ""
 
-#: ../todoMenuItem.js:458
+#: ../todoMenuItem.js:478
 msgid "Undo delete %(task)"
 msgstr ""
 
-#: ../todoMenuItem.js:468
+#: ../todoMenuItem.js:488
 msgid "Are you sure?"
 msgstr ""
 
@@ -492,10 +492,9 @@ msgid ""
 "Templates can contain the following patterns: \n"
 "\t{undone}: number of tasks that are not completed yet\n"
 "\t{unarchived}: number of tasks that are not archived yet\n"
-"\t{hidden}: number of hidden tasks\n"
 "\n"
 "If you surround an expression with pipe characters (|), the pattern will be mathematically evaluated after the replacements have been done.\n"
-"For example: '{unarchived}-{hidden}' will render as '3-2' for 3 unarchived and 2 hidden tasks, but '|{unarchived}-{hidden}| will render as '1'\n"
+"For example: '{unarchived}-{undone}' will render as '3-2' for 3 unarchived and 2 undone tasks, but '|{unarchived}-{undone}| will render as '1'\n"
 "\n"
 "\n"
 "You can also use a prefix to pad a number.\n"
@@ -612,6 +611,14 @@ msgstr ""
 
 # settings.json
 msgid "Whether completed tasks will be automatically archived (i.e. moved to the done.txt file)"
+msgstr ""
+
+# settings.json
+msgid ""
+"\n"
+"\n"
+"When using the 'hidden' extension, an extra pattern is available:\n"
+"\t{hidden}: number of hidden tasks"
 msgstr ""
 
 # settings.json

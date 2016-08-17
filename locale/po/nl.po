@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2016-08-12 15:02+0200\n"
-"PO-Revision-Date: 2016-08-12 17:10+0200\n"
+"POT-Creation-Date: 2016-08-17 14:35+0200\n"
+"PO-Revision-Date: 2016-08-17 14:41+0200\n"
 "Last-Translator: Bart Libert <bart.libert@gmail.com>\n"
 "Language-Team: Dutch (http://www.transifex.com/bart-libert/todotxt-gnome-"
 "shell-extension/language/nl/)\n"
@@ -44,51 +44,51 @@ msgstr ""
 "Er is een fout opgetreden bij het starten van de standaardtekstbewerker: "
 "%(error)"
 
-#: ../extension.js:383
+#: ../extension.js:403
 msgid "Ungrouped"
 msgstr "Ongegroepeerd"
 
-#: ../extension.js:504
+#: ../extension.js:524
 msgid "Use existing file"
 msgstr "Gebruik bestaand bestand"
 
-#: ../extension.js:509
+#: ../extension.js:529
 msgid "Create new file"
 msgstr "Maak nieuw bestand"
 
-#: ../extension.js:515
+#: ../extension.js:535
 msgid "Open settings"
 msgstr "Open instellingen"
 
-#: ../extension.js:519
+#: ../extension.js:539
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: ../extension.js:522
+#: ../extension.js:542
 msgid "%(file) exists already"
 msgstr "%(file) bestaat al"
 
-#: ../extension.js:523
+#: ../extension.js:543
 msgid "Please choose what you want to do"
 msgstr "Kies wat je wil doen"
 
-#: ../extension.js:541
+#: ../extension.js:561
 msgid "No valid %(filename) file specified"
 msgstr "Geen geldig %(filename) bestand opgegeven"
 
-#: ../extension.js:542
+#: ../extension.js:562
 msgid "Select location in settings"
 msgstr "Locatie selecteren in de installingen"
 
-#: ../extension.js:547
+#: ../extension.js:567
 msgid "Create todo.txt and done.txt file in %(path)"
 msgstr "Maak todo.txt en done.txt bestanden aan in de map %(path)"
 
-#: ../extension.js:792 ../extension.js:850
+#: ../extension.js:812 ../extension.js:870
 msgid "Error writing file"
 msgstr "Fout bij het schrijven van een bestand"
 
-#: ../extension.js:803 ../extension.js:857
+#: ../extension.js:823 ../extension.js:877
 msgid "Unknown error during file write: %(error)"
 msgstr "Onbekende fout bij het schrijven van een bestand: %(error)"
 
@@ -112,7 +112,7 @@ msgstr "Verlaag prioriteit %(task)"
 msgid "Archive %(task)"
 msgstr "Archiveer %(task)"
 
-#: ../todoMenuItem.js:211 ../todoMenuItem.js:436
+#: ../todoMenuItem.js:211 ../todoMenuItem.js:456
 msgid "Delete %(task)"
 msgstr "Verwijder %(task)"
 
@@ -124,11 +124,11 @@ msgstr "Vouw %(task) uit"
 msgid "Mark %(task) as done"
 msgstr "Markeer %(task) als gedaan"
 
-#: ../todoMenuItem.js:458
+#: ../todoMenuItem.js:478
 msgid "Undo delete %(task)"
 msgstr "%(task) niet verwijderen"
 
-#: ../todoMenuItem.js:468
+#: ../todoMenuItem.js:488
 msgid "Are you sure?"
 msgstr "Weet je het zeker?"
 
@@ -508,8 +508,8 @@ msgstr ""
 "getoond worden"
 
 # settings.json
-msgid "Color for detected URLs"
-msgstr "Kleur voor gedetecteerd URLs"
+msgid "No grouping"
+msgstr "Niet groeperen"
 
 # settings.json
 msgid "If this is true, an icon will be shown in the top bar"
@@ -528,12 +528,11 @@ msgid ""
 "Templates can contain the following patterns: \n"
 "\t{undone}: number of tasks that are not completed yet\n"
 "\t{unarchived}: number of tasks that are not archived yet\n"
-"\t{hidden}: number of hidden tasks\n"
 "\n"
 "If you surround an expression with pipe characters (|), the pattern will be "
 "mathematically evaluated after the replacements have been done.\n"
-"For example: '{unarchived}-{hidden}' will render as '3-2' for 3 unarchived "
-"and 2 hidden tasks, but '|{unarchived}-{hidden}| will render as '1'\n"
+"For example: '{unarchived}-{undone}' will render as '3-2' for 3 unarchived "
+"and 2 undone tasks, but '|{unarchived}-{undone}| will render as '1'\n"
 "\n"
 "\n"
 "You can also use a prefix to pad a number.\n"
@@ -559,8 +558,8 @@ msgstr ""
 "\n"
 "Als je een tekstdeel tussen sluistekens (|) zet, zal het patroon "
 "wiskundig geëvalueerd worden nadat de vervangingen zijn uitgevoerd\n"
-"Bijvoorbeeld: '{unarchived}-{hidden}' zal getoond worden als '3-2' voor"
-" 3 niet-gearchiveerde en 2 verborgen taken, maar '|{unarchived}-{hidden}|'"
+"Bijvoorbeeld: '{unarchived}-{undone}' zal getoond worden als '3-2' voor"
+" 3 niet-gearchiveerde en 2 niet-gedane taken, maar '|{unarchived}-{undone}|'"
 " zal getoond worden als '1'\n"
 "\n"
 "\n"
@@ -596,8 +595,8 @@ msgid "Show number of tasks in group"
 msgstr "Toon aantal taken in een groep"
 
 # settings.json
-msgid "No grouping"
-msgstr "Niet groeperen"
+msgid "Color for detected URLs"
+msgstr "Kleur voor gedetecteerd URLs"
 
 # settings.json
 msgid "Flow"
@@ -696,6 +695,18 @@ msgid ""
 msgstr ""
 "Of gedane taken al dan niet automatisch gearchiveerd worden (d.i. verplaatst "
 "naar het done.txt bestand)"
+
+# settings.json
+msgid ""
+"\n"
+"\n"
+"When using the 'hidden' extension, an extra pattern is available:\n"
+"\t{hidden}: number of hidden tasks"
+msgstr ""
+"\n"
+"\n"
+"Als de verborgen taken uitbreiding aanstaat, is er een extra patroon beschikbaar:\n"
+"\t{hidden}: aantal verborgen taken"
 
 # settings.json
 msgid "Whether a button is shown to delete a task"

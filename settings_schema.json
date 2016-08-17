@@ -165,6 +165,9 @@
                 "level": {
                     "type": "string",
                     "enum": ["0", "100", "250"]
+                },
+                "extra_params": {
+                    "type":"object"
                 }
             },
             "additionalProperties": false,
