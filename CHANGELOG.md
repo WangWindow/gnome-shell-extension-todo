@@ -7,6 +7,7 @@
 * Add support for the "hidden tasks" extension
 * Bugfix: Text editor now opens on current workspace
 * Bugfix: "New entry" field stays focused when hovering over other tasks
+* Bugfix: German translation was not included in the distribution
 
 ## v20 "Olivia"
 * Changes to file monitoring: removed files, files on drives that only become available after boot,... are detected now

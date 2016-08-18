@@ -7,12 +7,16 @@ extension.js
 formatter.js
 jsTextFile.js
 locale/
+locale/de/
+locale/de/LC_MESSAGES
+locale/de/LC_MESSAGES/todotxt.mo
 locale/nl/
 locale/nl/LC_MESSAGES/
 locale/nl/LC_MESSAGES/todotxt.mo
 locale/pt_PT/
 locale/pt_PT/LC_MESSAGES/
 locale/pt_PT/LC_MESSAGES/todotxt.mo
+locale/zh_CN/
 locale/zh_CN/LC_MESSAGES/
 locale/zh_CN/LC_MESSAGES/todotxt.mo
 markup.js
@@ -23,6 +27,7 @@ preferences/booleanWidget.js
 preferences/categoryTab.js
 preferences/categoryTabWithSubtabs.js
 preferences/colorWidget.js
+preferences/helpWidget.js
 preferences/integerWidget.js
 preferences/pathWidget.js
 preferences/preferenceWidget.js
@@ -42,6 +47,7 @@ settings.js
 settings.json
 sharedConstants.js
 stylesheet.css
+third_party/jsTodoTxt/jsTodoExtensions.js
 third_party/jsTodoTxt/jsTodoTxt.js
 third_party/js_expression_eval/parser.js
 third_party/logDecorator/logDecorator.js
