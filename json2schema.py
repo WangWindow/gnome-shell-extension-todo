@@ -3,6 +3,7 @@
 import json
 import os
 from lxml import etree
+from six import iteritems
 
 
 def load_json():
@@ -14,7 +15,7 @@ def load_json():
 def get_settings(json_dict):
     ''' Filters the json to only keep the settings '''
     settings = []
-    for key, element in json_dict.iteritems():
+    for key, element in iteritems(json_dict):
         if element['type'] == 'category':
             try:
                 del element['type']
