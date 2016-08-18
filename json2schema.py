@@ -29,6 +29,8 @@ def get_settings(json_dict):
             except KeyError:
                 pass
             settings.extend(get_settings(element))
+        elif element['type'] == 'help':
+            continue
         else:
             settings.append([key, element])
     return settings
