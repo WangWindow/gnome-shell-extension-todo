@@ -5,31 +5,31 @@ export_revision() {
     REPO=$1
     REV=$2
     EXPORT=$3
-    if [ -z $REPO ]; then
+    if [ -z "$REPO" ]; then
         echo "No repository specified"
         exit 1
     fi
-    if [ -z $REV ]; then
+    if [ -z "$REV" ]; then
         echo "No revision specified"
         exit 1
     fi
-    if [ -z $EXPORT ]; then
+    if [ -z "$EXPORT" ]; then
         echo "No export directory specified"
         exit 1
     fi
-    vcs-tool --repository $REPO --rev $REV --export $EXPORT
+    vcs-tool --repository "$REPO" --rev "$REV" --export "$EXPORT"
 }
 
 # usage: export_git_revision(repo, rev, export_directory)
 export_git_revision() {
     REPO="git+"${1}
-    export_revision $REPO $2 $3
+    export_revision "$REPO" "$2" "$3"
 }
 
 # usage: export_hg_revision(repo, rev, export_directory)
 export_hg_revision() {
     REPO="hg+"${1}
-    export_revision $REPO $2 $3
+    export_revision "$REPO" "$2" "$3"
 }
 
 export_git_revision "https://github.com/bartlibert/GjsUnit.git" "a94239d6fb4896fd1491646eeeff105e895bd8c5" "$(pwd)/third_party/gjsunit"
