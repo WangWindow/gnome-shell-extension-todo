@@ -275,7 +275,7 @@ const PriorityMarkupWidget = new GObject.Class({
         toolbar.get_style_context().add_class(Gtk.STYLE_CLASS_INLINE_TOOLBAR);
 
         let addButton = new Gtk.ToolButton({
-            stock_id: Gtk.STOCK_ADD,
+            icon_name: Gtk.STOCK_ADD,
             label: _('Add style'),
             is_important: true
         });

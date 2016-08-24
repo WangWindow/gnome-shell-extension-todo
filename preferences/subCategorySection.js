@@ -22,7 +22,7 @@ const SubCategorySection = new GObject.Class({
         this.orientation = Gtk.Orientation.VERTICAL;
         this.vbox = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,
-            margin_left: 20,
+            margin_start: 20,
         });
         Gtk.Box.prototype.add.call(this, this.label);
         Gtk.Box.prototype.add.call(this, this.vbox);
