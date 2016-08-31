@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2016-01-18 15:02+0100\n"
-"PO-Revision-Date: 2016-01-27 05:02+0000\n"
+"POT-Creation-Date: 2016-08-17 14:35+0200\n"
+"PO-Revision-Date: 2016-08-31 09:24+0200\n"
 "Last-Translator: gmg137 <gmg137@live.com>\n"
 "Language-Team: Chinese (China) (http://www.transifex.com/bart-libert/todotxt-gnome-shell-extension/language/zh_CN/)\n"
 "MIME-Version: 1.0\n"
@@ -16,26 +16,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: zh_CN\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-
-#: ../confirmDialog.js:18
-msgid "No"
-msgstr "不"
-
-#: ../confirmDialog.js:19
-msgid "Yes"
-msgstr "好的"
-
-#: ../editDialog.js:22
-msgid "Edit task:"
-msgstr "编辑任务:"
-
-#: ../editDialog.js:41 ../extension.js:691
-msgid "Cancel"
-msgstr "取消"
-
-#: ../editDialog.js:46 ../messageDialog.js:40
-msgid "Ok"
-msgstr "好"
 
 #: ../errors.js:34
 msgid "%(file) cannot be written. Please check its permissions"
@@ -45,112 +25,120 @@ msgstr "%(file) 不能写入。请检查其权限"
 msgid "An error occured while writing to %(file): %(error)"
 msgstr "写入时发生错误 %(file): %(error)"
 
-#: ../extension.js:131
+#: ../extension.js:135
 msgid "New task..."
 msgstr "新任务..."
 
-#: ../extension.js:216
-msgid "Mark %(task) as done"
-msgstr "标记 %(task) 为已完成"
-
-#: ../extension.js:239
-msgid "Expand %(task)"
-msgstr "展开 %(task)"
-
-#: ../extension.js:253
-msgid "Archive %(task)"
-msgstr "归档 %(task)"
-
-#: ../extension.js:266
-msgid "Delete %(task)"
-msgstr "删除 %(task)"
-
-#: ../extension.js:284
-msgid "Edit %(task)"
-msgstr "编辑 %(task)"
-
-#: ../extension.js:295
-msgid "Increase %(task) priority"
-msgstr "提高 %(task) 优先级"
-
-#: ../extension.js:296
-msgid "Decrease %(task) priority"
-msgstr "降低 %(task) 优先级"
-
-#: ../extension.js:344
-msgid "Confirm removal"
-msgstr "确认删除"
-
-#: ../extension.js:345
-msgid "Really delete the following task?"
-msgstr "确定要删除下面的任务？"
-
-#: ../extension.js:491
+#: ../extension.js:312
 msgid "Open todo.txt file in text editor"
 msgstr "在文本编辑器中打开todo.txt文件"
 
-#: ../extension.js:498
+#: ../extension.js:319
 msgid "Cannot open file"
 msgstr "不能打开文件"
 
-#: ../extension.js:500
+#: ../extension.js:321
 msgid ""
 "An error occured while trying to launch the default text editor: %(error)"
 msgstr "在试图启动默认的文本编辑器时发生错误：%(error)"
 
-#: ../extension.js:558
+#: ../extension.js:403
 msgid "Ungrouped"
 msgstr "未分组"
 
-#: ../extension.js:676
+#: ../extension.js:524
 msgid "Use existing file"
 msgstr "使用现有的文件"
 
-#: ../extension.js:681
+#: ../extension.js:529
 msgid "Create new file"
 msgstr "创建新文件"
 
-#: ../extension.js:687
+#: ../extension.js:535
 msgid "Open settings"
 msgstr "打开设置"
 
-#: ../extension.js:694
+#: ../extension.js:539
+msgid "Cancel"
+msgstr "取消"
+
+#: ../extension.js:542
 msgid "%(file) exists already"
 msgstr "%(file) 已经存在"
 
-#: ../extension.js:695
+#: ../extension.js:543
 msgid "Please choose what you want to do"
 msgstr "请选择您想要做什么"
 
-#: ../extension.js:713
+#: ../extension.js:561
 msgid "No valid %(filename) file specified"
 msgstr "没有指定有效的 %(filename) 文件"
 
-#: ../extension.js:714
+#: ../extension.js:562
 msgid "Select location in settings"
 msgstr "在设置中选择位置"
 
-#: ../extension.js:719
+#: ../extension.js:567
 msgid "Create todo.txt and done.txt file in %(path)"
 msgstr "在 %(path) 创建 todo.txt 和 done.txt 文件"
 
-#: ../extension.js:971 ../extension.js:1029
+#: ../extension.js:812 ../extension.js:870
 msgid "Error writing file"
 msgstr "写入文件时出错"
 
-#: ../extension.js:982 ../extension.js:1036
+#: ../extension.js:823 ../extension.js:877
 msgid "Unknown error during file write: %(error)"
 msgstr "文件写入时发生未知错误：%(error)"
 
-#: ../preferences/pathWidget.js:17
+#: ../messageDialog.js:40
+msgid "Ok"
+msgstr "好"
+
+#: ../todoMenuItem.js:175
+msgid "Edit %(task)"
+msgstr "编辑 %(task)"
+
+#: ../todoMenuItem.js:185
+msgid "Increase %(task) priority"
+msgstr "提高 %(task) 优先级"
+
+#: ../todoMenuItem.js:186
+msgid "Decrease %(task) priority"
+msgstr "降低 %(task) 优先级"
+
+#: ../todoMenuItem.js:201
+msgid "Archive %(task)"
+msgstr "归档 %(task)"
+
+#: ../todoMenuItem.js:211 ../todoMenuItem.js:456
+msgid "Delete %(task)"
+msgstr "删除 %(task)"
+
+#: ../todoMenuItem.js:232
+msgid "Expand %(task)"
+msgstr "展开 %(task)"
+
+#: ../todoMenuItem.js:246
+msgid "Mark %(task) as done"
+msgstr "标记 %(task) 为已完成"
+
+#: ../todoMenuItem.js:478
+msgid "Undo delete %(task)"
+msgstr "撤消删除 %(task)"
+
+#: ../todoMenuItem.js:488
+msgid "Are you sure?"
+msgstr "你确定吗?"
+
+#: ../preferences/pathWidget.js:16
 msgid "Select file"
 msgstr "选择文件"
 
-#: ../preferences/pathWidget.js:50
+#: ../preferences/pathWidget.js:49
 msgid "Browse"
 msgstr "浏览"
 
-#: ../preferences/pathWidget.js:53
+#: ../preferences/preferenceWidget.js:124
 msgid "No description"
 msgstr "没有说明"
 
@@ -162,51 +150,51 @@ msgstr "错误的优先"
 msgid "Duplicate priority: %(priority)"
 msgstr "重复的优先级：%(priority)"
 
-#: ../preferences/priorityMarkupWidget.js:204
+#: ../preferences/priorityMarkupWidget.js:206
 msgid "Priority"
 msgstr "优先级"
 
-#: ../preferences/priorityMarkupWidget.js:228
+#: ../preferences/priorityMarkupWidget.js:230
 msgid "Change color"
 msgstr "更改颜色"
 
-#: ../preferences/priorityMarkupWidget.js:231
+#: ../preferences/priorityMarkupWidget.js:233
 msgid "Color"
 msgstr "颜色"
 
-#: ../preferences/priorityMarkupWidget.js:265
+#: ../preferences/priorityMarkupWidget.js:267
 msgid "Bold"
 msgstr "粗体"
 
-#: ../preferences/priorityMarkupWidget.js:266
+#: ../preferences/priorityMarkupWidget.js:268
 msgid "Italic"
 msgstr "斜体"
 
-#: ../preferences/priorityMarkupWidget.js:277
+#: ../preferences/priorityMarkupWidget.js:279
 msgid "Add style"
 msgstr "添加样式"
 
-#: ../preferences/priorityMarkupWidget.js:284
+#: ../preferences/priorityMarkupWidget.js:286
 msgid "Please enter the priority"
 msgstr "请输入优先级"
 
-#: ../preferences/priorityMarkupWidget.js:286
+#: ../preferences/priorityMarkupWidget.js:288
 msgid "New priority style"
 msgstr "新的优先事项样式"
 
-#: ../preferences/priorityMarkupWidget.js:307
+#: ../preferences/priorityMarkupWidget.js:309
 msgid "Delete"
 msgstr "删除"
 
-#: ../preferences/shortcutWidget.js:41
+#: ../preferences/shortcutWidget.js:36
 msgid "Function"
 msgstr "功能"
 
-#: ../preferences/shortcutWidget.js:83
+#: ../preferences/shortcutWidget.js:78
 msgid "Key"
 msgstr "键"
 
-#: ../preferences/subCategoryTab.js:27
+#: ../preferences/subCategoryTab.js:50
 msgid "Help"
 msgstr "帮助"
 
@@ -217,6 +205,10 @@ msgstr "包含 done.txt 任务文件的位置（存档）"
 # settings.json
 msgid "Auto-add creation date to new tasks"
 msgstr "自动添加新任务的创建日期"
+
+# settings.json
+msgid "Expert"
+msgstr "专家"
 
 # settings.json
 msgid "Whether a button is shown to edit a task"
@@ -235,8 +227,8 @@ msgid "Files"
 msgstr "文件"
 
 # settings.json
-msgid "Whether a confirmation dialog is shown before deleting a task"
-msgstr "是否在删除任务之前显示确认对话框"
+msgid "Hide if pattern is zero"
+msgstr "如果是任务数为零则启动隐藏模式"
 
 # settings.json
 msgid "Scroll up/down to contract/expand"
@@ -263,6 +255,10 @@ msgid "Whether projects are shown in the interface (does not affect grouping)"
 msgstr "是否在界面上显示项目(不影响分组)"
 
 # settings.json
+msgid "Extensions"
+msgstr "扩展"
+
+# settings.json
 msgid "Debug"
 msgstr "调试"
 
@@ -271,12 +267,12 @@ msgid "Display"
 msgstr "显示"
 
 # settings.json
-msgid "Open task list and focus new task entry"
-msgstr "打开任务列表并聚焦到新建任务"
-
-# settings.json
 msgid "Show projects"
 msgstr "显示项目"
+
+# settings.json
+msgid "Level of settings that is shown"
+msgstr "显示设置的级别"
 
 # settings.json
 msgid "Pattern to match for zero"
@@ -299,6 +295,10 @@ msgid "Warning"
 msgstr "警告"
 
 # settings.json
+msgid "Advanced"
+msgstr "高级"
+
+# settings.json
 msgid "Same as task"
 msgstr "相同的任务"
 
@@ -319,6 +319,10 @@ msgid "Info"
 msgstr "信息"
 
 # settings.json
+msgid "Settings level"
+msgstr "设置级别"
+
+# settings.json
 msgid "End"
 msgstr "结尾"
 
@@ -333,6 +337,11 @@ msgstr "是否显示两个用箭头表示的提升或降低任务优先级的按
 # settings.json
 msgid "The way that tasks with different priorities are displayed"
 msgstr "具有不同优先级的任务的显示方式"
+
+# settings.json
+msgid ""
+"If the hidden extension is enabled, tasks containing 'h:1' will not be shown"
+msgstr "如果启用隐藏的扩展名，则不会显示包含 'h:1' 的任务"
 
 # settings.json
 msgid "Location of the text file that contains the tasks in todo.txt syntax"
@@ -411,6 +420,13 @@ msgid "Show done/archive task button"
 msgstr "显示 完成/归档 任务按钮"
 
 # settings.json
+msgid ""
+"\n"
+"\n"
+"Note that padding and | cannot be used for the zero-matching pattern"
+msgstr "\n\n请注意，填充的内容和 | 不能用于零匹配模式"
+
+# settings.json
 msgid "Whether tasks with a certain priority are shown in a specific style"
 msgstr "是否将具有某些优先级的任务显示为一个特定的样式"
 
@@ -427,32 +443,12 @@ msgid "Whether a creation date is automatically added to newly created tasks"
 msgstr "是否将日期自动添加到新创建的任务"
 
 # settings.json
-msgid "Hide if pattern is zero"
-msgstr "如果是任务数为零则启动隐藏模式"
+msgid "Whether a confirmation dialog is shown before deleting a task"
+msgstr "是否在删除任务之前显示确认对话框"
 
 # settings.json
-msgid ""
-"Templates can contain the following patterns: \n"
-"\t{undone}: number of tasks that are not completed yet\n"
-"\t{unarchived}: number of tasks that are not archived yet\n"
-"\n"
-"You can also use a prefix to pad a number.\n"
-"The prefix consists of three elements:\n"
-"\tA number indicating the desired width. If the number is wider, no padding will be done\n"
-"\tA letter indicating the padding direction:\n"
-"\t\tl: Pad left\n"
-"\t\tr: Pad right\n"
-"\t\tL: Pad at both sides, but more at left side if uneven padding\n"
-"\t\tR: Pad at both sides, but more at right side if uneven padding\n"
-"\tThe character to pad with (optional, default is a space)\n"
-"\tA ':' to split the prefix and the wildcard\n"
-"\n"
-"Examples:\n"
-"\t{3lx:undone} will render as xx2 for 2 undone tasks\n"
-"\t{4R0:unarchived} will render as 0300 if there are 3 unarchived tasks\n"
-"\n"
-"Note that padding cannot be used for the zero-matching pattern"
-msgstr "模板可以包含以下模式: \n\t{undone}: 尚未完成的任务数目\n\t{unarchived}: 尚未归档的任务数\n\n您还可以在数字前使用前缀.\n前缀由三个要素组成:\n\t指定一个所需宽度的数字。如果这个数字过于宽范，则不填充\n\t指定填充的字符方位:\n\t\tl: 靠左\n\t\tr: 靠右\n\t\tL: 两边对称，但如果无法均匀填充则在左侧\n\t\tR: 两边对称，但如果无法均匀填充则在右侧\n\t要填补的字符 (可选，默认为空格)\n\t使用 ':' 来拆分前缀和通配符\n\n示例:\n\t{3lx:undone} 将 2 个未完成任务呈现为 xx2 \n\t{4R0:unarchived} 如果有 3 存档的任务将呈现为 0300\n\n请注意，填充不能用于零匹配模式"
+msgid "Basic"
+msgstr "Basic"
 
 # settings.json
 msgid "Priority markup"
@@ -485,16 +481,46 @@ msgid "When URLs are detected in a task, they will be displayed in this color"
 msgstr "当在任务中检测到 Url 时，它们将显示为这种颜色"
 
 # settings.json
-msgid "No grouping"
-msgstr "没有分组"
+msgid "Color for detected URLs"
+msgstr "检测到的 URL 颜色"
 
 # settings.json
 msgid "If this is true, an icon will be shown in the top bar"
 msgstr "如果选中，将在顶栏中显示图标"
 
 # settings.json
+msgid "Hidden tasks extension"
+msgstr "隐藏任务扩展"
+
+# settings.json
 msgid "Todo.txt location"
 msgstr "Todo.txt 位置 "
+
+# settings.json
+msgid ""
+"Templates can contain the following patterns: \n"
+"\t{undone}: number of tasks that are not completed yet\n"
+"\t{unarchived}: number of tasks that are not archived yet\n"
+"\n"
+"If you surround an expression with pipe characters (|), the pattern will be mathematically evaluated after the replacements have been done.\n"
+"For example: '{unarchived}-{undone}' will render as '3-2' for 3 unarchived and 2 undone tasks, but '|{unarchived}-{undone}| will render as '1'\n"
+"\n"
+"\n"
+"You can also use a prefix to pad a number.\n"
+"The prefix consists of three elements:\n"
+"\tA number indicating the desired width. If the number is wider, no padding will be done\n"
+"\tA letter indicating the padding direction:\n"
+"\t\tl: Pad left\n"
+"\t\tr: Pad right\n"
+"\t\tL: Pad at both sides, but more at left side if uneven padding\n"
+"\t\tR: Pad at both sides, but more at right side if uneven padding\n"
+"\tThe character to pad with (optional, default is a space)\n"
+"\tA ':' to split the prefix and the wildcard\n"
+"\n"
+"Examples:\n"
+"\t{3lx:undone} will render as xx2 for 2 undone tasks\n"
+"\t{4R0:unarchived} will render as 0300 if there are 3 unarchived tasks"
+msgstr "Templates can contain the following patterns: \n⇥{undone}: number of tasks that are not completed yet\n⇥{unarchived}: number of tasks that are not archived yet\n\nIf you surround an expression with pipe characters (|), the pattern will be mathematically evaluated after the replacements have been done.\nFor example: '{unarchived}-{undone}' will render as '3-2' for 3 unarchived and 2 undone tasks, but '|{unarchived}-{undone}| will render as '1'\n\n\nYou can also use a prefix to pad a number.\nThe prefix consists of three elements:\n⇥A number indicating the desired width. If the number is wider, no padding will be done\n⇥A letter indicating the padding direction:\n⇥⇥l: Pad left\n⇥⇥r: Pad right\n⇥⇥L: Pad at both sides, but more at left side if uneven padding\n⇥⇥R: Pad at both sides, but more at right side if uneven padding\n⇥The character to pad with (optional, default is a space)\n⇥A ':' to split the prefix and the wildcard\n\nExamples:\n⇥{3lx:undone} will render as xx2 for 2 undone tasks\n⇥{4R0:unarchived} will render as 0300 if there are 3 unarchived tasks"
 
 # settings.json
 msgid ""
@@ -503,8 +529,12 @@ msgid ""
 msgstr "Tasks that don't have the grouping priority can be put in a special 'ungrouped' group, or shown outside any groups"
 
 # settings.json
-msgid "Color for detected URLs"
-msgstr "检测到的 URL 颜色"
+msgid "Show number of tasks in group"
+msgstr "显示组中的任务数"
+
+# settings.json
+msgid "No grouping"
+msgstr "没有分组"
 
 # settings.json
 msgid "Flow"
@@ -521,6 +551,10 @@ msgstr "优先级"
 # settings.json
 msgid "Auto-archive done tasks"
 msgstr "自动存档完成的任务"
+
+# settings.json
+msgid "The number of tasks in a subgroup can be shown in the interface"
+msgstr "在一个分组中的任务的数量可以显示在界面中"
 
 # settings.json
 msgid "Error"
@@ -595,6 +629,14 @@ msgid ""
 msgstr "已完成的任务将被自动存档(移到 done.txt 文件)"
 
 # settings.json
+msgid ""
+"\n"
+"\n"
+"When using the 'hidden' extension, an extra pattern is available:\n"
+"\t{hidden}: number of hidden tasks"
+msgstr "\n\n当使用 '隐藏' 扩展，额外的模式是可用︰\n⇥ {hidden}: 隐藏任务数目"
+
+# settings.json
 msgid "Whether a button is shown to delete a task"
 msgstr "是否显示一个删除任务的按钮"
 
@@ -617,9 +659,8 @@ msgstr "范围"
 
 # settings.json
 msgid ""
-"If this template evaluates to zero, the top bar element will be hidden. "
-"Shortcuts still work."
-msgstr "如果此模板的计算结果为零，顶栏元素将被隐藏。但快捷方式仍然正常工作。"
+"If the specified pattern is zero, the elements specified here will be hidden"
+msgstr "如果指定的模式显示为零，将隐藏在这里指定的元素"
 
 # settings.json
 msgid "Show contexts"
@@ -647,8 +688,9 @@ msgstr "将启用任务的展开和收缩的行为"
 
 # settings.json
 msgid ""
-"If the specified pattern is zero, the elements specified here will be hidden"
-msgstr "如果指定的模式显示为零，将隐藏在这里指定的元素"
+"If this template evaluates to zero, the top bar element will be hidden. "
+"Shortcuts still work."
+msgstr "如果此模板的计算结果为零，顶栏元素将被隐藏。但快捷方式仍然正常工作。"
 
 # settings.json
 msgid "Get color from theme"

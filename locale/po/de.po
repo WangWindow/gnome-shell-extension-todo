@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2015-09-03 14:50+0200\n"
-"PO-Revision-Date: 2015-12-07 13:48+0000\n"
+"PO-Revision-Date: 2016-08-31 09:22+0200\n"
 "Last-Translator: jonnius <jonatan_zeidler@gmx.de>\n"
 "Language-Team: German (http://www.transifex.com/bart-libert/todotxt-gnome-shell-extension/language/de/)\n"
 "MIME-Version: 1.0\n"
@@ -15,26 +15,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: de\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
-#: ../confirmDialog.js:18
-msgid "No"
-msgstr "Nein"
-
-#: ../confirmDialog.js:19
-msgid "Yes"
-msgstr "Ja"
-
-#: ../editDialog.js:22
-msgid "Edit task:"
-msgstr "Aufgabe bearbeiten:"
-
-#: ../editDialog.js:41 ../extension.js:645
-msgid "Cancel"
-msgstr "Abbrechen"
-
-#: ../editDialog.js:46 ../messageDialog.js:40
-msgid "Ok"
-msgstr "Ok"
 
 #: ../errors.js:34
 msgid "%(file) cannot be written. Please check its permissions"
@@ -44,84 +24,120 @@ msgstr "%(file) konnte nicht geschrieben werden. Bitte Berechtigungen überprüf
 msgid "An error occured while writing to %(file): %(error)"
 msgstr "Es ist ein Fehler aufgetreten beim Schreiben in %(file): %(error)"
 
-#: ../extension.js:128
+#: ../extension.js:135
 msgid "New task..."
 msgstr "Neue Aufgabe"
 
-#: ../extension.js:319
-msgid "Confirm removal"
-msgstr "Entfernen bestätigen"
-
-#: ../extension.js:320
-msgid "Really delete the following task?"
-msgstr "Wirklich die folgende Aufgabe löschen?"
-
-#: ../extension.js:464
+#: ../extension.js:312
 msgid "Open todo.txt file in text editor"
 msgstr "Die todo.txt-Datei in einem Texteditor öffnen"
 
-#: ../extension.js:471
+#: ../extension.js:319
 msgid "Cannot open file"
 msgstr "Datei konnte nicht geöffnet werden"
 
-#: ../extension.js:473
+#: ../extension.js:321
 msgid ""
 "An error occured while trying to launch the default text editor: %(error)"
 msgstr "Ein Fehler ist aufgetreten während des Öffnens des Texteditors: %(error)"
 
-#: ../extension.js:532
+#: ../extension.js:403
 msgid "Ungrouped"
 msgstr "Nicht gruppiert"
 
-#: ../extension.js:632
+#: ../extension.js:524
 msgid "Use existing file"
 msgstr "Existierende Datei nutzen"
 
-#: ../extension.js:636
+#: ../extension.js:529
 msgid "Create new file"
 msgstr "Neue Datei erstellen"
 
-#: ../extension.js:641
+#: ../extension.js:535
 msgid "Open settings"
 msgstr "Einstellungen öffnen"
 
-#: ../extension.js:648
+#: ../extension.js:539
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: ../extension.js:542
 msgid "%(file) exists already"
 msgstr "%(file) existiert bereits"
 
-#: ../extension.js:649
+#: ../extension.js:543
 msgid "Please choose what you want to do"
 msgstr "Bitte eine Aktion wählen"
 
-#: ../extension.js:667
+#: ../extension.js:561
 msgid "No valid %(filename) file specified"
 msgstr "Keine gültige %(filename)-Datei angegeben"
 
-#: ../extension.js:668
+#: ../extension.js:562
 msgid "Select location in settings"
 msgstr "Speicherort in den Einstellungen konfigurieren"
 
-#: ../extension.js:672
+#: ../extension.js:567
 msgid "Create todo.txt and done.txt file in %(path)"
 msgstr "Die Dateien todo.txt und done.txt in %(path) erstellen"
 
-#: ../extension.js:889 ../extension.js:946
+#: ../extension.js:812 ../extension.js:870
 msgid "Error writing file"
 msgstr "Fehler beim Schreiben der Datei"
 
-#: ../extension.js:900 ../extension.js:953
+#: ../extension.js:823 ../extension.js:877
 msgid "Unknown error during file write: %(error)"
 msgstr "Unbekannter Fehler beim Schreiben der Datei: %(error)"
 
-#: ../preferences/pathWidget.js:17
+#: ../messageDialog.js:40
+msgid "Ok"
+msgstr "Ok"
+
+#: ../todoMenuItem.js:175
+msgid "Edit %(task)"
+msgstr ""
+
+#: ../todoMenuItem.js:185
+msgid "Increase %(task) priority"
+msgstr ""
+
+#: ../todoMenuItem.js:186
+msgid "Decrease %(task) priority"
+msgstr ""
+
+#: ../todoMenuItem.js:201
+msgid "Archive %(task)"
+msgstr ""
+
+#: ../todoMenuItem.js:211 ../todoMenuItem.js:456
+msgid "Delete %(task)"
+msgstr ""
+
+#: ../todoMenuItem.js:232
+msgid "Expand %(task)"
+msgstr ""
+
+#: ../todoMenuItem.js:246
+msgid "Mark %(task) as done"
+msgstr ""
+
+#: ../todoMenuItem.js:478
+msgid "Undo delete %(task)"
+msgstr ""
+
+#: ../todoMenuItem.js:488
+msgid "Are you sure?"
+msgstr ""
+
+#: ../preferences/pathWidget.js:16
 msgid "Select file"
 msgstr "Datei auswählen"
 
-#: ../preferences/pathWidget.js:50
+#: ../preferences/pathWidget.js:49
 msgid "Browse"
 msgstr "Durchsuchen"
 
-#: ../preferences/pathWidget.js:53
+#: ../preferences/preferenceWidget.js:124
 msgid "No description"
 msgstr "Keine Beschreibung"
 
@@ -133,51 +149,51 @@ msgstr "Falsche Priorität"
 msgid "Duplicate priority: %(priority)"
 msgstr "Überflüssige zweite Priorität: %(priority)"
 
-#: ../preferences/priorityMarkupWidget.js:204
+#: ../preferences/priorityMarkupWidget.js:206
 msgid "Priority"
 msgstr "Priorität"
 
-#: ../preferences/priorityMarkupWidget.js:228
+#: ../preferences/priorityMarkupWidget.js:230
 msgid "Change color"
 msgstr "Farbe ändern"
 
-#: ../preferences/priorityMarkupWidget.js:231
+#: ../preferences/priorityMarkupWidget.js:233
 msgid "Color"
 msgstr "Farbe"
 
-#: ../preferences/priorityMarkupWidget.js:265
+#: ../preferences/priorityMarkupWidget.js:267
 msgid "Bold"
 msgstr "Fett"
 
-#: ../preferences/priorityMarkupWidget.js:266
+#: ../preferences/priorityMarkupWidget.js:268
 msgid "Italic"
 msgstr "Kursiv"
 
-#: ../preferences/priorityMarkupWidget.js:277
+#: ../preferences/priorityMarkupWidget.js:279
 msgid "Add style"
 msgstr "Stil hinzufügen"
 
-#: ../preferences/priorityMarkupWidget.js:284
+#: ../preferences/priorityMarkupWidget.js:286
 msgid "Please enter the priority"
 msgstr "Bitte die Priorität eingeben"
 
-#: ../preferences/priorityMarkupWidget.js:286
+#: ../preferences/priorityMarkupWidget.js:288
 msgid "New priority style"
 msgstr "Neuer Prioritätenstil"
 
-#: ../preferences/priorityMarkupWidget.js:307
+#: ../preferences/priorityMarkupWidget.js:309
 msgid "Delete"
 msgstr "Löschen"
 
-#: ../preferences/shortcutWidget.js:41
+#: ../preferences/shortcutWidget.js:36
 msgid "Function"
 msgstr "Funktion"
 
-#: ../preferences/shortcutWidget.js:83
+#: ../preferences/shortcutWidget.js:78
 msgid "Key"
 msgstr "Schlüssel"
 
-#: ../preferences/subCategoryTab.js:27
+#: ../preferences/subCategoryTab.js:50
 msgid "Help"
 msgstr "Hilfe"
 
@@ -188,6 +204,10 @@ msgstr "Speicherort der Textdatei, die abgeschlossene (archivierte) Aufgaben ent
 # settings.json
 msgid "Auto-add creation date to new tasks"
 msgstr "Automatisch Erstellungsdatum zu neuen Aufgaben hinzufügen"
+
+# settings.json
+msgid "Expert"
+msgstr ""
 
 # settings.json
 msgid "Whether a button is shown to edit a task"
@@ -206,8 +226,8 @@ msgid "Files"
 msgstr "Dateien"
 
 # settings.json
-msgid "Whether a confirmation dialog is shown before deleting a task"
-msgstr "Legt fest, ob vor dem Löschen einer Aufgabe ein Bestätigungsdialog angezeigt wird"
+msgid "Hide if pattern is zero"
+msgstr "Ausblenden, falls Muster null ergibt"
 
 # settings.json
 msgid "Scroll up/down to contract/expand"
@@ -234,6 +254,10 @@ msgid "Whether projects are shown in the interface (does not affect grouping)"
 msgstr "Legt fest, ob Projekte angezeigt werden (beeinflusst nicht Gruppierung)"
 
 # settings.json
+msgid "Extensions"
+msgstr ""
+
+# settings.json
 msgid "Debug"
 msgstr "Fehlerbehebung"
 
@@ -242,12 +266,12 @@ msgid "Display"
 msgstr "Anzeige"
 
 # settings.json
-msgid "Open task list and focus new task entry"
-msgstr "Aufgabenliste öffnen und Fokus auf Neue Aufgabe"
-
-# settings.json
 msgid "Show projects"
 msgstr "Projekte anzeigen"
+
+# settings.json
+msgid "Level of settings that is shown"
+msgstr ""
 
 # settings.json
 msgid "Pattern to match for zero"
@@ -270,6 +294,10 @@ msgid "Warning"
 msgstr "Warnung"
 
 # settings.json
+msgid "Advanced"
+msgstr ""
+
+# settings.json
 msgid "Same as task"
 msgstr "Gleiche wie bei Aufgaben"
 
@@ -290,6 +318,10 @@ msgid "Info"
 msgstr "Info"
 
 # settings.json
+msgid "Settings level"
+msgstr ""
+
+# settings.json
 msgid "End"
 msgstr "Ende"
 
@@ -304,6 +336,11 @@ msgstr "Legt fest, ob Pfeile zum erhöhen bzw. verringern der Priorität angezei
 # settings.json
 msgid "The way that tasks with different priorities are displayed"
 msgstr "Die Art, wie Aufgaben unterschiedlicher Priorität angezeigt werden"
+
+# settings.json
+msgid ""
+"If the hidden extension is enabled, tasks containing 'h:1' will not be shown"
+msgstr ""
 
 # settings.json
 msgid "Location of the text file that contains the tasks in todo.txt syntax"
@@ -382,6 +419,13 @@ msgid "Show done/archive task button"
 msgstr "Schaltfläche für erledigt/archivieren anzeigen"
 
 # settings.json
+msgid ""
+"\n"
+"\n"
+"Note that padding and | cannot be used for the zero-matching pattern"
+msgstr ""
+
+# settings.json
 msgid "Whether tasks with a certain priority are shown in a specific style"
 msgstr "Legt fest, ob Aufgaben mit einer bestimmten Priorität in einem bestimmten Stil angezeigt werden"
 
@@ -398,32 +442,12 @@ msgid "Whether a creation date is automatically added to newly created tasks"
 msgstr "Legt fest, ob das Erstellungsdatum automatisch zur neu erstellen Aufgabe hinzugefügt wird"
 
 # settings.json
-msgid "Hide if pattern is zero"
-msgstr "Ausblenden, falls Muster null ergibt"
+msgid "Whether a confirmation dialog is shown before deleting a task"
+msgstr "Legt fest, ob vor dem Löschen einer Aufgabe ein Bestätigungsdialog angezeigt wird"
 
 # settings.json
-msgid ""
-"Templates can contain the following patterns: \n"
-"\t{undone}: number of tasks that are not completed yet\n"
-"\t{unarchived}: number of tasks that are not archived yet\n"
-"\n"
-"You can also use a prefix to pad a number.\n"
-"The prefix consists of three elements:\n"
-"\tA number indicating the desired width. If the number is wider, no padding will be done\n"
-"\tA letter indicating the padding direction:\n"
-"\t\tl: Pad left\n"
-"\t\tr: Pad right\n"
-"\t\tL: Pad at both sides, but more at left side if uneven padding\n"
-"\t\tR: Pad at both sides, but more at right side if uneven padding\n"
-"\tThe character to pad with (optional, default is a space)\n"
-"\tA ':' to split the prefix and the wildcard\n"
-"\n"
-"Examples:\n"
-"\t{3lx:undone} will render as xx2 for 2 undone tasks\n"
-"\t{4R0:unarchived} will render as 0300 if there are 3 unarchived tasks\n"
-"\n"
-"Note that padding cannot be used for the zero-matching pattern"
-msgstr "Vorlagen können die folgenden Muster enthalten: \n\t{undone}: Anzahl der offenen Aufgaben\n\t{unarchived}: Anzahl der nicht archivierten Aufgaben\n\nDie Breite einer Nummer kann auch definiert und mit Freiraum aufgefüllt werden.\nDer Präfix hierfür besteht aus drei Elementen:\n\tEine Nummer, welche die gewünschte Breite angibt. Falls die angezeigt Zahl breiter ist, wird kein zusätzlicher Freiraum eingefügt.\n\tEin Buchstabe, der die Seite des Freiraums angibt:\n\t\tl: Freiraum links\n\t\tr: Freiraum rechts\n\t\tL: Freiraum auf beiden Seiten, aber mehr links, falls ungerade Pixelzahl\n\t\tR: Freiraum auf beiden Seiten, aber mehr rechts, falls ungerade Pixelzahl\n\tDas Zeichen, mit dem der Freiraum aufgefüllt wird (optional, Vorgabewert ist das Leerzeichen)\n\tEin ':' trennt Präfix vom Platzhalter\n\nBeispiele:\n\t{3lx:undone} wird xx2 anzeigen bei 2 offenen Aufgaben\n\t{4R0:unarchived} wird 0300 anzeigen, falls es 3 nicht archivierte Aufgaben gibt\n\nHinweis: Dieses Freiraum füllen kann nicht für das null-Muster verwendet werden"
+msgid "Basic"
+msgstr ""
 
 # settings.json
 msgid "Priority markup"
@@ -456,16 +480,46 @@ msgid "When URLs are detected in a task, they will be displayed in this color"
 msgstr "Wenn Internetadressen in einer Aufgabe erkannt werden, werden sie in dieser Farbe angezeigt"
 
 # settings.json
-msgid "No grouping"
-msgstr "Kein Gruppieren"
+msgid "Color for detected URLs"
+msgstr "Farbe für gefundene Internetadressen"
 
 # settings.json
 msgid "If this is true, an icon will be shown in the top bar"
 msgstr "Falls dies aktiviert ist, wird ein Symbol in der Kopfleiste angezeigt"
 
 # settings.json
+msgid "Hidden tasks extension"
+msgstr ""
+
+# settings.json
 msgid "Todo.txt location"
 msgstr "Speicherort der todo.txt"
+
+# settings.json
+msgid ""
+"Templates can contain the following patterns: \n"
+"\t{undone}: number of tasks that are not completed yet\n"
+"\t{unarchived}: number of tasks that are not archived yet\n"
+"\n"
+"If you surround an expression with pipe characters (|), the pattern will be mathematically evaluated after the replacements have been done.\n"
+"For example: '{unarchived}-{undone}' will render as '3-2' for 3 unarchived and 2 undone tasks, but '|{unarchived}-{undone}| will render as '1'\n"
+"\n"
+"\n"
+"You can also use a prefix to pad a number.\n"
+"The prefix consists of three elements:\n"
+"\tA number indicating the desired width. If the number is wider, no padding will be done\n"
+"\tA letter indicating the padding direction:\n"
+"\t\tl: Pad left\n"
+"\t\tr: Pad right\n"
+"\t\tL: Pad at both sides, but more at left side if uneven padding\n"
+"\t\tR: Pad at both sides, but more at right side if uneven padding\n"
+"\tThe character to pad with (optional, default is a space)\n"
+"\tA ':' to split the prefix and the wildcard\n"
+"\n"
+"Examples:\n"
+"\t{3lx:undone} will render as xx2 for 2 undone tasks\n"
+"\t{4R0:unarchived} will render as 0300 if there are 3 unarchived tasks"
+msgstr ""
 
 # settings.json
 msgid ""
@@ -474,8 +528,12 @@ msgid ""
 msgstr "Aufgaben ohne Gruppierung können in einer speziellen 'nicht gruppiert'-Gruppe gruppiert oder außerhalb jeglicher Gruppe angezeigt werden"
 
 # settings.json
-msgid "Color for detected URLs"
-msgstr "Farbe für gefundene Internetadressen"
+msgid "Show number of tasks in group"
+msgstr ""
+
+# settings.json
+msgid "No grouping"
+msgstr "Kein Gruppieren"
 
 # settings.json
 msgid "Flow"
@@ -492,6 +550,10 @@ msgstr "Prioritäten"
 # settings.json
 msgid "Auto-archive done tasks"
 msgstr "Erledigte Aufgaben automatisch archivieren"
+
+# settings.json
+msgid "The number of tasks in a subgroup can be shown in the interface"
+msgstr ""
 
 # settings.json
 msgid "Error"
@@ -566,6 +628,14 @@ msgid ""
 msgstr "Legt fest, ob erledigte Aufgaben automatisch archiviert werden (z.B. durch Verschieben in die done.txt-Datei)"
 
 # settings.json
+msgid ""
+"\n"
+"\n"
+"When using the 'hidden' extension, an extra pattern is available:\n"
+"\t{hidden}: number of hidden tasks"
+msgstr ""
+
+# settings.json
 msgid "Whether a button is shown to delete a task"
 msgstr "Legt fest, ob eine Schaltfläche zum Löschen einer Aufgabe angezeigt wird"
 
@@ -588,9 +658,8 @@ msgstr "Kontext"
 
 # settings.json
 msgid ""
-"If this template evaluates to zero, the top bar element will be hidden. "
-"Shortcuts still work."
-msgstr "Falls diese Vorlage null ergibt, wird das Element in der Kopfleiste ausgeblendet. Tastenkürzel funktionieren weiterhin."
+"If the specified pattern is zero, the elements specified here will be hidden"
+msgstr "Falls das angegebene Muster null ergibt, werden die hier festgelegten Elemente ausgeblendet"
 
 # settings.json
 msgid "Show contexts"
@@ -618,8 +687,9 @@ msgstr "Die Aktion, welche das Aus-/Einklappen der Aufgaben auslöst"
 
 # settings.json
 msgid ""
-"If the specified pattern is zero, the elements specified here will be hidden"
-msgstr "Falls das angegebene Muster null ergibt, werden die hier festgelegten Elemente ausgeblendet"
+"If this template evaluates to zero, the top bar element will be hidden. "
+"Shortcuts still work."
+msgstr "Falls diese Vorlage null ergibt, wird das Element in der Kopfleiste ausgeblendet. Tastenkürzel funktionieren weiterhin."
 
 # settings.json
 msgid "Get color from theme"
