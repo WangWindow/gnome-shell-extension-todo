@@ -1,6 +1,14 @@
-ifeq ($(JHBUILD_HOME),)
-	JHBUILD_HOME=${HOME}/jhbuild
+ifeq ($(JHBUILD_LIB),)
+	JHBUILD_LIB=${HOME}/jhbuild/install/lib
 endif
+
+ifeq (${RUN_JS_TEST},)
+	ifeq (${XDG_CACHE_HOME},)
+		XDG_CACHE_HOME=${HOME}/.cache
+	endif
+	RUN_JS_TEST=${XDG_CACHE_HOME}/jhbuild/build/gnome-shell/src/run-js-test
+endif
+
 ifeq ($(FILTER),)
 	FILTER=".*"
 endif
@@ -18,8 +26,8 @@ endif
 FILES=$(shell find -iname '*.js' -and -not \( -name 'run.js' -or -path ./third_party/\* \))
 
 GJS_PATH=.
-GI_TYPELIB_PATH=${JHBUILD_HOME}/install/lib/gnome-shell:${JHBUILD_HOME}/install/lib/mutter
-LD_LIBRARY_PATH=${JHBUILD_HOME}/install/lib/
+GI_TYPELIB_PATH=${JHBUILD_LIB}/gnome-shell:${JHBUILD_LIB}/mutter
+LD_LIBRARY_PATH=${JHBUILD_LIB}
 
 .PHONY: test check
 help:
@@ -38,7 +46,7 @@ help:
 	@echo "\tinstall   prepares directory to be used as extension in gnome-shell"
 
 test:
-	@LD_LIBRARY_PATH=${LD_LIBRARY_PATH} GJS_PATH=${GJS_PATH} GI_TYPELIB_PATH=${GI_TYPELIB_PATH} ${DEBUGCOMMAND} ${JHBUILD_HOME}/checkout/gnome-shell/src/run-js-test ./unit/run.js --gjsunit_filter ${FILTER} ${STOP_ON_FAIL}
+	LD_LIBRARY_PATH=${LD_LIBRARY_PATH} GJS_PATH=${GJS_PATH} GI_TYPELIB_PATH=${GI_TYPELIB_PATH} ${DEBUGCOMMAND} ${RUN_JS_TEST} ./unit/run.js --gjsunit_filter ${FILTER} ${STOP_ON_FAIL}
 
 clean:
 	@find \( -name '*.rej' -or -name '*.orig' -or -name '*.porig' -or -name '*~' \) -exec rm -v '{}' \;
