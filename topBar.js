@@ -10,8 +10,8 @@ const Utils = Extension.imports.utils;
 
 const Parser = Extension.imports.third_party.js_expression_eval.parser.Parser;
 
-const TopBar = new Lang.Class({
-    Name: 'TopBar',
+const TodoTopBar = new Lang.Class({
+    Name: 'TodoTopBar',
     Extends: St.BoxLayout,
     buttonText: null,
     logger: null,

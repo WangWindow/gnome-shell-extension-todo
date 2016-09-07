@@ -25,7 +25,7 @@ const ScrollablePopupMenu = Extension.imports.scrollablePopupMenu.ScrollablePopu
 const Settings = Extension.imports.settings.Settings;
 const Shared = Extension.imports.sharedConstants;
 const TodoMenuItem = Extension.imports.todoMenuItem.TodoMenuItem;
-const TopBar = Extension.imports.topBar.TopBar;
+const TopBar = Extension.imports.topBar.TodoTopBar;
 const Utils = Extension.imports.utils;
 
 const Third = Extension.imports.third_party;
