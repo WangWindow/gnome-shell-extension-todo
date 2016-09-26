@@ -250,7 +250,7 @@ const TodoMenuItem = new Lang.Class({
         this.addActor(doneButton);
     },
 
-    _createButton: function(icon, accessible_name, dont_store = false) {
+    _createButton: function(icon, accessible_name, dont_store) {
         let button = new St.Button({
             child: new St.Icon({
                 icon_name: icon,
@@ -264,6 +264,7 @@ const TodoMenuItem = new Lang.Class({
             y_expand: false,
             y_fill: false
         });
+        dont_store = dont_store || false;
         if (Utils.isValid(accessible_name)) {
             button.set_accessible_name(accessible_name);
         }
