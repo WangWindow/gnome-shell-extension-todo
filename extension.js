@@ -95,7 +95,7 @@ const TodoTxtManager = new Lang.Class({
             busy: true
         });
 
-        this.actor.add_actor(this.topbar);
+        this.actor.add_actor(this.topbar.actor);
 
         this._installShortcuts();
 

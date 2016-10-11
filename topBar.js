@@ -12,7 +12,6 @@ const Parser = Extension.imports.third_party.js_expression_eval.parser.Parser;
 
 const TodoTopBar = new Lang.Class({
     Name: 'TodoTopBar',
-    Extends: St.BoxLayout,
     buttonText: null,
     logger: null,
     icon: null,
@@ -26,7 +25,7 @@ const TodoTopBar = new Lang.Class({
     settings: null,
 
     _init: function(params) {
-        this.parent({
+        this.actor = new St.BoxLayout({
             style_class: 'panel-status-menu-box'
         });
 
@@ -71,6 +70,7 @@ const TodoTopBar = new Lang.Class({
         if (this.showIcon) {
             this._createIcon();
         }
+        this.actor._delegate = this;
     },
 
     _setupFormatter: function() {
@@ -109,7 +109,7 @@ const TodoTopBar = new Lang.Class({
             this.logger.debug('Could not set y_expand: ' + exception.message);
         }
         this.buttonText.set_style('text-align:center;');
-        this.add_child(this.buttonText);
+        this.actor.add_child(this.buttonText);
     },
 
     _createIcon: function() {
@@ -117,7 +117,7 @@ const TodoTopBar = new Lang.Class({
             style_class: 'system-status-icon',
             icon_name: 'object-select-symbolic'
         });
-        this.insert_child_below(this.icon, this.buttonText);
+        this.actor.insert_child_below(this.icon, this.buttonText);
     },
 
     _setBusy: function(busy) {
@@ -157,8 +157,8 @@ const TodoTopBar = new Lang.Class({
     },
 
     _hideIfMatching: function() {
-        this.get_parent().remove_style_class_name('panelButtonHidden');
-        this.get_parent().add_style_class_name('panel-button');
+        this.actor.get_parent().remove_style_class_name('panelButtonHidden');
+        this.actor.get_parent().add_style_class_name('panel-button');
         if (this.hideIfPatternZero == Shared.HIDE_ON_PATTERN_ZERO_NOTHING) {
             return;
         }
@@ -181,8 +181,8 @@ const TodoTopBar = new Lang.Class({
             this._hideIcon();
         }
         if (this.hideIfPatternZero == Shared.HIDE_ON_PATTERN_ZERO_BOTH) {
-            this.get_parent().remove_style_class_name('panel-button');
-            this.get_parent().add_style_class_name('panelButtonHidden');
+            this.actor.get_parent().remove_style_class_name('panel-button');
+            this.actor.get_parent().add_style_class_name('panelButtonHidden');
         }
     },
 
@@ -210,7 +210,7 @@ const TodoTopBar = new Lang.Class({
         if (!Utils.isValid(this.icon)) {
             return;
         }
-        this.remove_child(this.icon);
+        this.actor.remove_child(this.icon);
         this.icon = null;
     },
 
