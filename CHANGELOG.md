@@ -1,5 +1,8 @@
 # Changelog
 
+## vxx "Toto"
+* Style fixes to work better with different shell themes
+
 ## v21 "Carla"
 * In-line editing of tasks added
 * In-line removal of tasks added

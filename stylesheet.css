@@ -31,7 +31,6 @@
 }
 
 .todo-txt-task-button {
-    color: #eeeeec;
     border-radius: 32px;
     padding: 4px;
     border: 1px solid #282c2c;
@@ -39,7 +38,6 @@
 
 .todo-txt-task-button:hover, .todo-txt-task-button:focus {
     background-color: rgba(255,255,255,0.2);
-    color: #eeeeec;
     border: none;
     padding: 5px;
 }

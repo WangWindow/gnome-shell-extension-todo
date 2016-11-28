@@ -137,7 +137,7 @@ const TodoTxtManager = new Lang.Class({
             can_focus: true
         });
 
-        this.newTask.add_style_class_name('search-entry');
+        this.newTask.add_style_class_name('run-dialog-entry');
 
         let tasksMenu = this.menu;
         let entryNewTask = this.newTask.clutter_text;
