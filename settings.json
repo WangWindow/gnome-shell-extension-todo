@@ -80,6 +80,15 @@
                 "help":"Whether a confirmation dialog is shown before deleting a task",
                 "level":"0"
             },
+            "keep-open-after-new":
+            {
+                "type": "boolean",
+                "default_value": "true",
+                "summary": "The tasks menu will be kept open after a new task is added and the new task entry will be focused",
+                "human_name": "Keep open menu after adding new task",
+                "help": "Keeps open the tasks menu after a new task is added. The new task entry will be focused",
+                "level":"100"
+            },
             "debug-level":
             {
                 "type": "integer",

@@ -58,6 +58,7 @@ const TodoTxtManager = new Lang.Class({
     logger: null,
     fileLoaded: false,
     enabledExtensions: [],
+    keepOpenAfterNew: true,
 
     _init: function(logger) {
         PanelMenu.Button.prototype._init.call(this, St.Align.START, 'todo.txt', true);
@@ -145,7 +146,9 @@ const TodoTxtManager = new Lang.Class({
         entryNewTask.connect('key-press-event', Lang.bind(this, function(o, e) {
             let symbol = e.get_key_symbol();
             if ((symbol == Clutter.Return) || (symbol == Clutter.KP_Enter)) {
-                tasksMenu.close();
+                if (!this.keepOpenAfterNew) {
+                    tasksMenu.close();
+                }
                 if (o.get_text() === '') {
                     return;
                 }
@@ -218,6 +221,7 @@ const TodoTxtManager = new Lang.Class({
         this.priorityOnDone = this.settings.get('priority-on-done');
         this.showNumberOfGroupElements = this.settings.get('show-number-of-group-elements');
         this.hiddenExtension = this.settings.get('enable-hidden-extension');
+        this.keepOpenAfterNew = this.settings.get('keep-open-after-new');
     },
 
     _connectSettingsSignals: function() {
@@ -250,6 +254,7 @@ const TodoTxtManager = new Lang.Class({
         this.settings.registerForChange('priority-on-done', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('show-number-of-group-elements', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('enable-hidden-extension', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('keep-open-after-new', Lang.bind(this, this.onParamChanged));
     },
 
     _loadExtensions: function() {
@@ -327,6 +332,9 @@ const TodoTxtManager = new Lang.Class({
             this.menu.bottomSection.add(editorSection.actor);
         }
 
+        if (this.menu.isOpen) {
+            this.newTask.grab_key_focus();
+        }
         return true;
     },
 
@@ -690,6 +698,10 @@ const TodoTxtManager = new Lang.Class({
         }
         if (key == 'priority-on-done') {
             this.priorityOnDone = this.settings.get('priority-on-done');
+            return;
+        }
+        if (key == 'keep-open-after-new') {
+            this.keepOpenAfterNew = this.settings.get('keep-open-after-new');
             return;
         }
         this._loadSettings();
