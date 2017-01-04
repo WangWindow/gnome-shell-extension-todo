@@ -3,6 +3,7 @@
 ## vxx "Toto"
 * Style fixes to work better with different shell themes
 * Removed support for Gnome versions below 3.10
+* Slight change in behaviour of priority buttons: they now loop around in all cases
 
 ## v21 "Carla"
 * Last version with support for Gnome versions below 3.10

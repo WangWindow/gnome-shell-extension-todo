@@ -831,10 +831,10 @@ const TodoTxtManager = new Lang.Class({
     _traverseChars: function(char, prev) {
         let chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
         if (char == chars.charAt(0) && prev) {
-            return char;
+            return chars.charAt(chars.length - 1);
         }
         if (char == chars.charAt(chars.length - 1) && !prev) {
-            return char;
+            return chars.charAt(0);
         }
         if ((typeof char == 'undefined' || char === null) && prev) {
             this.logger.debug('undefined char, returning ' + chars.charAt(0));
