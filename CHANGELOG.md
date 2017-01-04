@@ -2,8 +2,10 @@
 
 ## vxx "Toto"
 * Style fixes to work better with different shell themes
+* Removed support for Gnome versions below 3.10
 
 ## v21 "Carla"
+* Last version with support for Gnome versions below 3.10
 * In-line editing of tasks added
 * In-line removal of tasks added
 * Allow "top bar" patterns to be mathematically parsed
