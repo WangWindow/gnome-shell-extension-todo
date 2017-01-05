@@ -4,7 +4,7 @@
         "type":"category",
         "Files":
         {
-            "type":"subsection",
+            "type":"subcategory",
             "todotxt-location":
             {
                 "type": "path",
@@ -32,9 +32,9 @@
                 }
             }
         },
-        "General":
+        "Behavior":
         {
-            "type":"subsection",
+            "type":"subcategory",
             "auto-archive":
             {
                 "type": "boolean",
@@ -89,6 +89,44 @@
                 "help": "Keeps open the tasks menu after a new task is added. The new task entry will be focused",
                 "level":"100"
             },
+            "task-insert-location":
+            {
+                "type": "integer",
+                "default_value":"0",
+                "summary": "Where to insert a new task. Valid values: 0 (at the bottom of the file), 1 (at the top of the file)",
+                "human_name": "Location to insert new task",
+                "help": "Where in the text-file the new task will be added. Also moves insert box to the top of the interface.",
+                "extra_params":
+                {
+                    "options":
+                    {
+                        "#SharedConstants.TASK_INSERT_LOCATION_BOTTOM#":"Bottom of the file",
+                        "#SharedConstants.TASK_INSERT_LOCATION_TOP#":"Top of the file"
+                    }
+                }
+            }
+        },
+        "Shortcuts":
+        {
+            "type":"subcategory",
+            "open-key":
+            {
+                "type": "shortcut",
+                "default_value": "['<Super>t']",
+                "summary":"Shortcut key to open the todo.txt extension and focus the new task entry field",
+                "level":"100",
+                "extra_params":
+                {
+                    "shortcuts":
+                    {
+                        "open-key":"Open task list"
+                    }
+                }
+            }
+        },
+        "Levels":
+        {
+            "type":"subcategory",
             "debug-level":
             {
                 "type": "integer",
@@ -127,24 +165,6 @@
                     }
                 },
                 "level":"0"
-            }
-        },
-        "Shortcuts":
-        {
-            "type":"subsection",
-            "open-key":
-            {
-                "type": "shortcut",
-                "default_value": "['<Super>t']",
-                "summary":"Shortcut key to open the todo.txt extension and focus the new task entry field",
-                "level":"100",
-                "extra_params":
-                {
-                    "shortcuts":
-                    {
-                        "open-key":"Open task list"
-                    }
-                }
             }
         }
     },

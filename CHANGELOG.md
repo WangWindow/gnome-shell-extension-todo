@@ -5,6 +5,7 @@
 * Removed support for Gnome versions below 3.10
 * Slight change in behaviour of priority buttons: they now loop around in all cases
 * Keep open the tasks menu after a new task is added (can be disabled in settings)
+* Possibility to choose the location of new tasks: on top or on bottom of the file
 
 ## v21 "Carla"
 * Last version with support for Gnome versions below 3.10

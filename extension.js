@@ -59,6 +59,7 @@ const TodoTxtManager = new Lang.Class({
     fileLoaded: false,
     enabledExtensions: [],
     keepOpenAfterNew: true,
+    insertTaskAtTop: false,
 
     _init: function(logger) {
         PanelMenu.Button.prototype._init.call(this, St.Align.START, 'todo.txt', true);
@@ -222,6 +223,7 @@ const TodoTxtManager = new Lang.Class({
         this.showNumberOfGroupElements = this.settings.get('show-number-of-group-elements');
         this.hiddenExtension = this.settings.get('enable-hidden-extension');
         this.keepOpenAfterNew = this.settings.get('keep-open-after-new');
+        this.insertTaskAtTop = (this.settings.get('task-insert-location') == Shared.TASK_INSERT_LOCATION_TOP);
     },
 
     _connectSettingsSignals: function() {
@@ -255,6 +257,7 @@ const TodoTxtManager = new Lang.Class({
         this.settings.registerForChange('show-number-of-group-elements', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('enable-hidden-extension', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('keep-open-after-new', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('task-insert-location', Lang.bind(this, this.onParamChanged));
     },
 
     _loadExtensions: function() {
@@ -756,7 +759,12 @@ const TodoTxtManager = new Lang.Class({
         if (this.addCreationDate) {
             task.date = new Date();
         }
-        this.tasks.push(task);
+        if (this.insertTaskAtTop === true) {
+            this.tasks.unshift(task);
+        }
+        else {
+            this.tasks.push(task);
+        }
         return this.saveTasksToFile();
     },
 
@@ -814,7 +822,7 @@ const TodoTxtManager = new Lang.Class({
             let jsTextFile = new JsTextFile.JsTextFile(this.donefile, this.logger);
 
             this.decorator.addLoggingToNamespace(jsTextFile);
-            if (!jsTextFile.addLine(task.toString())) {
+            if (!jsTextFile.addLine(task.toString(), this.insertTaskAtTop)) {
                 this.logger.debug('Could not add task to done file');
             }
             jsTextFile.saveFile(true);

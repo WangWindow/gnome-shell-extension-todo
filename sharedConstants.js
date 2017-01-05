@@ -43,5 +43,7 @@ const HIDE_ON_PATTERN_ZERO_BOTH = 3;
 const SETTINGS_BASIC = 0;
 const SETTINGS_ADVANCED = 100;
 const SETTINGS_EXPERT = 250;
-
+// Location to insert new tasks
+const TASK_INSERT_LOCATION_BOTTOM = 0;
+const TASK_INSERT_LOCATION_TOP = 1;
 /* vi: set expandtab tabstop=4 shiftwidth=4: */

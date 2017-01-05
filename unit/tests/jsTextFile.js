@@ -91,6 +91,14 @@ normalFile.addTest('add lines', function() {
     Unit.assertArrayEquals(normalFile.textFile.getLines(), ['test1', 'test2', 'test3', 'test4', 'test5']);
 });
 
+normalFile.addTest('add lines at front', function() {
+    Unit.assertTrue(normalFile.textFile.addLine('test4', true));
+    Unit.assertArrayEquals(normalFile.textFile.getLines(), ['test4', 'test1', 'test2', 'test3']);
+
+    Unit.assertTrue(normalFile.textFile.addLine('test5', true));
+    Unit.assertArrayEquals(normalFile.textFile.getLines(), ['test5', 'test4', 'test1', 'test2', 'test3']);
+});
+
 normalFile.addTest('modify lines', function() {
     Unit.assertTrue(normalFile.textFile.modifyLine('test2', 'test4'));
     Unit.assertArrayEquals(normalFile.textFile.getLines(), ['test1', 'test4', 'test3']);

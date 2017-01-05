@@ -103,9 +103,13 @@ const JsTextFile = new Lang.Class({
         return true;
     },
 
-    addLine: function(text) {
+    addLine: function(text, atFront) {
         if (!this.exists()) {
             return false;
+        }
+        if (atFront === true) {
+            this.lines.unshift(text);
+            return true;
         }
         this.lines.push(text);
         return true;
