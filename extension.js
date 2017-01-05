@@ -270,7 +270,8 @@ const TodoTxtManager = new Lang.Class({
     _refresh: function() {
         // Clear
         this.menu.removeAll();
-        this.menu.clearBottomSection();
+        this.menu.clearSection('top');
+        this.menu.clearSection('bottom');
 
         let todoFile = null;
         // Sync
@@ -301,12 +302,15 @@ const TodoTxtManager = new Lang.Class({
         }
 
         if (this.showNewTaskEntry) {
-            this.menu.bottomSection.add((new PopupMenu.PopupSeparatorMenuItem()).actor);
+            let section = 'bottom';
+            if (this.insertTaskAtTop === true) {
+                section = 'top';
+            }
             let newTaskSection = new PopupMenu.PopupMenuSection();
             this._createNewTaskEntry();
             newTaskSection.actor.add_actor(this.newTask);
             newTaskSection.actor.add_style_class_name('newTaskSection');
-            this.menu.bottomSection.add(newTaskSection.actor);
+            this.menu.addToSection(section, newTaskSection.actor);
             this.menu.connect('open-state-changed', Lang.bind(this, function(open) {
                 if (open) {
                     this.newTask.grab_key_focus();
@@ -315,7 +319,6 @@ const TodoTxtManager = new Lang.Class({
         }
 
         if (this.showOpenInTextEditor) {
-            this.menu.bottomSection.add((new PopupMenu.PopupSeparatorMenuItem()).actor);
             let editorSection = new PopupMenu.PopupMenuSection();
             let editorButton = new PopupMenu.PopupMenuItem(_('Open todo.txt file in text editor'));
             editorButton.connect('activate', Lang.bind(this, function(object, event) {
@@ -332,7 +335,7 @@ const TodoTxtManager = new Lang.Class({
                 }
             }));
             editorSection.addMenuItem(editorButton);
-            this.menu.bottomSection.add(editorSection.actor);
+            this.menu.addToSection('bottom', editorSection.actor);
         }
 
         if (this.menu.isOpen) {
@@ -581,7 +584,8 @@ const TodoTxtManager = new Lang.Class({
             this._createDefaultFiles();
         }));
         this.menu.removeAll();
-        this.menu.clearBottomSection();
+        this.menu.clearSection('top');
+        this.menu.clearSection('bottom');
         this.menu.addMenuItem(errorItem);
         this.menu.addMenuItem(chooseItem);
         this.menu.addMenuItem(createItem);

@@ -7,7 +7,9 @@ const St = imports.gi.St;
 const ScrollablePopupMenu = new Lang.Class({
     Name: 'ScrollablePopupMenu',
     Extends: PopupMenu.PopupMenu,
-    bottomSection: null,
+    _topSection: null,
+    _bottomSection: null,
+    _validSections: ['top', 'bottom'],
 
     _init: function(sourceActor, arrowAlignment, arrowSide, logger) {
         PopupMenu.PopupMenuBase.prototype._init.call(this, sourceActor, 'popup-menu-content');
@@ -34,8 +36,6 @@ const ScrollablePopupMenu = new Lang.Class({
         this.scroller.add_actor(this.box);
         this.boxlayout.add(this.scroller);
 
-        this._addBottomSection();
-
         this.actor._delegate = this;
         this.actor.style_class = 'popup-menu-boxpointer';
 
@@ -50,27 +50,118 @@ const ScrollablePopupMenu = new Lang.Class({
         this._childMenus = [];
     },
 
-    _addBottomSection: function() {
-        this.bottomSection = new St.BoxLayout({
-            vertical: true,
-            style_class: 'bottomSection'
-        });
-        this.boxlayout.add(this.bottomSection);
+    _isValidSection: function(name) {
+        if (this._validSections.indexOf(name) != -1) {
+            return true;
+        }
+        return false;
     },
 
-    clearBottomSection: function() {
-        if (this.bottomSection !== null) {
-            this.bottomSection.destroy();
+    _getSectionName: function(name) {
+        return '_' + this._getStyleName(name);
+    },
+
+    _getStyleName: function(name) {
+        if (!this._isValidSection(name)) {
+            this._logger.error('Tried to get invalid style name: ' + name);
+            return 'invalidSection';
         }
-        this._addBottomSection();
+        return name + 'Section';
+    },
+
+    _addSectionBefore: function(name, sibling) {
+        this._addSection(name, true, sibling);
+    },
+
+    _addSectionAfter: function(name, sibling) {
+        this._addSection(name, false, sibling);
+    },
+
+    _addSection: function(name, before, sibling) {
+        if (!this._isValidSection(name)) {
+            this._logger.error('Tried to add invalid section: ' + name);
+            return;
+        }
+        let sectionName = this._getSectionName(name);
+        this[sectionName] = new St.BoxLayout({
+            vertical: true,
+            style_class: this._getStyleName(name)
+        });
+        if (before === true) {
+            this.boxlayout.insert_child_below(this[sectionName], sibling);
+        }
+        else {
+            this.boxlayout.insert_child_above(this[sectionName], sibling);
+        }
+    },
+
+    clearSection: function(name) {
+        if (!this._isValidSection(name)) {
+            this._logger.error('Tried to clear invalid section: ' + name);
+            return;
+        }
+        let sectionName = this._getSectionName(name);
+        if (this[sectionName] !== null) {
+            this[sectionName].destroy();
+            this[sectionName] = null;
+        }
+    },
+
+    _sectionHasVisibleChildren: function(name) {
+        if (!this._isValidSection(name)) {
+            this._logger.error('Tried to get visibility for invalid section: ' + name);
+            return false;
+        }
+        if (this[this._getSectionName(name)] === null) {
+            return false;
+        }
+        return this[this._getSectionName(name)].get_children().some(function(child) {
+            return child.visible;
+        });
     },
 
     isEmpty: function() {
-        let bottomHasVisibleChildren = this.bottomSection.get_children().some(function(child) {
-            return child.visible;
-        });
-        return !bottomHasVisibleChildren && PopupMenu.PopupMenuBase.prototype.isEmpty.call(this);
+        let bottomHasVisibleChildren = this._sectionHasVisibleChildren('bottom');
+        let topHasVisibleChildren = this._sectionHasVisibleChildren('top');
+        return !bottomHasVisibleChildren && !topHasVisibleChildren &&
+            PopupMenu.PopupMenuBase.prototype.isEmpty.call(this);
     },
+
+    _addSectionDelimiter: function(name) {
+        if (!this._isValidSection(name)) {
+            this._logger.error('Tried to add delimiter to invalid section ' + name);
+            return;
+        }
+        this[this._getSectionName(name)].add((new PopupMenu.PopupSeparatorMenuItem()).actor);
+    },
+
+    addToSection: function(section, actor) {
+        if (!this._isValidSection(section)) {
+            this._logger.error('Tried to add actor to invalid section ' + section);
+            return;
+        }
+        if (this[this._getSectionName(section)] === null) {
+            if (section == 'bottom') {
+                this._addSectionAfter('bottom', this.scroller);
+            }
+            else if (section == 'top') {
+                this._addSectionBefore('top', this.scroller);
+            }
+        }
+        if (!this._sectionHasVisibleChildren(section)) {
+            this._addSectionDelimiter(section);
+        }
+        if (section == 'bottom') {
+            this._bottomSection.add(actor);
+            return;
+        }
+        if (section == 'top') {
+            let lastChild = this._topSection.get_last_child();
+            this._topSection.insert_child_below(actor, lastChild);
+            return;
+        }
+    },
+
 
     _getHeight: function(preferred, parent_before, parent_after) {
         if ((preferred < parent_after) && (parent_before != parent_after)) {
