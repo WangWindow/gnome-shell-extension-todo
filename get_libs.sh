@@ -17,6 +17,11 @@ export_revision() {
         echo "No export directory specified"
         exit 1
     fi
+    vcs-tool --repository "$REPO" --rev "$REV" --find-revision-number 2> /dev/null
+    if [ "$?" != "0" ]; then
+        echo "Revision not found locally, removing cached version"
+        rm -rf "$(vcs-tool --repository "$REPO" --find-directory)"
+    fi
     vcs-tool --repository "$REPO" --rev "$REV" --export "$EXPORT"
 }
 
