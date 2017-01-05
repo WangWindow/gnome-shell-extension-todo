@@ -15,6 +15,7 @@ function getDefaultLogger() {
     logger.addLevel('detail', '[DETAIL ]', Shared.LOG_DETAIL);
     logger.addLevel('debug', '[DEBUG  ]', Shared.LOG_DEBUG);
     logger.addLevel('flow', '[FLOW   ]', Shared.LOG_FLOW);
+    logger.setAddNewLine(false);
     if (getDefaultLogger.caller.name != 'enable') {
         logger.warning('Using default logger instead of injected one');
     }
