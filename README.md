@@ -46,7 +46,7 @@ Preferences:
 ##Installation
 The preferred way is to use [the Gnome extensions web page](https://extensions.gnome.org/extension/570/todotxt/)
 
-If you cannot use that site or want to use the latest code, you can follow these instructions:
+If you cannot use that site or want to use the latest code, you can follow the instructions below.
 
 * Obtain the source code, either by cloning the repository or by downloading a tarball from ["Downloads/Tags" on the
   Bitbucket page](https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com/downloads#tag-downloads)
@@ -55,12 +55,12 @@ If you cannot use that site or want to use the latest code, you can follow these
 * Make sure the following dependencies are installed on your system:
     * glib-compile-schemas (In Debian, this is provided by the package libglib2.0-bin, check your distro's documentation for the correct package for your case)
     * python
-    * The python modules mentioned in the file requirements.txt (If you use pip, you can do pip install -r
-    requirements.txt)
+    * The python modules mentioned in the file requirements.txt (If you use pip, you can do pip install -r requirements.txt). Note that additional requirements might be necessary for these. This depends on your system, so it's hard to provide a complete list (a web search engine like [google](https://encrypted.google.com) or [duckduckgo](https://duckduckgo.com) might help you if necessary), but some examples include:
+        * For debian testing: libxml2-dev, libxslt-dev, zlib1g-dev
+        * For Fedora 25: redhat-rpm-config
 * Run "make install"
 * Enable the extension with gnome-tweak-tool
 * Configure the extension with gnome-shell-extension-preferences
-
 
 ##Contributing
 If you want to contribute to the extension, you have several options:
