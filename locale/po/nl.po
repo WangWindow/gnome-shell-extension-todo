@@ -1,12 +1,13 @@
 # todo.txt gnome-shell extension translation file
-# This file is distributed under the same license as the todo.txt gnome-shell extension.
+# This file is distributed under the same license as the todo.txt gnome-shell extension package.
 # Translators:
-# Bart Libert <bart.libert@gmail.com>, 2015-2016
+# Bart Libert <bart.libert@gmail.com>, 2015-2017
 msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2016-08-17 14:35+0200\n"
+"POT-Creation-Date: 2017-04-13 15:58+0200\n"
+"PO-Revision-Date: 2017-04-13 16:05+0200\n"
 "Last-Translator: Bart Libert <bart.libert@gmail.com>\n"
 "Language-Team: Dutch (http://www.transifex.com/bart-libert/todotxt-gnome-shell-extension/language/nl/)\n"
 "MIME-Version: 1.0\n"
@@ -23,68 +24,68 @@ msgstr "%(file) kan niet geschreven worden. Controleer zijn permissies"
 msgid "An error occured while writing to %(file): %(error)"
 msgstr "Er is een fout opgetreden bij het schrijven naar %(file): %(error)"
 
-#: ../extension.js:135
+#: ../extension.js:137
 msgid "New task..."
 msgstr "Nieuwe taak..."
 
-#: ../extension.js:312
+#: ../extension.js:323
 msgid "Open todo.txt file in text editor"
 msgstr "Open todo.txt file in tekstbewerker"
 
-#: ../extension.js:319
+#: ../extension.js:330
 msgid "Cannot open file"
 msgstr "Kan bestand niet openen"
 
-#: ../extension.js:321
+#: ../extension.js:332
 msgid ""
 "An error occured while trying to launch the default text editor: %(error)"
 msgstr "Er is een fout opgetreden bij het starten van de standaardtekstbewerker: %(error)"
 
-#: ../extension.js:403
+#: ../extension.js:417
 msgid "Ungrouped"
 msgstr "Ongegroepeerd"
 
-#: ../extension.js:524
+#: ../extension.js:538
 msgid "Use existing file"
 msgstr "Gebruik bestaand bestand"
 
-#: ../extension.js:529
+#: ../extension.js:543
 msgid "Create new file"
 msgstr "Maak nieuw bestand"
 
-#: ../extension.js:535
+#: ../extension.js:549
 msgid "Open settings"
 msgstr "Open instellingen"
 
-#: ../extension.js:539
+#: ../extension.js:553
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: ../extension.js:542
+#: ../extension.js:556
 msgid "%(file) exists already"
 msgstr "%(file) bestaat al"
 
-#: ../extension.js:543
+#: ../extension.js:557
 msgid "Please choose what you want to do"
 msgstr "Kies wat je wil doen"
 
-#: ../extension.js:561
+#: ../extension.js:575
 msgid "No valid %(filename) file specified"
 msgstr "Geen geldig %(filename) bestand opgegeven"
 
-#: ../extension.js:562
+#: ../extension.js:576
 msgid "Select location in settings"
 msgstr "Locatie selecteren in de installingen"
 
-#: ../extension.js:567
+#: ../extension.js:581
 msgid "Create todo.txt and done.txt file in %(path)"
 msgstr "Maak todo.txt en done.txt bestanden aan in de map %(path)"
 
-#: ../extension.js:812 ../extension.js:870
+#: ../extension.js:837 ../extension.js:895
 msgid "Error writing file"
 msgstr "Fout bij het schrijven van een bestand"
 
-#: ../extension.js:823 ../extension.js:877
+#: ../extension.js:848 ../extension.js:902
 msgid "Unknown error during file write: %(error)"
 msgstr "Onbekende fout bij het schrijven van een bestand: %(error)"
 
@@ -108,7 +109,7 @@ msgstr "Verlaag prioriteit %(task)"
 msgid "Archive %(task)"
 msgstr "Archiveer %(task)"
 
-#: ../todoMenuItem.js:211 ../todoMenuItem.js:456
+#: ../todoMenuItem.js:211 ../todoMenuItem.js:457
 msgid "Delete %(task)"
 msgstr "Verwijder %(task)"
 
@@ -120,11 +121,11 @@ msgstr "Vouw %(task) uit"
 msgid "Mark %(task) as done"
 msgstr "Markeer %(task) als gedaan"
 
-#: ../todoMenuItem.js:478
+#: ../todoMenuItem.js:479
 msgid "Undo delete %(task)"
 msgstr "%(task) niet verwijderen"
 
-#: ../todoMenuItem.js:488
+#: ../todoMenuItem.js:489
 msgid "Are you sure?"
 msgstr "Weet je het zeker?"
 
@@ -217,6 +218,14 @@ msgid "Open task list"
 msgstr "Takenlijst openen"
 
 # settings.json
+msgid "Bottom of the file"
+msgstr "Onderaan het bestand"
+
+# settings.json
+msgid "Keep open menu after adding new task"
+msgstr "Menu openhouden na toevoegen taak"
+
+# settings.json
 msgid "Top Bar"
 msgstr "Bovenbalk"
 
@@ -225,8 +234,40 @@ msgid "Files"
 msgstr "Bestanden"
 
 # settings.json
+msgid ""
+"Templates can contain the following patterns: \n"
+"\t{undone}: number of tasks that are not completed yet\n"
+"\t{unarchived}: number of tasks that are not archived yet\n"
+"\n"
+"If you surround an expression with pipe characters (|), the pattern will be mathematically evaluated after the replacements have been done.\n"
+"For example: '{unarchived}-{undone}' will render as '3-2' for 3 unarchived and 2 undone tasks, but '|{unarchived}-{undone}| will render as '1'\n"
+"\n"
+"\n"
+"You can also use a prefix to pad a number.\n"
+"The prefix consists of three elements:\n"
+"\tA number indicating the desired width. If the number is wider, no padding will be done\n"
+"\tA letter indicating the padding direction:\n"
+"\t\tl: Pad left\n"
+"\t\tr: Pad right\n"
+"\t\tL: Pad at both sides, but more at left side if uneven padding\n"
+"\t\tR: Pad at both sides, but more at right side if uneven padding\n"
+"\tThe character to pad with (optional, default is a space)\n"
+"\tA ':' to split the prefix and the wildcard\n"
+"\n"
+"Examples:\n"
+"\t{3lx:undone} will render as xx2 for 2 undone tasks\n"
+"\t{4R0:unarchived} will render as 0300 if there are 3 unarchived tasks"
+msgstr "Sjablonen kunnen de volgende patronen bevatten: \n\t{undone}: aantal niet-gedane taken\n\t{unarchived}: aantal niet-gearchiveerde taken\n\nAls je een tekstdeel tussen sluistekens (|) zet, zal het patroon wiskundig geëvalueerd worden nadat de vervangingen zijn uitgevoerd\nBijvoorbeeld: '{unarchived}-{undone}' zal getoond worden als '3-2' voor 3 niet-gearchiveerde en 2 niet-gedane taken, maar '|{unarchived}-{hidden}|' zal getoond worden als '1'\n\n\nJe kan ook een voorvoegsel gebruiken om een getal uit te vullen.\nHet voorvoegsel bestaat uit drie elementen:\n\tEen getal om de gewenste breedte aan te geven. Als het getal breder is, wordt er geen uitvulling toegepast\n\tEen letter om de uitvulrichting te kiezen:\n\t\tl: Links uitvullen\n\t\tr: Rechts uitvullen\n\t\tL: Uitvullen aan beide kanten, maar meer aan de linkerkant indien ongelijk\n\t\tR: Uitvullen aan beide kanten, maar meer aan de rechterkant indien ongelijk\n\tHet karakter om mee uit te vullen (optioneel, standaard een spatie)\n\tEen ':' tussen het voorvoegsel en het sjabloon\n\nVoorbeelden:\n\t{3lx:undone} zal getoond worden als xx2 als er 2 niet-gedane taken zijn\n\t{4R0:unarchived} zal getoond worden als 0300 als er 3 niet-gearchiveerde taken zijn"
+
+# settings.json
 msgid "Hide if pattern is zero"
 msgstr "Verbergen als sjabloon nul is"
+
+# settings.json
+msgid ""
+"Where in the text-file the new task will be added. Also moves insert box to "
+"the top of the interface."
+msgstr "Waar in het tekstbestand de nieuwe taak toegevoegd wordt. Heeft ook invloed op de positie van het invoerveld."
 
 # settings.json
 msgid "Scroll up/down to contract/expand"
@@ -337,6 +378,10 @@ msgid "The way that tasks with different priorities are displayed"
 msgstr "De manier waarop taken met verschillende prioriteiten weergegeven worden"
 
 # settings.json
+msgid "Location to insert new task"
+msgstr "Locatie van nieuwe taken"
+
+# settings.json
 msgid ""
 "If the hidden extension is enabled, tasks containing 'h:1' will not be shown"
 msgstr "Als de verborgen taken uitbreiding aanstaat, zullen taken die 'h:1' bevatten niet getoond worden"
@@ -394,6 +439,10 @@ msgid ""
 msgstr "Of er een menu-element wordt getoond om het todo.txt-bestand te openen in het standaard tekstbewerkingsprogramma"
 
 # settings.json
+msgid "Behavior"
+msgstr "Gedrag"
+
+# settings.json
 msgid "Method to expand/contract truncated tasks"
 msgstr "In-/uitvouwmethode voor ingekorte taken "
 
@@ -423,6 +472,12 @@ msgid ""
 "\n"
 "Note that padding and | cannot be used for the zero-matching pattern"
 msgstr "\n\nMerk op dat uitvullen en | niet gebruikt kunnen worden voor het nulsjabloon"
+
+# settings.json
+msgid ""
+"Keeps open the tasks menu after a new task is added. The new task entry will"
+" be focused"
+msgstr "Nadat een nieuwe taak is toegevoegd, blijft het menu open. Het invoerveld krijgt focus."
 
 # settings.json
 msgid "Whether tasks with a certain priority are shown in a specific style"
@@ -467,6 +522,10 @@ msgid "Keep with pri: prefix"
 msgstr "Behouden met prefix pri:"
 
 # settings.json
+msgid "Top of the file"
+msgstr "Bovenaan het bestand"
+
+# settings.json
 msgid "Keep as is (non-standard)"
 msgstr "Niets aanpassen (niet standaard)"
 
@@ -479,8 +538,12 @@ msgid "When URLs are detected in a task, they will be displayed in this color"
 msgstr "Wanneer URLs gedetecteerd worden in een taak, zullen ze in deze kleur getoond worden"
 
 # settings.json
-msgid "Color for detected URLs"
-msgstr "Kleur voor gedetecteerd URLs"
+msgid "Levels"
+msgstr "Niveaus"
+
+# settings.json
+msgid "No grouping"
+msgstr "Niet groeperen"
 
 # settings.json
 msgid "If this is true, an icon will be shown in the top bar"
@@ -496,32 +559,6 @@ msgstr "Locatie van todo.txt"
 
 # settings.json
 msgid ""
-"Templates can contain the following patterns: \n"
-"\t{undone}: number of tasks that are not completed yet\n"
-"\t{unarchived}: number of tasks that are not archived yet\n"
-"\n"
-"If you surround an expression with pipe characters (|), the pattern will be mathematically evaluated after the replacements have been done.\n"
-"For example: '{unarchived}-{undone}' will render as '3-2' for 3 unarchived and 2 undone tasks, but '|{unarchived}-{undone}| will render as '1'\n"
-"\n"
-"\n"
-"You can also use a prefix to pad a number.\n"
-"The prefix consists of three elements:\n"
-"\tA number indicating the desired width. If the number is wider, no padding will be done\n"
-"\tA letter indicating the padding direction:\n"
-"\t\tl: Pad left\n"
-"\t\tr: Pad right\n"
-"\t\tL: Pad at both sides, but more at left side if uneven padding\n"
-"\t\tR: Pad at both sides, but more at right side if uneven padding\n"
-"\tThe character to pad with (optional, default is a space)\n"
-"\tA ':' to split the prefix and the wildcard\n"
-"\n"
-"Examples:\n"
-"\t{3lx:undone} will render as xx2 for 2 undone tasks\n"
-"\t{4R0:unarchived} will render as 0300 if there are 3 unarchived tasks"
-msgstr "Sjablonen kunnen de volgende patronen bevatten: \n\t{undone}: aantal niet-gedane taken\n\t{unarchived}: aantal niet-gearchiveerde taken\n\nAls je een tekstdeel tussen sluistekens (|) zet, zal het patroon wiskundig geëvalueerd worden nadat de vervangingen zijn uitgevoerd\nBijvoorbeeld: '{unarchived}-{undone}' zal getoond worden als '3-2' voor 3 niet-gearchiveerde en 2 niet-gedane taken, maar '|{unarchived}-{hidden}|' zal getoond worden als '1'\n\n\nJe kan ook een voorvoegsel gebruiken om een getal uit te vullen.\nHet voorvoegsel bestaat uit drie elementen:\n\tEen getal om de gewenste breedte aan te geven. Als het getal breder is, wordt er geen uitvulling toegepast\n\tEen letter om de uitvulrichting te kiezen:\n\t\tl: Links uitvullen\n\t\tr: Rechts uitvullen\n\t\tL: Uitvullen aan beide kanten, maar meer aan de linkerkant indien ongelijk\n\t\tR: Uitvullen aan beide kanten, maar meer aan de rechterkant indien ongelijk\n\tHet karakter om mee uit te vullen (optioneel, standaard een spatie)\n\tEen ':' tussen het voorvoegsel en het sjabloon\n\nVoorbeelden:\n\t{3lx:undone} zal getoond worden als xx2 als er 2 niet-gedane taken zijn\n\t{4R0:unarchived} zal getoond worden als 0300 als er 3 niet-gearchiveerde taken zijn"
-
-# settings.json
-msgid ""
 "Tasks that don't have the grouping priority can be put in a special "
 "'ungrouped' group, or shown outside any groups"
 msgstr "Taken die niet gegroepeerd kunnen worden, worden in een speciale 'niet gegroepeerde' groep geplaatst"
@@ -531,8 +568,8 @@ msgid "Show number of tasks in group"
 msgstr "Toon aantal taken in een groep"
 
 # settings.json
-msgid "No grouping"
-msgstr "Niet groeperen"
+msgid "Color for detected URLs"
+msgstr "Kleur voor gedetecteerd URLs"
 
 # settings.json
 msgid "Flow"
