@@ -746,6 +746,7 @@ const TodoTxtManager = new Lang.Class({
 
     onShortcutChanged: function() {
         this._removeKeyBinding(openKey);
+        this._installShortcuts();
         this._loadSettings();
     },
 
