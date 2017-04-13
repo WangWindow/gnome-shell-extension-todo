@@ -1,12 +1,14 @@
 # Changelog
 
-## vxx "Toto"
+## v22 "Toto"
 * Style fixes to work better with different shell themes
 * Removed support for Gnome versions below 3.10
 * Slight change in behaviour of priority buttons: they now loop around in all cases
 * Keep open the tasks menu after a new task is added (can be disabled in settings)
 * Possibility to choose the location of new tasks: on top or on bottom of the file
 * Location of "new task entry" reflects insert location setting
+* Bugfix: When a shorcut was changed in the settings, the old one was removed, but the new one was not used
+* Gnome 3.24 compatibility
 
 ## v21 "Carla"
 * Last version with support for Gnome versions below 3.10
