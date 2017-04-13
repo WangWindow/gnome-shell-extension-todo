@@ -16,9 +16,6 @@ function getDefaultLogger() {
     logger.addLevel('debug', '[DEBUG  ]', Shared.LOG_DEBUG);
     logger.addLevel('flow', '[FLOW   ]', Shared.LOG_FLOW);
     logger.setAddNewLine(false);
-    if (getDefaultLogger.caller.name != 'enable') {
-        logger.warning('Using default logger instead of injected one');
-    }
     return logger;
 }
 
@@ -71,5 +68,24 @@ function getFirstExistingIcon(names) {
     }
     return '';
 }
+
+function getDottedChild(object, string) {
+    return string.split('.').reduce(function(accumulator, value) {
+        if (Object.prototype.hasOwnProperty.call(accumulator, value) && isValid(accumulator, value)) {
+            return accumulator[value];
+        }
+        return null;
+    }, object);
+}
+
+function getFirstValidChild(object, candidateChildren) {
+    for (let i = 0, len = candidateChildren.length; i < len; i++) {
+        if (isValid(getDottedChild(object, candidateChildren[i]))) {
+            return getDottedChild(object, candidateChildren[i]);
+        }
+    }
+    return null;
+}
+
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */

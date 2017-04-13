@@ -201,7 +201,7 @@ const TodoTxtManager = new Lang.Class({
 
     _initSettings: function() {
         let params = {
-            settingsFile: Utils.getDefaultIfInvalid(Extension.path, Extension.metadata.path) +
+            settingsFile: Utils.getFirstValidChild(Extension, ['path', 'metadata.path']) +
                 '/settings.json',
             schema: this.schema,
             logger: this.logger
@@ -925,7 +925,7 @@ const TodoTxtManager = new Lang.Class({
 function enable() {
     let logger = Utils.getDefaultLogger();
 
-    let path = Utils.getDefaultIfInvalid(Extension.path, Extension.metadata.path);
+    let path = Utils.getFirstValidChild(Extension, ['path', 'metadata.path']);
     let theme = imports.gi.Gtk.IconTheme.get_default();
     theme.append_search_path(path + '/icons');
 

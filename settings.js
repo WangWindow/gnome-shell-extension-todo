@@ -423,17 +423,17 @@ const Settings = new Lang.Class({
     },
 
     _isContainer: function(element) {
-        if (element.type == 'category') {
+        if (Object.prototype.hasOwnProperty.call(element, 'type') && element.type == 'category') {
             return true;
         }
         return this._isSubcontainer(element);
     },
 
     _isSubcontainer: function(element) {
-        if (element.type == 'subcategory') {
+        if (Object.prototype.hasOwnProperty.call(element, 'type') && element.type == 'subcategory') {
             return true;
         }
-        if (element.type == 'subsection') {
+        if (Object.prototype.hasOwnProperty.call(element, 'type') && element.type == 'subsection') {
             return true;
         }
         return false;
@@ -467,7 +467,7 @@ const Settings = new Lang.Class({
     },
 
     _getSetting: function(name, inCategory) {
-        let searchRoot = Utils.getDefaultIfInvalid(this._loadedSettings[inCategory], this._loadedSettings);
+        let searchRoot = Utils.getFirstValidChild(this, ['_loadedSettings.inCategory', '_loadedSettings']);
         let [setting, category, subcontainer] = this._recursiveSearch(name, searchRoot);
         if (setting === null) {
             this.logger.info('Non-existing setting requested: ' + name);
