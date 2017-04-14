@@ -1,5 +1,8 @@
 # Changelog
 
+## v23
+* Bugfix for Toto: Update metadata to indicate 3.24 compatibility
+
 ## v22 "Toto"
 * Style fixes to work better with different shell themes
 * Removed support for Gnome versions below 3.10
