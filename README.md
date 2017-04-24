@@ -87,6 +87,8 @@ Translators:
 gmg (Chinese)
 Nuno Martins (Portuguese)
 jonnius (German)
+Maestroschan (French)
+
 
 Interface mock-ups:
 Stephen Michel
