@@ -5,6 +5,7 @@ const Lang = imports.lang;
 const Params = imports.misc.params;
 const PopupMenu = imports.ui.popupMenu;
 const St = imports.gi.St;
+const GrabHelper = imports.ui.grabHelper;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Shared = Extension.imports.sharedConstants;
@@ -154,8 +155,7 @@ var TodoMenuItem = new Lang.Class({
         if (this.settings.get('show-done-or-archive-button')) {
             if (!this.task.complete) {
                 this._addDoneButton();
-            }
-            else {
+            } else {
                 this._addArchiveButton();
             }
         }
@@ -233,8 +233,7 @@ var TodoMenuItem = new Lang.Class({
         expandButton.connect('clicked', Lang.bind(this, function() {
             if (this.labelExpanded) {
                 this.contractLabel();
-            }
-            else {
+            } else {
                 this.expandLabel();
             }
         }));
@@ -343,6 +342,8 @@ var TodoMenuItem = new Lang.Class({
         }
 
         this.label.add_style_class_name('todo-txt-task-label');
+        this.grabHelper = new GrabHelper.GrabHelper(this);
+        this.grabHelper.addActor(this);
     },
 
     setActive: function(active) {
@@ -351,8 +352,7 @@ var TodoMenuItem = new Lang.Class({
             this.active = active;
             if (active) {
                 this.actor.add_style_class_name('selected');
-            }
-            else {
+            } else {
                 this.actor.remove_style_class_name('selected');
                 // Remove the CSS active state if the user press the button and
                 // while holding moves to another menu item, so we don't paint all items.
@@ -438,6 +438,7 @@ var TodoMenuItem = new Lang.Class({
         }));
         this.actor.insert_child_at_index(this.editTask, 1);
         this.editTask.clutter_text.grab_key_focus();
+        // this.grabHelper.grab({ actor: this.editTask, focus: this.editTask, onUngrab: Lang.bind(this, this.exitEditMode) });
     },
 
     _createYesButton: function() {

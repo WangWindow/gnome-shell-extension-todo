@@ -1,5 +1,8 @@
 # Changelog
 
+## v24
+* Gnome 3.26 compatibility
+
 ## v23
 * Bugfix for Toto: Update metadata to indicate 3.24 compatibility
 

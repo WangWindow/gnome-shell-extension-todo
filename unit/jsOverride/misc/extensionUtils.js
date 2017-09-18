@@ -1,24 +1,40 @@
-const Gio = imports.gi.Gio;
-const ShellJS = imports.gi.ShellJS;
+// -*- mode: js; js-indent-level: 4; indent-tabs-mode: nil -*-
 
-const ExtensionType = {
+// Common utils for the extension system and the extension
+// preferences tool
+
+const Lang = imports.lang;
+const Signals = imports.signals;
+
+const Gio = imports.gi.Gio;
+
+var ExtensionType = {
     SYSTEM: 1,
     PER_USER: 2
 };
 
-const uuid = 'todo.txt@bart.libert.gmail.com';
+// Maps uuid -> metadata object
+var extensions = {};
 
-var _extension = null;
-
+/**
+ * getCurrentExtension:
+ *
+ * Returns the current extension, or null if not called from an extension.
+ */
 function getCurrentExtension() {
-    let stack = (new Error()).stack;
+    let stack = (new Error()).stack.split('\n');
+    let extensionStackLine;
 
-    // Assuming we're importing this directly from an extension (and we shouldn't
-    // ever not be), its UUID should be directly in the path here.
-    let extensionStackLine = stack.split('\n')[1];
-    if (!extensionStackLine) {
-        throw new Error('Could not find current extension');
+    // Search for an occurrence of an extension stack frame
+    // Start at 1 because 0 is the stack frame of this function
+    for (let i = 1; i < stack.length; i++) {
+        if (stack[i].indexOf('/gnome-shell/extensions/') > -1) {
+            extensionStackLine = stack[i];
+            break;
+        }
     }
+    if (!extensionStackLine)
+        return null;
 
     // The stack line is like:
     //   init([object Object])@/home/user/data/gnome-shell/extensions/u@u.id/prefs.js:8
@@ -27,25 +43,50 @@ function getCurrentExtension() {
     // module scope, the first field is blank:
     //   @/home/user/data/gnome-shell/extensions/u@u.id/prefs.js:8
     let match = new RegExp('@(.+):\\d+').exec(extensionStackLine);
-    if (!match) {
-        throw new Error('Could not find current extension');
-    }
+    if (!match)
+        return null;
 
     let path = match[1];
     let file = Gio.File.new_for_path(path);
 
-    // Walk up the directory tree, looking for an extesion with
+    // Walk up the directory tree, looking for an extension with
     // the same UUID as a directory name.
-    while (file !== null) {
-        if (file.get_basename() == uuid) {
-            break;
-        }
+    while (file != null) {
+        let extension = extensions[file.get_basename()];
+        if (extension !== undefined)
+            return extension;
         file = file.get_parent();
     }
 
+    return null;
+}
+
+/**
+ * versionCheck:
+ * @required: an array of versions we're compatible with
+ * @current: the version we have
+ *
+ * Check if a component is compatible for an extension.
+ * @required is an array, and at least one version must match.
+ * @current must be in the format <major>.<minor>.<point>.<micro>
+ * <micro> is always ignored
+ * <point> is ignored if <minor> is even (so you can target the
+ * whole stable release)
+ * <minor> and <major> must match
+ * Each target version must be at least <major> and <minor>
+ */
+function versionCheck(required, current) {
+    return true;
+}
+
+function isOutOfDate(extension) {
+    return false;
+}
+
+function createExtensionObject(uuid, dir, type) {
     let info;
 
-    let metadataFile = file.get_child('metadata.json');
+    let metadataFile = dir.get_child('metadata.json');
     if (!metadataFile.query_exists(null)) {
         throw new Error('Missing metadata.json');
     }
@@ -53,15 +94,13 @@ function getCurrentExtension() {
     let metadataContents, success, tag;
     try {
         [success, metadataContents, tag] = metadataFile.load_contents(null);
-    }
-    catch (e) {
+    } catch (e) {
         throw new Error('Failed to load metadata.json: ' + e);
     }
     let meta;
     try {
         meta = JSON.parse(metadataContents);
-    }
-    catch (e) {
+    } catch (e) {
         throw new Error('Failed to parse metadata.json: ' + e);
     }
 
@@ -81,18 +120,55 @@ function getCurrentExtension() {
 
     extension.metadata = meta;
     extension.uuid = meta.uuid;
-    extension.type = ExtensionType.PER_USER;
-    extension.dir = file;
-    extension.path = file.get_path();
+    extension.type = type;
+    extension.dir = dir;
+    extension.path = dir.get_path();
     extension.error = '';
-    extension.hasPrefs = file.get_child('prefs.js').query_exists(null);
-    extension.imports = extension.path;
+    extension.hasPrefs = dir.get_child('prefs.js').query_exists(null);
 
-    _extension = extension;
-    ShellJS.add_extension_importer('imports.misc.extensionUtils._extension', 'imports', extension.path);
-    _extension = null;
+    extensions[uuid] = extension;
 
     return extension;
 }
 
-/* vi: set expandtab tabstop=4 shiftwidth=4: */
+function installImporter(extension) {
+    let oldSearchPath = imports.searchPath.slice();  // make a copy
+    imports.searchPath = [extension.dir.get_parent().get_path()];
+    // importing a "subdir" creates a new importer object that doesn't affect
+    // the global one
+    extension.imports = imports[extension.uuid];
+    imports.searchPath = oldSearchPath;
+}
+
+var ExtensionFinder = new Lang.Class({
+    Name: 'ExtensionFinder',
+
+    _loadExtension: function(extensionDir, info, perUserDir) {
+        let fileType = info.get_file_type();
+        if (fileType != Gio.FileType.DIRECTORY)
+            return;
+        let uuid = info.get_name();
+        let existing = extensions[uuid];
+        if (existing) {
+            log('Extension %s already installed in %s. %s will not be loaded'.format(uuid, existing.path, extensionDir.get_path()));
+            return;
+        }
+
+        let extension;
+        let type = extensionDir.has_prefix(perUserDir) ? ExtensionType.PER_USER
+                                                       : ExtensionType.SYSTEM;
+        try {
+            extension = createExtensionObject(uuid, extensionDir, type);
+        } catch(e) {
+            logError(e, 'Could not load extension %s'.format(uuid));
+            return;
+        }
+        this.emit('extension-found', extension);
+    },
+
+    scanExtensions: function() {
+        let perUserDir = Gio.File.new_for_path(global.userdatadir);
+        this._loadExtension(Gio.File.new_for_path('.'), Gio.File.new_for_path('.'), perUserDir)
+    }
+});
+Signals.addSignalMethods(ExtensionFinder.prototype);
