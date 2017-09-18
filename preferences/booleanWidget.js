@@ -3,7 +3,7 @@ const GObject = imports.gi.GObject;
 const Lang = imports.lang;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 
-const BooleanWidget = new GObject.Class({
+var BooleanWidget = new GObject.Class({
     Name: 'BooleanWidget',
     GTypeName: 'BooleanWidget',
     Extends: Extension.imports.preferences.preferenceWidget.PreferenceWidget,

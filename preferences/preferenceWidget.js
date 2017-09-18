@@ -7,7 +7,7 @@ const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Utils = Extension.imports.utils;
 const _ = imports.gettext.domain('todotxt').gettext;
 
-const PreferenceWidget = new GObject.Class({
+var PreferenceWidget = new GObject.Class({
     Name: 'PreferenceWidget',
     GTypeName: 'PreferenceWidget',
     Extends: Gtk.Box,

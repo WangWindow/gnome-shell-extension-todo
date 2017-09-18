@@ -17,7 +17,7 @@ function buildPrefsWidget() {
     return prefs.buildPrefsWidget();
 }
 
-const Prefs = new Lang.Class({
+var Prefs = new Lang.Class({
     Name: 'Prefs',
     settings: null,
     hiddenTabs: [],

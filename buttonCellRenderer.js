@@ -2,7 +2,7 @@ const Gtk = imports.gi.Gtk;
 const Lang = imports.lang;
 const Signals = imports.signals;
 
-const ButtonCellRenderer = new Lang.Class({
+var ButtonCellRenderer = new Lang.Class({
     Name: 'ButtonCellRenderer',
     Extends: Gtk.CellRendererPixbuf,
 

@@ -8,7 +8,7 @@ const Errors = Extension.imports.errors;
 const File = Extension.imports.jsTextFile.JsTextFile;
 const Utils = Extension.imports.utils;
 
-const Settings = new Lang.Class({
+var Settings = new Lang.Class({
     Name: 'Settings',
     _loadedSettings: null,
     _settings: null,

@@ -13,7 +13,7 @@ const Highlighter = getParentHighlighter();
 const Lang = imports.lang;
 const Util = imports.misc.util;
 
-const TaskURLHighlighter = new Lang.Class({
+var TaskURLHighlighter = new Lang.Class({
     Name: 'TaskURLHighlighter',
     Extends: Highlighter,
     markupFunction: null,

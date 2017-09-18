@@ -3,13 +3,13 @@ const Lang = imports.lang;
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
 
-const TodoTxtErrorTypes = {
+var TodoTxtErrorTypes = {
     TODO_TXT_ERROR: 0,
     FILE_WRITE_PERMISSION_ERROR: 1,
     FILE_WRITE_ERROR: 2
 };
 
-const TodoTxtError = new Lang.Class({
+var TodoTxtError = new Lang.Class({
     Name: 'TodoTxtError',
     type: TodoTxtErrorTypes.TODO_TXT_ERROR,
     message: '',
@@ -25,7 +25,7 @@ const TodoTxtError = new Lang.Class({
     }
 });
 
-const FileWritePermissionError = new Lang.Class({
+var FileWritePermissionError = new Lang.Class({
     Name: 'FileWritePermissionError',
     type: TodoTxtErrorTypes.FILE_WRITE_PERMISSION_ERROR,
     Extends: TodoTxtError,
@@ -36,7 +36,7 @@ const FileWritePermissionError = new Lang.Class({
     }
 });
 
-const FileWriteError = new Lang.Class({
+var FileWriteError = new Lang.Class({
     Name: 'FileWriteError',
     type: TodoTxtErrorTypes.FILE_WRITE_ERROR,
     Extends: TodoTxtError,
@@ -47,7 +47,7 @@ const FileWriteError = new Lang.Class({
     }
 });
 
-const ConfigurationError = new Lang.Class({
+var ConfigurationError = new Lang.Class({
     Name: 'ConfigurationError',
     Extends: TodoTxtError,
     name: 'ConfigurationError'
@@ -59,19 +59,19 @@ const UndefinedTokenError = new Lang.Class({
     name: 'UndefinedTokenError'
 });
 
-const IoError = new Lang.Class({
+var IoError = new Lang.Class({
     Name: 'IoError',
     Extends: TodoTxtError,
     name: 'IoError'
 });
 
-const JsonError = new Lang.Class({
+var JsonError = new Lang.Class({
     Name: 'JsonError',
     Extends: TodoTxtError,
     name: 'JsonError'
 });
 
-const SettingsTypeError = new Lang.Class({
+var SettingsTypeError = new Lang.Class({
     Name: 'SettingsTypeError',
     Extends: TodoTxtError,
     name: 'SettingsTypeError',

@@ -6,7 +6,7 @@ const Utils = Extension.imports.utils;
 
 const _ = imports.gettext.domain('todotxt').gettext;
 
-const CategoryTabWithSubtabs = new GObject.Class({
+var CategoryTabWithSubtabs = new GObject.Class({
     Name: 'CategoryTabWithSubtabs',
     GTypeName: 'CategoryTabWithSubtabs',
     Extends: Gtk.Notebook,

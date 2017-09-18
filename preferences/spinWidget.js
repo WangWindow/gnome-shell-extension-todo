@@ -4,7 +4,7 @@ const Lang = imports.lang;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 
-const SpinWidget = new GObject.Class({
+var SpinWidget = new GObject.Class({
     Name: 'SpinWidget',
     GTypeName: 'SpinWidget',
     Extends: Extension.imports.preferences.preferenceWidget.PreferenceWidget,

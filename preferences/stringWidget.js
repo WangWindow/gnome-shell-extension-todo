@@ -4,7 +4,7 @@ const Lang = imports.lang;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 
-const StringWidget = new GObject.Class({
+var StringWidget = new GObject.Class({
     Name: 'StringWidget',
     GTypeName: 'StringWidget',
     Extends: Extension.imports.preferences.preferenceWidget.PreferenceWidget,

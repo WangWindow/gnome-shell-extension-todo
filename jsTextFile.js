@@ -6,7 +6,7 @@ const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Errors = Extension.imports.errors;
 const Utils = Extension.imports.utils;
 
-const JsTextFile = new Lang.Class({
+var JsTextFile = new Lang.Class({
     Name: 'JsTextFile',
 
     _init: function(path, logger) {

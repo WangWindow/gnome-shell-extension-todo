@@ -7,7 +7,7 @@ const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Gettext = imports.gettext.domain('todotxt');
 const _ = Gettext.gettext;
 
-const PathWidget = new GObject.Class({
+var PathWidget = new GObject.Class({
     Name: 'PathWidget',
     GTypeName: 'PathWidget',
     Extends: Extension.imports.preferences.preferenceWidget.PreferenceWidget,

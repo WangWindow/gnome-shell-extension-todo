@@ -7,7 +7,7 @@ const St = imports.gi.St;
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
 
-const ButtonMapping = new Lang.Class({
+var ButtonMapping = new Lang.Class({
     Name: 'ButtonMapping',
     label: null,
     key: null,
@@ -20,7 +20,7 @@ const ButtonMapping = new Lang.Class({
     }
 });
 
-const MultiButtonDialog = new Lang.Class({
+var MultiButtonDialog = new Lang.Class({
     Name: 'MultiButtonDialog',
     Extends: ModalDialog.ModalDialog,
     question: null,

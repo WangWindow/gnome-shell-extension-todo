@@ -5,7 +5,7 @@ const Lang = imports.lang;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 
-const ColorWidget = new GObject.Class({
+var ColorWidget = new GObject.Class({
     Name: 'ColorWidget',
     GTypeName: 'ColorWidget',
     Extends: Extension.imports.preferences.preferenceWidget.PreferenceWidget,

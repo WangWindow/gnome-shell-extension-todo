@@ -4,7 +4,7 @@ const Lang = imports.lang;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 
-const HelpWidget = new GObject.Class({
+var HelpWidget = new GObject.Class({
     Name: 'HelpWidget',
     GTypeName: 'HelpWidget',
     Extends: Extension.imports.preferences.preferenceWidget.PreferenceWidget,

@@ -7,7 +7,7 @@ const St = imports.gi.St;
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
 
-const MessageDialog = new Lang.Class({
+var MessageDialog = new Lang.Class({
     Name: 'MessageDialog',
     Extends: ModalDialog.ModalDialog,
 

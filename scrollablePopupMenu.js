@@ -4,7 +4,7 @@ const Lang = imports.lang;
 const PopupMenu = imports.ui.popupMenu;
 const St = imports.gi.St;
 
-const ScrollablePopupMenu = new Lang.Class({
+var ScrollablePopupMenu = new Lang.Class({
     Name: 'ScrollablePopupMenu',
     Extends: PopupMenu.PopupMenu,
     _topSection: null,

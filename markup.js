@@ -6,7 +6,7 @@ const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Shared = Extension.imports.sharedConstants;
 const Utils = Extension.imports.utils;
 
-const Markup = new Lang.Class({
+var Markup = new Lang.Class({
     Name: 'Markup',
     bold: false,
     italic: false,

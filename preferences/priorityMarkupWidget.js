@@ -16,7 +16,7 @@ const COL_COLOR = 2;
 const COL_BOLD = 3;
 const COL_ITALIC = 4;
 
-const PriorityMarkupWidget = new GObject.Class({
+var PriorityMarkupWidget = new GObject.Class({
     Name: 'PriorityMarkupWidget',
     GTypeName: 'PriorityMarkupWidget',
     Extends: Extension.imports.preferences.preferenceWidget.PreferenceWidget,

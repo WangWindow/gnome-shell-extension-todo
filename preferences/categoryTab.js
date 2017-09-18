@@ -5,7 +5,7 @@ const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Utils = Extension.imports.utils;
 const _ = imports.gettext.domain('todotxt').gettext;
 
-const CategoryTab = new GObject.Class({
+var CategoryTab = new GObject.Class({
     Name: 'CategoryTab',
     GTypeName: 'CategoryTab',
     Extends: Gtk.Box,

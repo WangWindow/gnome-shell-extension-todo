@@ -17,7 +17,7 @@ const PAD_DIRECTION_POSITION = 3;
 const PAD_CHARACTER_POSITION = 4;
 const TOKEN_POSITION = 5;
 
-const Formatter = new Class({
+var Formatter = new Class({
     Name: 'Formatter',
     _format: null,
     _leftDelimiter: DEFAULT_LEFT_DELIMITER,

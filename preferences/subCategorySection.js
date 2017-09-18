@@ -6,7 +6,7 @@ const Utils = Extension.imports.utils;
 
 const _ = imports.gettext.domain('todotxt').gettext;
 
-const SubCategorySection = new GObject.Class({
+var SubCategorySection = new GObject.Class({
     Name: 'SubCategorySection',
     GTypeName: 'SubCategorySection',
     Extends: Gtk.Box,

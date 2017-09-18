@@ -4,7 +4,7 @@ const Subcategory = Extension.imports.preferences.subCategoryTab.SubCategoryTab;
 const Tab = Extension.imports.preferences.categoryTab.CategoryTab;
 const TabWithSubtabs = Extension.imports.preferences.categoryTabWithSubtabs.CategoryTabWithSubtabs;
 
-const PrefsCreator = new imports.lang.Class({
+var PrefsCreator = new imports.lang.Class({
     Name: 'PrefsCreator',
     _settings: null,
     _init: function(settings) {

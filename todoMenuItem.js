@@ -17,7 +17,7 @@ const JsTodo = Third.jsTodoTxt.jsTodoTxt;
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
 
-const TodoMenuItem = new Lang.Class({
+var TodoMenuItem = new Lang.Class({
     Name: 'TodoMenuItem',
     Extends: PopupMenu.PopupBaseMenuItem,
     labelExpanded: false,

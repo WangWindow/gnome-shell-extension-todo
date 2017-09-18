@@ -5,7 +5,7 @@ const _ = imports.gettext.domain('todotxt').gettext;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 
-const ShortcutWidget = new GObject.Class({
+var ShortcutWidget = new GObject.Class({
     Name: 'ShortcutWidget',
     GTypeName: 'ShortcutWidget',
     Extends: Extension.imports.preferences.preferenceWidget.PreferenceWidget,

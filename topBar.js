@@ -10,7 +10,7 @@ const Utils = Extension.imports.utils;
 
 const Parser = Extension.imports.third_party.js_expression_eval.parser.Parser;
 
-const TodoTopBar = new Lang.Class({
+var TodoTopBar = new Lang.Class({
     Name: 'TodoTopBar',
     buttonText: null,
     logger: null,

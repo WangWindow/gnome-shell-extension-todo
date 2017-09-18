@@ -10,7 +10,7 @@ const _ = imports.gettext.domain('todotxt').gettext;
 const COL_COMBO_VALUE = 0;
 const COL_COMBO_TEXT = 1;
 
-const IntegerWidget = new GObject.Class({
+var IntegerWidget = new GObject.Class({
     Name: 'IntegerWidget',
     GTypeName: 'IntegerWidget',
     Extends: Extension.imports.preferences.preferenceWidget.PreferenceWidget,
