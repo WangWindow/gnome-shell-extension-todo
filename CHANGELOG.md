@@ -1,5 +1,15 @@
 # Changelog
 
+## v25
+* Bugfix: Done tasks were not shown in italics anymore
+
+## v24 "The quick and dirty 3.26 release"
+* Update metadata for gnome-shell 3.26
+* Update logger and logDecorator to new versions (ES6 compliance)
+* Update German translation
+* Change "const" to "var" for exported objects
+* Add French translation by Maestrochan
+
 ## v23
 * Bugfix for Toto: Update metadata to indicate 3.24 compatibility
 
