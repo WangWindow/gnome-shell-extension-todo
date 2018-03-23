@@ -26,7 +26,8 @@ This extension enables you to manage your [todo.txt](http://todotxt.com/ "Todo.t
 * One task with high priority
 * One task with an URL, shown with default gnome theme color for URLs
 
-![Ungrouped todo.txt screenshot](https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com/raw/default/images/basic.png "Todo.txt in ungrouped mode")
+
+![Ungrouped todo.txt screenshot](https://bytebucket.org/bartl/todo-txt-gnome-shell-extension/raw/master/images/basic.png "Todo.txt in ungrouped mode")
 
 * Grouped by projects
 * Ungrouped tasks not in a separate group
@@ -37,19 +38,18 @@ This extension enables you to manage your [todo.txt](http://todotxt.com/ "Todo.t
 * Long tasks are truncated
 * Buttons to change priority
 
-![Grouped todo.txt screenshot](https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com/raw/default/images/advanced.png "Todo.txt with advanced settings")
+![Grouped todo.txt screenshot](https://bytebucket.org/bartl/todo-txt-gnome-shell-extension/raw/master/images/advanced.png "Todo.txt with advanced settings")
 
 Preferences:
 
-![Preferences screenshot](https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com/raw/default/images/preferences.png "Todo.txt preferences")
+![Preferences screenshot](https://bytebucket.org/bartl/todo-txt-gnome-shell-extension/raw/master/images/preferences.png "Todo.txt preferences")
 
 ##Installation
 The preferred way is to use [the Gnome extensions web page](https://extensions.gnome.org/extension/570/todotxt/)
 
 If you cannot use that site or want to use the latest code, you can follow the instructions below.
 
-* Obtain the source code, either by cloning the repository or by downloading a tarball from ["Downloads/Tags" on the
-  Bitbucket page](https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com/downloads#tag-downloads)
+* Obtain the source code, either by cloning the repository or by downloading a tarball from [the Bitbucket page](https://bitbucket.org/bartl/todo-txt-gnome-shell-extension/downloads/)
 * Extract, copy or move the code to the directory ~/.local/share/gnome-shell/extensions/todo.txt@bart.libert.gmail.com
 *Note: only this directory name will work, so pay attention*
 * Make sure the following dependencies are installed on your system:
@@ -65,8 +65,8 @@ If you cannot use that site or want to use the latest code, you can follow the i
 ##Contributing
 If you want to contribute to the extension, you have several options:
 
-* Use the extension and report bugs or requests for new features at the [issue tracker](https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com/issues?status=new&status=open)
-* Contibute code by forking the repo at the [homepage](https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com) and
+* Use the extension and report bugs or requests for new features at the [issue tracker](https://bitbucket.org/bartl/todo-txt-gnome-shell-extension/issues?status=new&status=open)
+* Contibute code by forking the repo at the [homepage](https://bitbucket.org/bartl/todo-txt-gnome-shell-extension) and
   issueing a pull request
 * Translate the extension by going to [transifex](https://www.transifex.com/bart-libert/todotxt-gnome-shell-extension/)
 

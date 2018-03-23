@@ -52,7 +52,8 @@ clean:
 	@find \( -name '*.rej' -or -name '*.orig' -or -name '*.porig' -or -name '*~' \) -exec rm -v '{}' \;
 
 realclean: clean
-	@rm -rvf third_party/gjsunit/ third_party/logDecorator/ third_party/optparse/ third_party/jsTodoTxt/ third_party/js_expression_eval/ third_party/logger/
+	@git submodule deinit --all
+	@rm -rfv schemas
 
 check:
 	@jshint -c .jshintrc $(FILES)

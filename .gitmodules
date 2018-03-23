@@ -1,0 +1,18 @@
+[submodule "third_party/gjsunit"]
+	path = third_party/gjsunit
+	url = https://github.com/bartlibert/GjsUnit.git
+[submodule "third_party/optparse"]
+	path = third_party/optparse
+	url = https://github.com/jfd/optparse-js.git
+[submodule "third_party/logDecorator"]
+	path = third_party/logDecorator
+	url = https://gitlab.com/bartl/gnome-shell-logdecorator.git
+[submodule "third_party/jsTodoTxt"]
+	path = third_party/jsTodoTxt
+	url = https://github.com/jmhobbs/jsTodoTxt.git
+[submodule "third_party/js_expression_eval"]
+	path = third_party/js_expression_eval
+	url = https://github.com/silentmatt/js-expression-eval.git
+[submodule "third_party/logger"]
+	path = third_party/logger
+	url = https://gitlab.com/bartl/gnome-shell-logger.git
