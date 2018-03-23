@@ -103,7 +103,8 @@
                         "#SharedConstants.TASK_INSERT_LOCATION_BOTTOM#":"Bottom of the file",
                         "#SharedConstants.TASK_INSERT_LOCATION_TOP#":"Top of the file"
                     }
-                }
+                },
+                "level":"100"
             }
         },
         "Shortcuts":
