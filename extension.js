@@ -147,16 +147,18 @@ const TodoTxtManager = new Lang.Class({
         entryNewTask.connect('key-press-event', Lang.bind(this, function(o, e) {
             let symbol = e.get_key_symbol();
             if ((symbol == Clutter.Return) || (symbol == Clutter.KP_Enter)) {
+                let text = o.get_text();
+                o.set_text('');
                 if (!this.keepOpenAfterNew) {
                     tasksMenu.close();
                 }
-                if (o.get_text() === '') {
+                if (text === '') {
                     return;
                 }
                 this.topbar.update({
                     busy: true
                 });
-                let newTask = new JsTodo.TodoTxtItem(o.get_text(), this.enabledExtensions);
+                let newTask = new JsTodo.TodoTxtItem(text, this.enabledExtensions);
                 this.decorator.addLoggingToNamespace(newTask);
                 this.addTask(newTask);
             }
