@@ -27,7 +27,7 @@ realclean: clean
 	@rm -rfv schemas
 
 check:
-	@jshint -c .jshintrc $(FILES)
+	@$(firstword $(ESLINT) eslint) $(FILES)
 
 beautify:
 	@find \( -name '*.js' -and -not \( -name 'run.js' -or -path ./third_party/\* \) \) -exec python jsbeautify.py '{}' \;

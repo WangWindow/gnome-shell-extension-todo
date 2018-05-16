@@ -1,0 +1,94 @@
+{
+    "plugins": [
+        "gjs",
+        "jasmine"
+    ],
+    "env": {
+        "es6": true,
+        "node": false,
+        "gjs/shell-extension": true,
+        "jasmine": true
+    },
+    "extends": [
+        "eslint:recommended",
+        "plugin:jasmine/recommended"
+    ],
+    "rules": {
+        "indent": [
+            "error",
+            4
+        ],
+        "linebreak-style": [
+            "error",
+            "unix"
+        ],
+        "quotes": [
+            "off"
+        ],
+        "semi": [
+            "error",
+            "always"
+        ],
+        "comma-style": [
+            "error"
+        ],
+        "no-unreachable": [
+            "error"
+        ],
+        "no-undef": [
+            "error"
+        ],
+        "no-dupe-keys": [
+            "error"
+        ],
+        "keyword-spacing": [
+            "error"
+        ],
+        "space-before-function-paren": ["error", {
+            "anonymous": "never",
+            "named": "never",
+            "asyncArrow": "always"
+        }],
+        "linebreak-style": [
+            "error",
+            "unix"
+        ],
+        "object-shorthand": ["error", "never"],
+        "space-before-blocks": ["error", "always"],
+        "brace-style": ["error", "1tbs"],
+        "indent": ["error", 4],
+        "no-trailing-spaces": [
+            "error"
+        ],
+        "no-tabs": [
+            "error"
+        ],
+        "semi": [
+            "error"
+        ],
+        "gjs/no-computed-properties": [
+            "error"
+        ],
+        "gjs/no-generators": [
+            "error"
+        ],
+        "gjs/no-invalid-regexp": ["error", {
+            "allowConstructorFlags": ["y"]
+        }],
+        "gjs/no-js-class": [
+            "error"
+        ],
+        "gjs/no-modules": [
+            "error"
+        ],
+        "gjs/no-numeric-literals": [
+            "error"
+        ],
+        "gjs/no-spread": [
+            "error"
+        ],
+        "gjs/translation-strings": [
+            "error"
+        ]
+    }
+}
