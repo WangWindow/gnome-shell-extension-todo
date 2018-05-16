@@ -21,7 +21,7 @@ var Settings = new Lang.Class({
         }
         let jsonFile = new File(settingsFile);
         try {
-            return JSON.parse(jsonFile.getLines().join(''));
+            return JSON.parse(jsonFile.lines.join(''));
         }
         catch (err) {
             if (err.name == 'SyntaxError') {
