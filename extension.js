@@ -293,7 +293,7 @@ const TodoTxtManager = new Lang.Class({
 
         this._loadExtensions();
 
-        this._createTasksFromFile(todoFile.getLines());
+        this._createTasksFromFile(todoFile.lines);
 
         this._createTasksMenu();
 
@@ -889,7 +889,7 @@ const TodoTxtManager = new Lang.Class({
         for (let i = 0; i < this.tasks.length; i++) {
             textArray[i] = this.tasks[i].toString();
         }
-        jsTextFile.setLines(textArray);
+        jsTextFile.lines = textArray;
         try {
             return jsTextFile.saveFile(true);
         }
