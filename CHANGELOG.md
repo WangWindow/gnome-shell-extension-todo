@@ -1,5 +1,9 @@
 # Changelog
 
+## v26
+* Bugfix: Tasks were added twice on some versions of gnome-shell
+* Bugfix: Task insertion location setting had no level
+
 ## v25
 * Bugfix: Done tasks were not shown in italics anymore
 

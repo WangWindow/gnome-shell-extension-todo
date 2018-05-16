@@ -10,9 +10,10 @@
     "3.20",
     "3.22",
     "3.24",
-    "3.26"
+    "3.26",
+    "3.28"
   ],
   "url": "https://bitbucket.org/bartl/todo.txt-bart.libert.gmail.com",
   "uuid": "todo.txt@bart.libert.gmail.com",
-  "version": 24
+  "version": 25
 }
