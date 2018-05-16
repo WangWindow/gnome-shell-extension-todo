@@ -134,7 +134,7 @@ const TodoTxtManager = new Lang.Class({
     _createNewTaskEntry: function() {
         this.newTask = new St.Entry({
             name: 'newTaskEntry',
-            hint_text: _('New task...'),
+            hint_text: _("New task..."),
             track_hover: true,
             can_focus: true
         });
@@ -279,8 +279,7 @@ const TodoTxtManager = new Lang.Class({
         // Sync
         try {
             todoFile = new JsTextFile.JsTextFile(this.todofile, this.logger);
-        }
-        catch (exception) {
+        } catch (exception) {
             this.logger.info('File could not be read, showing \'no file\' menu');
             this._createNoFileMenu('todo.txt');
             return false;
@@ -322,16 +321,15 @@ const TodoTxtManager = new Lang.Class({
 
         if (this.showOpenInTextEditor) {
             let editorSection = new PopupMenu.PopupMenuSection();
-            let editorButton = new PopupMenu.PopupMenuItem(_('Open todo.txt file in text editor'));
+            let editorButton = new PopupMenu.PopupMenuItem(_("Open todo.txt file in text editor"));
             editorButton.connect('activate', Lang.bind(this, function(object, event) {
                 try {
                     Gio.AppInfo.launch_default_for_uri(GLib.filename_to_uri(this.todofile, null),
                         global.create_app_launch_context(event.get_time(), -1));
-                }
-                catch (exception) {
-                    let message = new Message(_('Cannot open file'),
+                } catch (exception) {
+                    let message = new Message(_("Cannot open file"),
                         _(
-                            'An error occured while trying to launch the default text editor: %(error)'
+                            "An error occured while trying to launch the default text editor: %(error)"
                         ).replace('%(error)', exception.message));
                     message.open();
                 }
@@ -381,8 +379,7 @@ const TodoTxtManager = new Lang.Class({
                 this.active = active;
                 if (active) {
                     this.actor.add_style_class_name('selected');
-                }
-                else {
+                } else {
                     this.actor.remove_style_class_name('selected');
                     // Remove the CSS active state if the user press the button and
                     // while holding moves to another menu item, so we don't paint all items.
@@ -416,14 +413,12 @@ const TodoTxtManager = new Lang.Class({
                 let groupItem = null;
                 if (group == '"__nogroup__"') {
                     if (this.groupUngrouped) {
-                        groupItem = this._createGroupSubMenu(_('Ungrouped'), groupedTasks[group]);
-                    }
-                    else {
+                        groupItem = this._createGroupSubMenu(_("Ungrouped"), groupedTasks[group]);
+                    } else {
                         this._addTasksToMain(groupedTasks[group]);
                         continue;
                     }
-                }
-                else {
+                } else {
                     groupItem = this._createGroupSubMenu(group.replace(/^"/, '').replace(/"$/, ''),
                         groupedTasks[group]);
                 }
@@ -443,8 +438,7 @@ const TodoTxtManager = new Lang.Class({
                     let task = new JsTodo.TodoTxtItem(lines[i], this.enabledExtensions);
                     this.decorator.addLoggingToNamespace(task);
                     this.tasks.push(task);
-                }
-                catch (exception) {
+                } catch (exception) {
                     this.logger.debug('Error while reading task: ' + exception.message);
                 }
             }
@@ -462,8 +456,7 @@ const TodoTxtManager = new Lang.Class({
                 let groupName = '"' + groups[group] + '"';
                 if (typeof groupedTasks[groupName] == 'undefined') {
                     groupedTasks[groupName] = [task];
-                }
-                else {
+                } else {
                     groupedTasks[groupName].push(task);
                 }
             }
@@ -537,26 +530,26 @@ const TodoTxtManager = new Lang.Class({
             this.settings.set(setting, file);
             return;
         }
-        let useExistingButton = new MultiButtonDialog.ButtonMapping(_('Use existing file'), null,
+        let useExistingButton = new MultiButtonDialog.ButtonMapping(_("Use existing file"), null,
             Lang.bind(this, function() {
                 this.logger.debug('Using existing file');
                 this.settings.set(setting, file);
             }));
-        let overwriteExistingButton = new MultiButtonDialog.ButtonMapping(_('Create new file'), null,
+        let overwriteExistingButton = new MultiButtonDialog.ButtonMapping(_("Create new file"), null,
             Lang.bind(this, function() {
                 this.logger.debug('Creating new file');
                 GLib.file_set_contents(file, '');
                 this.settings.set(setting, file);
             }));
-        let openSettingsButton = new MultiButtonDialog.ButtonMapping(_('Open settings'), Clutter.Return,
+        let openSettingsButton = new MultiButtonDialog.ButtonMapping(_("Open settings"), Clutter.Return,
             Lang.bind(this, function() {
                 this._launchPreferences();
             }));
-        let cancelButton = new MultiButtonDialog.ButtonMapping(_('Cancel'), Clutter.Escape, null);
+        let cancelButton = new MultiButtonDialog.ButtonMapping(_("Cancel"), Clutter.Escape, null);
         let buttons = [useExistingButton, overwriteExistingButton, openSettingsButton, cancelButton];
         let dialog = new MultiButtonDialog.MultiButtonDialog(
-            _('%(file) exists already').replace('%(file)', file),
-            _('Please choose what you want to do'),
+            _("%(file) exists already").replace('%(file)', file),
+            _("Please choose what you want to do"),
             buttons
         );
         dialog.open();
@@ -574,13 +567,13 @@ const TodoTxtManager = new Lang.Class({
             error: true
         });
         let errorItem = new PopupMenu.PopupMenuItem(
-            _('No valid %(filename) file specified').replace('%(filename)', file));
-        let chooseItem = new PopupMenu.PopupMenuItem('> ' + _('Select location in settings'));
+            _("No valid %(filename) file specified").replace('%(filename)', file));
+        let chooseItem = new PopupMenu.PopupMenuItem('> ' + _("Select location in settings"));
         chooseItem.connect('activate', Lang.bind(this, function() {
             this._launchPreferences();
         }));
         let createItem = new PopupMenu.PopupMenuItem('> ' + _(
-            'Create todo.txt and done.txt file in %(path)').replace(
+            "Create todo.txt and done.txt file in %(path)").replace(
             '%(path)', this._getDefaultConfigPath()));
         createItem.connect('activate', Lang.bind(this, function() {
             this._createDefaultFiles();
@@ -593,7 +586,7 @@ const TodoTxtManager = new Lang.Class({
         this.menu.addMenuItem(createItem);
     },
 
-    _monitored: function(monitor, file, other_file, event) {
+    _monitored: function() {
         if (this._checkForFile()) {
             this._refresh();
         }
@@ -622,8 +615,7 @@ const TodoTxtManager = new Lang.Class({
             }
             this.fileLoaded = true;
             return true;
-        }
-        catch (exception) {
+        } catch (exception) {
             this.logger.info('File could not be monitored, showing \'no file\' menu');
             this._createNoFileMenu('todo.txt');
             this.fileLoaded = false;
@@ -734,8 +726,7 @@ const TodoTxtManager = new Lang.Class({
     _removeKeyBinding: function(key) {
         if (Main.wm.removeKeybinding) {
             Main.wm.removeKeybinding(key);
-        }
-        else {
+        } else {
             global.display.remove_keybinding(key);
         }
     },
@@ -768,8 +759,7 @@ const TodoTxtManager = new Lang.Class({
         }
         if (this.insertTaskAtTop === true) {
             this.tasks.unshift(task);
-        }
-        else {
+        } else {
             this.tasks.push(task);
         }
         return this.saveTasksToFile();
@@ -834,20 +824,17 @@ const TodoTxtManager = new Lang.Class({
             }
             jsTextFile.saveFile(true);
             return this.removeTask(task);
-        }
-        catch (exception) {
-            let title = _('Error writing file');
+        } catch (exception) {
+            let title = _("Error writing file");
             let message = null;
             if (exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_PERMISSION_ERROR ||
                 exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_ERROR) {
                 message = new Message(title, exception.message);
-            }
-            else if (exception instanceof Errors.IoError) {
+            } else if (exception instanceof Errors.IoError) {
                 this._createNoFileMenu('done.txt');
-            }
-            else {
+            } else {
                 message = new Message(title,
-                    _('Unknown error during file write: %(error)').replace('%(error)', exception.toString())
+                    _("Unknown error during file write: %(error)").replace('%(error)', exception.toString())
                 );
             }
             message.open();
@@ -892,16 +879,14 @@ const TodoTxtManager = new Lang.Class({
         jsTextFile.lines = textArray;
         try {
             return jsTextFile.saveFile(true);
-        }
-        catch (exception) {
-            let title = _('Error writing file');
+        } catch (exception) {
+            let title = _("Error writing file");
             let message = null;
             if (exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_PERMISSION_ERROR ||
                 exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_ERROR) {
                 message = new Message(title, exception.message);
-            }
-            else {
-                message = new Message(title, _('Unknown error during file write: %(error)').replace(
+            } else {
+                message = new Message(title, _("Unknown error during file write: %(error)").replace(
                     '%(error)', exception.toString()));
             }
             message.open();
@@ -925,6 +910,7 @@ const TodoTxtManager = new Lang.Class({
     }
 });
 
+/* exported enable */
 function enable() {
     let logger = Utils.getDefaultLogger();
 
@@ -942,6 +928,7 @@ function enable() {
     Main.panel.addToStatusArea('todoTxt', todoTxt);
 }
 
+/* exported disable */
 function disable() {
     todoTxt._disable();
     todoTxt.destroy();
