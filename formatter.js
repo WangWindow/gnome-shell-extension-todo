@@ -1,4 +1,3 @@
-const Class = imports.lang.Class;
 const Params = imports.misc.params;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
@@ -17,66 +16,87 @@ const PAD_DIRECTION_POSITION = 3;
 const PAD_CHARACTER_POSITION = 4;
 const TOKEN_POSITION = 5;
 
-var Formatter = new Class({
-    Name: 'Formatter',
-    _format: null,
-    _leftDelimiter: DEFAULT_LEFT_DELIMITER,
-    _rightDelimiter: DEFAULT_RIGHT_DELIMITER,
-    _externalParserLeftDelimiter: DEFAULT_EXTERNAL_PARSER_LEFT_DELIMITER,
-    _externalParserRightDelimiter: DEFAULT_EXTERNAL_PARSER_RIGHT_DELIMITER,
-    _replacements: {},
-    _tokenLength: DEFAULT_TOKEN_LENGTH,
-    _externalParser: null,
-
-    _init: function(format, logger) {
-        this.setFormatString(format);
+/* exported Formatter */
+var Formatter = class {
+    constructor(format = null, logger = null) {
+        this._leftDelimiter = DEFAULT_LEFT_DELIMITER;
+        this._rightDelimiter = DEFAULT_RIGHT_DELIMITER;
+        this._externalParserLeftDelimiter = DEFAULT_EXTERNAL_PARSER_LEFT_DELIMITER;
+        this._externalParserRightDelimiter = DEFAULT_EXTERNAL_PARSER_RIGHT_DELIMITER;
+        this._replacements = {};
+        this._tokenLength = DEFAULT_TOKEN_LENGTH;
+        this._externalParser = null;
+        this.formatString = format;
         if (typeof logger != 'undefined') {
             this.logger = logger;
-        }
-        else {
+        } else {
             this.logger = Utils.getDefaultLogger();
         }
-    },
+    }
 
-    setLogger: function(logger) {
-        this.logger = logger;
-    },
+    set logger(logger) {
+        this._logger = logger;
+    }
 
-    setLeftDelimiter: function(left) {
-        if (typeof left == 'undefined') {
+    get logger() {
+        return this._logger;
+    }
+
+    set leftDelimiter(left) {
+        if (!Utils.isValid(left)) {
             this._leftDelimiter = DEFAULT_LEFT_DELIMITER;
             return;
         }
         this._leftDelimiter = left;
-    },
+    }
 
-    setRightDelimiter: function(right) {
-        if (typeof right == 'undefined') {
+    get leftDelimiter() {
+        return this._leftDelimiter;
+    }
+
+    set rightDelimiter(right) {
+        if (!Utils.isValid(right)) {
             this._rightDelimiter = DEFAULT_RIGHT_DELIMITER;
             return;
         }
         this._rightDelimiter = right;
-    },
+    }
 
-    setExternalParserLeftDelimiter: function(left) {
+    get rightDelimiter() {
+        return this._rightDelimiter;
+    }
+
+    set externalParserLeftDelimiter(left) {
         this._externalParserLeftDelimiter = Utils.getDefaultIfInvalid(left,
             DEFAULT_EXTERNAL_PARSER_LEFT_DELIMITER);
-    },
+    }
 
-    setExternalParserRightDelimiter: function(left) {
+    get externalParserLeftDelimiter() {
+        return this._externalParserLeftDelimiter;
+    }
+
+    set externalParserRightDelimiter(left) {
         this._externalParserRightDelimiter = Utils.getDefaultIfInvalid(left,
             DEFAULT_EXTERNAL_PARSER_RIGHT_DELIMITER);
-    },
+    }
 
-    setFormatString: function(string) {
+    get externalParserRightDelimiter() {
+        return this._externalParserRightDelimiter;
+    }
+
+    set formatString(string) {
         if (typeof string != 'undefined') {
             this._format = string;
             return;
         }
         this._format = null;
-    },
+    }
 
-    _verifyConfiguration: function() {
+    get formatString() {
+        return this._format;
+    }
+
+    _verifyConfiguration() {
         if (this._rightDelimiter.length === 0 && this._tokenLength === 0) {
             throw new Errors.ConfigurationError('No end delimiter and no token length specified!',
                 this.logger.error);
@@ -88,22 +108,21 @@ var Formatter = new Class({
                 'Either both or none of the delimiters for the external parser should be defined!',
                 this.logger.error);
         }
-    },
+    }
 
-    _isFixedLengthPattern: function() {
+    _isFixedLengthPattern() {
         return (this._tokenLength !== 0);
-    },
+    }
 
-    _getIteratorPattern: function() {
+    _getIteratorPattern() {
         if (this._isFixedLengthPattern()) {
             return '{' + this._tokenLength + '}';
-        }
-        else {
+        } else {
             return '*';
         }
-    },
+    }
 
-    _getTokenPattern: function() {
+    _getTokenPattern() {
         let tokenPattern = new RegExp(
             this._leftDelimiter +
             this._getPaddingPattern() +
@@ -113,28 +132,28 @@ var Formatter = new Class({
             this._rightDelimiter,
             'g');
         return tokenPattern;
-    },
+    }
 
-    _getPaddingPattern: function() {
+    _getPaddingPattern() {
         if (this._isFixedLengthPattern()) {
             return '(([0-9]*)([lrLR])(.?))?';
         }
         return '(([0-9]*)([lrLR])(.?):)?';
-    },
+    }
 
-    _getPaddingLength: function(toBePadded, targetLength) {
+    _getPaddingLength(toBePadded, targetLength) {
         return targetLength - toBePadded.toString().length;
-    },
+    }
 
-    _padLeft: function(toBePadded, paddingLength, padCharacter) {
+    _padLeft(toBePadded, paddingLength, padCharacter) {
         return Array(paddingLength + 1).join(padCharacter) + toBePadded;
-    },
+    }
 
-    _padRight: function(toBePadded, paddingLength, padCharacter) {
+    _padRight(toBePadded, paddingLength, padCharacter) {
         return toBePadded + Array(paddingLength + 1).join(padCharacter);
-    },
+    }
 
-    _padToken: function(toBePadded, matchedString) {
+    _padToken(toBePadded, matchedString) {
         if (typeof matchedString[PAD_LENGTH_POSTION] == 'undefined') {
             return toBePadded;
         }
@@ -177,23 +196,23 @@ var Formatter = new Class({
             return toBePadded;
         }
         return this._padLeft(rightPadded, leftPadLength, padCharacter);
-    },
+    }
 
-    _parseMatch: function(match, resultString, overrideReplacements) {
+    _parseMatch(match, resultString, overrideReplacements) {
         let token = match[TOKEN_POSITION];
         let replacements = this._replacements;
         if (overrideReplacements !== null) {
             replacements = overrideReplacements;
         }
         if (typeof replacements[token] == 'undefined') {
-            throw new Errors.UndefinedTokenError('No replacement defined for token ' + token, this.logger.error);
+            throw new Errors.UndefinedTokenError(`No replacement defined for token ${token}`, this.logger.error);
         }
         let replaceRegex = new RegExp(match[ORIG_REGEX_POSITION], 'g');
         let paddedToken = this._padToken(replacements[token], match);
         return resultString.replace(replaceRegex, paddedToken);
-    },
+    }
 
-    getString: function(params) {
+    getString(params) {
         let parameters = Params.parse(params, {
             formatString: this._format,
             overrideReplacements: null
@@ -221,32 +240,43 @@ var Formatter = new Class({
         }
 
         return resultString;
-    },
+    }
 
-    setReplacement: function(token, replacement) {
+    setReplacement(token, replacement) {
         if (typeof token == 'undefined') {
             return true;
         }
         if (/^[A-Za-z]*$/.test(token) === false) {
             return false;
         }
-        if (typeof replacement == 'undefined' || replacement === null) {
+        if (!Utils.isValid(replacement)) {
             delete this._replacements[token];
             return true;
         }
         this._replacements[token] = replacement;
         return true;
-    },
+    }
 
-    setTokenLength: function(length) {
+    getReplacement(token) {
+        return Utils.getFirstValidChild(this._replacements, [token]);
+    }
+
+    set tokenLength(length) {
         this._tokenLength = length;
-    },
+    }
 
-    setExternalParser: function(parser) {
+    get tokenLength() {
+        return this._tokenLength;
+    }
+
+    set externalParser(parser) {
         if (typeof parser == 'function' || parser === null) {
             this._externalParser = parser;
         }
     }
 
-});
+    get externalParser() {
+        return this._externalParser;
+    }
+};
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
