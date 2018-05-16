@@ -6,6 +6,7 @@ const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Logger = Extension.imports.third_party.logger.logger.Logger;
 const Shared = Extension.imports.sharedConstants;
 
+/* exported getDefaultLogger */
 function getDefaultLogger() {
     let logger = new Logger();
     logger.setPrefix('[todo.txt]');
@@ -29,6 +30,7 @@ function isValid(object) {
     return true;
 }
 
+/* exported isChildValid */
 function isChildValid(object, child) {
     if (!isValid(object)) {
         return false;
@@ -36,6 +38,7 @@ function isChildValid(object, child) {
     return isValid(object[child]);
 }
 
+/* exported getDefaultIfInvalid */
 function getDefaultIfInvalid(object, defaultValue) {
     if (!isValid(object)) {
         return defaultValue;
@@ -43,19 +46,20 @@ function getDefaultIfInvalid(object, defaultValue) {
     return object;
 }
 
+/* exported initTranslations */
 function initTranslations(extension) {
     let localeDir = extension.dir.get_child('locale').get_path();
 
-    // Extension installed in .local
     if (GLib.file_test(localeDir, GLib.FileTest.EXISTS)) {
+        // Extension installed in .local
         Gettext.bindtextdomain('todotxt', localeDir);
-    }
-    // Extension installed system-wide
-    else {
+    } else {
+        // Extension installed system-wide
         Gettext.bindtextdomain('todotxt', extension.metadata.locale);
     }
 }
 
+/* exported getFirstExistingIcon */
 function getFirstExistingIcon(names) {
     if (!isValid(names)) {
         return '';
@@ -78,6 +82,7 @@ function getDottedChild(object, string) {
     }, object);
 }
 
+/* exported getFirstValidChild */
 function getFirstValidChild(object, candidateChildren) {
     for (let i = 0, len = candidateChildren.length; i < len; i++) {
         if (isValid(getDottedChild(object, candidateChildren[i]))) {
@@ -86,6 +91,5 @@ function getFirstValidChild(object, candidateChildren) {
     }
     return null;
 }
-
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
