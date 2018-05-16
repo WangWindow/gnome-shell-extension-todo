@@ -7,7 +7,7 @@ function deleteFile(file) {
 
 function makeTemporaryFile(contents) {
     let [file, stream] = Gio.File.new_tmp('XXXXXX.todo.txt_utest.txt');
-    stream.output_stream.write(contents, null);
+    stream.get_output_stream().write(contents, null);
     stream.close(null);
     return file;
 }
