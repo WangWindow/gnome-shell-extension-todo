@@ -1,0 +1,129 @@
+const Helper = imports.unit.lib.utest_helpers;
+const JsTextFile = imports.jsTextFile;
+
+describe('jsTextFile initialization', function() {
+    beforeEach(function() {
+        this.logger = jasmine.createSpyObj('logger', ['error', 'debug']);
+    });
+
+    it('without a path throws an error', function() {
+        expect(() => {
+            new JsTextFile.JsTextFile(null, this.logger);
+        }).toThrowError(/JsTextFile: no path specified/);
+
+        expect(() => {
+            new JsTextFile.JsTextFile(undefined, this.logger);
+        }).toThrowError(/JsTextFile: no path specified/);
+    });
+
+    it('with an invalid path throws an error', function() {
+        expect(() => {
+            new JsTextFile.JsTextFile('/foo/bar/this/does/not/exist/I/hope', this.logger);
+        }).toThrowError(
+            /JsTextFile: trying to load non-existing file \/foo\/bar\/this\/does\/not\/exist\/I\/hope/
+        );
+    });
+});
+
+describe('a normal jsTextFile', function() {
+    beforeEach(function() {
+        this.logger = jasmine.createSpyObj('logger', ['error', 'debug']);
+        this._tempFile = Helper.makeTemporaryFile('test1\ntest2\ntest3\n');
+        this.textFile = new JsTextFile.JsTextFile(this._tempFile.get_path(), this.logger);
+    });
+
+    afterEach(function() {
+        Helper.deleteFile(this._tempFile);
+    });
+
+    it('returns the line number for matching lines', function() {
+        expect(this.textFile._getLineNum('test2')).toBe(1);
+        expect(this.textFile._getLineNum('test1')).toBe(0);
+        expect(this.textFile._getLineNum('test3')).toBe(2);
+        expect(this.textFile._getLineNum('test4')).toBe(-1);
+    });
+
+    it('can have lines deleted', function() {
+        expect(this.textFile.removeLine('test2')).toBeTruthy();
+        expect(this.textFile.lines).toEqual(['test1', 'test3']);
+        expect(this.textFile.removeLine('test1')).toBeTruthy();
+        expect(this.textFile.lines).toEqual(['test3']);
+    });
+
+    it('returns false if a non-existing line is deleted', function() {
+        expect(this.textFile.removeLine('test5')).toBeFalsy();
+        expect(this.textFile.removeLine('')).toBeFalsy();
+    });
+
+    it('can have lines added', function() {
+        expect(this.textFile.addLine('test4')).toBeTruthy();
+        expect(this.textFile.lines).toEqual(['test1', 'test2', 'test3', 'test4']);
+        expect(this.textFile.addLine('test5')).toBeTruthy();
+        expect(this.textFile.lines).toEqual(['test1', 'test2', 'test3', 'test4', 'test5']);
+    });
+
+    it('can have lines added to the front', function() {
+        expect(this.textFile.addLine('test4', true)).toBeTruthy();
+        expect(this.textFile.lines).toEqual(['test4', 'test1', 'test2', 'test3']);
+        expect(this.textFile.addLine('test5', true)).toBeTruthy();
+        expect(this.textFile.lines).toEqual(['test5', 'test4', 'test1', 'test2', 'test3']);
+    });
+
+    it('can have its lines modified', function() {
+        expect(this.textFile.modifyLine('test2', 'test4')).toBeTruthy();
+        expect(this.textFile.lines).toEqual(['test1', 'test4', 'test3']);
+        expect(this.textFile.modifyLine('test3', 'test2')).toBeTruthy();
+        expect(this.textFile.lines).toEqual(['test1', 'test4', 'test2']);
+    });
+
+    it('returns false if non-existing lines are modified', function() {
+        expect(this.textFile.modifyLine('test5', 'test6')).toBeFalsy();
+        expect(this.textFile.modifyLine('', 'test6')).toBeFalsy();
+    });
+
+    it('allows overwriting all lines', function() {
+        let expected = ['test4', 'test5', 'test6'];
+        this.textFile.lines = expected;
+
+        expect(this.textFile.lines).toEqual(expected);
+    });
+});
+
+describe('a jsTextFile with empty lines', function() {
+    beforeEach(function() {
+        this.logger = jasmine.createSpyObj('logger', ['error', 'debug']);
+        this.tempFile = Helper.makeTemporaryFile('test1\n\n\ntest2\n\ntest3\n\n\n');
+        this.textFile = new JsTextFile.JsTextFile(this.tempFile.get_path(), this.logger);
+    });
+
+    afterEach(function() {
+        Helper.deleteFile(this.tempFile);
+    });
+
+    it('can be trimmed', function() {
+        this.textFile._removeEmptyLines();
+
+        expect(this.textFile.lines.join()).toBe('test1,test2,test3');
+    });
+
+    it('can be saved with empty lines intact', function() {
+        this.textFile.saveFile(false);
+        let [ok, content] = this.tempFile.load_contents(null);
+
+        expect(ok).toBeTruthy();
+        expect(content.toString()).toEqual('test1\n\n\ntest2\n\ntest3\n\n\n');
+    });
+
+    it('can be saved with empty lines removed', function() {
+        this.textFile.saveFile(true);
+        let [ok, content] = this.tempFile.load_contents(null);
+
+        expect(ok).toBeTruthy();
+        expect(content.toString()).toEqual('test1\ntest2\ntest3\n');
+    });
+
+    it('reads empty lines correctly', function() {
+        expect(this.textFile.lines).toEqual(['test1', '', '', 'test2', '', 'test3', '', '']);
+    });
+});
+/* vi: set expandtab tabstop=4 shiftwidth=4: */
