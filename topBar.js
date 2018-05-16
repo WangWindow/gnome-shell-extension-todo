@@ -78,23 +78,23 @@ var TodoTopBar = new Lang.Class({
         if (Utils.isValid(this.decorator)) {
             this.decorator.addLoggingToNamespace(this.formatter);
         }
-        this.formatter.setLeftDelimiter('{');
-        this.formatter.setRightDelimiter('}');
-        this.formatter.setExternalParserLeftDelimiter('|');
-        this.formatter.setExternalParserRightDelimiter('|');
-        this.formatter.setExternalParser(Lang.bind(this, function(string) {
+        this.formatter.leftDelimiter = '{';
+        this.formatter.rightDelimiter = '}';
+        this.formatter.externalParserLeftDelimiter = '|';
+        this.formatter.externalParserRightDelimiter = '|';
+        this.formatter.externalParser = (string) => {
             return Parser.evaluate(string);
-        }));
-        this.formatter.setTokenLength(0);
-        this.formatter.setReplacement('unarchived', Lang.bind(this, function() {
+        };
+        this.formatter.tokenLength = 0;
+        this.formatter.setReplacement('unarchived', () => {
             return this.taskInfoProvider.getNbOfUnarchivedTasks();
-        }));
-        this.formatter.setReplacement('undone', Lang.bind(this, function() {
+        });
+        this.formatter.setReplacement('undone', () => {
             return this.taskInfoProvider.getNbOfUndoneTasks();
-        }));
-        this.formatter.setReplacement('hidden', Lang.bind(this, function() {
+        });
+        this.formatter.setReplacement('hidden', () => {
             return this.taskInfoProvider.getNbOfHiddenTasks();
-        }));
+        });
     },
 
     _createText: function(initialText) {
@@ -247,7 +247,7 @@ var TodoTopBar = new Lang.Class({
         this.hidePattern = this.settings.get('hide-pattern');
         this.hideIfPatternZero = this.settings.get('hide-if-pattern-zero');
         this.showIcon = this.settings.get('show-status-icon');
-        this.formatter.setFormatString(this.formatString);
+        this.formatter.formatString = this.formatString;
         this.update();
     },
 });
