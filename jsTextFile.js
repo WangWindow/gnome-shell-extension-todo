@@ -116,8 +116,13 @@ var JsTextFile = new Lang.Class({
     },
 
     modifyLine: function(oldtext, newtext) {
-        if (this.removeLine(oldtext)) {
-            return this.addLine(newtext);
+        if (!this.exists()) {
+            return false;
+        }
+        let index = this._getLineNum(oldtext);
+        if (index != -1) {
+            this._lines[index] = newtext;
+            return true;
         }
         return false;
     },
