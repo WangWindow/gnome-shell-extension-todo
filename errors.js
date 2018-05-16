@@ -1,20 +1,17 @@
-const Lang = imports.lang;
-
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
 
-var TodoTxtErrorTypes = {
+const TodoTxtErrorTypes = {
     TODO_TXT_ERROR: 0,
     FILE_WRITE_PERMISSION_ERROR: 1,
     FILE_WRITE_ERROR: 2
 };
 
-var TodoTxtError = new Lang.Class({
-    Name: 'TodoTxtError',
-    type: TodoTxtErrorTypes.TODO_TXT_ERROR,
-    message: '',
+let TodoTxtError = class extends Error {
+    constructor(error, logFunction) {
+        super(error);
+        this.type = TodoTxtErrorTypes.TODO_TXT_ERROR;
 
-    _init: function(error, logFunction) {
         if (error === undefined) {
             error = '';
         }
@@ -23,62 +20,65 @@ var TodoTxtError = new Lang.Class({
         }
         this.message = error;
     }
-});
+};
 
-var FileWritePermissionError = new Lang.Class({
-    Name: 'FileWritePermissionError',
-    type: TodoTxtErrorTypes.FILE_WRITE_PERMISSION_ERROR,
-    Extends: TodoTxtError,
-
-    _init: function(filename, logFunction) {
-        this.parent(_('%(file) cannot be written. Please check its permissions').replace(
-            '%(file)', filename), logFunction);
+/* exported FileWritePermissionError */
+var FileWritePermissionError = class extends TodoTxtError {
+    constructor(filename, logFunction) {
+        super(_("%(file) cannot be written. Please check its permissions").replace('%(file)', filename),
+            logFunction);
+        this.type = TodoTxtErrorTypes.FILE_WRITE_PERMISSION_ERROR;
     }
-});
+};
 
-var FileWriteError = new Lang.Class({
-    Name: 'FileWriteError',
-    type: TodoTxtErrorTypes.FILE_WRITE_ERROR,
-    Extends: TodoTxtError,
-
-    _init: function(error, filename, logFunction) {
-        this.parent(_('An error occured while writing to %(file): %(error)').replace(
-            '%(file)', filename).replace('%(error)', error), logFunction);
+/* exported FileWriteError */
+var FileWriteError = class extends TodoTxtError {
+    constructor(error, filename, logFunction) {
+        super(_("An error occured while writing to %(file): %(error)").replace('%(file)', filename).replace(
+            '%(error)', error), logFunction);
+        this.type = TodoTxtErrorTypes.FILE_WRITE_ERROR;
     }
-});
+};
 
-var ConfigurationError = new Lang.Class({
-    Name: 'ConfigurationError',
-    Extends: TodoTxtError,
-    name: 'ConfigurationError'
-});
+/* exported ConfigurationError */
+var ConfigurationError = class extends TodoTxtError {
+    constructor(error, logFunction) {
+        super(error, logFunction);
+        this.name = 'ConfigurationError';
+    }
+};
 
-const UndefinedTokenError = new Lang.Class({
-    Name: 'UndefinedTokenError',
-    Extends: TodoTxtError,
-    name: 'UndefinedTokenError'
-});
+/* exported UndefinedTokenError */
+var UndefinedTokenError = class extends TodoTxtError {
+    constructor(error, logFunction) {
+        super(error, logFunction);
+        this.name = 'UndefinedTokenError';
+    }
+};
 
-var IoError = new Lang.Class({
-    Name: 'IoError',
-    Extends: TodoTxtError,
-    name: 'IoError'
-});
+/* exported IoError */
+var IoError = class extends TodoTxtError {
+    constructor(error, logFunction) {
+        super(error, logFunction);
+        this.name = 'IoError';
+    }
+};
 
-var JsonError = new Lang.Class({
-    Name: 'JsonError',
-    Extends: TodoTxtError,
-    name: 'JsonError'
-});
+/* exported JsonError */
+var JsonError = class extends TodoTxtError {
+    constructor(error, logFunction) {
+        super(error, logFunction);
+        this.name = 'JsonError';
+    }
+};
 
-var SettingsTypeError = new Lang.Class({
-    Name: 'SettingsTypeError',
-    Extends: TodoTxtError,
-    name: 'SettingsTypeError',
-    _init: function(setting, expectedType, value) {
-        this.parent('Expected value of type ' + expectedType + ', but got ' + typeof value +
+/* exported SettingsTypeError */
+var SettingsTypeError = class extends TodoTxtError {
+    constructor(setting, expectedType, value) {
+        super('Expected value of type ' + expectedType + ', but got ' + typeof value +
             ' while setting ' + setting);
+        this.name = 'SettingsTypeError';
     }
-});
+};
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
