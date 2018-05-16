@@ -1,33 +1,4 @@
-ifeq ($(JHBUILD_LIB),)
-	JHBUILD_LIB=${HOME}/jhbuild/install/lib
-endif
-
-ifeq (${RUN_JS_TEST},)
-	ifeq (${XDG_CACHE_HOME},)
-		XDG_CACHE_HOME=${HOME}/.cache
-	endif
-	RUN_JS_TEST=${XDG_CACHE_HOME}/jhbuild/build/gnome-shell/src/run-js-test
-endif
-
-ifeq ($(FILTER),)
-	FILTER=".*"
-endif
-
-STOP_ON_FAIL=""
-ifneq ($(STOP),)
-	STOP_ON_FAIL="-s"
-endif
-
-DEBUGCOMMAND=
-ifneq ($(DEBUG),)
-	DEBUGCOMMAND=libtool --mode=execute gdb --args
-endif
-
 FILES=$(shell find -iname '*.js' -and -not \( -name 'run.js' -or -path ./third_party/\* \))
-
-GJS_PATH=.
-GI_TYPELIB_PATH=${JHBUILD_LIB}/gnome-shell:${JHBUILD_LIB}/mutter
-LD_LIBRARY_PATH=${JHBUILD_LIB}
 
 .PHONY: test check
 help:
@@ -46,7 +17,7 @@ help:
 	@echo "\tinstall   prepares directory to be used as extension in gnome-shell"
 
 test:
-	LD_LIBRARY_PATH=${LD_LIBRARY_PATH} GJS_PATH=${GJS_PATH} GI_TYPELIB_PATH=${GI_TYPELIB_PATH} ${DEBUGCOMMAND} ${RUN_JS_TEST} ./unit/run.js --gjsunit_filter ${FILTER} ${STOP_ON_FAIL}
+	$(firstword $(JASMINE) jasmine) $(if $(MAKE_TERMOUT),--color,--no-color)
 
 clean:
 	@find \( -name '*.rej' -or -name '*.orig' -or -name '*.porig' -or -name '*~' \) -exec rm -v '{}' \;

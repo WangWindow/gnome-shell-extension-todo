@@ -1,0 +1,9 @@
+{
+    "include_paths": [
+        ".",
+        "unit/jsOverride"
+    ],
+    "spec_files": [
+        "spec"
+    ]
+}
