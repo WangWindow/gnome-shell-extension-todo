@@ -10,6 +10,7 @@ const Utils = Extension.imports.utils;
 
 const Parser = Extension.imports.third_party.js_expression_eval.parser.Parser;
 
+/* exported TodoTopBar */
 var TodoTopBar = new Lang.Class({
     Name: 'TodoTopBar',
     buttonText: null,
@@ -104,8 +105,7 @@ var TodoTopBar = new Lang.Class({
         });
         try {
             this.buttonText.set_y_expand(true);
-        }
-        catch (exception) {
+        } catch (exception) {
             this.logger.debug('Could not set y_expand: ' + exception.message);
         }
         this.buttonText.set_style('text-align:center;');
@@ -120,7 +120,7 @@ var TodoTopBar = new Lang.Class({
         this.actor.insert_child_below(this.icon, this.buttonText);
     },
 
-    _setBusy: function(busy) {
+    _setBusy: function() {
         this._updateButtonText({
             'unarchived': '...',
             'undone': '...',
@@ -139,7 +139,7 @@ var TodoTopBar = new Lang.Class({
         this._changeIcon(Utils.getFirstExistingIcon(iconNames));
     },
 
-    _setError: function(error) {
+    _setError: function() {
         this._updateButtonText({
             'unarchived': ' X ',
             'undone': ' X ',
@@ -169,8 +169,7 @@ var TodoTopBar = new Lang.Class({
             if (parsed !== 0) {
                 return;
             }
-        }
-        catch (exception) {
+        } catch (exception) {
             this.logger.error('Error while parsing zero pattern: ' + exception);
             return;
         }
@@ -192,8 +191,7 @@ var TodoTopBar = new Lang.Class({
             this.buttonText.set_text(this.formatter.getString({
                 overrideReplacements: overrides
             }));
-        }
-        catch (exception) {
+        } catch (exception) {
             this.logger.error('Error while parsing button pattern: ' + exception);
         }
     },
@@ -235,8 +233,7 @@ var TodoTopBar = new Lang.Class({
         this._updateButtonText();
         if (this.showIcon) {
             this._showIcon();
-        }
-        else {
+        } else {
             this._hideIcon();
         }
         this._hideIfMatching();
