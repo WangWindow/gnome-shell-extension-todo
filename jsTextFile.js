@@ -1,70 +1,65 @@
 const GLib = imports.gi.GLib;
 const Gio = imports.gi.Gio;
-const Lang = imports.lang;
 
-const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const Errors = Extension.imports.errors;
-const Utils = Extension.imports.utils;
+const Me = imports.misc.extensionUtils.getCurrentExtension();
+const Errors = Me.imports.errors;
+const Utils = Me.imports.utils;
 
-var JsTextFile = new Lang.Class({
-    Name: 'JsTextFile',
+const LINE_NOT_FOUND = -1;
 
-    _init: function(path, logger) {
-        if (typeof logger == 'undefined') {
-            this.logger = Utils.getDefaultLogger();
-        }
-        else {
-            this.logger = logger;
-        }
-        if (typeof path == 'undefined') {
+/* exported JsTextFile */
+var JsTextFile = class {
+    constructor(path, logger) {
+        this.logger = Utils.getDefaultIfInvalid(logger, Utils.getDefaultLogger());
+        if (!Utils.isValid(path)) {
             throw new Errors.IoError('JsTextFile: no path specified', this.logger.error);
         }
-        this.logger.debug('Creating JsTextFile for path ' + path);
+        this.logger.debug(`Creating JsTextFile for path ${path}`);
         this.path = path;
-        this.lines = null;
+        this._lines = null;
         this._loadLines();
-    },
+    }
 
     // Returns true if file exists, false if not
-    exists: function() {
+    exists() {
         if (GLib.file_test(this.path, GLib.FileTest.EXISTS)) {
             return true;
         }
-        this.logger.error('JsTextFile: File does not exist : ' + this.path);
+        this.logger.error(`JsTextFile: File does not exist : ${this.path}`);
         return false;
-    },
+    }
 
     // Loads all lines from the text file
-    _loadLines: function() {
+    _loadLines() {
         if (!this.exists()) {
-            throw new Errors.IoError('JsTextFile: trying to load non-existing file ' + this.path,
+            throw new Errors.IoError(`JsTextFile: trying to load non-existing file ${this.path}`,
                 this.logger.error);
         }
         let file = Gio.file_new_for_path(this.path);
         let [result, contents] = file.load_contents(null);
         if (!result) {
-            this.logger.error('Could not read file: ' + this.path);
-            throw new Errors.IoError('JsTextFile: trying to load non-existing file ' + this.path,
+            this.logger.error(`Could not read file: ${this.path}`);
+            throw new Errors.IoError(`JsTextFile: trying to load non-existing file ${this.path}`,
                 this.logger.error);
         }
         let content = contents.toString();
         if (content.slice(-1) == '\n') {
             content = content.slice(0, -1);
         }
-        this.lines = content.split('\n');
-    },
+        this._lines = content.split('\n');
+    }
 
     // Returns the number in the lines-array that contains the matching string
-    // Returns -1 if text is not found
-    _getLineNum: function(text) {
+    // Returns LINE_NOT_FOUND if text is not found
+    _getLineNum(text) {
         if (!this.exists()) {
-            return -1;
+            return LINE_NOT_FOUND;
         }
-        return this.lines.indexOf(text);
-    },
+        return this._lines.indexOf(text);
+    }
 
     // Saves the lines to a file
-    saveFile: function(removeEmptyLines) {
+    saveFile(removeEmptyLines) {
         if (!this.exists()) {
             return;
         }
@@ -72,64 +67,63 @@ var JsTextFile = new Lang.Class({
             this._removeEmptyLines();
         }
         try {
-            let lines = this.lines.join('\n');
+            let lines = this._lines.join('\n');
             // make sure file ends with a newline
             GLib.file_set_contents(this.path, lines + '\n');
-        }
-        catch (exception) {
+        } catch (exception) {
             throw new Errors.FileWriteError(exception.toString(), this.path, this.logger.error);
         }
-    },
+    }
 
-    _removeEmptyLines: function() {
-        this.lines = this.lines.filter(function(value) {
+    _removeEmptyLines() {
+        this._lines = this._lines.filter(function(value) {
             return (value !== '');
         });
-    },
+    }
 
-    getLines: function() {
+    get lines() {
         if (!this.exists()) {
             this.logger.error('JsTextFile: no path specified');
         }
-        return this.lines;
-    },
+        return this._lines;
+    }
 
-    removeLine: function(text) {
+    removeLine(text) {
         let lineNum = this._getLineNum(text);
-        if (lineNum == -1) {
+        if (lineNum == LINE_NOT_FOUND) {
             return false;
         }
-        this.lines.splice(lineNum, 1);
+        this._lines.splice(lineNum, 1);
         return true;
-    },
+    }
 
-    addLine: function(text, atFront) {
+    addLine(text, atFront) {
         if (!this.exists()) {
             return false;
         }
         if (atFront === true) {
-            this.lines.unshift(text);
+            this._lines.unshift(text);
             return true;
         }
-        this.lines.push(text);
+        this._lines.push(text);
         return true;
-    },
+    }
 
-    modifyLine: function(oldtext, newtext) {
+    modifyLine(oldtext, newtext) {
         if (!this.exists()) {
             return false;
         }
         let index = this._getLineNum(oldtext);
-        if (index != -1) {
+        if (index != LINE_NOT_FOUND) {
             this._lines[index] = newtext;
             return true;
         }
         return false;
-    },
-
-    setLines: function(newlines) {
-        this.lines = newlines;
     }
-});
+
+    set lines(newlines) {
+        this._lines = newlines;
+    }
+};
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
