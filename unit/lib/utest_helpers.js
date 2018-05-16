@@ -1,10 +1,11 @@
-const GLib = imports.gi.GLib;
 const Gio = imports.gi.Gio;
 
+/* exported deleteFile */
 function deleteFile(file) {
     return file['delete'](null);
 }
 
+/* exported makeTemporaryFile */
 function makeTemporaryFile(contents) {
     let [file, stream] = Gio.File.new_tmp('XXXXXX.todo.txt_utest.txt');
     stream.get_output_stream().write(contents, null);
