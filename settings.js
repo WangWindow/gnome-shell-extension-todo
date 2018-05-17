@@ -467,7 +467,7 @@ var Settings = new Lang.Class({
     },
 
     _getSetting: function(name, inCategory) {
-        let searchRoot = Utils.getFirstValidChild(this, ['_loadedSettings.inCategory', '_loadedSettings']);
+        let searchRoot = Utils.getFirstValidChild(this, [`_loadedSettings.${inCategory}`, '_loadedSettings']);
         let [setting, category, subcontainer] = this._recursiveSearch(name, searchRoot);
         if (setting === null) {
             this.logger.info('Non-existing setting requested: ' + name);
