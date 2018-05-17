@@ -195,6 +195,9 @@ var Settings = new Lang.Class({
         if (this.getType(setting) == 'dictionary') {
             return [];
         }
+        if (this.getType(setting) == 'shortcut') {
+            return '';
+        }
         this.logger.error('Could not return correct value for ' + setting);
         return null;
 
