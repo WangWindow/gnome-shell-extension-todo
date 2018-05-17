@@ -12,7 +12,7 @@ const TestReplacementProvider = class {
     }
 };
 
-describe('The formatter class', function() {
+describe('a formatter', function() {
     beforeEach(function() {
         this.formatter = new Formatter.Formatter();
         let logger = jasmine.createSpyObj('logger', ['error']);
