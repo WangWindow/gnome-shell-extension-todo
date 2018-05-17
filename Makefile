@@ -17,7 +17,7 @@ help:
 	@echo "\tinstall   prepares directory to be used as extension in gnome-shell"
 
 test:
-	@$(firstword $(JASMINE) jasmine) $(if $(MAKE_TERMOUT),--color,--no-color)
+	@$(firstword $(JASMINE) jasmine) $(if $(MAKE_TERMOUT),--color,--no-color) $(if $(V),--verbose,)
 
 clean:
 	@find \( -name '*.rej' -or -name '*.orig' -or -name '*.porig' -or -name '*~' \) -exec rm -v '{}' \;
