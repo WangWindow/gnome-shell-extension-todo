@@ -359,7 +359,7 @@ var Settings = new Lang.Class({
                 if (key == 'type') {
                     continue;
                 }
-                toReturn.push([key, this._loadedSettings[key]]);
+                toReturn.push([key, this._loadedSettings[category][subcontainer][key]]);
             }
         }
         return toReturn;
@@ -369,7 +369,7 @@ var Settings = new Lang.Class({
         let toReturn = [];
         for (let setting in this._flatSettings) {
             if (this.getType(setting) == type) {
-                toReturn.push([setting, this._loadedSettings[setting]]);
+                toReturn.push([setting, this._flatSettings[setting]]);
             }
         }
         return toReturn;
