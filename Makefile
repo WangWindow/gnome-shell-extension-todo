@@ -17,14 +17,24 @@ help:
 	@echo "\tinstall   prepares directory to be used as extension in gnome-shell"
 
 test:
-	@$(firstword $(JASMINE) jasmine) $(if $(MAKE_TERMOUT),--color,--no-color) $(if $(V),--verbose,)
+	@$(if $(COVERAGE),GJS_COVERAGE_PREFIXES=$(shell pwd) GJS_COVERAGE_OUTPUT=.coverage,) $(firstword $(JASMINE) jasmine) $(if $(MAKE_TERMOUT),--color,--no-color) $(if $(V),--verbose,)
+	@$(if $(COVERAGE),lcov -r .coverage/coverage.lcov "**/third_party/**/*" "**/unit/**/*" "**/spec/*" -o .coverage/coverage.lcov)
+
+.coverage/coverage.lcov: COVERAGE=1
+.coverage/coverage.lcov: test
+
+html-coverage: .coverage/coverage.lcov
+	@rm -rf coverage
+	@$(firstword $(GEN_HTML) genhtml) --output-directory coverage --branch-coverage .coverage/coverage.lcov
 
 clean:
 	@find \( -name '*.rej' -or -name '*.orig' -or -name '*.porig' -or -name '*~' \) -exec rm -v '{}' \;
+	@rm -rfv .coverage
 
 realclean: clean
 	@git submodule deinit --all
 	@rm -rfv schemas
+	@rm -rfv coverage
 
 check:
 	@$(firstword $(ESLINT) eslint) $(FILES)
