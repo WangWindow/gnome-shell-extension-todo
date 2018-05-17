@@ -19,7 +19,7 @@ var Settings = new Lang.Class({
         if (settingsFile === undefined) {
             settingsFile = Extension.path + '/settings.json';
         }
-        let jsonFile = new File(settingsFile);
+        let jsonFile = new File(settingsFile, this.logger);
         try {
             return JSON.parse(jsonFile.lines.join(''));
         }
