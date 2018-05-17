@@ -44,7 +44,7 @@ var PriorityMarkupWidget = new GObject.Class({
         if (change_color !== null) {
             if (change_color === true) {
                 if (color !== null) {
-                    currentValue.setColorFromString(color);
+                    currentValue.colorFromString = color;
                 }
             }
             currentValue.changeColor = change_color;

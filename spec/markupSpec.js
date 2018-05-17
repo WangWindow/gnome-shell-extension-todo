@@ -1,0 +1,151 @@
+const GLib = imports.gi.GLib;
+const Gdk = imports.gi.Gdk;
+const Markup = imports.markup;
+
+describe('markup', function() {
+    beforeEach(function() {
+        this.logger = jasmine.createSpyObj('logger', ['error']);
+    });
+
+    it('is initialized with sensible defaults', function() {
+        let markup = new Markup.Markup(null, this.logger);
+
+        expect(markup.bold).toBeFalsy();
+        expect(markup.italic).toBeFalsy();
+        expect(markup.changeColor).toBeFalsy();
+        expect(markup.color.to_string()).toBe('rgb(0,0,0)');
+    });
+
+    it('can be initialized with a variant', function() {
+        let value = [GLib.Variant.new_boolean(true), GLib.Variant.new_string('rgb(100,200,100)'), GLib.Variant
+            .new_boolean(
+                false), GLib.Variant.new_boolean(true)
+        ];
+        let tuple = GLib.Variant.new_tuple(value);
+
+        let markup = new Markup.Markup(tuple, this.logger);
+
+        expect(markup.bold).toBeFalsy();
+        expect(markup.italic).toBeTruthy();
+        expect(markup.changeColor).toBeTruthy();
+
+        let rgba = new Gdk.RGBA();
+        rgba.parse('rgb(100,200,100)');
+
+        expect(markup.color.to_string()).toBe(rgba.to_string());
+    });
+
+    it('falls back to default when initialized with something that is not a variant', function() {
+        let markup = new Markup.Markup('bla', this.logger);
+
+        expect(markup.bold).toBeFalsy();
+        expect(markup.italic).toBeFalsy();
+        expect(markup.changeColor).toBeFalsy();
+        expect(markup.color.to_string()).toBe('rgb(0,0,0)');
+    });
+
+    it('falls back to default when initalized with a wrong variant', function() {
+        let value = [GLib.Variant.new_boolean(true), GLib.Variant.new_boolean(false)];
+        let markup = new Markup.Markup(GLib.Variant.new_tuple(value), this.logger);
+
+        expect(markup.bold).toBeFalsy();
+        expect(markup.italic).toBeFalsy();
+        expect(markup.changeColor).toBeFalsy();
+        expect(markup.color.to_string()).toBe('rgb(0,0,0)');
+    });
+
+    it('falls back to default color when initialized with invalid color string', function() {
+        let value = [GLib.Variant.new_boolean(true), GLib.Variant.new_string('some color'), GLib.Variant
+            .new_boolean(false), GLib.Variant.new_boolean(true)
+        ];
+        let tuple = GLib.Variant.new_tuple(value);
+        let markup = new Markup.Markup(tuple, this.logger);
+
+        expect(markup.changeColor).toBeTruthy();
+        expect(markup.color.to_string()).toBe('rgb(0,0,0)');
+        expect(markup.bold).toBeFalsy();
+        expect(markup.italic).toBeTruthy();
+    });
+
+    it('can be modified', function() {
+        let markup = new Markup.Markup(null, this.logger);
+
+        expect(markup.bold).toBeFalsy();
+        expect(markup.italic).toBeFalsy();
+        expect(markup.changeColor).toBeFalsy();
+        expect(markup.color.to_string()).toBe('rgb(0,0,0)');
+
+        markup.bold = true;
+        markup.italic = true;
+        markup.changeColor = true;
+
+        let rgba = new Gdk.RGBA();
+        rgba.parse('rgb(1,2,3)');
+        markup.color = rgba;
+
+        expect(markup.bold).toBeTruthy();
+        expect(markup.italic).toBeTruthy();
+        expect(markup.changeColor).toBeTruthy();
+        expect(markup.color.to_string()).toBe('rgb(1,2,3)');
+    });
+
+    it('can have a color set from a string', function() {
+        let markup = new Markup.Markup(null, this.logger);
+        markup.colorFromString = 'rgb(100,150,200)';
+
+        expect(markup.bold).toBeFalsy();
+        expect(markup.italic).toBeFalsy();
+        expect(markup.changeColor).toBeFalsy();
+        expect(markup.color.to_string()).toBe('rgb(100,150,200)');
+    });
+
+    it('keeps old value when the color is set from an invalid string', function() {
+        let markup = new Markup.Markup(null, this.logger);
+        markup.colorFromString = 'rgb(100,150,200)';
+
+        expect(markup.color.to_string()).toBe('rgb(100,150,200)');
+
+        markup.colorFromString = 'blaargh';
+
+        expect(markup.bold).toBeFalsy();
+        expect(markup.italic).toBeFalsy();
+        expect(markup.changeColor).toBeFalsy();
+        expect(markup.color.to_string()).toBe('rgb(100,150,200)');
+    });
+
+    it('keeps old value when the color is set from an invalid type', function() {
+        let markup = new Markup.Markup(null, this.logger);
+        markup.colorFromString = 'rgb(100,150,200)';
+
+        expect(markup.color.to_string()).toBe('rgb(100,150,200)');
+
+        markup.colorFromString = true;
+
+        expect(markup.bold).toBeFalsy();
+        expect(markup.italic).toBeFalsy();
+        expect(markup.changeColor).toBeFalsy();
+        expect(markup.color.to_string()).toBe('rgb(100,150,200)');
+    });
+
+    it('can be converted to a variant', function() {
+        let value = [GLib.Variant.new_boolean(true), GLib.Variant.new_string('rgb(100,200,100)'), GLib.Variant
+            .new_boolean(
+                false), GLib.Variant.new_boolean(true)
+        ];
+        let tuple = GLib.Variant.new_tuple(value);
+
+        let markup = new Markup.Markup(tuple, this.logger);
+        let variant = markup.toVariant();
+
+        expect(variant.get_type_string()).toBe(tuple.get_type_string());
+
+        let unpack = variant.deep_unpack();
+
+        expect(unpack[0]).toBe(value[0].unpack());
+        expect(unpack[1]).toBe(value[1].unpack());
+        expect(unpack[2]).toBe(value[2].unpack());
+        expect(unpack[3]).toBe(value[3].unpack());
+    });
+});
+
+/* vi: set expandtab tabstop=4 shiftwidth=4: */

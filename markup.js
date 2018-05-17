@@ -1,30 +1,25 @@
 const GLib = imports.gi.GLib;
 const Gdk = imports.gi.Gdk;
-const Lang = imports.lang;
 
-const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const Shared = Extension.imports.sharedConstants;
-const Utils = Extension.imports.utils;
+const Me = imports.misc.extensionUtils.getCurrentExtension();
+const Shared = Me.imports.sharedConstants;
+const Utils = Me.imports.utils;
 
-var Markup = new Lang.Class({
-    Name: 'Markup',
-    bold: false,
-    italic: false,
-    changeColor: false,
-    color: null,
-    logger: null,
-
-    _init: function(variant, logger) {
+/* exported Markup */
+var Markup = class {
+    constructor(variant, logger) {
+        this.bold = false;
+        this.italic = false;
+        this.changeColor = false;
         this.color = new Gdk.RGBA();
         this.color.parse('rgb(0,0,0)');
-        if (typeof logger == 'undefined') {
+        if (Utils.isValid(logger)) {
+            this.logger = logger;
+        } else {
             this.logger = Utils.getDefaultLogger();
             this.logger.warning('Using default logger instead of injected one');
         }
-        else {
-            this.logger = logger;
-        }
-        if (typeof variant == 'undefined') {
+        if (!Utils.isValid(variant)) {
             return;
         }
         if (!(variant instanceof GLib.Variant)) {
@@ -41,30 +36,29 @@ var Markup = new Lang.Class({
         this.italic = unpack[Shared.STYLE_ITALIC];
         this.changeColor = unpack[Shared.STYLE_CHANGE_COLOR];
         this.color.parse(unpack[Shared.STYLE_COLOR]);
-    },
+    }
 
-    setColorFromString: function(colorString) {
+    set colorFromString(colorString) {
         try {
             this.color.parse(colorString);
-        }
-        catch (err) {
+        } catch (err) {
             this.logger.error('Could not parse color: ' + err);
         }
-    },
+    }
 
-    toVariant: function() {
+    toVariant() {
         let tuple = [];
         tuple[Shared.STYLE_BOLD] = GLib.Variant.new_boolean(this.bold);
         tuple[Shared.STYLE_ITALIC] = GLib.Variant.new_boolean(this.italic);
         tuple[Shared.STYLE_CHANGE_COLOR] = GLib.Variant.new_boolean(this.changeColor);
         tuple[Shared.STYLE_COLOR] = GLib.Variant.new_string(this.color.to_string());
         return GLib.Variant.new_tuple(tuple);
-    },
+    }
 
-    toString: function() {
+    toString() {
         return '[object Markup] (bold: ' + this.bold + ', italic: ' + this.italic + ', changeColor: ' +
             this.changeColor + ', color: ' + this.color.to_string() + ')';
     }
-});
+};
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
