@@ -311,7 +311,7 @@ var Settings = new Lang.Class({
         if (!Utils.isValid(setting)) {
             return null;
         }
-        if (Utils.isValid(this._loadedSettings[category][name])) {
+        if (Utils.isChildValid(this._loadedSettings, category) && Utils.isChildValid(this._loadedSettings[category], name)) {
             // TODO: the recursive search function should handle this case
             return null;
         }
@@ -347,6 +347,9 @@ var Settings = new Lang.Class({
     },
 
     getAllInSubcontainer: function(category, subcontainer) {
+        if (!Utils.isChildValid(this._loadedSettings, category)) {
+            return [];
+        }
         if (!Utils.isChildValid(this._loadedSettings[category], subcontainer)) {
             return [];
         }

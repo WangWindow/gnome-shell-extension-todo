@@ -35,7 +35,7 @@ function isChildValid(object, child) {
     if (!isValid(object)) {
         return false;
     }
-    return isValid(object[child]);
+    return Object.prototype.hasOwnProperty.call(object, child) && isValid(object[child]);
 }
 
 /* exported getDefaultIfInvalid */
