@@ -37,10 +37,10 @@ realclean: clean
 	@rm -rfv coverage
 
 check:
-	@$(firstword $(ESLINT) eslint) $(FILES)
+	@$(firstword $(ESLINT) eslint) $(if $(FIX),--fix,) $(FILES)
 
-beautify:
-	@find \( -name '*.js' -and -not \( -name 'run.js' -or -path ./third_party/\* \) \) -exec python jsbeautify.py '{}' \;
+beautify: FIX=1
+beautify: check
 
 release:
 	@./make_release.sh
