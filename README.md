@@ -2,7 +2,7 @@
 
 This extension enables you to manage your [todo.txt](http://todotxt.com/ "Todo.txt homepage") file from gnome-shell.
 
-##Supported features
+## Supported features
 * Adding new tasks
 * Marking tasks as completed
 * Deleting tasks (optionally with confirmation dialog)
@@ -15,19 +15,19 @@ This extension enables you to manage your [todo.txt](http://todotxt.com/ "Todo.t
 * Tasks can be shown in a specific style, based on the priority
 * URLs in tasks can be opened in the default browser by clicking on them
 
-##Known issues/missing features
+## Known issues/missing features
 * Task priority is not shown (but is considered for sorting)
 * There is no possibility to show archived tasks
 * ...
 
-##Screenshots
+## Screenshots
 * Ungrouped mode
 * Some tasks with projects and/or contexts
 * One task with high priority
 * One task with an URL, shown with default gnome theme color for URLs
 
 
-![Ungrouped todo.txt screenshot](https://bytebucket.org/bartl/todo-txt-gnome-shell-extension/raw/master/images/basic.png "Todo.txt in ungrouped mode")
+![Ungrouped todo.txt screenshot](https://gitlab.com/bartl/todo-txt-gnome-shell-extension/raw/master/images/basic.png "Todo.txt in ungrouped mode")
 
 * Grouped by projects
 * Ungrouped tasks not in a separate group
@@ -38,18 +38,18 @@ This extension enables you to manage your [todo.txt](http://todotxt.com/ "Todo.t
 * Long tasks are truncated
 * Buttons to change priority
 
-![Grouped todo.txt screenshot](https://bytebucket.org/bartl/todo-txt-gnome-shell-extension/raw/master/images/advanced.png "Todo.txt with advanced settings")
+![Grouped todo.txt screenshot](https://gitlab.com/bartl/todo-txt-gnome-shell-extension/raw/master/images/advanced.png "Todo.txt with advanced settings")
 
 Preferences:
 
-![Preferences screenshot](https://bytebucket.org/bartl/todo-txt-gnome-shell-extension/raw/master/images/preferences.png "Todo.txt preferences")
+![Preferences screenshot](https://gitlab.com/bartl/todo-txt-gnome-shell-extension/raw/master/images/preferences.png "Todo.txt preferences")
 
-##Installation
+## Installation
 The preferred way is to use [the Gnome extensions web page](https://extensions.gnome.org/extension/570/todotxt/)
 
 If you cannot use that site or want to use the latest code, you can follow the instructions below.
 
-* Obtain the source code, either by cloning the repository or by downloading a tarball from [the Bitbucket page](https://bitbucket.org/bartl/todo-txt-gnome-shell-extension/downloads/)
+* Obtain the source code, either by cloning the repository or by downloading a tarball from [the GitLab page](https://gitlab.com/bartl/todo-txt-gnome-shell-extension/)
 * Extract, copy or move the code to the directory ~/.local/share/gnome-shell/extensions/todo.txt@bart.libert.gmail.com
 *Note: only this directory name will work, so pay attention*
 * Make sure the following dependencies are installed on your system:
@@ -62,15 +62,15 @@ If you cannot use that site or want to use the latest code, you can follow the i
 * Enable the extension with gnome-tweak-tool
 * Configure the extension with gnome-shell-extension-preferences
 
-##Contributing
+## Contributing
 If you want to contribute to the extension, you have several options:
 
-* Use the extension and report bugs or requests for new features at the [issue tracker](https://bitbucket.org/bartl/todo-txt-gnome-shell-extension/issues?status=new&status=open)
-* Contibute code by forking the repo at the [homepage](https://bitbucket.org/bartl/todo-txt-gnome-shell-extension) and
-  issueing a pull request
+* Use the extension and report bugs or requests for new features at the [issue tracker](https://gitlab.com/bartl/todo-txt-gnome-shell-extension/issues)
+* Contibute code by forking the repo at the [homepage](https://gitlab.com/bartl/todo-txt-gnome-shell-extension) and
+  issueing a merge request
 * Translate the extension by going to [transifex](https://www.transifex.com/bart-libert/todotxt-gnome-shell-extension/)
 
-##Credits
+## Credits
 This extension uses [jsTodoTxt](https://github.com/jmhobbs/jsTodoTxt "jsTodoTxt homepage") by John Hobbs and [JavaScript
 Expression Evaluator](https://github.com/silentmatt/js-expression-eval) by Matthew Crumley
 
@@ -95,6 +95,6 @@ Stephen Michel
 
 Thank you!
 
-##Licence
+## Licence
 This code is released under GPLv2+
 
