@@ -124,7 +124,7 @@ const TodoTxtManager = new Lang.Class({
     getNbOfHiddenTasks: function() {
         let count = 0;
         for (let i = 0, len = this.tasks.length; i < len; i++) {
-            if (this.tasks[i].hidden) {
+            if (this._isHiddenTodoItem(this.tasks[i])) {
                 count++;
             }
         }
@@ -165,8 +165,12 @@ const TodoTxtManager = new Lang.Class({
         }));
     },
 
+    _isHiddenTodoItem: function(task) {
+        return task.hidden || this.onlyShowPrioritiesAbove !== '' && (task.priority === null || task.priority > this.onlyShowPrioritiesAbove);
+    },
+
     _createTodoItem: function(task) {
-        if (task.hidden) {
+        if (this._isHiddenTodoItem(task)) {
             return null;
         }
         let actions = {
@@ -227,6 +231,7 @@ const TodoTxtManager = new Lang.Class({
         this.keepOpenAfterNew = this.settings.get('keep-open-after-new');
         this.insertTaskAtTop = (this.settings.get('task-insert-location') == Shared.TASK_INSERT_LOCATION_TOP);
         this.orderByPriority = this.settings.get('order-by-priority');
+        this.onlyShowPrioritiesAbove = this.settings.get('only-show-priority-above').trim().toUpperCase();
     },
 
     _connectSettingsSignals: function() {
@@ -262,6 +267,7 @@ const TodoTxtManager = new Lang.Class({
         this.settings.registerForChange('keep-open-after-new', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('task-insert-location', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('order-by-priority', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('only-show-priority-above', Lang.bind(this, this.onParamChanged));
     },
 
     _loadExtensions: function() {

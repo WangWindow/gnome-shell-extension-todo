@@ -580,6 +580,15 @@
                     }
                 },
                 "level":"250"
+            },
+            "only-show-priority-above":
+            {
+                "type":"string",
+                "default_value":"",
+                "summary":"Only show tasks with a priority of or above",
+                "human_name":"Only show tasks with a priority of or above",
+                "help":"Only show tasks with a given or higher priority. Leave empty to show all tasks.",
+                "level":"250"
             }
         },
         "Styles":
