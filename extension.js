@@ -226,6 +226,7 @@ const TodoTxtManager = new Lang.Class({
         this.hiddenExtension = this.settings.get('enable-hidden-extension');
         this.keepOpenAfterNew = this.settings.get('keep-open-after-new');
         this.insertTaskAtTop = (this.settings.get('task-insert-location') == Shared.TASK_INSERT_LOCATION_TOP);
+        this.orderByPriority = this.settings.get('order-by-priority');
     },
 
     _connectSettingsSignals: function() {
@@ -260,6 +261,7 @@ const TodoTxtManager = new Lang.Class({
         this.settings.registerForChange('enable-hidden-extension', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('keep-open-after-new', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('task-insert-location', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('order-by-priority', Lang.bind(this, this.onParamChanged));
     },
 
     _loadExtensions: function() {
@@ -347,7 +349,9 @@ const TodoTxtManager = new Lang.Class({
     },
 
     _addTasksToMain: function(tasks) {
-        tasks.sort(this.sortByPriority);
+        if(this.orderByPriority) {
+            tasks.sort(this.sortByPriority);
+        }
         for (let i = 0; i < tasks.length; i++) {
             let item = this._createTodoItem(tasks[i]);
             if (item !== null) {
@@ -368,7 +372,9 @@ const TodoTxtManager = new Lang.Class({
     _sortTaskGroups: function(groupedTasks) {
         for (let groupArray in groupedTasks) {
             if (groupedTasks.hasOwnProperty(groupArray)) {
-                groupedTasks[groupArray].sort(this.sortByPriority);
+                if(this.orderByPriority) {
+                    groupedTasks[groupArray].sort(this.sortByPriority);
+                }
             }
         }
     },

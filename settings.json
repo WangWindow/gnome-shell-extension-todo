@@ -234,6 +234,15 @@
                         }
                     }
                 }
+            },
+            "order-by-priority":
+            {
+                "type": "boolean",
+                "default_value":"true",
+                "summary": "Should the elements be ordered by their priority?",
+                "human_name": "Order elements by their priority",
+                "help":"Whether the tasks with a higher priority should be shown higher up in the list or the order should be left as in the todo.txt file",
+                "level":"250"
             }
         },
         "Interface elements":
