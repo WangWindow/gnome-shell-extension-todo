@@ -44,6 +44,15 @@
                 "help":"Whether completed tasks will be automatically archived (i.e. moved to the done.txt file)",
                 "level":"100"
             },
+            "show-done":
+            {
+                "type": "boolean",
+                "default_value": "true",
+                "summary": "Show done unarchived tasks or not",
+                "human_name": "Show done tasks",
+                "help":"Whether completed tasks that are not archived will be shown",
+                "level":"250"
+            },
             "add-creation-date":
             {
                 "type": "boolean",

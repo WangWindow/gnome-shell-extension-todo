@@ -166,7 +166,7 @@ const TodoTxtManager = new Lang.Class({
     },
 
     _isHiddenTodoItem: function(task) {
-        return task.hidden || this.onlyShowPrioritiesAbove !== '' && (task.priority === null || task.priority > this.onlyShowPrioritiesAbove);
+        return task.hidden || this.onlyShowPrioritiesAbove !== '' && (task.priority === null || task.priority > this.onlyShowPrioritiesAbove) || !this.showDoneTasks && task.complete;
     },
 
     _createTodoItem: function(task) {
@@ -232,6 +232,7 @@ const TodoTxtManager = new Lang.Class({
         this.insertTaskAtTop = (this.settings.get('task-insert-location') == Shared.TASK_INSERT_LOCATION_TOP);
         this.orderByPriority = this.settings.get('order-by-priority');
         this.onlyShowPrioritiesAbove = this.settings.get('only-show-priority-above').trim().toUpperCase();
+        this.showDoneTasks = this.settings.get('show-done');
     },
 
     _connectSettingsSignals: function() {
@@ -268,6 +269,7 @@ const TodoTxtManager = new Lang.Class({
         this.settings.registerForChange('task-insert-location', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('order-by-priority', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('only-show-priority-above', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('show-done', Lang.bind(this, this.onParamChanged));
     },
 
     _loadExtensions: function() {
