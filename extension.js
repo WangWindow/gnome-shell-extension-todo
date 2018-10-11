@@ -68,7 +68,7 @@ const TodoTxtManager = new Lang.Class({
         this._initSettings();
         this._loadSettings();
 
-        this.logger.setLevel(this.debugLevel);
+        this.logger.level = this.debugLevel;
 
         this.decorator = new Decorator();
         this.decorator.setLogger(this.logger.flow);
@@ -698,7 +698,7 @@ const TodoTxtManager = new Lang.Class({
         }
         if (key == 'debug-level') {
             this.debugLevel = this.settings.get('debug-level');
-            this.logger.setLevel(this.debugLevel);
+            this.logger.level = this.debugLevel;
             return;
         }
         if (key == 'add-creation-date') {
