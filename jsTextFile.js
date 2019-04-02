@@ -35,16 +35,18 @@ var JsTextFile = class {
             throw new Errors.IoError(`JsTextFile: trying to load non-existing file ${this.path}`,
                 this.logger.error);
         }
-        let file = Gio.file_new_for_path(this.path);
-        let [result, contents] = file.load_contents(null);
+        const file = Gio.file_new_for_path(this.path);
+        const [result, contents] = file.load_contents(null);
         if (!result) {
             this.logger.error(`Could not read file: ${this.path}`);
             throw new Errors.IoError(`JsTextFile: trying to load non-existing file ${this.path}`,
                 this.logger.error);
         }
         let content = Utils.arrayToString(contents);
-        if (content.slice(-1) == '\n') {
-            content = content.slice(0, -1);
+        const LAST_CHARACTER = -1;
+        const FIRST_CHARACTER = 0;
+        if (content.slice(LAST_CHARACTER) == '\n') {
+            content = content.slice(FIRST_CHARACTER, LAST_CHARACTER);
         }
         this._lines = content.split('\n');
     }
@@ -67,16 +69,16 @@ var JsTextFile = class {
             this._removeEmptyLines();
         }
         try {
-            let lines = this._lines.join('\n');
+            const lines = this._lines.join('\n');
             // make sure file ends with a newline
-            GLib.file_set_contents(this.path, lines + '\n');
+            GLib.file_set_contents(this.path, `${lines}\n`);
         } catch (exception) {
             throw new Errors.FileWriteError(exception.toString(), this.path, this.logger.error);
         }
     }
 
     _removeEmptyLines() {
-        this._lines = this._lines.filter(function(value) {
+        this._lines = this._lines.filter((value) => {
             return (value !== '');
         });
     }
@@ -89,11 +91,12 @@ var JsTextFile = class {
     }
 
     removeLine(text) {
-        let lineNum = this._getLineNum(text);
+        const lineNum = this._getLineNum(text);
         if (lineNum == LINE_NOT_FOUND) {
             return false;
         }
-        this._lines.splice(lineNum, 1);
+        const NUMBER_OF_LINES_TO_REMOVE = 1;
+        this._lines.splice(lineNum, NUMBER_OF_LINES_TO_REMOVE);
         return true;
     }
 
@@ -113,7 +116,7 @@ var JsTextFile = class {
         if (!this.exists()) {
             return false;
         }
-        let index = this._getLineNum(oldtext);
+        const index = this._getLineNum(oldtext);
         if (index != LINE_NOT_FOUND) {
             this._lines[index] = newtext;
             return true;

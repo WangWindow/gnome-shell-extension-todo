@@ -3,7 +3,8 @@ const JsTextFile = imports.jsTextFile;
 
 const Utils = imports.misc.extensionUtils.getCurrentExtension().imports.utils;
 
-describe('jsTextFile initialization', function() {
+/* eslint-disable no-magic-numbers */
+describe('jsTextFile initialization', () => {
     beforeEach(function() {
         this.logger = jasmine.createSpyObj('logger', ['error', 'debug']);
     });
@@ -27,7 +28,7 @@ describe('jsTextFile initialization', function() {
     });
 });
 
-describe('a normal jsTextFile', function() {
+describe('a normal jsTextFile', () => {
     beforeEach(function() {
         this.logger = jasmine.createSpyObj('logger', ['error', 'debug']);
         this._tempFile = Helper.makeTemporaryFile('test1\ntest2\ntest3\n');
@@ -84,14 +85,14 @@ describe('a normal jsTextFile', function() {
     });
 
     it('allows overwriting all lines', function() {
-        let expected = ['test4', 'test5', 'test6'];
+        const expected = ['test4', 'test5', 'test6'];
         this.textFile.lines = expected;
 
         expect(this.textFile.lines).toEqual(expected);
     });
 });
 
-describe('a jsTextFile with empty lines', function() {
+describe('a jsTextFile with empty lines', () => {
     beforeEach(function() {
         this.logger = jasmine.createSpyObj('logger', ['error', 'debug']);
         this.tempFile = Helper.makeTemporaryFile('test1\n\n\ntest2\n\ntest3\n\n\n');
@@ -110,7 +111,7 @@ describe('a jsTextFile with empty lines', function() {
 
     it('can be saved with empty lines intact', function() {
         this.textFile.saveFile(false);
-        let [ok, content] = this.tempFile.load_contents(null);
+        const [ok, content] = this.tempFile.load_contents(null);
 
         expect(ok).toBeTruthy();
         expect(Utils.arrayToString(content)).toEqual('test1\n\n\ntest2\n\ntest3\n\n\n');
@@ -118,7 +119,7 @@ describe('a jsTextFile with empty lines', function() {
 
     it('can be saved with empty lines removed', function() {
         this.textFile.saveFile(true);
-        let [ok, content] = this.tempFile.load_contents(null);
+        const [ok, content] = this.tempFile.load_contents(null);
 
         expect(ok).toBeTruthy();
         expect(Utils.arrayToString(content)).toEqual('test1\ntest2\ntest3\n');
@@ -128,4 +129,6 @@ describe('a jsTextFile with empty lines', function() {
         expect(this.textFile.lines).toEqual(['test1', '', '', 'test2', '', 'test3', '', '']);
     });
 });
+/* eslint-enable no-magic-numbers */
+
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
