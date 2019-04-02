@@ -37,7 +37,17 @@ realclean: clean
 	@rm -rfv coverage
 
 check:
-	@$(firstword $(ESLINT) eslint) $(if $(FIX),--fix,) $(FILES)
+	@$(if $(shell command -v $(ESLINT) 2> /dev/null),$(ESLINT),\
+		$(if $(shell command -v eslint 2> /dev/null),eslint,\
+			$(if $(shell command -v npx 2> /dev/null),npx eslint,\
+				$(if $(shell command -v npm 2> /dev/null),$(shell npm bin)/eslint,\
+					"**Eslint not found**"\
+				)\
+			)\
+		)\
+	)\
+	$(if $(FIX),--fix,) $(FILES)
+
 
 beautify: FIX=1
 beautify: check
