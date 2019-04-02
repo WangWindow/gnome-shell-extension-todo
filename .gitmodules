@@ -1,6 +1,3 @@
-[submodule "third_party/gjsunit"]
-	path = third_party/gjsunit
-	url = https://github.com/bartlibert/GjsUnit.git
 [submodule "third_party/optparse"]
 	path = third_party/optparse
 	url = https://github.com/jfd/optparse-js.git
