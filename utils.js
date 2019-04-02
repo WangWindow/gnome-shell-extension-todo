@@ -9,14 +9,14 @@ const Shared = Extension.imports.sharedConstants;
 /* exported getDefaultLogger */
 function getDefaultLogger() {
     let logger = new Logger();
-    logger.setPrefix('[todo.txt]');
+    logger.prefix = '[todo.txt]';
     logger.addLevel('error', '[ERROR  ]', Shared.LOG_ERROR);
     logger.addLevel('warning', '[WARNING]', Shared.LOG_WARNING);
     logger.addLevel('info', '[INFO   ]', Shared.LOG_INFO);
     logger.addLevel('detail', '[DETAIL ]', Shared.LOG_DETAIL);
     logger.addLevel('debug', '[DEBUG  ]', Shared.LOG_DEBUG);
     logger.addLevel('flow', '[FLOW   ]', Shared.LOG_FLOW);
-    logger.setAddNewLine(false);
+    logger.addNewLine = false;
     return logger;
 }
 

@@ -44,6 +44,15 @@
                 "help":"Whether completed tasks will be automatically archived (i.e. moved to the done.txt file)",
                 "level":"100"
             },
+            "show-done":
+            {
+                "type": "boolean",
+                "default_value": "true",
+                "summary": "Show done unarchived tasks or not",
+                "human_name": "Show done tasks",
+                "help":"Whether completed tasks that are not archived will be shown",
+                "level":"250"
+            },
             "add-creation-date":
             {
                 "type": "boolean",
@@ -570,6 +579,24 @@
                         "#SharedConstants.TASK_DONE_PRIORITY_KEEP_NON_STANDARD#":"Keep as is (non-standard)"
                     }
                 },
+                "level":"250"
+            },
+            "order-by-priority":
+            {
+                "type": "boolean",
+                "default_value":"true",
+                "summary": "Should the elements be ordered by their priority?",
+                "human_name": "Order elements by their priority",
+                "help":"Whether the tasks with a higher priority should be shown higher up in the list or the order should be left as in the todo.txt file",
+                "level":"250"
+            },
+            "only-show-priority-above":
+            {
+                "type":"string",
+                "default_value":"",
+                "summary":"Only show tasks with a priority of or above",
+                "human_name":"Only show tasks with a priority of or above",
+                "help":"Only show tasks with a given or higher priority. Leave empty to show all tasks.",
                 "level":"250"
             }
         },
