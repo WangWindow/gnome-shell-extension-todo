@@ -1,6 +1,3 @@
-[submodule "third_party/optparse"]
-	path = third_party/optparse
-	url = https://github.com/jfd/optparse-js.git
 [submodule "third_party/logDecorator"]
 	path = third_party/logDecorator
 	url = https://gitlab.com/bartl/gnome-shell-logdecorator.git
