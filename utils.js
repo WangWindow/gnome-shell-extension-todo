@@ -1,6 +1,7 @@
 const GLib = imports.gi.GLib;
 const Gettext = imports.gettext;
 const Gtk = imports.gi.Gtk;
+const ByteArray = imports.byteArray;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Logger = Extension.imports.third_party.logger.logger.Logger;
@@ -90,6 +91,14 @@ function getFirstValidChild(object, candidateChildren) {
         }
     }
     return null;
+}
+
+/* exported arrayToString */
+function arrayToString(array) {
+    if (array instanceof Uint8Array) {
+        return ByteArray.toString(array);
+    }
+    return array.toString();
 }
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */

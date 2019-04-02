@@ -42,7 +42,7 @@ var JsTextFile = class {
             throw new Errors.IoError(`JsTextFile: trying to load non-existing file ${this.path}`,
                 this.logger.error);
         }
-        let content = contents.toString();
+        let content = Utils.arrayToString(contents);
         if (content.slice(-1) == '\n') {
             content = content.slice(0, -1);
         }

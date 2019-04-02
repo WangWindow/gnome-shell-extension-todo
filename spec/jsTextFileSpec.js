@@ -1,6 +1,8 @@
 const Helper = imports.unit.lib.utest_helpers;
 const JsTextFile = imports.jsTextFile;
 
+const Utils = imports.misc.extensionUtils.getCurrentExtension().imports.utils;
+
 describe('jsTextFile initialization', function() {
     beforeEach(function() {
         this.logger = jasmine.createSpyObj('logger', ['error', 'debug']);
@@ -111,7 +113,7 @@ describe('a jsTextFile with empty lines', function() {
         let [ok, content] = this.tempFile.load_contents(null);
 
         expect(ok).toBeTruthy();
-        expect(content.toString()).toEqual('test1\n\n\ntest2\n\ntest3\n\n\n');
+        expect(Utils.arrayToString(content)).toEqual('test1\n\n\ntest2\n\ntest3\n\n\n');
     });
 
     it('can be saved with empty lines removed', function() {
@@ -119,7 +121,7 @@ describe('a jsTextFile with empty lines', function() {
         let [ok, content] = this.tempFile.load_contents(null);
 
         expect(ok).toBeTruthy();
-        expect(content.toString()).toEqual('test1\ntest2\ntest3\n');
+        expect(Utils.arrayToString(content)).toEqual('test1\ntest2\ntest3\n');
     });
 
     it('reads empty lines correctly', function() {
