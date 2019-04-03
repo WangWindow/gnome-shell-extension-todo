@@ -1,5 +1,4 @@
 const Clutter = imports.gi.Clutter;
-const Lang = imports.lang;
 const Params = imports.misc.params;
 const St = imports.gi.St;
 
@@ -11,33 +10,25 @@ const Utils = Extension.imports.utils;
 const Parser = Extension.imports.third_party.js_expression_eval.parser.Parser;
 
 /* exported TodoTopBar */
-var TodoTopBar = new Lang.Class({
-    Name: 'TodoTopBar',
-    buttonText: null,
-    logger: null,
-    icon: null,
-    showIcon: false,
-    hideIfPatternZero: Shared.HIDE_ON_PATTERN_ZERO_NOTHING,
-    formatter: null,
-    hidePattern: '',
-    formatString: '{unarchived}',
-    decorator: null,
-    taskInfoProvider: null,
-    settings: null,
-
-    _init: function(params) {
+var TodoTopBar = class {
+    constructor(params) {
+        this.buttonText = null;
+        this.icon = null;
+        this.formatter = null;
         this.actor = new St.BoxLayout({
             style_class: 'panel-status-menu-box'
         });
 
-        let parameters = Params.parse(params, {
+        const parameters = Params.parse(params, {
             initialText: '...',
             logger: null,
             decorator: null,
             taskInfoProvider: null,
             settings: null
         });
-        this.logger = Utils.getDefaultIfInvalid(parameters.logger, Utils.getDefaultLogger());
+
+        const valueOrDefault = Utils.getDefaultIfInvalid;
+        this.logger = valueOrDefault(parameters.logger, Utils.getDefaultLogger());
 
 
         if (parameters.taskInfoProvider === null) {
@@ -52,18 +43,20 @@ var TodoTopBar = new Lang.Class({
             return;
         }
 
+
         this.settings = parameters.settings;
-        this.formatString = this.settings.get('display-format-string');
-        this.hidePattern = this.settings.get('hide-pattern');
-        this.hideIfPatternZero = this.settings.get('hide-if-pattern-zero');
-        this.showIcon = this.settings.get('show-status-icon');
+        this.formatString = valueOrDefault(this.settings.get('display-format-string'), '{unarchived}');
+        this.hidePattern = valueOrDefault(this.settings.get('hide-pattern'), '');
+        this.hideIfPatternZero = valueOrDefault(this.settings.get('hide-if-pattern-zero'),
+            Shared.HIDE_ON_PATTERN_ZERO_NOTHING);
+        this.showIcon = valueOrDefault(this.settings.get('show-status-icon'), false);
 
         this.decorator = parameters.decorator;
 
-        this.settings.registerForChange('display-format-string', Lang.bind(this, this._onSettingsChanged));
-        this.settings.registerForChange('hide-pattern', Lang.bind(this, this._onSettingsChanged));
-        this.settings.registerForChange('hide-if-pattern-zero', Lang.bind(this, this._onSettingsChanged));
-        this.settings.registerForChange('show-status-icon', Lang.bind(this, this._onSettingsChanged));
+        this.settings.registerForChange('display-format-string', () => this._onSettingsChanged());
+        this.settings.registerForChange('hide-pattern', () => this._onSettingsChanged());
+        this.settings.registerForChange('hide-if-pattern-zero', () => this._onSettingsChanged());
+        this.settings.registerForChange('show-status-icon', () => this._onSettingsChanged());
 
         this._setupFormatter();
         this._createText(parameters.initialText);
@@ -72,9 +65,9 @@ var TodoTopBar = new Lang.Class({
             this._createIcon();
         }
         this.actor._delegate = this;
-    },
+    }
 
-    _setupFormatter: function() {
+    _setupFormatter() {
         this.formatter = new Formatter(this.formatString, this.logger);
         if (Utils.isValid(this.decorator)) {
             this.decorator.addLoggingToNamespace(this.formatter);
@@ -96,9 +89,9 @@ var TodoTopBar = new Lang.Class({
         this.formatter.setReplacement('hidden', () => {
             return this.taskInfoProvider.getNbOfHiddenTasks();
         });
-    },
+    }
 
-    _createText: function(initialText) {
+    _createText(initialText) {
         this.buttonText = new St.Label({
             text: _(initialText),
             y_align: Clutter.ActorAlign.CENTER
@@ -106,28 +99,28 @@ var TodoTopBar = new Lang.Class({
         try {
             this.buttonText.set_y_expand(true);
         } catch (exception) {
-            this.logger.debug('Could not set y_expand: ' + exception.message);
+            this.logger.debug(`Could not set y_expand: ${exception.message}`);
         }
         this.buttonText.set_style('text-align:center;');
         this.actor.add_child(this.buttonText);
-    },
+    }
 
-    _createIcon: function() {
+    _createIcon() {
         this.icon = new St.Icon({
             style_class: 'system-status-icon',
             icon_name: 'object-select-symbolic'
         });
         this.actor.insert_child_below(this.icon, this.buttonText);
-    },
+    }
 
-    _setBusy: function() {
+    _setBusy() {
         this._updateButtonText({
             'unarchived': '...',
             'undone': '...',
             'hidden': '...'
         });
 
-        let iconNames = [
+        const iconNames = [
             'content-loading-symbolic',
             'content-loading',
             'emblem-synchronizing-symbolic',
@@ -137,40 +130,41 @@ var TodoTopBar = new Lang.Class({
         ];
 
         this._changeIcon(Utils.getFirstExistingIcon(iconNames));
-    },
+    }
 
-    _setError: function() {
+    _setError() {
         this._updateButtonText({
             'unarchived': ' X ',
             'undone': ' X ',
             'hidden': ' X '
         });
         this._changeIcon('dialog-error-symbolic');
-    },
+    }
 
-    _changeIcon: function(iconName) {
+    _changeIcon(iconName) {
         if (!this.showIcon) {
             return;
         }
         this._showIcon();
         this.icon.icon_name = iconName;
-    },
+    }
 
-    _hideIfMatching: function() {
+    _hideIfMatching() {
         this.actor.get_parent().remove_style_class_name('panelButtonHidden');
         this.actor.get_parent().add_style_class_name('panel-button');
         if (this.hideIfPatternZero == Shared.HIDE_ON_PATTERN_ZERO_NOTHING) {
             return;
         }
         try {
-            let parsed = Parser.evaluate(this.formatter.getString({
+            const parsed = Parser.evaluate(this.formatter.getString({
                 formatString: this.hidePattern
             }));
-            if (parsed !== 0) {
+            const PATTERN_ZERO = 0;
+            if (parsed !== PATTERN_ZERO) {
                 return;
             }
         } catch (exception) {
-            this.logger.error('Error while parsing zero pattern: ' + exception);
+            this.logger.error(`Error while parsing zero pattern: ${exception}`);
             return;
         }
         if (this.hideIfPatternZero & Shared.HIDE_ON_PATTERN_ZERO_TEXT) {
@@ -183,37 +177,37 @@ var TodoTopBar = new Lang.Class({
             this.actor.get_parent().remove_style_class_name('panel-button');
             this.actor.get_parent().add_style_class_name('panelButtonHidden');
         }
-    },
+    }
 
-    _updateButtonText: function(formatterOverrides) {
-        let overrides = Utils.getDefaultIfInvalid(formatterOverrides, null);
+    _updateButtonText(formatterOverrides) {
+        const overrides = Utils.getDefaultIfInvalid(formatterOverrides, null);
         try {
             this.buttonText.set_text(this.formatter.getString({
                 overrideReplacements: overrides
             }));
         } catch (exception) {
-            this.logger.error('Error while parsing button pattern: ' + exception);
+            this.logger.error(`Error while parsing button pattern: ${exception}`);
         }
-    },
+    }
 
-    _showIcon: function() {
+    _showIcon() {
         if (Utils.isValid(this.icon)) {
             this.icon.icon_name = 'object-select-symbolic';
             return;
         }
         this._createIcon();
-    },
+    }
 
-    _hideIcon: function() {
+    _hideIcon() {
         if (!Utils.isValid(this.icon)) {
             return;
         }
         this.actor.remove_child(this.icon);
         this.icon = null;
-    },
+    }
 
-    update: function(params) {
-        let parameters = Params.parse(params, {
+    update(params) {
+        const parameters = Params.parse(params, {
             busy: false,
             error: false
         });
@@ -237,15 +231,15 @@ var TodoTopBar = new Lang.Class({
             this._hideIcon();
         }
         this._hideIfMatching();
-    },
+    }
 
-    _onSettingsChanged: function() {
+    _onSettingsChanged() {
         this.formatString = this.settings.get('display-format-string');
         this.hidePattern = this.settings.get('hide-pattern');
         this.hideIfPatternZero = this.settings.get('hide-if-pattern-zero');
         this.showIcon = this.settings.get('show-status-icon');
         this.formatter.formatString = this.formatString;
         this.update();
-    },
-});
+    }
+};
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
