@@ -1,39 +1,27 @@
-const Clutter = imports.gi.Clutter;
-const Lang = imports.lang;
 const ModalDialog = imports.ui.modalDialog;
 const Signals = imports.signals;
 const St = imports.gi.St;
+const valueOrDefault = imports.misc.extensionUtils.getCurrentExtension().imports.utils.getDefaultIfInvalid;
 
-const Gettext = imports.gettext;
-const _ = Gettext.domain('todotxt').gettext;
-
-var ButtonMapping = new Lang.Class({
-    Name: 'ButtonMapping',
-    label: null,
-    key: null,
-    action: null,
-
-    _init: function(label, key, action) {
-        this.label = label;
-        this.key = key;
-        this.action = action;
+/* exported ButtonMapping */
+var ButtonMapping = class {
+    constructor(label, key, action) {
+        this.label = valueOrDefault(label, null);
+        this.key = valueOrDefault(key, null);
+        this.action = valueOrDefault(action, null);
     }
-});
+};
 
-var MultiButtonDialog = new Lang.Class({
-    Name: 'MultiButtonDialog',
-    Extends: ModalDialog.ModalDialog,
-    question: null,
-    title: null,
-
-    _init: function(title, question, buttonMappings) {
-        this.question = question;
-        this.title = title;
+var MultiButtonDialog = class extends ModalDialog.ModalDialog {
+    constructor(title, question, buttonMappings) {
+        super();
+        this.question = valueOrDefault(question, null);
+        this.title = valueOrDefault(title, null);
         this.parent({
             styleClass: 'confirm-dialog'
         });
 
-        let tlabel = new St.Label({
+        const tlabel = new St.Label({
             style_class: 'confirm-dialog-title',
             text: this.title
         });
@@ -42,7 +30,7 @@ var MultiButtonDialog = new Lang.Class({
             y_align: St.Align.START
         });
 
-        let label = new St.Label({
+        const label = new St.Label({
             style_class: 'confirm-dialog-label',
             text: this.question
         });
@@ -50,27 +38,27 @@ var MultiButtonDialog = new Lang.Class({
             y_align: St.Align.MIDDLE
         });
 
-        let buttons = [];
-        for (let i in buttonMappings) {
+        const buttons = [];
+        for (const i in buttonMappings) {
             /*jshint loopfunc: true */
-            if (buttonMappings.hasOwnProperty(i)) {
-                let mapping = buttonMappings[i];
+            if (Object.prototype.hasOwnProperty.call(buttonMappings,i)) {
+                const mapping = buttonMappings[i];
                 buttons.push({
                     label: mapping.label,
                     key: mapping.key,
-                    action: Lang.bind(this, function() {
+                    action: () => {
                         if (mapping.action !== null) {
                             mapping.action();
                         }
                         this.close();
-                    })
+                    }
                 });
             }
         }
 
         this.setButtons(buttons);
-    },
-});
+    }
+};
 Signals.addSignalMethods(MultiButtonDialog.prototype);
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
