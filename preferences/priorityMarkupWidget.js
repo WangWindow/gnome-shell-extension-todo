@@ -4,7 +4,7 @@ const Gtk = imports.gi.Gtk;
 const Lang = imports.lang;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const ButtonCellRenderer = Extension.imports.buttonCellRenderer;
+const ButtonCellRenderer = Extension.imports.preferences.buttonCellRenderer;
 const Markup = Extension.imports.markup.Markup;
 
 const Gettext = imports.gettext.domain('todotxt');
