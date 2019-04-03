@@ -1,5 +1,4 @@
 const Clutter = imports.gi.Clutter;
-const Lang = imports.lang;
 const ModalDialog = imports.ui.modalDialog;
 const Signals = imports.signals;
 const St = imports.gi.St;
@@ -7,18 +6,17 @@ const St = imports.gi.St;
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
 
-var MessageDialog = new Lang.Class({
-    Name: 'MessageDialog',
-    Extends: ModalDialog.ModalDialog,
+var MessageDialog = class extends ModalDialog.ModalDialog {
 
-    _init: function(title, message) {
+    constructor(title, message) {
+        super();
         this.message = message;
         this.title = title;
         this.parent({
             styleClass: 'message-dialog'
         });
 
-        let tlabel = new St.Label({
+        const tlabel = new St.Label({
             style_class: 'message-dialog-title',
             text: this.title
         });
@@ -27,7 +25,7 @@ var MessageDialog = new Lang.Class({
             y_align: St.Align.START
         });
 
-        let label = new St.Label({
+        const label = new St.Label({
             style_class: 'message-dialog-label',
             text: this.message,
         });
@@ -36,26 +34,26 @@ var MessageDialog = new Lang.Class({
             y_align: St.Align.MIDDLE
         });
 
-        let buttons = [{
-            label: _('Ok'),
-            action: Lang.bind(this, this._onOkButton),
+        const buttons = [{
+            label: _("Ok"),
+            action: () => this._onOkButton(),
             key: Clutter.Return
         }];
         this.setButtons(buttons);
-    },
+    }
 
-    close: function() {
-        this.parent();
-    },
-
-    _onOkButton: function() {
-        this.close();
-    },
-
-    open: function() {
+    close() {
         this.parent();
     }
-});
+
+    _onOkButton() {
+        this.close();
+    }
+
+    open() {
+        this.parent();
+    }
+};
 Signals.addSignalMethods(MessageDialog.prototype);
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
