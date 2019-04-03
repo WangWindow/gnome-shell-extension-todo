@@ -187,6 +187,12 @@
         ],
         "no-template-curly-in-string": [
             "error"
+        ],
+        "no-unused-vars": [
+            "error",
+            {
+                "argsIgnorePattern": "^[iI]gnored_"
+            }
         ]
     }
 }
