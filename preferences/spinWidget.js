@@ -1,34 +1,33 @@
 const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
-const Lang = imports.lang;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 
-var SpinWidget = new GObject.Class({
-    Name: 'SpinWidget',
-    GTypeName: 'SpinWidget',
-    Extends: Extension.imports.preferences.preferenceWidget.PreferenceWidget,
+/* exported SpinWidget */
+var SpinWidget = GObject.registerClass({
+    GTypeName: 'SpinWidget'
+}, class SpinWidget extends Extension.imports.preferences.preferenceWidget.PreferenceWidget {
 
-    _init: function(setting, settings) {
-        this.parent(setting, settings);
+    _init(setting, settings) {
+        super._init(setting, settings);
 
-        let adjustment = new Gtk.Adjustment({
+        const adjustment = new Gtk.Adjustment({
             lower: this._params.range.min,
             upper: this._params.range.max,
             step_increment: this._params.range.step
         });
 
-        let spinButton = new Gtk.SpinButton({
-            adjustment: adjustment,
+        const spinButton = new Gtk.SpinButton({
+            adjustment,
             snap_to_ticks: true,
         });
 
         spinButton.set_value(this._settings.get(setting));
 
-        spinButton.connect('value-changed', Lang.bind(this, function(entry) {
-            log('changing ' + setting + ' to ' + entry.get_value_as_int());
+        spinButton.connect('value-changed', (entry) => {
+            log(`changing ${setting} to ${entry.get_value_as_int()}`);
             this._settings.set(setting, entry.get_value_as_int());
-        }));
+        });
 
         this._addHelp(spinButton);
         this.box.add(spinButton);

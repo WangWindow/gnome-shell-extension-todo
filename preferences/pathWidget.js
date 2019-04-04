@@ -1,33 +1,34 @@
 const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
-const Lang = imports.lang;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 
 const Gettext = imports.gettext.domain('todotxt');
 const _ = Gettext.gettext;
 
-var PathWidget = new GObject.Class({
-    Name: 'PathWidget',
-    GTypeName: 'PathWidget',
-    Extends: Extension.imports.preferences.preferenceWidget.PreferenceWidget,
+/* exported PathWidget */
+var PathWidget = GObject.registerClass({
+    GTypeName: 'PathWidget'
+}, class PathWidget extends Extension.imports.preferences.preferenceWidget.PreferenceWidget {
 
-    launchFileChooser: function(caller, entryTarget, title, setting, settings) {
-        let dialogTitle = _('Select file');
+    launchFileChooser(caller, entryTarget, title, setting, settings) {
+        let dialogTitle = _("Select file");
         if (title !== null) {
             dialogTitle = title;
         }
-        let chooser = new Gtk.FileChooserDialog({
+        const chooser = new Gtk.FileChooserDialog({
             title: dialogTitle,
             action: Gtk.FileChooserAction.OPEN,
             modal: true
         });
 
-        chooser.add_button(Gtk.STOCK_CANCEL, 0);
-        chooser.add_button(Gtk.STOCK_OPEN, 1);
-        chooser.set_default_response(1);
+        const CANCEL = 0;
+        const OPEN = 1;
+        chooser.add_button(Gtk.STOCK_CANCEL, CANCEL);
+        chooser.add_button(Gtk.STOCK_OPEN, OPEN);
+        chooser.set_default_response(OPEN);
         let filename = null;
-        if (chooser.run() == 1) {
+        if (chooser.run() == OPEN) {
             filename = chooser.get_filename();
             if (filename) {
                 entryTarget.set_text(filename);
@@ -35,29 +36,30 @@ var PathWidget = new GObject.Class({
             }
         }
         chooser.destroy();
-    },
+    }
 
-    _init: function(setting, settings) {
-        this.parent(setting, settings);
+    _init(setting, settings) {
+        super._init(setting, settings);
         this.spacing = 6;
 
-        let locationValue = new Gtk.Entry({
+        const locationValue = new Gtk.Entry({
             hexpand: true
         });
         locationValue.set_text(settings.get(setting));
-        let locationBrowse = new Gtk.Button({
-            label: _('Browse')
+        const locationBrowse = new Gtk.Button({
+            label: _("Browse")
         });
-        locationBrowse.connect('clicked', Lang.bind(this, this.launchFileChooser, locationValue,
-            _(this._params.description), setting, settings));
-        locationValue.connect('focus-out-event', Lang.bind(this, function(object) {
-            log('Setting ' + setting + ' to ' + locationValue.get_text());
+        locationBrowse.connect('clicked', () => {
+            this.launchFileChooser(locationValue, (this._params.description), setting, settings);
+        });
+        locationValue.connect('focus-out-event', (ignored_object) => {
+            log(`Setting ${setting} to ${locationValue.get_text()}`);
             settings.set(setting, locationValue.get_text());
-        }));
-        locationValue.connect('activate', Lang.bind(this, function(object) {
-            log('Setting ' + setting + ' to ' + locationValue.get_text());
+        });
+        locationValue.connect('activate', (ignored_object) => {
+            log(`Setting ${setting} to ${locationValue.get_text()}`);
             settings.set(setting, locationValue.get_text());
-        }));
+        });
 
         this._addHelp(locationValue);
 

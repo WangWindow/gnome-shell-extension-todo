@@ -1,17 +1,11 @@
 const GObject = imports.gi.GObject;
-const Gtk = imports.gi.Gtk;
-const Lang = imports.lang;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 
-var HelpWidget = new GObject.Class({
-    Name: 'HelpWidget',
-    GTypeName: 'HelpWidget',
-    Extends: Extension.imports.preferences.preferenceWidget.PreferenceWidget,
-
-    _init: function(setting, settings) {
-        this.parent(setting, settings);
-    }
+/* exported HelpWidget */
+var HelpWidget = GObject.registerClass({
+    GTypeName: 'HelpWidget'
+}, class HelpWidget extends Extension.imports.preferences.preferenceWidget.PreferenceWidget {
 });
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */

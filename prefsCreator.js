@@ -22,6 +22,7 @@ var PrefsCreator = class {
             widgetType = this._settings.getWidget(setting);
         }
         /* eslint-disable no-magic-numbers */
+
         return new Extension.imports.preferences[`${widgetType}Widget`][`${widgetType.charAt(0).toUpperCase() +
             widgetType.substring(1)}Widget`](setting, this._settings);
         /* eslint-enable no-magic-numbers */

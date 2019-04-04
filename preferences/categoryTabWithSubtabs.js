@@ -6,42 +6,42 @@ const Utils = Extension.imports.utils;
 
 const _ = imports.gettext.domain('todotxt').gettext;
 
-var CategoryTabWithSubtabs = new GObject.Class({
-    Name: 'CategoryTabWithSubtabs',
-    GTypeName: 'CategoryTabWithSubtabs',
-    Extends: Gtk.Notebook,
-    _visible: false,
+/* exported CategoryTabWithSubtabs */
+var CategoryTabWithSubtabs = GObject.registerClass({
+    GTypeName: 'CategoryTabWithSubtabs'
+}, class CategoryTabWithSubtabs extends Gtk.Notebook {
 
-    _init: function(title) {
-        this.parent();
+    _init(title) {
+        super._init();
+        this._visible = false;
 
         this.titleLabel = new Gtk.Label({
             label: _(title),
             xalign: 0,
             margin_top: 0
         });
-    },
+    }
 
-    getTitle: function() {
+    getTitle() {
         return this.titleLabel;
-    },
+    }
 
-    _updateVisibility: function() {
+    _updateVisibility() {
         this._visible = false;
         for (let i = 0, len = this.get_n_pages(); i < len; i++) {
-            let page = this.get_nth_page(i);
+            const page = this.get_nth_page(i);
             if (Utils.isValid(page.isVisible())) {
                 this._visible = this._visible || page.isVisible();
             }
         }
-    },
+    }
 
-    isVisible: function() {
+    isVisible() {
         this._updateVisibility();
         return this._visible;
-    },
+    }
 
-    add: function(element) {
+    add(element) {
         this.append_page(element, element.getTitle());
         this._updateVisibility();
     }

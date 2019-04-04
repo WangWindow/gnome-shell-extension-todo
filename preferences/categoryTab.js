@@ -5,14 +5,13 @@ const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Utils = Extension.imports.utils;
 const _ = imports.gettext.domain('todotxt').gettext;
 
-var CategoryTab = new GObject.Class({
-    Name: 'CategoryTab',
-    GTypeName: 'CategoryTab',
-    Extends: Gtk.Box,
-    _visible: false,
-
-    _init: function(title) {
-        this.parent();
+/* exported CategoryTab */
+var CategoryTab = GObject.registerClass({
+    GTypeName: 'CategoryTab'
+}, class CategoryTab extends Gtk.Box {
+    _init(title) {
+        super._init();
+        this._visible = false;
         this.orientation = Gtk.Orientation.VERTICAL;
         this.border_width = 10;
         this.vexpand = true;
@@ -23,30 +22,30 @@ var CategoryTab = new GObject.Class({
             xalign: 0,
             margin_top: 0
         });
-    },
+    }
 
-    _updateVisibility: function() {
+    _updateVisibility() {
         this._visible = false;
-        for (let child in this.get_children()) {
-            if (this.get_children().hasOwnProperty(child)) {
+        for (const child in this.get_children()) {
+            if (Object.prototype.hasOwnProperty.call(this.get_children(),child)) {
                 if (Utils.isValid(this.get_children()[child].isVisible)) {
                     this._visible = this._visible || this.get_children()[child].isVisible();
                 }
             }
         }
-    },
+    }
 
-    isVisible: function() {
+    isVisible() {
         this._updateVisibility();
         return this._visible;
-    },
+    }
 
-    getTitle: function() {
+    getTitle() {
         return this.titleLabel;
-    },
+    }
 
-    add: function(child) {
-        this.parent(child);
+    add(child) {
+        super.add(child);
         this._updateVisibility();
     }
 });

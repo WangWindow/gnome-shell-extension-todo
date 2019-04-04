@@ -5,40 +5,47 @@ const _ = imports.gettext.domain('todotxt').gettext;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 
-var ShortcutWidget = new GObject.Class({
-    Name: 'ShortcutWidget',
-    GTypeName: 'ShortcutWidget',
-    Extends: Extension.imports.preferences.preferenceWidget.PreferenceWidget,
+const ID = 0;
+const DESCRIPTION = 1;
+const MODIFIERS = 2;
+const KEYS = 3;
 
-    _init: function(setting, settings) {
-        this.parent(setting, settings, true);
+/* exported ShortcutWidget */
+var ShortcutWidget = GObject.registerClass({
+    GTypeName: 'ShortcutWidget'
+}, class ShortcutWidget extends Extension.imports.preferences.preferenceWidget.PreferenceWidget {
 
-        let model = new Gtk.ListStore();
+    _init(setting, settings) {
+        super._init(setting, settings, true);
+
+        const model = new Gtk.ListStore();
         model.set_column_types([
             GObject.TYPE_STRING, GObject.TYPE_STRING, GObject.TYPE_INT, GObject.TYPE_INT
         ]);
 
-        for (let shortcut in this._params.shortcuts) {
-            if (this._params.shortcuts.hasOwnProperty(shortcut)) {
-                let row = model.insert(10);
-                let [key, mods] = Gtk.accelerator_parse(settings.get(shortcut));
-                model.set(row, [0, 1, 2, 3], [shortcut, _(this._params.shortcuts[shortcut]), mods, key]);
+        for (const shortcut in this._params.shortcuts) {
+            if (Object.prototype.hasOwnProperty.call(this._params.shortcuts,shortcut)) {
+                const NEW_ROW_POSITION = 10;
+                const row = model.insert(NEW_ROW_POSITION);
+                const [key, mods] = Gtk.accelerator_parse(settings.get(shortcut));
+                model.set(row, [ID, DESCRIPTION, MODIFIERS, KEYS],
+                    [shortcut, _(this._params.shortcuts[shortcut]), mods, key]);
             }
         }
 
-        let treeview = new Gtk.TreeView({
+        const treeview = new Gtk.TreeView({
             'expand': true,
-            'model': model
+            model
         });
 
         let cellrend = new Gtk.CellRendererText();
         let col = new Gtk.TreeViewColumn({
-            'title': _('Function'),
+            'title': _("Function"),
             'expand': true
         });
 
         col.pack_start(cellrend, true);
-        col.add_attribute(cellrend, 'text', 1);
+        col.add_attribute(cellrend, 'text', DESCRIPTION);
 
         treeview.append_column(col);
 
@@ -46,41 +53,42 @@ var ShortcutWidget = new GObject.Class({
             'editable': true,
             'accel-mode': Gtk.CellRendererAccelMode.GTK
         });
-        cellrend.connect('accel-edited', function(rend, iter, key, mods) {
-            let value = Gtk.accelerator_name(key, mods);
+        cellrend.connect('accel-edited', (rend, iter, key, mods) => {
+            const value = Gtk.accelerator_name(key, mods);
 
-            let [succ, iterator] = model.get_iter_from_string(iter);
+            const [succ, iterator] = model.get_iter_from_string(iter);
 
             if (!succ) {
                 throw new Error('Something is broken!');
             }
 
-            let name = model.get_value(iterator, 0);
+            const name = model.get_value(iterator, ID);
 
-            model.set(iterator, [2, 3], [mods, key]);
+            model.set(iterator, [MODIFIERS, KEYS], [mods, key]);
 
             settings.set(name, value);
         });
 
-        cellrend.connect('accel-cleared', function(rend, iter) {
-            let [succ, iterator] = model.get_iter_from_string(iter);
+        cellrend.connect('accel-cleared', (rend, iter) => {
+            const [succ, iterator] = model.get_iter_from_string(iter);
 
             if (!succ) {
                 throw new Error('Something is broken!');
             }
 
-            model.set(iterator, [3], [0]);
-            let name = model.get_value(iterator, 0);
+            const EMPTY = 0;
+            model.set(iterator, [KEYS], [EMPTY]);
+            const name = model.get_value(iterator, ID);
             settings.set(name, '');
         });
 
         col = new Gtk.TreeViewColumn({
-            'title': _('Key')
+            'title': _("Key")
         });
 
         col.pack_end(cellrend, false);
-        col.add_attribute(cellrend, 'accel-mods', 2);
-        col.add_attribute(cellrend, 'accel-key', 3);
+        col.add_attribute(cellrend, 'accel-mods', MODIFIERS);
+        col.add_attribute(cellrend, 'accel-key', KEYS);
 
         treeview.append_column(col);
         this.box.add(treeview);

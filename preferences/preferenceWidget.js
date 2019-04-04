@@ -1,118 +1,18 @@
 const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
-const Lang = imports.lang;
 const Params = imports.misc.params;
 const Signals = imports.signals;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Utils = Extension.imports.utils;
 const _ = imports.gettext.domain('todotxt').gettext;
 
-var PreferenceWidget = new GObject.Class({
-    Name: 'PreferenceWidget',
-    GTypeName: 'PreferenceWidget',
-    Extends: Gtk.Box,
-    _params: null,
-    _help: null,
-    _settings: null,
-    _settingName: null,
+/* exported PreferenceWidget */
+var PreferenceWidget = GObject.registerClass({
+    GTypeName: 'PreferenceWidget'
+}, class PreferenceWidget extends Gtk.Box {
 
-    _isSensitive: function(sensitivityArray) {
-        if (sensitivityArray === null) {
-            return true;
-        }
-        for (let checkSetting in sensitivityArray) {
-            if (sensitivityArray.hasOwnProperty(checkSetting)) {
-                let checkSettingArray = sensitivityArray[checkSetting];
-                if (this._settings.getType(checkSetting) == 'integer') {
-                    checkSettingArray = this._convertOptionArrayToIndexedArray(sensitivityArray[
-                        checkSetting]);
-                }
-                let currentCheckSettingValue = this._settings.get(checkSetting);
-                if (typeof checkSettingArray[currentCheckSettingValue] != 'undefined') {
-                    return checkSettingArray[currentCheckSettingValue];
-                }
-            }
-        }
-        return true;
-    },
-
-    _hasVisibleLevel: function() {
-        return (this._settings.getLevel(this._settingName) <= this._settings.get('settings-level'));
-    },
-
-    isVisible: function() {
-        return this._hasVisibleLevel() && this._isSensitive(this._params.sensitivity);
-    },
-
-    _updateRevealerVisibility: function() {
-        if (Utils.isValid(Gtk.Revealer) && (this.revealer instanceof Gtk.Revealer)) {
-            this.revealer.set_reveal_child(this.isVisible());
-        }
-        else {
-            this.revealer.set_visible(this.isVisible());
-        }
-        this.emit('visibility-changed');
-    },
-
-    _registerLevel: function() {
-        this._settings.registerForChange('settings-level', Lang.bind(this, function() {
-            this._updateRevealerVisibility();
-        }));
-    },
-
-    _registerSensitivity: function(sensitivityArray, callback) {
-        if (sensitivityArray === null) {
-            return;
-        }
-        for (let sensitivitySetting in sensitivityArray) {
-            if (sensitivityArray.hasOwnProperty(sensitivitySetting)) {
-                this._settings.registerForChange(sensitivitySetting, callback);
-            }
-        }
-    },
-
-    _convertOptionArrayToIndexedArray: function(optionArray) {
-        let indexedOptions = {};
-        for (let option in optionArray) {
-            if (optionArray.hasOwnProperty(option)) {
-                indexedOptions[this._optionToInteger(option)] = optionArray[option];
-            }
-        }
-        return indexedOptions;
-    },
-
-    _optionToInteger: function(option) {
-        let result = /^#(.*)#$/.exec(option);
-        if (result !== null) {
-            let importPath = result[1].charAt(0).toLowerCase() + result[1].substring(1);
-            let parts = importPath.split('.');
-            let temp = Extension.imports[parts[0]];
-            for (let i = 1; i < parts.length; i++) {
-                temp = temp[parts[i]];
-            }
-            return parseInt(temp);
-        }
-        return parseInt(option);
-    },
-
-    _addHelp: function(target) {
-        if (this._help !== undefined) {
-            target.set_tooltip_text(_(this._help));
-        }
-    },
-
-    _getLabel: function() {
-        let preferenceLabel = new Gtk.Label({
-            label: _(this._settings.getHumanName(this._settingName)),
-            xalign: 0
-        });
-
-        this._addHelp(preferenceLabel);
-        return preferenceLabel;
-    },
-
-    _init: function(settingName, settings, noLabel) {
-        this.parent();
+    _init(settingName, settings, noLabel) {
+        super._init();
         this._settingName = settingName;
         this._settings = settings;
         this._help = this._settings.getHelp(this._settingName);
@@ -121,7 +21,7 @@ var PreferenceWidget = new GObject.Class({
 
         this._params = Params.parse(settings.getExtraParams(settingName), {
             sensitivity: null,
-            description: _('No description'),
+            description: _("No description"),
             options: ['No options defined'],
             shortcuts: [],
             range: {
@@ -136,31 +36,132 @@ var PreferenceWidget = new GObject.Class({
             margin: 3
         });
 
+        const PADDING = 0;
+
         if (Utils.isValid(Gtk.Revealer)) {
             this.revealer = new Gtk.Revealer({
-                reveal_child: this.isVisible()
+                reveal_child: () => {
+                    this.isVisible();
+                }
             });
             this.revealer.add(this.box);
-        }
-        else {
+        } else {
             this.revealer = new Gtk.Box({
-                visible: this.isVisible()
+                visible: () => {
+                    this.isVisible();
+                }
             });
-            this.revealer.pack_start(this.box, true, true, 0);
+            this.revealer.pack_start(this.box, true, true, PADDING);
         }
 
-        this.pack_start(this.revealer, true, true, 0);
+        this.pack_start(this.revealer, true, true, PADDING);
         this._registerLevel();
-        this._registerSensitivity(this._params.sensitivity, Lang.bind(this, function() {
+        this._registerSensitivity(this._params.sensitivity, () => {
             this._updateRevealerVisibility();
             this.revealer.sensitive = this._isSensitive(this._params.sensitivity);
-        }));
+        });
 
         if (noLabel === true) {
             return;
         }
 
-        this.box.pack_start(this._getLabel(), true, true, 0);
+        this.box.pack_start(this._getLabel(), true, true, PADDING);
+    }
+
+    _isSensitive(sensitivityArray) {
+        if (sensitivityArray === null) {
+            return true;
+        }
+        for (const checkSetting in sensitivityArray) {
+            if (Object.prototype.hasOwnProperty.call(sensitivityArray,checkSetting)) {
+                let checkSettingArray = sensitivityArray[checkSetting];
+                if (this._settings.getType(checkSetting) == 'integer') {
+                    checkSettingArray = this._convertOptionArrayToIndexedArray(sensitivityArray[
+                        checkSetting]);
+                }
+                const currentCheckSettingValue = this._settings.get(checkSetting);
+                if (typeof checkSettingArray[currentCheckSettingValue] != 'undefined') {
+                    return checkSettingArray[currentCheckSettingValue];
+                }
+            }
+        }
+        return true;
+    }
+
+    _hasVisibleLevel() {
+        return (this._settings.getLevel(this._settingName) <= this._settings.get('settings-level'));
+    }
+
+    isVisible() {
+        return this._hasVisibleLevel() && this._isSensitive(this._params.sensitivity);
+    }
+
+    _updateRevealerVisibility() {
+        if (Utils.isValid(Gtk.Revealer) && (this.revealer instanceof Gtk.Revealer)) {
+            this.revealer.set_reveal_child(this.isVisible());
+        } else {
+            this.revealer.set_visible(this.isVisible());
+        }
+        this.emit('visibility-changed');
+    }
+
+    _registerLevel() {
+        this._settings.registerForChange('settings-level', () => {
+            this._updateRevealerVisibility();
+        });
+    }
+
+    _registerSensitivity(sensitivityArray, callback) {
+        if (sensitivityArray === null) {
+            return;
+        }
+        for (const sensitivitySetting in sensitivityArray) {
+            if (Object.prototype.hasOwnProperty.call(sensitivityArray,sensitivitySetting)) {
+                this._settings.registerForChange(sensitivitySetting, callback);
+            }
+        }
+    }
+
+    _convertOptionArrayToIndexedArray(optionArray) {
+        const indexedOptions = {};
+        for (const option in optionArray) {
+            if (Object.prototype.hasOwnProperty.call(optionArray,option)) {
+                indexedOptions[this._optionToInteger(option)] = optionArray[option];
+            }
+        }
+        return indexedOptions;
+    }
+
+    _optionToInteger(option) {
+        const result = /^#(.*)#$/.exec(option);
+        if (result !== null) {
+            // eslint-disable-next-line no-magic-numbers
+            const importPath = result[1].charAt(0).toLowerCase() + result[1].substring(1);
+            const parts = importPath.split('.');
+            const FIRST_PART = 0;
+            let temp = Extension.imports[parts[FIRST_PART]];
+            for (let i = 1; i < parts.length; i++) {
+                temp = temp[parts[i]];
+            }
+            return parseInt(temp);
+        }
+        return parseInt(option);
+    }
+
+    _addHelp(target) {
+        if (this._help !== undefined) {
+            target.set_tooltip_text(_(this._help));
+        }
+    }
+
+    _getLabel() {
+        const preferenceLabel = new Gtk.Label({
+            label: _(this._settings.getHumanName(this._settingName)),
+            xalign: 0
+        });
+
+        this._addHelp(preferenceLabel);
+        return preferenceLabel;
     }
 
 });

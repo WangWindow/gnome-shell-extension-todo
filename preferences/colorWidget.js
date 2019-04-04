@@ -1,30 +1,29 @@
 const GObject = imports.gi.GObject;
 const Gdk = imports.gi.Gdk;
 const Gtk = imports.gi.Gtk;
-const Lang = imports.lang;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 
-var ColorWidget = new GObject.Class({
-    Name: 'ColorWidget',
-    GTypeName: 'ColorWidget',
-    Extends: Extension.imports.preferences.preferenceWidget.PreferenceWidget,
+/* exported ColorWidget */
+var ColorWidget = GObject.registerClass({
+    GTypeName: 'ColorWidget'
+}, class ColorWidget extends Extension.imports.preferences.preferenceWidget.PreferenceWidget {
 
-    _init: function(setting, settings) {
-        this.parent(setting, settings);
+    _init(setting, settings) {
+        super._init(setting, settings);
 
-        let oldColor = new Gdk.RGBA();
+        const oldColor = new Gdk.RGBA();
         oldColor.parse(settings.get(setting));
 
-        let customColorButton = new Gtk.ColorButton({
+        const customColorButton = new Gtk.ColorButton({
             'rgba': oldColor
         });
 
-        customColorButton.connect('color-set', Lang.bind(this, function(object) {
-            let color = customColorButton.get_rgba().to_string();
-            log('Setting ' + setting + ' to ' + color);
+        customColorButton.connect('color-set', (ignored_object) => {
+            const color = customColorButton.get_rgba().to_string();
+            log(`Setting ${setting} to ${color}`);
             settings.set(setting, color);
-        }));
+        });
 
         this._addHelp(customColorButton);
 

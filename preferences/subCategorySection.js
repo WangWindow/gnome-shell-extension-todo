@@ -6,16 +6,16 @@ const Utils = Extension.imports.utils;
 
 const _ = imports.gettext.domain('todotxt').gettext;
 
-var SubCategorySection = new GObject.Class({
-    Name: 'SubCategorySection',
-    GTypeName: 'SubCategorySection',
-    Extends: Gtk.Box,
-    _visible: false,
+/* exported SubCategorySection */
+var SubCategorySection = GObject.registerClass({
+    GTypeName: 'SubCategorySection'
+}, class SubCategorySection extends Gtk.Box {
 
-    _init: function(title) {
-        this.parent();
+    _init(title) {
+        super._init();
+        this._visible = false;
         this.label = new Gtk.Label({
-            label: '<b>' + _(title) + '</b>',
+            label: `<b>${_(title)}</b>`,
             use_markup: true,
             xalign: 0
         });
@@ -26,33 +26,33 @@ var SubCategorySection = new GObject.Class({
         });
         Gtk.Box.prototype.add.call(this, this.label);
         Gtk.Box.prototype.add.call(this, this.vbox);
-    },
+    }
 
-    _updateVisibility: function() {
+    _updateVisibility() {
         this._visible = false;
-        for (let child in this.vbox.get_children()) {
-            if (this.vbox.get_children().hasOwnProperty(child)) {
+        for (const child in this.vbox.get_children()) {
+            if (Object.prototype.hasOwnProperty.call(this.vbox.get_children(),child)) {
                 if (Utils.isValid(this.vbox.get_children()[child].isVisible)) {
                     this._visible = this._visible || this.vbox.get_children()[child].isVisible();
                 }
             }
         }
-    },
+    }
 
-    isVisible: function() {
+    isVisible() {
         this._updateVisibility();
         return this._visible;
-    },
+    }
 
-    add: function(child) {
+    add(child) {
         if (child === null) {
             return;
         }
         this.vbox.add(child);
         this._updateVisibility();
-    },
+    }
 
-    remove: function(child) {
+    remove(child) {
         if (child === null) {
             return;
         }

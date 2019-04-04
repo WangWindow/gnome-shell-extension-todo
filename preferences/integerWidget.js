@@ -1,6 +1,5 @@
 const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
-const Lang = imports.lang;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Utils = Extension.imports.utils;
@@ -10,31 +9,32 @@ const _ = imports.gettext.domain('todotxt').gettext;
 const COL_COMBO_VALUE = 0;
 const COL_COMBO_TEXT = 1;
 
-var IntegerWidget = new GObject.Class({
-    Name: 'IntegerWidget',
-    GTypeName: 'IntegerWidget',
-    Extends: Extension.imports.preferences.preferenceWidget.PreferenceWidget,
+/* exported IntegerWidget */
+var IntegerWidget = GObject.registerClass({
+    GTypeName: 'IntegerWidget'
+}, class IntegerWidget extends Extension.imports.preferences.preferenceWidget.PreferenceWidget {
 
-    _init: function(setting, settings) {
-        this.parent(setting, settings);
+    _init(setting, settings) {
+        super._init(setting, settings);
 
-        let model = new Gtk.ListStore();
+        const model = new Gtk.ListStore();
         model.set_column_types([GObject.TYPE_INT, GObject.TYPE_STRING]);
-        let comboBox = new Gtk.ComboBox({
-            model: model
+        const comboBox = new Gtk.ComboBox({
+            model
         });
 
-        if (this._params.options.length === 0) {
+        const EMPTY = 0;
+        if (this._params.options.length === EMPTY) {
             comboBox.sensitive = false;
         }
 
-        let indexedOptions = this._convertOptionArrayToIndexedArray(this._params.options);
-        for (let i in indexedOptions) {
-            if (indexedOptions.hasOwnProperty(i)) {
+        const indexedOptions = this._convertOptionArrayToIndexedArray(this._params.options);
+        for (const i in indexedOptions) {
+            if (Object.prototype.hasOwnProperty.call(indexedOptions,i)) {
                 if (!Utils.isValid(indexedOptions[i])) {
                     continue;
                 }
-                let row = model.insert(parseInt(i));
+                const row = model.insert(parseInt(i));
                 model.set(row, [COL_COMBO_VALUE, COL_COMBO_TEXT], [parseInt(i), _(indexedOptions[i])]);
                 if (model.get_value(row, COL_COMBO_VALUE) === this._settings.get(setting)) {
                     comboBox.set_active_iter(row);
@@ -42,25 +42,21 @@ var IntegerWidget = new GObject.Class({
             }
         }
 
-        let cell = new Gtk.CellRendererText();
+        const cell = new Gtk.CellRendererText();
         comboBox.pack_start(cell, true);
         comboBox.add_attribute(cell, 'text', COL_COMBO_TEXT);
 
-        comboBox.connect('changed', Lang.bind(this, function(object) {
-            let model = object.get_model();
-            let [success, iter] = object.get_active_iter();
+        comboBox.connect('changed', (object) => {
+            const model = object.get_model();
+            const [success, iter] = object.get_active_iter();
             if (!success) {
                 return;
             }
-            let activeValue = model.get_value(iter, COL_COMBO_VALUE);
-            let activeText = model.get_value(iter, COL_COMBO_TEXT);
-            log('changing ' + setting + ' to ' + activeValue + ' (' + activeText + ')');
+            const activeValue = model.get_value(iter, COL_COMBO_VALUE);
+            const activeText = model.get_value(iter, COL_COMBO_TEXT);
+            log(`changing ${setting} to ${activeValue} (${activeText})`);
             this._settings.set(setting, activeValue);
-            if ((typeof extraFunctionOnChange !== 'undefined') && (extraFunctionOnChange !==
-                    null)) {
-                extraFunctionOnChange(activeValue);
-            }
-        }));
+        });
 
         this._addHelp(comboBox);
         this.box.add(comboBox);
