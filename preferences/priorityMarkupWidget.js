@@ -249,11 +249,7 @@ var PriorityMarkupWidget = new GObject.Class({
                 rgba: oldColor
             });
             if (colorChooser.run() == Gtk.ResponseType.OK) {
-                let newColor_reference = new Gdk.RGBA();
-                let newColor = colorChooser.get_rgba(newColor_reference);
-                if (!(newColor instanceof Gdk.RGBA)) {
-                    newColor = newColor_reference;
-                }
+                const newColor = colorChooser.get_rgba();
                 model.set(row, [COL_COLOR], [newColor.to_string()]);
                 this._updatePriorityStylingFromModelRow(model, row);
             }
