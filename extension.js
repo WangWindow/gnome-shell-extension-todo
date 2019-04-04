@@ -71,7 +71,7 @@ const TodoTxtManager = new Lang.Class({
         this.logger.level = this.debugLevel;
 
         this.decorator = new Decorator();
-        this.decorator.setLogger(this.logger.flow);
+        this.decorator.logger = this.logger.flow;
 
         this.popupMenu = new ScrollablePopupMenu(this.actor, St.Align.START, St.Side.TOP, logger);
         this.decorator.addLoggingToNamespace(this.popupMenu);
