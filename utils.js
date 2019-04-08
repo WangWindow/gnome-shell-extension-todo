@@ -9,7 +9,7 @@ const Shared = Extension.imports.sharedConstants;
 
 /* exported getDefaultLogger */
 function getDefaultLogger() {
-    let logger = new Logger();
+    const logger = new Logger();
     logger.prefix = '[todo.txt]';
     logger.addLevel('error', '[ERROR  ]', Shared.LOG_ERROR);
     logger.addLevel('warning', '[WARNING]', Shared.LOG_WARNING);
@@ -49,7 +49,7 @@ function getDefaultIfInvalid(object, defaultValue) {
 
 /* exported initTranslations */
 function initTranslations(extension) {
-    let localeDir = extension.dir.get_child('locale').get_path();
+    const localeDir = extension.dir.get_child('locale').get_path();
 
     if (GLib.file_test(localeDir, GLib.FileTest.EXISTS)) {
         // Extension installed in .local
@@ -65,7 +65,7 @@ function getFirstExistingIcon(names) {
     if (!isValid(names)) {
         return '';
     }
-    let theme = Gtk.IconTheme.get_default();
+    const theme = Gtk.IconTheme.get_default();
     for (let i = 0, len = names.length; i < len; i++) {
         if (theme.has_icon(names[i])) {
             return names[i];
@@ -75,7 +75,7 @@ function getFirstExistingIcon(names) {
 }
 
 function getDottedChild(object, string) {
-    return string.split('.').reduce(function(accumulator, value) {
+    return string.split('.').reduce((accumulator, value) => {
         if (Object.prototype.hasOwnProperty.call(accumulator, value) && isValid(accumulator, value)) {
             return accumulator[value];
         }

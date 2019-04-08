@@ -184,7 +184,7 @@ var ScrollablePopupMenu = class extends PopupMenu.PopupMenu {
     itemActivated(ignored_animate) {}
 
     addMenuItem(menuItem, position) {
-        this.parent(menuItem, position);
+        super.addMenuItem(menuItem, position);
         if (menuItem instanceof PopupMenu.PopupSubMenuMenuItem) {
             const menu = menuItem.menu;
             menu.connect('open-state-changed', (item, open) => {

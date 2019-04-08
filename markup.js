@@ -23,15 +23,15 @@ var Markup = class {
             return;
         }
         if (!(variant instanceof GLib.Variant)) {
-            this.logger.error('Markup instantiated with non-variant object of type ' + typeof variant);
+            this.logger.error(`Markup instantiated with non-variant object of type ${typeof variant}`);
             return;
         }
-        let expectedVariant = new GLib.VariantType('(bsbb)');
+        const expectedVariant = new GLib.VariantType('(bsbb)');
         if (!(variant.is_of_type(expectedVariant))) {
-            this.logger.error('Markup instantiated with variant of wrong type ' + variant.get_type_string());
+            this.logger.error(`Markup instantiated with variant of wrong type ${variant.get_type_string()}`);
             return;
         }
-        let unpack = variant.deep_unpack();
+        const unpack = variant.deep_unpack();
         this.bold = unpack[Shared.STYLE_BOLD];
         this.italic = unpack[Shared.STYLE_ITALIC];
         this.changeColor = unpack[Shared.STYLE_CHANGE_COLOR];
@@ -42,12 +42,12 @@ var Markup = class {
         try {
             this.color.parse(colorString);
         } catch (err) {
-            this.logger.error('Could not parse color: ' + err);
+            this.logger.error(`Could not parse color: ${err}`);
         }
     }
 
     toVariant() {
-        let tuple = [];
+        const tuple = [];
         tuple[Shared.STYLE_BOLD] = GLib.Variant.new_boolean(this.bold);
         tuple[Shared.STYLE_ITALIC] = GLib.Variant.new_boolean(this.italic);
         tuple[Shared.STYLE_CHANGE_COLOR] = GLib.Variant.new_boolean(this.changeColor);
@@ -56,8 +56,8 @@ var Markup = class {
     }
 
     toString() {
-        return '[object Markup] (bold: ' + this.bold + ', italic: ' + this.italic + ', changeColor: ' +
-            this.changeColor + ', color: ' + this.color.to_string() + ')';
+        return `[object Markup] (bold: ${this.bold}, italic: ${this.italic}, changeColor: ${
+            this.changeColor}, color: ${this.color.to_string()})`;
     }
 };
 

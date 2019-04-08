@@ -15,9 +15,8 @@ const getDefaultIfInvalid = imports.misc.extensionUtils.getCurrentExtension().im
 /* exported TaskURLHighlighter */
 var TaskURLHighlighter = class extends Highlighter {
     constructor(text, lineWrap, allowMarkup, urlMarkupFunction) {
-        super();
+        super(text, lineWrap, allowMarkup);
         this.markupFunction = getDefaultIfInvalid(urlMarkupFunction, null);
-        this.parent(text, lineWrap, allowMarkup);
     }
 
     _highlightUrls() {

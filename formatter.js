@@ -16,6 +16,8 @@ const PAD_DIRECTION_POSITION = 3;
 const PAD_CHARACTER_POSITION = 4;
 const TOKEN_POSITION = 5;
 
+const PADDING_EXTENSION = 1;
+
 /* exported Formatter */
 var Formatter = class {
     constructor(format = null, logger = null) {
@@ -97,13 +99,16 @@ var Formatter = class {
     }
 
     _verifyConfiguration() {
+        // eslint-disable-next-line no-magic-numbers
         if (this._rightDelimiter.length === 0 && this._tokenLength === 0) {
             throw new Errors.ConfigurationError('No end delimiter and no token length specified!',
                 this.logger.error);
         }
         // If one externalParser delimiter is set, they should both be set
+        /* eslint-disable no-magic-numbers */
         if ((this._externalParserLeftDelimiter.length + this._externalParserRightDelimiter.length) > 0 &&
             (this._externalParserLeftDelimiter.length * this._externalParserRightDelimiter.length) === 0) {
+        /* eslint-enable no-magic-numbers */
             throw new Errors.ConfigurationError(
                 'Either both or none of the delimiters for the external parser should be defined!',
                 this.logger.error);
@@ -111,25 +116,25 @@ var Formatter = class {
     }
 
     _isFixedLengthPattern() {
-        return (this._tokenLength !== 0);
+        return (this._tokenLength !== 0); // eslint-disable-line no-magic-numbers
     }
 
     _getIteratorPattern() {
         if (this._isFixedLengthPattern()) {
-            return '{' + this._tokenLength + '}';
-        } else {
-            return '*';
+            return `{${this._tokenLength}}`;
         }
+        return '*';
+
     }
 
     _getTokenPattern() {
-        let tokenPattern = new RegExp(
-            this._leftDelimiter +
-            this._getPaddingPattern() +
-            '([A-Za-z]' +
-            this._getIteratorPattern() +
-            ')' +
-            this._rightDelimiter,
+        const tokenPattern = new RegExp(
+            `${this._leftDelimiter +
+            this._getPaddingPattern()
+            }([A-Za-z]${
+                this._getIteratorPattern()
+            })${
+                this._rightDelimiter}`,
             'g');
         return tokenPattern;
     }
@@ -146,11 +151,11 @@ var Formatter = class {
     }
 
     _padLeft(toBePadded, paddingLength, padCharacter) {
-        return Array(paddingLength + 1).join(padCharacter) + toBePadded;
+        return Array(paddingLength + PADDING_EXTENSION).join(padCharacter) + toBePadded;
     }
 
     _padRight(toBePadded, paddingLength, padCharacter) {
-        return toBePadded + Array(paddingLength + 1).join(padCharacter);
+        return toBePadded + Array(paddingLength + PADDING_EXTENSION).join(padCharacter);
     }
 
     _padToken(toBePadded, matchedString) {
@@ -160,7 +165,7 @@ var Formatter = class {
         if (typeof matchedString[PAD_DIRECTION_POSITION] == 'undefined') {
             return toBePadded;
         }
-        let targetLength = parseInt(matchedString[PAD_LENGTH_POSTION]);
+        const targetLength = parseInt(matchedString[PAD_LENGTH_POSTION]);
         if (typeof toBePadded == 'function') {
             toBePadded = toBePadded();
         }
@@ -172,7 +177,7 @@ var Formatter = class {
             (matchedString[PAD_CHARACTER_POSITION] !== '')) {
             padCharacter = matchedString[PAD_CHARACTER_POSITION];
         }
-        let paddingLength = this._getPaddingLength(toBePadded, targetLength);
+        const paddingLength = this._getPaddingLength(toBePadded, targetLength);
         if (matchedString[PAD_DIRECTION_POSITION] == 'l') {
             return this._padLeft(toBePadded, paddingLength, padCharacter);
         }
@@ -183,12 +188,12 @@ var Formatter = class {
         let rightPadLength = 0;
         let leftPadLength = 0;
         if (matchedString[PAD_DIRECTION_POSITION] == 'R') {
-            rightPadLength = Math.ceil(paddingLength / 2);
+            rightPadLength = Math.ceil(paddingLength / 2); // eslint-disable-line no-magic-numbers
             rightPadded = this._padRight(toBePadded, rightPadLength, padCharacter);
             leftPadLength = paddingLength - rightPadLength;
         }
         if (matchedString[PAD_DIRECTION_POSITION] == 'L') {
-            leftPadLength = Math.ceil(paddingLength / 2);
+            leftPadLength = Math.ceil(paddingLength / 2);// eslint-disable-line no-magic-numbers
             rightPadLength = paddingLength - leftPadLength;
             rightPadded = this._padRight(toBePadded, rightPadLength, padCharacter);
         }
@@ -199,7 +204,7 @@ var Formatter = class {
     }
 
     _parseMatch(match, resultString, overrideReplacements) {
-        let token = match[TOKEN_POSITION];
+        const token = match[TOKEN_POSITION];
         let replacements = this._replacements;
         if (overrideReplacements !== null) {
             replacements = overrideReplacements;
@@ -207,19 +212,19 @@ var Formatter = class {
         if (typeof replacements[token] == 'undefined') {
             throw new Errors.UndefinedTokenError(`No replacement defined for token ${token}`, this.logger.error);
         }
-        let replaceRegex = new RegExp(match[ORIG_REGEX_POSITION], 'g');
-        let paddedToken = this._padToken(replacements[token], match);
+        const replaceRegex = new RegExp(match[ORIG_REGEX_POSITION], 'g');
+        const paddedToken = this._padToken(replacements[token], match);
         return resultString.replace(replaceRegex, paddedToken);
     }
 
     getString(params) {
-        let parameters = Params.parse(params, {
+        const parameters = Params.parse(params, {
             formatString: this._format,
             overrideReplacements: null
         });
-        let format = parameters.formatString;
+        const format = parameters.formatString;
         this._verifyConfiguration();
-        let tokenPattern = this._getTokenPattern();
+        const tokenPattern = this._getTokenPattern();
         let match = tokenPattern.exec(format);
 
         let resultString = format;
@@ -230,12 +235,13 @@ var Formatter = class {
         if (this._externalParser === null) {
             return resultString;
         }
-        let externalPattern = new RegExp('(\\|.+?\\|)');
+        const externalPattern = new RegExp('(\\|.+?\\|)');
         match = externalPattern.exec(resultString);
+        const EXTERNAL_PATTERN_POSITION = 1;
         while ((match !== null) && (typeof match != 'undefined')) {
-            let stripped = match[1].replace(this._externalParserLeftDelimiter, '').replace(
+            const stripped = match[EXTERNAL_PATTERN_POSITION].replace(this._externalParserLeftDelimiter, '').replace(
                 this._externalParserRightDelimiter, '');
-            resultString = resultString.replace(match[1], this._externalParser(stripped));
+            resultString = resultString.replace(match[EXTERNAL_PATTERN_POSITION], this._externalParser(stripped));
             match = externalPattern.exec(resultString);
         }
 

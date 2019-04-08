@@ -7,7 +7,7 @@ const TodoTxtErrorTypes = {
     FILE_WRITE_ERROR: 2
 };
 
-let TodoTxtError = class extends Error {
+const TodoTxtError = class extends Error {
     constructor(error, logFunction) {
         super(error);
         this.type = TodoTxtErrorTypes.TODO_TXT_ERROR;
@@ -75,8 +75,8 @@ var JsonError = class extends TodoTxtError {
 /* exported SettingsTypeError */
 var SettingsTypeError = class extends TodoTxtError {
     constructor(setting, expectedType, value) {
-        super('Expected value of type ' + expectedType + ', but got ' + typeof value +
-            ' while setting ' + setting);
+        super(`Expected value of type ${expectedType}, but got ${typeof value
+        } while setting ${setting}`);
         this.name = 'SettingsTypeError';
     }
 };

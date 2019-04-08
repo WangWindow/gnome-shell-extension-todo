@@ -9,12 +9,12 @@ const _ = Gettext.domain('todotxt').gettext;
 var MessageDialog = class extends ModalDialog.ModalDialog {
 
     constructor(title, message) {
-        super();
-        this.message = message;
-        this.title = title;
-        this.parent({
+        super({
             styleClass: 'message-dialog'
         });
+
+        this.message = message;
+        this.title = title;
 
         const tlabel = new St.Label({
             style_class: 'message-dialog-title',
@@ -43,7 +43,7 @@ var MessageDialog = class extends ModalDialog.ModalDialog {
     }
 
     close() {
-        this.parent();
+        super.close();
     }
 
     _onOkButton() {
@@ -51,7 +51,7 @@ var MessageDialog = class extends ModalDialog.ModalDialog {
     }
 
     open() {
-        this.parent();
+        super.open();
     }
 };
 Signals.addSignalMethods(MessageDialog.prototype);

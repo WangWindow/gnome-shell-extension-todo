@@ -14,12 +14,11 @@ var ButtonMapping = class {
 
 var MultiButtonDialog = class extends ModalDialog.ModalDialog {
     constructor(title, question, buttonMappings) {
-        super();
-        this.question = valueOrDefault(question, null);
-        this.title = valueOrDefault(title, null);
-        this.parent({
+        super({
             styleClass: 'confirm-dialog'
         });
+        this.question = valueOrDefault(question, null);
+        this.title = valueOrDefault(title, null);
 
         const tlabel = new St.Label({
             style_class: 'confirm-dialog-title',

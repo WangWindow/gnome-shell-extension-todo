@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 // Constant indicating grouping options
 var NO_GROUPING = 0;
 var GROUP_BY_PROJECTS = 1;
