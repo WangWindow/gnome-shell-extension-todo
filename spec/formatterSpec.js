@@ -1,5 +1,6 @@
 const Formatter = imports.formatter;
 
+/* eslint-disable no-magic-numbers */
 const TestReplacementProvider = class {
     constructor() {
         this._numberOfTasks = 1;
@@ -12,10 +13,10 @@ const TestReplacementProvider = class {
     }
 };
 
-describe('a formatter', function() {
+describe('a formatter', () => {
     beforeEach(function() {
         this.formatter = new Formatter.Formatter();
-        let logger = jasmine.createSpyObj('logger', ['error']);
+        const logger = jasmine.createSpyObj('logger', ['error']);
         this.formatter.logger = logger;
     });
 
@@ -33,8 +34,8 @@ describe('a formatter', function() {
         expect(this.formatter.externalParser).toBeNull();
     });
 
-    it('can be initialized with a format in the constructor', function() {
-        let formatterInit = new Formatter.Formatter('{tasks}');
+    it('can be initialized with a format in the constructor', () => {
+        const formatterInit = new Formatter.Formatter('{tasks}');
 
         expect(formatterInit.formatString).toBe('{tasks}');
     });
@@ -149,8 +150,8 @@ describe('a formatter', function() {
         this.formatter.rightDelimiter = '}';
         this.formatter.tokenLength = 0;
         this.formatter.formatString = 'number of tasks: {numberoftasks}';
-        let replacer = new TestReplacementProvider();
-        this.formatter.setReplacement('numberoftasks', function() {
+        const replacer = new TestReplacementProvider();
+        this.formatter.setReplacement('numberoftasks', () => {
             return replacer.numberOfTasks;
         });
 
@@ -191,8 +192,8 @@ describe('a formatter', function() {
         this.formatter.rightDelimiter = '}';
         this.formatter.tokenLength = 0;
         this.formatter.formatString = 'number of tasks: {4ly:numberoftasks}';
-        let replacer = new TestReplacementProvider();
-        this.formatter.setReplacement('numberoftasks', function() {
+        const replacer = new TestReplacementProvider();
+        this.formatter.setReplacement('numberoftasks', () => {
             return replacer.numberOfTasks;
         });
 
@@ -233,8 +234,8 @@ describe('a formatter', function() {
         this.formatter.rightDelimiter = '}';
         this.formatter.tokenLength = 0;
         this.formatter.formatString = 'number of tasks: {4ry:numberoftasks}';
-        let replacer = new TestReplacementProvider();
-        this.formatter.setReplacement('numberoftasks', function() {
+        const replacer = new TestReplacementProvider();
+        this.formatter.setReplacement('numberoftasks', () => {
             return replacer.numberOfTasks;
         });
         replacer.numberOfTasks = 3;
@@ -274,8 +275,8 @@ describe('a formatter', function() {
         this.formatter.rightDelimiter = '}';
         this.formatter.tokenLength = 0;
         this.formatter.formatString = 'number of tasks: {4Ry:numberoftasks}';
-        let replacer = new TestReplacementProvider();
-        this.formatter.setReplacement('numberoftasks', function() {
+        const replacer = new TestReplacementProvider();
+        this.formatter.setReplacement('numberoftasks', () => {
             return replacer.numberOfTasks;
         });
         replacer.numberOfTasks = 3;
@@ -315,8 +316,8 @@ describe('a formatter', function() {
         this.formatter.rightDelimiter = '}';
         this.formatter.tokenLength = 0;
         this.formatter.formatString = 'number of tasks: {4Ly:numberoftasks}';
-        let replacer = new TestReplacementProvider();
-        this.formatter.setReplacement('numberoftasks', function() {
+        const replacer = new TestReplacementProvider();
+        this.formatter.setReplacement('numberoftasks', () => {
             return replacer.numberOfTasks;
         });
         replacer.numberOfTasks = 3;
@@ -362,8 +363,8 @@ describe('a formatter', function() {
         this.formatter.rightDelimiter = '}';
         this.formatter.tokenLength = 0;
         this.formatter.formatString = 'number of tasks: {numberoftasks}';
-        let replacer = new TestReplacementProvider();
-        this.formatter.setReplacement('numberoftasks', function() {
+        const replacer = new TestReplacementProvider();
+        this.formatter.setReplacement('numberoftasks', () => {
             return replacer.numberOfTasks;
         });
         replacer.numberOfTasks = 3;
@@ -431,7 +432,7 @@ describe('a formatter', function() {
 
         expect(this.formatter.externalParser).toBeNull();
 
-        let parser = function(string) {
+        const parser = function(string) {
             return string;
         };
         this.formatter.externalParser = parser;

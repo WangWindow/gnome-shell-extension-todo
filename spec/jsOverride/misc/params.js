@@ -14,25 +14,26 @@
 //
 // Return value: a new object, containing the merged parameters from
 // @params and @defaults
+/* exported parse */
 function parse(params, defaults, allowExtras) {
-    let ret = {},
-        prop;
+    const ret = {};
+    let prop;
 
     if (!params) {
         params = {};
     }
 
     for (prop in params) {
-        if (params.hasOwnProperty(prop)) {
+        if (Object.prototype.hasOwnProperty.call(params,prop)) {
             if (!(prop in defaults) && !allowExtras) {
-                throw new Error('Unrecognized parameter "' + prop + '"');
+                throw new Error(`Unrecognized parameter "${prop}"`);
             }
             ret[prop] = params[prop];
         }
     }
 
     for (prop in defaults) {
-        if (defaults.hasOwnProperty(prop)) {
+        if (Object.prototype.hasOwnProperty.call(defaults,prop)) {
             if (!(prop in params)) {
                 ret[prop] = defaults[prop];
             }

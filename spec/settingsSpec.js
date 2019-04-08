@@ -1,18 +1,19 @@
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const FileUtils = imports.unit.lib.fileUtils;
+const FileUtils = imports.spec.lib.fileUtils;
 const GLib = imports.gi.GLib;
 const Gio = imports.gi.Gio;
-const Helper = imports.unit.lib.utest_helpers;
+const Helper = imports.spec.lib.utest_helpers;
 const Params = imports.misc.params;
 const Settings = imports.settings.Settings;
 
-describe('settings', function() {
+/* eslint-disable no-magic-numbers */
+describe('settings', () => {
     beforeEach(function() {
         this.logger = jasmine.createSpyObj('logger', ['error', 'debug', 'info']);
-        this._settingsJSON = GLib.build_filenamev([Extension.path, 'unit', 'resources', 'test.json']);
-        this._xmlpath = GLib.build_filenamev([Extension.path, 'unit', 'resources', 'schemas']);
-        GLib.spawn_command_line_sync('glib-compile-schemas ' + this._xmlpath);
-        let parameters = {
+        this._settingsJSON = GLib.build_filenamev([Extension.path, 'spec', 'resources', 'test.json']);
+        this._xmlpath = GLib.build_filenamev([Extension.path, 'spec', 'resources', 'schemas']);
+        GLib.spawn_command_line_sync(`glib-compile-schemas ${this._xmlpath}`);
+        const parameters = {
             settingsFile: this._settingsJSON,
             schema: 'org.gnome.shell.extensions.TodoTxt.unit',
             schemaDir: this._xmlpath,
@@ -23,12 +24,12 @@ describe('settings', function() {
 
     afterEach(function() {
         for (var key in this.settings.getGioSettings().list_keys()) {
-            if (this.settings.getGioSettings().list_keys().hasOwnProperty(key)) {
+            if (Object.prototype.hasOwnProperty.call(this.settings.getGioSettings().list_keys(),key)) {
                 this.settings.getGioSettings().reset(this.settings.getGioSettings().list_keys()[
                     key]);
             }
         }
-        let compiled = Gio.file_new_for_path(GLib.build_filenamev([this._xmlpath,
+        const compiled = Gio.file_new_for_path(GLib.build_filenamev([this._xmlpath,
             'gschemas.compiled'
         ]));
         FileUtils.deleteGFile(compiled);
@@ -36,7 +37,7 @@ describe('settings', function() {
     });
 
     it('throws an error when initialized with a non-existing settings file', function() {
-        let params = {
+        const params = {
             settingsFile: '/bla/this/bla/path/bla/does/bla/not/bla/exist/bla/bla',
             logger: this.logger
         };
@@ -47,8 +48,8 @@ describe('settings', function() {
     });
 
     it('throws an error when initialized with an invalid json file', function() {
-        let invalidSettingsJSON = Helper.makeTemporaryFile('[{foo:bar},{"foo":"bar"}]');
-        let params = {
+        const invalidSettingsJSON = Helper.makeTemporaryFile('[{foo:bar},{"foo":"bar"}]');
+        const params = {
             settingsFile: invalidSettingsJSON.get_path(),
             logger: this.logger
         };
@@ -139,20 +140,20 @@ describe('settings', function() {
     });
 
     it('can get paths', function() {
-        expect(this.settings.get('nobby')).toBe(GLib.get_home_dir() + '/undefined/creature.txt');
+        expect(this.settings.get('nobby')).toBe(`${GLib.get_home_dir()}/undefined/creature.txt`);
     });
 
     it('can set paths', function() {
-        this.settings.set('nobby', GLib.get_home_dir() + '/front/desk.txt');
+        this.settings.set('nobby', `${GLib.get_home_dir()}/front/desk.txt`);
 
-        expect(this.settings.get('nobby')).toBe(GLib.get_home_dir() + '/front/desk.txt');
+        expect(this.settings.get('nobby')).toBe(`${GLib.get_home_dir()}/front/desk.txt`);
     });
 
     it('throws an error when setting a path with a wrong type', function() {
         expect(() => this.settings.set('nobby', true)).toThrowError(
             'Expected value of type string, but got boolean while setting nobby');
 
-        expect(this.settings.get('nobby')).toBe(GLib.get_home_dir() + '/undefined/creature.txt');
+        expect(this.settings.get('nobby')).toBe(`${GLib.get_home_dir()}/undefined/creature.txt`);
     });
 
     it('can get integers', function() {
@@ -188,7 +189,7 @@ describe('settings', function() {
     });
 
     it('can set dictionaries', function() {
-        let dict = {};
+        const dict = {};
         dict.rock = [true, 'soft', false, true];
         dict.pebble = [false, 'large', true, false];
         this.settings.set('detritus', dict);
@@ -208,7 +209,7 @@ describe('settings', function() {
     });
 
     it('can get dictionaries with a value object', function() {
-        let dorfl = this.settings.get('dorfl');
+        const dorfl = this.settings.get('dorfl');
 
         expect(dorfl.golem.changeColor).toBeTruthy();
         expect(dorfl.golem.bold).toBeTruthy();
@@ -243,10 +244,10 @@ describe('settings', function() {
     it('can notify subscribers of changed settings', function() {
         let dummyCalls = 0;
         let dummyCalls2 = 0;
-        let dummyCallback = function() {
+        const dummyCallback = function() {
             dummyCalls++;
         };
-        let dummyCallback2 = function() {
+        const dummyCallback2 = function() {
             dummyCalls2++;
         };
         this.settings.registerForChange('angua', dummyCallback);
@@ -269,10 +270,10 @@ describe('settings', function() {
     it('stops notifying subscribers of changes when they have unsubsribed', function() {
         let dummyCalls = 0;
         let dummyCalls2 = 0;
-        let dummyCallback = function() {
+        const dummyCallback = function() {
             dummyCalls++;
         };
-        let dummyCallback2 = function() {
+        const dummyCallback2 = function() {
             dummyCalls2++;
         };
         this.settings.registerForChange('angua', dummyCallback);
@@ -324,20 +325,20 @@ describe('settings', function() {
     });
 
     it('can get all elements in a category', function() {
-        let all1 = this.settings.getAllInCategory('category1');
+        const all1 = this.settings.getAllInCategory('category1');
 
         expect(all1.length).toBe(3);
         expect(all1).toContain(jasmine.objectContaining(['angua', jasmine.any(Object)]));
         expect(all1).toContain(jasmine.objectContaining(['carrot', jasmine.any(Object)]));
         expect(all1).toContain(jasmine.objectContaining(['nobby', jasmine.any(Object)]));
-        let all2 = this.settings.getAllInCategory('category2');
+        const all2 = this.settings.getAllInCategory('category2');
 
         expect(all2.length).toBe(3);
         expect(all2).toContain(jasmine.objectContaining(['cheery', jasmine.any(Object)]));
         expect(all2).toContain(jasmine.objectContaining(['detritus', jasmine.any(Object)]));
         expect(all2).toContain(jasmine.objectContaining(['dorfl', jasmine.any(Object)]));
 
-        let all3 = this.settings.getAllInCategory('category3');
+        const all3 = this.settings.getAllInCategory('category3');
 
         expect(all3.length).toBe(3);
         expect(all3).toContain(jasmine.objectContaining(['plinge', jasmine.any(Object)]));
@@ -346,68 +347,68 @@ describe('settings', function() {
     });
 
     it('can get all elements in subcontainer', function() {
-        let all11 = this.settings.getAllInSubcontainer('category1', 'sub1');
+        const all11 = this.settings.getAllInSubcontainer('category1', 'sub1');
 
         expect(all11.length).toBe(1);
         expect(all11).toContain(jasmine.objectContaining(['angua', jasmine.any(Object)]));
 
-        let all12 = this.settings.getAllInSubcontainer('category1', 'sub2');
+        const all12 = this.settings.getAllInSubcontainer('category1', 'sub2');
 
         expect(all12.length).toBe(1);
         expect(all12).toContain(jasmine.objectContaining(['carrot', jasmine.any(Object)]));
 
-        let all21 = this.settings.getAllInSubcontainer('category2', 'sub1');
+        const all21 = this.settings.getAllInSubcontainer('category2', 'sub1');
 
         expect(all21.length).toBe(2);
         expect(all21).toContain(jasmine.objectContaining(['cheery', jasmine.any(Object)]));
         expect(all21).toContain(jasmine.objectContaining(['detritus', jasmine.any(Object)]));
 
-        let all22 = this.settings.getAllInSubcontainer('category2', 'sub2');
+        const all22 = this.settings.getAllInSubcontainer('category2', 'sub2');
 
         expect(all22.length).toBe(1);
         expect(all22).toContain(jasmine.objectContaining(['dorfl', jasmine.any(Object)]));
 
-        let all31 = this.settings.getAllInSubcontainer('category3', 'sub1');
+        const all31 = this.settings.getAllInSubcontainer('category3', 'sub1');
 
         expect(all31.length).toBe(2);
         expect(all31).toContain(jasmine.objectContaining(['plinge', jasmine.any(Object)]));
         expect(all31).toContain(jasmine.objectContaining(['walter', jasmine.any(Object)]));
 
-        let all33 = this.settings.getAllInSubcontainer('category3', 'sub3');
+        const all33 = this.settings.getAllInSubcontainer('category3', 'sub3');
 
         expect(all33.length).toBe(1);
         expect(all33).toContain(jasmine.objectContaining(['mazda', jasmine.any(Object)]));
     });
 
     it('can get all elements of a type', function() {
-        let allBools = this.settings.getAll('boolean');
+        const allBools = this.settings.getAll('boolean');
 
         expect(allBools.length).toBe(2);
         expect(allBools).toContain(jasmine.objectContaining(['angua', jasmine.any(Object)]));
         expect(allBools).toContain(jasmine.objectContaining(['plinge', jasmine.any(Object)]));
 
-        let allStrings = this.settings.getAll('string');
+        const allStrings = this.settings.getAll('string');
 
         expect(allStrings.length).toBe(1);
         expect(allStrings).toContain(jasmine.objectContaining(['carrot', jasmine.any(Object)]));
 
-        let allPaths = this.settings.getAll('path');
+        const allPaths = this.settings.getAll('path');
 
         expect(allPaths.length).toBe(1);
         expect(allPaths).toContain(jasmine.objectContaining(['nobby', jasmine.any(Object)]));
 
-        let allIntegers = this.settings.getAll('integer');
+        const allIntegers = this.settings.getAll('integer');
 
         expect(allIntegers.length).toBe(2);
         expect(allIntegers).toContain(jasmine.objectContaining(['cheery', jasmine.any(Object)]));
         expect(allIntegers).toContain(jasmine.objectContaining(['walter', jasmine.any(Object)]));
 
-        let allDictionaries = this.settings.getAll('dictionary');
+        const allDictionaries = this.settings.getAll('dictionary');
 
         expect(allDictionaries.length).toBe(2);
         expect(allDictionaries).toContain(jasmine.objectContaining(['detritus', jasmine.any(Object)]));
         expect(allDictionaries).toContain(jasmine.objectContaining(['dorfl', jasmine.any(Object)]));
-        let allShortcuts = this.settings.getAll('shortcut');
+        const allShortcuts = this.settings.getAll('shortcut');
 
         expect(allShortcuts.length).toBe(1);
         expect(allShortcuts).toContain(jasmine.objectContaining(['mazda', jasmine.any(Object)]));
@@ -461,7 +462,7 @@ describe('settings', function() {
 
     it('can get the extra parameters for a setting', function() {
         expect(this.settings.getExtraParams('angua')).not.toBeNull();
-        let params = Params.parse(this.settings.getExtraParams('angua'), {
+        const params = Params.parse(this.settings.getExtraParams('angua'), {
             changing: 'Yes please',
             loving: 'Maybe'
         });

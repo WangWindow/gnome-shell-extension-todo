@@ -1,9 +1,10 @@
 const Gio = imports.gi.Gio;
 
+/* exported getCurrentExtension */
 function getCurrentExtension() {
-    let meta = {};
-    meta.uuid = 'todo.txt@bart.libert.gmail.com'
-    let extension = {};
+    const meta = {};
+    meta.uuid = 'todo.txt@bart.libert.gmail.com';
+    const extension = {};
 
     extension.metadata = meta;
     extension.uuid = meta.uuid;
@@ -13,7 +14,7 @@ function getCurrentExtension() {
     extension.error = '';
     extension.hasPrefs = true;
 
-    let oldSearchPath = imports.searchPath.slice();
+    const oldSearchPath = imports.searchPath.slice();
     imports.searchPath = [extension.dir.get_parent().get_path()];
     extension.imports = imports[extension.uuid];
     imports.searchPath = oldSearchPath;
