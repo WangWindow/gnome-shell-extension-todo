@@ -41,28 +41,22 @@ const openKey = 'open-key';
 
 let todoTxt;
 
-const TodoTxtManager = new Lang.Class({
-    Name: 'TodoTxtManager',
-    Extends: PanelMenu.Button,
-    schema: null,
-    settings: null,
-    autoarchive: false,
-    tasks: null,
-    debugLevel: Shared.LOG_ERROR,
-    groupBy: null,
-    groupUngrouped: false,
-    monitor: null,
-    volumeMonitor: null,
-    linkMonitor: null,
-    decorator: null,
-    logger: null,
-    fileLoaded: false,
-    enabledExtensions: [],
-    keepOpenAfterNew: true,
-    insertTaskAtTop: false,
+const TodoTxtManager = class extends PanelMenu.Button {
 
-    _init: function(logger) {
-        PanelMenu.Button.prototype._init.call(this, St.Align.START, 'todo.txt', true);
+    constructor(logger) {
+        super(St.Align.START, 'todo.txt', true);
+        this.settings = null;
+        this.autoarchive = false;
+        this.debugLevel = Shared.LOG_ERROR;
+        this.groupBy = null;
+        this.groupUngrouped = false;
+        this.monitor = null;
+        this.volumeMonitor = null;
+        this.linkMonitor = null;
+        this.fileLoaded = false;
+        this.enabledExtensions = [];
+        this.keepOpenAfterNew = true;
+        this.insertTaskAtTop = false;
         this.schema = schema;
         this.logger = logger;
         this._initSettings();
@@ -102,16 +96,16 @@ const TodoTxtManager = new Lang.Class({
         this._installShortcuts();
 
         this._refresh();
-    },
+    }
 
-    getNbOfUnarchivedTasks: function() {
+    getNbOfUnarchivedTasks() {
         if (this.tasks === null) {
-            return 0;
+            return 0; //eslint-disable-line no-magic-numbers
         }
         return this.tasks.length;
-    },
+    }
 
-    getNbOfUndoneTasks: function() {
+    getNbOfUndoneTasks() {
         let count = 0;
         for (let i = 0, len = this.tasks.length; i < len; i++) {
             if (!this.tasks[i].complete) {
@@ -119,9 +113,9 @@ const TodoTxtManager = new Lang.Class({
             }
         }
         return count;
-    },
+    }
 
-    getNbOfHiddenTasks: function() {
+    getNbOfHiddenTasks() {
         let count = 0;
         for (let i = 0, len = this.tasks.length; i < len; i++) {
             if (this._isHiddenTodoItem(this.tasks[i])) {
@@ -129,9 +123,9 @@ const TodoTxtManager = new Lang.Class({
             }
         }
         return count;
-    },
+    }
 
-    _createNewTaskEntry: function() {
+    _createNewTaskEntry() {
         this.newTask = new St.Entry({
             name: 'newTaskEntry',
             hint_text: _("New task..."),
@@ -141,13 +135,13 @@ const TodoTxtManager = new Lang.Class({
 
         this.newTask.add_style_class_name('run-dialog-entry');
 
-        let tasksMenu = this.menu;
-        let entryNewTask = this.newTask.clutter_text;
+        const tasksMenu = this.menu;
+        const entryNewTask = this.newTask.clutter_text;
 
         entryNewTask.connect('key-press-event', Lang.bind(this, function(o, e) {
-            let symbol = e.get_key_symbol();
+            const symbol = e.get_key_symbol();
             if ((symbol == Clutter.Return) || (symbol == Clutter.KP_Enter)) {
-                let text = o.get_text();
+                const text = o.get_text();
                 o.set_text('');
                 if (!this.keepOpenAfterNew) {
                     tasksMenu.close();
@@ -158,22 +152,25 @@ const TodoTxtManager = new Lang.Class({
                 this.topbar.update({
                     busy: true
                 });
-                let newTask = new JsTodo.TodoTxtItem(text, this.enabledExtensions);
+                const newTask = new JsTodo.TodoTxtItem(text, this.enabledExtensions);
                 this.decorator.addLoggingToNamespace(newTask);
                 this.addTask(newTask);
             }
         }));
-    },
+    }
 
-    _isHiddenTodoItem: function(task) {
-        return task.hidden || this.onlyShowPrioritiesAbove !== '' && (task.priority === null || task.priority > this.onlyShowPrioritiesAbove) || !this.showDoneTasks && task.complete;
-    },
+    _isHiddenTodoItem(task) {
+        return task.hidden ||
+            this.onlyShowPrioritiesAbove !== '' &&
+            (task.priority === null || task.priority > this.onlyShowPrioritiesAbove) ||
+            !this.showDoneTasks && task.complete;
+    }
 
-    _createTodoItem: function(task) {
+    _createTodoItem(task) {
         if (this._isHiddenTodoItem(task)) {
             return null;
         }
-        let actions = {
+        const actions = {
             doneAction: Lang.bind(this, function(task) {
                 this.topbar.update({
                     busy: true
@@ -203,19 +200,19 @@ const TodoTxtManager = new Lang.Class({
             })
         };
         return new TodoMenuItem(task, this.settings, actions);
-    },
+    }
 
-    _initSettings: function() {
-        let params = {
-            settingsFile: Utils.getFirstValidChild(Extension, ['path', 'metadata.path']) +
-                '/settings.json',
+    _initSettings() {
+        const params = {
+            settingsFile: `${Utils.getFirstValidChild(Extension, ['path', 'metadata.path'])
+            }/settings.json`,
             schema: this.schema,
             logger: this.logger
         };
         this.settings = new Settings(params);
-    },
+    }
 
-    _loadSettings: function() {
+    _loadSettings() {
         this.todofile = this.settings.get('todotxt-location');
         this.donefile = this.settings.get('donetxt-location');
         this.autoarchive = this.settings.get('auto-archive');
@@ -233,9 +230,9 @@ const TodoTxtManager = new Lang.Class({
         this.orderByPriority = this.settings.get('order-by-priority');
         this.onlyShowPrioritiesAbove = this.settings.get('only-show-priority-above').trim().toUpperCase();
         this.showDoneTasks = this.settings.get('show-done');
-    },
+    }
 
-    _connectSettingsSignals: function() {
+    _connectSettingsSignals() {
         this.settings.registerForChange('auto-archive', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('todotxt-location', Lang.bind(this, this.onTodoFileChanged));
         this.settings.registerForChange('donetxt-location', Lang.bind(this, this.onParamChanged));
@@ -270,16 +267,16 @@ const TodoTxtManager = new Lang.Class({
         this.settings.registerForChange('order-by-priority', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('only-show-priority-above', Lang.bind(this, this.onParamChanged));
         this.settings.registerForChange('show-done', Lang.bind(this, this.onParamChanged));
-    },
+    }
 
-    _loadExtensions: function() {
+    _loadExtensions() {
         this.enabledExtensions = [];
         if (this.hiddenExtension) {
             this.enabledExtensions.push(new JsTodoExtensions.HiddenExtension());
         }
-    },
+    }
 
-    _refresh: function() {
+    _refresh() {
         // Clear
         this.menu.removeAll();
         this.menu.clearSection('top');
@@ -317,7 +314,7 @@ const TodoTxtManager = new Lang.Class({
             if (this.insertTaskAtTop === true) {
                 section = 'top';
             }
-            let newTaskSection = new PopupMenu.PopupMenuSection();
+            const newTaskSection = new PopupMenu.PopupMenuSection();
             this._createNewTaskEntry();
             newTaskSection.actor.add_actor(this.newTask);
             newTaskSection.actor.add_style_class_name('newTaskSection');
@@ -330,14 +327,15 @@ const TodoTxtManager = new Lang.Class({
         }
 
         if (this.showOpenInTextEditor) {
-            let editorSection = new PopupMenu.PopupMenuSection();
-            let editorButton = new PopupMenu.PopupMenuItem(_("Open todo.txt file in text editor"));
+            const editorSection = new PopupMenu.PopupMenuSection();
+            const editorButton = new PopupMenu.PopupMenuItem(_("Open todo.txt file in text editor"));
             editorButton.connect('activate', Lang.bind(this, function(object, event) {
                 try {
+                    const CURRENT_WORKSPACE = -1;
                     Gio.AppInfo.launch_default_for_uri(GLib.filename_to_uri(this.todofile, null),
-                        global.create_app_launch_context(event.get_time(), -1));
+                        global.create_app_launch_context(event.get_time(), CURRENT_WORKSPACE));
                 } catch (exception) {
-                    let message = new Message(_("Cannot open file"),
+                    const message = new Message(_("Cannot open file"),
                         _(
                             "An error occured while trying to launch the default text editor: %(error)"
                         ).replace('%(error)', exception.message));
@@ -352,43 +350,43 @@ const TodoTxtManager = new Lang.Class({
             this.newTask.grab_key_focus();
         }
         return true;
-    },
+    }
 
-    _addTasksToMain: function(tasks) {
-        if(this.orderByPriority) {
+    _addTasksToMain(tasks) {
+        if (this.orderByPriority) {
             tasks.sort(this.sortByPriority);
         }
         for (let i = 0; i < tasks.length; i++) {
-            let item = this._createTodoItem(tasks[i]);
+            const item = this._createTodoItem(tasks[i]);
             if (item !== null) {
                 this.menu.addMenuItem(item);
             }
         }
-        return;
-    },
 
-    _createTaskGroups: function() {
-        let groupedTasks = {};
+    }
+
+    _createTaskGroups() {
+        const groupedTasks = {};
         for (let i = 0; i < this.tasks.length; i++) {
             this._createGroupedTask(this.tasks[i], groupedTasks);
         }
         return groupedTasks;
-    },
+    }
 
-    _sortTaskGroups: function(groupedTasks) {
-        for (let groupArray in groupedTasks) {
-            if (groupedTasks.hasOwnProperty(groupArray)) {
-                if(this.orderByPriority) {
+    _sortTaskGroups(groupedTasks) {
+        for (const groupArray in groupedTasks) {
+            if (Object.prototype.hasOwnProperty.call(groupedTasks,groupArray)) {
+                if (this.orderByPriority) {
                     groupedTasks[groupArray].sort(this.sortByPriority);
                 }
             }
         }
-    },
+    }
 
-    _createGroupSubMenu: function(name, tasks) {
-        let groupItem = new PopupMenu.PopupSubMenuMenuItem(name);
+    _createGroupSubMenu(name, tasks) {
+        const groupItem = new PopupMenu.PopupSubMenuMenuItem(name);
         groupItem.setActive = Lang.bind(groupItem, function(active) {
-            let activeChanged = active != this.active;
+            const activeChanged = active != this.active;
             if (activeChanged) {
                 this.active = active;
                 if (active) {
@@ -407,23 +405,23 @@ const TodoTxtManager = new Lang.Class({
             }
         });
         for (let i = 0; i < tasks.length; i++) {
-            let item = this._createTodoItem(tasks[i]);
+            const item = this._createTodoItem(tasks[i]);
             if (item !== null) {
                 groupItem.menu.addMenuItem(item);
             }
         }
         return groupItem;
-    },
+    }
 
-    _createTasksMenu: function() {
+    _createTasksMenu() {
         if (this.groupBy == Shared.NO_GROUPING) {
             this._addTasksToMain(this.tasks);
             return;
         }
-        let groupedTasks = this._createTaskGroups();
+        const groupedTasks = this._createTaskGroups();
         this._sortTaskGroups(groupedTasks);
-        for (let group in groupedTasks) {
-            if (groupedTasks.hasOwnProperty(group)) {
+        for (const group in groupedTasks) {
+            if (Object.prototype.hasOwnProperty.call(groupedTasks,group)) {
                 let groupItem = null;
                 if (group == '"__nogroup__"') {
                     if (this.groupUngrouped) {
@@ -437,37 +435,37 @@ const TodoTxtManager = new Lang.Class({
                         groupedTasks[group]);
                 }
                 if (this.showNumberOfGroupElements) {
-                    groupItem.label.text += ' (' + groupedTasks[group].length + ')';
+                    groupItem.label.text += ` (${groupedTasks[group].length})`;
                 }
                 this.menu.addMenuItem(groupItem);
             }
         }
-    },
+    }
 
-    _createTasksFromFile: function(lines) {
+    _createTasksFromFile(lines) {
         this.tasks.length = 0;
         for (let i = 0; i < lines.length; i++) {
             if (lines[i] !== '' && lines[i] != '\n') {
                 try {
-                    let task = new JsTodo.TodoTxtItem(lines[i], this.enabledExtensions);
+                    const task = new JsTodo.TodoTxtItem(lines[i], this.enabledExtensions);
                     this.decorator.addLoggingToNamespace(task);
                     this.tasks.push(task);
                 } catch (exception) {
-                    this.logger.debug('Error while reading task: ' + exception.message);
+                    this.logger.debug(`Error while reading task: ${exception.message}`);
                 }
             }
 
         }
-    },
+    }
 
-    _createGroupedTask: function(task, groupedTasks) {
+    _createGroupedTask(task, groupedTasks) {
         let groups = task[this.groupedTasksParameter[this.groupBy]];
         if (groups === null) {
             groups = ['__nogroup__'];
         }
-        for (let group in groups) {
-            if (groups.hasOwnProperty(group)) {
-                let groupName = '"' + groups[group] + '"';
+        for (const group in groups) {
+            if (Object.prototype.hasOwnProperty.call(groups,group)) {
+                const groupName = `"${groups[group]}"`;
                 if (typeof groupedTasks[groupName] == 'undefined') {
                     groupedTasks[groupName] = [task];
                 } else {
@@ -475,30 +473,31 @@ const TodoTxtManager = new Lang.Class({
                 }
             }
         }
-    },
+    }
 
-    _get_symlink_target_absolute: function(symlinkGFile) {
-        this.logger.debug('Getting absolute path for symlink ' + symlinkGFile.get_path());
+    _get_symlink_target_absolute(symlinkGFile) {
+        this.logger.debug(`Getting absolute path for symlink ${symlinkGFile.get_path()}`);
         let parentDir = symlinkGFile.get_parent();
         if (parentDir === null) {
             parentDir = Gio.file_new_for_path('/');
         }
-        let symlinkTarget = symlinkGFile.query_info('standard::symlink-target', 0, null).get_symlink_target();
+        const symlinkTarget =
+            symlinkGFile.query_info('standard::symlink-target', Gio.FileQueryInfoFlags.NONE, null).get_symlink_target();
         return parentDir.resolve_relative_path(symlinkTarget);
-    },
+    }
 
-    _linkChanged: function() {
+    _linkChanged() {
         if (this._monitorFile()) {
             this._refresh();
         }
-    },
+    }
 
-    _create_link_monitor_if_necessary: function(path) {
+    _create_link_monitor_if_necessary(path) {
         if (!Utils.isValid(path)) {
             return null;
         }
-        let gFile = Gio.file_new_for_path(path);
-        if (gFile.query_info('standard::is-symlink', 0, null).get_is_symlink()) {
+        const gFile = Gio.file_new_for_path(path);
+        if (gFile.query_info('standard::is-symlink', Gio.FileQueryInfoFlags.NONE, null).get_is_symlink()) {
             if (this.linkMonitor !== null) {
                 this.linkMonitor.cancel();
             }
@@ -507,88 +506,89 @@ const TodoTxtManager = new Lang.Class({
             return this._get_symlink_target_absolute(gFile);
         }
         return null;
-    },
+    }
 
-    _get_g_file_for_path: function(path) {
-        let gFile = Gio.file_new_for_path(path);
+    _get_g_file_for_path(path) {
+        const gFile = Gio.file_new_for_path(path);
         if (!gFile.query_exists(null)) {
             return gFile;
         }
-        let hardLink = this._create_link_monitor_if_necessary(path);
+        const hardLink = this._create_link_monitor_if_necessary(path);
         if (hardLink !== null) {
             return hardLink;
         }
         return gFile;
-    },
+    }
 
-    _launchPreferences: function() {
-        let runPrefs = 'gnome-shell-extension-prefs ' + Extension.metadata.uuid;
+    _launchPreferences() {
+        const runPrefs = `gnome-shell-extension-prefs ${Extension.metadata.uuid}`;
         Main.Util.trySpawnCommandLine(runPrefs);
-    },
+    }
 
-    _getDefaultConfigPath: function() {
+    _getDefaultConfigPath() {
         return GLib.build_pathv('/', [GLib.get_user_data_dir(), 'todo.txt']);
-    },
+    }
 
-    _fileExists: function(file) {
+    _fileExists(file) {
         if (GLib.file_test(file, GLib.FileTest.EXISTS)) {
             return true;
         }
         return false;
-    },
+    }
 
-    _createDefaultFileOrReuseExisting: function(path, fileName, setting) {
-        let file = GLib.build_filenamev([path, fileName]);
+    _createDefaultFileOrReuseExisting(path, fileName, setting) {
+        const file = GLib.build_filenamev([path, fileName]);
         if (!this._fileExists(file)) {
             GLib.file_set_contents(file, '');
             this.settings.set(setting, file);
             return;
         }
-        let useExistingButton = new MultiButtonDialog.ButtonMapping(_("Use existing file"), null,
+        const useExistingButton = new MultiButtonDialog.ButtonMapping(_("Use existing file"), null,
             Lang.bind(this, function() {
                 this.logger.debug('Using existing file');
                 this.settings.set(setting, file);
             }));
-        let overwriteExistingButton = new MultiButtonDialog.ButtonMapping(_("Create new file"), null,
+        const overwriteExistingButton = new MultiButtonDialog.ButtonMapping(_("Create new file"), null,
             Lang.bind(this, function() {
                 this.logger.debug('Creating new file');
                 GLib.file_set_contents(file, '');
                 this.settings.set(setting, file);
             }));
-        let openSettingsButton = new MultiButtonDialog.ButtonMapping(_("Open settings"), Clutter.Return,
+        const openSettingsButton = new MultiButtonDialog.ButtonMapping(_("Open settings"), Clutter.Return,
             Lang.bind(this, function() {
                 this._launchPreferences();
             }));
-        let cancelButton = new MultiButtonDialog.ButtonMapping(_("Cancel"), Clutter.Escape, null);
-        let buttons = [useExistingButton, overwriteExistingButton, openSettingsButton, cancelButton];
-        let dialog = new MultiButtonDialog.MultiButtonDialog(
+        const cancelButton = new MultiButtonDialog.ButtonMapping(_("Cancel"), Clutter.Escape, null);
+        const buttons = [useExistingButton, overwriteExistingButton, openSettingsButton, cancelButton];
+        const dialog = new MultiButtonDialog.MultiButtonDialog(
             _("%(file) exists already").replace('%(file)', file),
             _("Please choose what you want to do"),
             buttons
         );
         dialog.open();
-    },
+    }
 
-    _createDefaultFiles: function() {
-        let createPath = this._getDefaultConfigPath();
-        GLib.mkdir_with_parents(createPath, 493);
+    _createDefaultFiles() {
+        const createPath = this._getDefaultConfigPath();
+        const MODE = 493;
+        GLib.mkdir_with_parents(createPath, MODE);
         this._createDefaultFileOrReuseExisting(createPath, 'todo.txt', 'todotxt-location');
         this._createDefaultFileOrReuseExisting(createPath, 'done.txt', 'donetxt-location');
-    },
+    }
 
-    _createNoFileMenu: function(file) {
+    _createNoFileMenu(file) {
         this.topbar.update({
             error: true
         });
-        let errorItem = new PopupMenu.PopupMenuItem(
+        const errorItem = new PopupMenu.PopupMenuItem(
             _("No valid %(filename) file specified").replace('%(filename)', file));
-        let chooseItem = new PopupMenu.PopupMenuItem('> ' + _("Select location in settings"));
+        const chooseItem = new PopupMenu.PopupMenuItem(`> ${_("Select location in settings")}`);
         chooseItem.connect('activate', Lang.bind(this, function() {
             this._launchPreferences();
         }));
-        let createItem = new PopupMenu.PopupMenuItem('> ' + _(
+        const createItem = new PopupMenu.PopupMenuItem(`> ${_(
             "Create todo.txt and done.txt file in %(path)").replace(
-            '%(path)', this._getDefaultConfigPath()));
+            '%(path)', this._getDefaultConfigPath())}`);
         createItem.connect('activate', Lang.bind(this, function() {
             this._createDefaultFiles();
         }));
@@ -598,32 +598,32 @@ const TodoTxtManager = new Lang.Class({
         this.menu.addMenuItem(errorItem);
         this.menu.addMenuItem(chooseItem);
         this.menu.addMenuItem(createItem);
-    },
+    }
 
-    _monitored: function() {
+    _monitored() {
         if (this._checkForFile()) {
             this._refresh();
         }
-    },
+    }
 
-    _mountChanged: function() {
+    _mountChanged() {
         this.logger.debug('Mount changed, checking if file exists');
         if (this._checkForFile()) {
             this._refresh();
         }
-    },
+    }
 
-    _monitorMounts: function() {
+    _monitorMounts() {
         this.volumeMonitor = Gio.VolumeMonitor.get();
         this.volumeMonitor.connect('mount-added', Lang.bind(this, this._mountChanged));
         this.volumeMonitor.connect('mount-removed', Lang.bind(this, this._mountChanged));
-    },
+    }
 
-    _checkForFile: function() {
+    _checkForFile() {
         try {
-            let jsTextFile = new JsTextFile.JsTextFile(this.todofile, this.logger);
+            const jsTextFile = new JsTextFile.JsTextFile(this.todofile, this.logger);
             this.decorator.addLoggingToNamespace(jsTextFile);
-            this.logger.debug('File found: ' + this.todofile);
+            this.logger.debug(`File found: ${this.todofile}`);
             if (this.fileLoaded === false) {
                 this._create_link_monitor_if_necessary(this.todofile);
             }
@@ -635,30 +635,30 @@ const TodoTxtManager = new Lang.Class({
             this.fileLoaded = false;
             return false;
         }
-    },
+    }
 
-    _monitorFile: function() {
+    _monitorFile() {
         this._cancel_monitors();
-        let fileM = this._get_g_file_for_path(this.todofile);
-        this.logger.debug('Monitoring ' + fileM.get_path());
+        const fileM = this._get_g_file_for_path(this.todofile);
+        this.logger.debug(`Monitoring ${fileM.get_path()}`);
         this.monitor = fileM.monitor(Gio.FileMonitorFlags.WATCH_MOUNTS | Gio.FileMonitorFlags.WATCH_MOVES,
             null);
         this.monitor.connect('changed', Lang.bind(this, this._monitored));
         if (this._checkForFile()) {
             this._refresh();
         }
-    },
+    }
 
-    _enable: function() {
-        let menuManager = Main.panel._menus || Main.panel.menuManager;
+    _enable() {
+        const menuManager = Main.panel._menus || Main.panel.menuManager;
         menuManager.addMenu(this.menu);
 
         this._monitorFile();
         this._monitorMounts();
         this._connectSettingsSignals();
-    },
+    }
 
-    _cancel_monitors: function() {
+    _cancel_monitors() {
         if (this.monitor !== null) {
             if (!this.monitor.cancel()) {
                 this.debug.error('Could not cancel file monitor');
@@ -671,28 +671,28 @@ const TodoTxtManager = new Lang.Class({
             }
             this.linkMonitor = null;
         }
-    },
+    }
 
-    _disable: function() {
-        let menuManager = Main.panel._menus || Main.panel.menuManager;
+    _disable() {
+        const menuManager = Main.panel._menus || Main.panel.menuManager;
         menuManager.removeMenu(this.menu);
         this._cancel_monitors();
         global.display.remove_keybinding(openKey);
         this.settings.unregisterCallbacks();
-    },
+    }
 
-    onTodoFileChanged: function() {
+    onTodoFileChanged() {
         this._loadSettings();
         this._cancel_monitors();
         if (this._monitorFile()) {
             this._refresh();
-            return;
+
         }
-    },
+    }
 
 
-    onParamChanged: function(self, key) {
-        this.logger.debug(key + ' has changed to ' + this.settings.get(key));
+    onParamChanged(self, key) {
+        this.logger.debug(`${key} has changed to ${this.settings.get(key)}`);
         if (key == 'auto-archive') {
             this.autoarchive = this.settings.get('auto-archive');
             return;
@@ -721,9 +721,9 @@ const TodoTxtManager = new Lang.Class({
         }
         this._loadSettings();
         this._refresh();
-    },
+    }
 
-    _addKeyBinding: function(key, keyFunction) {
+    _addKeyBinding(key, keyFunction) {
         if (Main.wm.addKeybinding) {
             let mode = Shell.ActionMode;
             if (typeof mode == 'undefined') {
@@ -735,39 +735,40 @@ const TodoTxtManager = new Lang.Class({
         }
         global.display.add_keybinding(key, this.settings.getGioSettings(), Meta.KeyBindingFlags.NONE,
             keyFunction);
-    },
+    }
 
-    _removeKeyBinding: function(key) {
+    _removeKeyBinding(key) {
         if (Main.wm.removeKeybinding) {
             Main.wm.removeKeybinding(key);
         } else {
             global.display.remove_keybinding(key);
         }
-    },
+    }
 
-    _installShortcuts: function() {
+    _installShortcuts() {
         this._addKeyBinding(openKey, Lang.bind(this, function() {
             this.menu.open();
         }));
-    },
+    }
 
-    onShortcutChanged: function() {
+    onShortcutChanged() {
         this._removeKeyBinding(openKey);
         this._installShortcuts();
         this._loadSettings();
-    },
+    }
 
-    removeTask: function(task) {
-        let index = this.tasks.indexOf(task);
-        if (index == -1) {
+    removeTask(task) {
+        const index = this.tasks.indexOf(task);
+        if (index == -1) { // eslint-disable-line no-magic-numbers
             this.logger.debug('Task not found');
             return false;
         }
-        this.tasks.splice(index, 1);
+        const NUMBER_OF_LINES_TO_REMOVE = 1;
+        this.tasks.splice(index, NUMBER_OF_LINES_TO_REMOVE);
         return this.saveTasksToFile();
-    },
+    }
 
-    addTask: function(task) {
+    addTask(task) {
         if (this.addCreationDate) {
             task.date = new Date();
         }
@@ -777,11 +778,11 @@ const TodoTxtManager = new Lang.Class({
             this.tasks.push(task);
         }
         return this.saveTasksToFile();
-    },
+    }
 
-    modifyTask: function(oldTask, newTask, save) {
-        let index = this.tasks.indexOf(oldTask);
-        if (index == -1) {
+    modifyTask(oldTask, newTask, save) {
+        const index = this.tasks.indexOf(oldTask);
+        if (index == -1) { // eslint-disable-line no-magic-numbers
             this.logger.debug('Task not found');
             return false;
         }
@@ -790,22 +791,22 @@ const TodoTxtManager = new Lang.Class({
             return this.saveTasksToFile();
         }
         return true;
-    },
+    }
 
-    _modifyTaskPriorityOnComplete: function(task) {
+    _modifyTaskPriorityOnComplete(task) {
         if (this.priorityOnDone == Shared.TASK_DONE_PRIORITY_REMOVE) {
             task.priority = null;
             return;
         }
         if (this.priorityOnDone == Shared.TASK_DONE_PRIORITY_KEEP_PRI) {
-            task.text += ' pri:' + task.priority;
+            task.text += ` pri:${task.priority}`;
             task.priority = null;
-            return;
-        }
-    },
 
-    completeTask: function(task) {
-        let doneTask = new JsTodo.TodoTxtItem(task.toString(), this.enabledExtensions);
+        }
+    }
+
+    completeTask(task) {
+        const doneTask = new JsTodo.TodoTxtItem(task.toString(), this.enabledExtensions);
         this.decorator.addLoggingToNamespace(doneTask);
         doneTask.complete = true;
         doneTask.completed = new Date();
@@ -822,15 +823,15 @@ const TodoTxtManager = new Lang.Class({
         }
         // If autoarchive is off, only save todo.txt file
         return this.saveTasksToFile();
-    },
+    }
 
-    archiveTask: function(task) {
+    archiveTask(task) {
         if (!task.complete) {
             this.logger.debug('archiveTask: trying to archive task that is not done');
             return false;
         }
         try {
-            let jsTextFile = new JsTextFile.JsTextFile(this.donefile, this.logger);
+            const jsTextFile = new JsTextFile.JsTextFile(this.donefile, this.logger);
 
             this.decorator.addLoggingToNamespace(jsTextFile);
             if (!jsTextFile.addLine(task.toString(), this.insertTaskAtTop)) {
@@ -839,7 +840,7 @@ const TodoTxtManager = new Lang.Class({
             jsTextFile.saveFile(true);
             return this.removeTask(task);
         } catch (exception) {
-            let title = _("Error writing file");
+            const title = _("Error writing file");
             let message = null;
             if (exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_PERMISSION_ERROR ||
                 exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_ERROR) {
@@ -854,10 +855,11 @@ const TodoTxtManager = new Lang.Class({
             message.open();
         }
         return false;
-    },
+    }
 
-    _traverseChars: function(char, prev) {
-        let chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    _traverseChars(char, prev) {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        /* eslint-disable no-magic-numbers */
         if (char == chars.charAt(0) && prev) {
             return chars.charAt(chars.length - 1);
         }
@@ -865,28 +867,29 @@ const TodoTxtManager = new Lang.Class({
             return chars.charAt(0);
         }
         if ((typeof char == 'undefined' || char === null) && prev) {
-            this.logger.debug('undefined char, returning ' + chars.charAt(0));
+            this.logger.debug(`undefined char, returning ${chars.charAt(0)}`);
             return chars.charAt(0);
         }
         if ((typeof char == 'undefined' || char === null) && !prev) {
-            this.logger.debug('undefined char, returning ' + chars.charAt(chars.length - 1));
+            this.logger.debug(`undefined char, returning ${chars.charAt(chars.length - 1)}`);
             return chars.charAt(chars.length - 1);
         }
         return chars.charAt(chars.indexOf(char) + ((prev === true) ? -1 : 1));
-    },
+        /* eslint-enable no-magic-numbers */
+    }
 
-    modifyTaskPriority: function(task, higher) {
-        let newTask = new JsTodo.TodoTxtItem(task.toString(), this.enabledExtensions);
+    modifyTaskPriority(task, higher) {
+        const newTask = new JsTodo.TodoTxtItem(task.toString(), this.enabledExtensions);
         this.decorator.addLoggingToNamespace(newTask);
-        this.logger.debug('Modify' + task.toString() + ', higher:' + higher);
+        this.logger.debug(`Modify${task.toString()}, higher:${higher}`);
         newTask.priority = this._traverseChars(task.priority, higher);
         return this.modifyTask(task, newTask, true);
-    },
+    }
 
-    saveTasksToFile: function() {
-        let jsTextFile = new JsTextFile.JsTextFile(this.todofile, this.logger);
+    saveTasksToFile() {
+        const jsTextFile = new JsTextFile.JsTextFile(this.todofile, this.logger);
         this.decorator.addLoggingToNamespace(jsTextFile);
-        let textArray = [];
+        const textArray = [];
         for (let i = 0; i < this.tasks.length; i++) {
             textArray[i] = this.tasks[i].toString();
         }
@@ -894,7 +897,7 @@ const TodoTxtManager = new Lang.Class({
         try {
             return jsTextFile.saveFile(true);
         } catch (exception) {
-            let title = _("Error writing file");
+            const title = _("Error writing file");
             let message = null;
             if (exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_PERMISSION_ERROR ||
                 exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_ERROR) {
@@ -906,36 +909,39 @@ const TodoTxtManager = new Lang.Class({
             message.open();
         }
         return false;
-    },
+    }
 
-    sortByPriority: function(a, b) {
+    sortByPriority(a, b) {
+        const EQUAL = 0;
+        const A_SMALLER_THAN_B = 1;
+        const A_LARGER_THAN_B = -1;
         if (a.priority === null) {
             if (b.priority === null) {
-                return 0;
+                return EQUAL;
             }
             // Convention: 'null' has smaller priority then everything else
-            return 1;
+            return A_SMALLER_THAN_B;
         }
         if (b.priority === null) {
             // Case a==null, b==null already covered
-            return -1;
+            return A_LARGER_THAN_B;
         }
-        return (a.priority.charCodeAt(0) - b.priority.charCodeAt(0));
+        return (a.priority.charCodeAt(0) - b.priority.charCodeAt(0)); //eslint-disable-line no-magic-numbers
     }
-});
+};
 
 /* exported enable */
 function enable() {
-    let logger = Utils.getDefaultLogger();
+    const logger = Utils.getDefaultLogger();
 
-    let path = Utils.getFirstValidChild(Extension, ['path', 'metadata.path']);
-    let theme = imports.gi.Gtk.IconTheme.get_default();
-    theme.append_search_path(path + '/icons');
+    const path = Utils.getFirstValidChild(Extension, ['path', 'metadata.path']);
+    const theme = imports.gi.Gtk.IconTheme.get_default();
+    theme.append_search_path(`${path}/icons`);
 
     Utils.initTranslations(Extension);
 
     todoTxt = new TodoTxtManager(logger);
-    let decorator = new Decorator();
+    const decorator = new Decorator();
     decorator.setLogger(logger.flow);
     decorator.addLoggingToNamespace(todoTxt);
     todoTxt._enable();
