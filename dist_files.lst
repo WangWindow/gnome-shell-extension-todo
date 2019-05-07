@@ -1,7 +1,6 @@
 CHANGELOG.md
 COPYING
 README.md
-buttonCellRenderer.js
 errors.js
 extension.js
 formatter.js
@@ -24,6 +23,7 @@ messageDialog.js
 metadata.json
 multiButtonDialog.js
 preferences/booleanWidget.js
+preferences/buttonCellRenderer.js
 preferences/categoryTab.js
 preferences/categoryTabWithSubtabs.js
 preferences/colorWidget.js
