@@ -4,4 +4,4 @@ variables:
 
 test:
   script:
-    - jasmine
+    - xvfb-run jasmine
