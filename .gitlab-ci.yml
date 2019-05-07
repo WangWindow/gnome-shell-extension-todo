@@ -1,4 +1,6 @@
 image: bartl/jasmine-gjs:latest
+variables:
+  GIT_SUBMODULE_STRATEGY: normal
 
 test:
   script:
