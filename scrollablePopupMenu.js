@@ -14,6 +14,7 @@ var ScrollablePopupMenu = class extends PopupMenu.PopupMenu {
         this._arrowAlignment = arrowAlignment;
         this._arrowSide = arrowSide;
 
+        this._boxPointer.bin.set_child(null);
         this._boxPointer = new BoxPointer.BoxPointer(arrowSide, {
             x_fill: true,
             y_fill: true,
