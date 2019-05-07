@@ -7,6 +7,7 @@
 // Licence: GPLv2+
 const Clutter = imports.gi.Clutter;
 const GLib = imports.gi.GLib;
+const GObject = imports.gi.GObject;
 const Gio = imports.gi.Gio;
 const Lang = imports.lang;
 const Main = imports.ui.main;
@@ -40,10 +41,12 @@ const schema = 'org.gnome.shell.extensions.TodoTxt';
 const openKey = 'open-key';
 
 /* exported TodoTxtManager */
-var TodoTxtManager = class TodoTxtManager extends PanelMenu.Button {
+var TodoTxtManager = GObject.registerClass({
+    GTypeName: 'TodoTxtManager'
+}, class TodoTxtManager extends PanelMenu.Button {
 
-    constructor(logger) {
-        super(St.Align.START, 'todo.txt', true);
+    _init(logger) {
+        super._init(St.Align.START, 'todo.txt', true);
         this.settings = null;
         this.autoarchive = false;
         this.debugLevel = Shared.LOG_ERROR;
@@ -937,5 +940,5 @@ var TodoTxtManager = class TodoTxtManager extends PanelMenu.Button {
         }
         return (a.priority.charCodeAt(0) - b.priority.charCodeAt(0)); //eslint-disable-line no-magic-numbers
     }
-};
+});
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
