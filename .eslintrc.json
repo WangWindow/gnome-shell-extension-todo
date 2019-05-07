@@ -193,6 +193,9 @@
             {
                 "argsIgnorePattern": "^[iI]gnored_"
             }
+        ],
+        "gjs/no-js-class": [
+            "off"
         ]
     }
 }
