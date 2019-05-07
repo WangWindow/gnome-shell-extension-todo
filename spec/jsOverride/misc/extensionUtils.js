@@ -16,7 +16,7 @@ function getCurrentExtension() {
 
     const oldSearchPath = imports.searchPath.slice();
     imports.searchPath = [extension.dir.get_parent().get_path()];
-    extension.imports = imports[extension.uuid];
+    extension.imports = imports[extension.dir.get_basename()];
     imports.searchPath = oldSearchPath;
 
     return extension;
