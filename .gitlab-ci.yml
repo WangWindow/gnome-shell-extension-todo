@@ -1,0 +1,5 @@
+image: bartl/jasmine-gjs:latest
+
+test:
+  script:
+    - jasmine
