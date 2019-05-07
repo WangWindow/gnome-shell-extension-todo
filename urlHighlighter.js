@@ -17,9 +17,14 @@ var TaskURLHighlighter = class extends Highlighter {
     constructor(text, lineWrap, allowMarkup, urlMarkupFunction) {
         super(text, lineWrap, allowMarkup);
         this.markupFunction = getDefaultIfInvalid(urlMarkupFunction, null);
+        this._highlightUrls();
     }
 
     _highlightUrls() {
+        if (typeof this.markupFunction === 'undefined') {
+            // not initialized yet
+            return;
+        }
         const urls = Util.findUrls(this._text);
         let markup = '';
         let pos = 0;

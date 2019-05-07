@@ -161,23 +161,22 @@ var TodoMenuItem = class extends PopupMenu.PopupBaseMenuItem {
     }
 
     _createTextLabel() {
-        let markupFunction = function(url, color) {
+        let markupFunction = (url, color) => {
             return `<span foreground="${color}"><u>${url}</u></span>`;
         };
         const urlColor = this.settings.get('url-color');
         if (urlColor == Shared.URL_COLOR_TASK) {
-            markupFunction = function(url, ignored_color) {
+            markupFunction = (url, ignored_color) => {
                 return `<u>${url}</u>`;
             };
         }
         if (urlColor == Shared.URL_COLOR_CUSTOM) {
             const hexColor = this._RGBAStringtoHexString(this.settings.get('custom-url-color'));
-            markupFunction = function(url, ignored_color) {
+            markupFunction = (url, ignored_color) => {
                 return `<span foreground="${hexColor}"><u>${url}</u></span>`;
             };
         }
-        this.highlighter = new UrlHighlighter.TaskURLHighlighter(this.task.text, false, true,
-            markupFunction);
+        this.highlighter = new UrlHighlighter.TaskURLHighlighter(this.task.text, false, true, markupFunction);
         this.label = this.highlighter.actor;
         this.label.x_expand = true;
     }
