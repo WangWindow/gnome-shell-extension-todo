@@ -1,4 +1,4 @@
-image: bartl/jasmine-gjs:latest
+image: bartl/todo-txt-gnome-shell-extension-unit:latest
 variables:
   GIT_SUBMODULE_STRATEGY: normal
 
