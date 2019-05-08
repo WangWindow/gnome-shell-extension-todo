@@ -40,10 +40,9 @@ const _ = Gettext.domain('todotxt').gettext;
 const schema = 'org.gnome.shell.extensions.TodoTxt';
 const openKey = 'open-key';
 
-/* exported TodoTxtManager */
-var TodoTxtManager = GObject.registerClass({
-    GTypeName: 'TodoTxtManager'
-}, class TodoTxtManager extends PanelMenu.Button {
+const TodoTxtButton = GObject.registerClass({
+    GTypeName: 'TodoTxtButton'
+}, class TodoTxtButton extends PanelMenu.Button {
 
     _init(logger) {
         super._init(St.Align.START, 'todo.txt', true);
@@ -652,10 +651,6 @@ var TodoTxtManager = GObject.registerClass({
     }
 
     enable() {
-        const decorator = new Decorator();
-        decorator.logger = this.logger.flow;
-        decorator.addLoggingToNamespace(this);
-        Main.panel.addToStatusArea('todoTxt', this);
         const menuManager = Main.panel._menus || Main.panel.menuManager;
         menuManager.addMenu(this.menu);
 
@@ -689,8 +684,10 @@ var TodoTxtManager = GObject.registerClass({
 
     destroy() {
         if (this.menu !== null) {
+            this.menu.removeAll();
             this.menu.destroy();
             this.menu = null;
+            super.destroy();
         }
     }
 
@@ -941,4 +938,36 @@ var TodoTxtManager = GObject.registerClass({
         return (a.priority.charCodeAt(0) - b.priority.charCodeAt(0)); //eslint-disable-line no-magic-numbers
     }
 });
+
+/* exported TodoTxtManager */
+var TodoTxtManager = class TodoTxtManager {
+    constructor(logger) {
+        this.logger = logger;
+        this._button = null;
+    }
+
+    enable() {
+        this._button = new TodoTxtButton(this.logger);
+        const decorator = new Decorator();
+        decorator.logger = this.logger.flow;
+        decorator.addLoggingToNamespace(this._button);
+        Main.panel.addToStatusArea('todoTxt', this._button);
+        this._button.enable();
+    }
+
+    disable() {
+        if (this._button !== null) {
+            this._button.disable();
+            this._button.destroy();
+            this._button = null;
+        }
+    }
+
+    destroy() {
+        if (this._button !== null) {
+            this._button.destroy();
+            this._button = null;
+        }
+    }
+};
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
