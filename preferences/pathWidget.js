@@ -11,7 +11,7 @@ var PathWidget = GObject.registerClass({
     GTypeName: 'PathWidget'
 }, class PathWidget extends Extension.imports.preferences.preferenceWidget.PreferenceWidget {
 
-    launchFileChooser(caller, entryTarget, title, setting, settings) {
+    launchFileChooser(entryTarget, title, setting, settings) {
         let dialogTitle = _("Select file");
         if (title !== null) {
             dialogTitle = title;
