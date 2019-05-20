@@ -10,6 +10,7 @@ test:
   script:
     - export GJS_COVERAGE_PREFIXES=$(pwd)
     - export GJS_COVERAGE_OUTPUT=.coverage
+    - xvfb-run jasmine
     - lcov -r .coverage/coverage.lcov "**/third_party/**/*" "**/unit/**/*" "**/spec/*" -o .coverage/coverage.lcov
 
 lint:
