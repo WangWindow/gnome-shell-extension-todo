@@ -8,7 +8,7 @@ test:
   image: bartl/todo-txt-gnome-shell-extension-unit:latest
   stage: verify
   script:
-    - xvfb-run jasmine
+    - xvfb-run make test COVERAGE=1
 
 lint:
   stage: verify
