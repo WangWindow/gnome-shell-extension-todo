@@ -9,7 +9,7 @@ else
     ZIP_FILE=${ZIP_NAME}
 fi
 rm "${ZIP_FILE}"
-json -I -f metadata.json -E "this.version = ${NEW_VERSION}"
+jq '.version='${NEW_VERSION} metadata.json | sponge metadata.json
 if [ -z "${NO_COMMIT}" ]; then
     git add metadata.json
     git commit -m "Update metadata"
