@@ -1,5 +1,15 @@
 # Changelog
 
+## v27 "Velasco"
+* Big refactoring for Gnome 3.32 compatibility. Backwards compatibility with older versions is broken, sorry!
+* Add an option to disable the sorting by priority (thanks Adam Schmalhofer)
+* Add an option to hide completed unarchived tasks (thanks Adam Schmalhofer)
+* Add an option to show tasks above a given priority (thanks Adam Schmalhofer)
+* Bugfix: couple of warnings solved
+* Move code to git and gitlab
+* Move unit tests to jasmine-gjs
+* Code cleanup
+
 ## v26
 * Bugfix: Tasks were added twice on some versions of gnome-shell
 * Bugfix: Task insertion location setting had no level

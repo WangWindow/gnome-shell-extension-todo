@@ -80,6 +80,7 @@ Parts of this extension are based on:
 * [SettingsCenter](https://extensions.gnome.org/extension/341/settingscenter/) by Xes
 
 Additional code was contributed by:
+Adam Schmalhofer
 Nneko Branche
 Larissa Reis
 
