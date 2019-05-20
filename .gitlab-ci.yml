@@ -15,4 +15,4 @@ lint:
   image: node
   script:
     - npm install
-    - node_modules/eslint/bin/eslint.js .
+    - make check
