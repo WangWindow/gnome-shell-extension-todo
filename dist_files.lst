@@ -9,6 +9,9 @@ locale/
 locale/de/
 locale/de/LC_MESSAGES
 locale/de/LC_MESSAGES/todotxt.mo
+locale/fr/
+locale/fr/LC_MESSAGES/
+locale/fr/LC_MESSAGES/todotxt.mo
 locale/nl/
 locale/nl/LC_MESSAGES/
 locale/nl/LC_MESSAGES/todotxt.mo
@@ -47,12 +50,17 @@ settings.js
 settings.json
 sharedConstants.js
 stylesheet.css
+third_party/jsTodoTxt/LICENSE
 third_party/jsTodoTxt/jsTodoExtensions.js
 third_party/jsTodoTxt/jsTodoTxt.js
+third_party/js_expression_eval/LICENSE.txt
 third_party/js_expression_eval/parser.js
+third_party/logDecorator/COPYING
 third_party/logDecorator/logDecorator.js
+third_party/logger/COPYING
 third_party/logger/logger.js
 todoMenuItem.js
+todoTxtManager.js
 topBar.js
 urlHighlighter.js
 utils.js
