@@ -1,5 +1,8 @@
 # Changelog
 
+## v27 "Too hasty"
+* Bugfix so all necessary files are included in the distributed zip
+
 ## v26 "Velasco"
 * Big refactoring for Gnome 3.32 compatibility. Backwards compatibility with older versions is broken, sorry!
 * Add an option to disable the sorting by priority (thanks Adam Schmalhofer)
