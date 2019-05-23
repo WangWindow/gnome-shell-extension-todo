@@ -13,7 +13,7 @@ jq '.version='${NEW_VERSION} metadata.json | sponge metadata.json
 if [ -z "${NO_COMMIT}" ]; then
     git add metadata.json
     git commit -m "Update metadata"
-    git tag -a "v${NEW_VERSION}"
+    git tag -a -s "v${NEW_VERSION}"
 fi
 glib-compile-schemas schemas
 zip "${ZIP_FILE}" -MM -T -@ < dist_files.lst
