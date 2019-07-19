@@ -89,6 +89,9 @@ gmg (Chinese)
 Nuno Martins (Portuguese)
 jonnius (German)
 Maestroschan (French)
+caos30 (Catalan)
+Giulio Favaro (Italian)
+Роман Каверин (Russian)
 
 
 Interface mock-ups:

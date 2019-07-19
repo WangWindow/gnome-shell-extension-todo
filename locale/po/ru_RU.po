@@ -1,0 +1,735 @@
+# todo.txt gnome-shell extension translation file
+# This file is distributed under the same license as the todo.txt gnome-shell extension package.
+# Translators:
+# 
+# Translators:
+# Роман Каверин <roman.kaverin@gmail.com>, 2018
+# Роман Каверин <roman.kaverin@gmail.com>, 2018
+msgid ""
+msgstr ""
+"Project-Id-Version: todo.txt gnome-shell extension\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2017-04-13 15:58+0200\n"
+"PO-Revision-Date: 2018-09-19 20:08+0000\n"
+"Last-Translator: Роман Каверин <roman.kaverin@gmail.com>\n"
+"Language-Team: Russian (Russia) (http://www.transifex.com/bart-libert/todotxt-gnome-shell-extension/language/ru_RU/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru_RU\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+#: ../errors.js:34
+msgid "%(file) cannot be written. Please check its permissions"
+msgstr "Невозможно записать %(file). Проверьте разрешения файла"
+
+#: ../errors.js:45
+msgid "An error occured while writing to %(file): %(error)"
+msgstr "Ошибка при записи в %(file): %(error)"
+
+#: ../extension.js:137
+msgid "New task..."
+msgstr "Новая задача..."
+
+#: ../extension.js:323
+msgid "Open todo.txt file in text editor"
+msgstr "Открыть todo.txt в текстовом редакторе"
+
+#: ../extension.js:330
+msgid "Cannot open file"
+msgstr "Невозможно открыть файл"
+
+#: ../extension.js:332
+msgid ""
+"An error occured while trying to launch the default text editor: %(error)"
+msgstr "Ошибка при запуске текстового редактора: %(error)"
+
+#: ../extension.js:417
+msgid "Ungrouped"
+msgstr "Без группировки"
+
+#: ../extension.js:538
+msgid "Use existing file"
+msgstr "Использовать существующий файл"
+
+#: ../extension.js:543
+msgid "Create new file"
+msgstr "Создать новый файл"
+
+#: ../extension.js:549
+msgid "Open settings"
+msgstr "Открыть настройки"
+
+#: ../extension.js:553
+msgid "Cancel"
+msgstr "Отмена"
+
+#: ../extension.js:556
+msgid "%(file) exists already"
+msgstr "%(file) уже существует"
+
+#: ../extension.js:557
+msgid "Please choose what you want to do"
+msgstr "Пожалуйста, выберите что нужно сделать"
+
+#: ../extension.js:575
+msgid "No valid %(filename) file specified"
+msgstr "Недопустимое имя файла %(filename)"
+
+#: ../extension.js:576
+msgid "Select location in settings"
+msgstr "Выбрать расположение в настройках"
+
+#: ../extension.js:581
+msgid "Create todo.txt and done.txt file in %(path)"
+msgstr "Создать todo.txt и done.txt в каталоге %(path)"
+
+#: ../extension.js:837 ../extension.js:895
+msgid "Error writing file"
+msgstr "Ошибка при записи файла"
+
+#: ../extension.js:848 ../extension.js:902
+msgid "Unknown error during file write: %(error)"
+msgstr "Неизвестная ошибка при записи файла: %(error)"
+
+#: ../messageDialog.js:40
+msgid "Ok"
+msgstr "ОК"
+
+#: ../todoMenuItem.js:175
+msgid "Edit %(task)"
+msgstr "Редактировать %(task)"
+
+#: ../todoMenuItem.js:185
+msgid "Increase %(task) priority"
+msgstr "Повысить приоритет %(task)"
+
+#: ../todoMenuItem.js:186
+msgid "Decrease %(task) priority"
+msgstr "Понизить приоритет %(task)"
+
+#: ../todoMenuItem.js:201
+msgid "Archive %(task)"
+msgstr "Архивировать %(task)"
+
+#: ../todoMenuItem.js:211 ../todoMenuItem.js:457
+msgid "Delete %(task)"
+msgstr "Удалить %(task)"
+
+#: ../todoMenuItem.js:232
+msgid "Expand %(task)"
+msgstr "Развернуть %(task)"
+
+#: ../todoMenuItem.js:246
+msgid "Mark %(task) as done"
+msgstr "Отметить %(task) выполненным"
+
+#: ../todoMenuItem.js:479
+msgid "Undo delete %(task)"
+msgstr "Отменить удаление %(task)"
+
+#: ../todoMenuItem.js:489
+msgid "Are you sure?"
+msgstr "Вы уверены?"
+
+#: ../preferences/pathWidget.js:16
+msgid "Select file"
+msgstr "Выбрать файл"
+
+#: ../preferences/pathWidget.js:49
+msgid "Browse"
+msgstr "Обзор"
+
+#: ../preferences/preferenceWidget.js:124
+msgid "No description"
+msgstr "Нет описания"
+
+#: ../preferences/priorityMarkupWidget.js:93
+msgid "Wrong priority"
+msgstr "Недопустимый приоритет"
+
+#: ../preferences/priorityMarkupWidget.js:107
+msgid "Duplicate priority: %(priority)"
+msgstr "Дублирование приоритета: %(priority)"
+
+#: ../preferences/priorityMarkupWidget.js:206
+msgid "Priority"
+msgstr "Приоритет"
+
+#: ../preferences/priorityMarkupWidget.js:230
+msgid "Change color"
+msgstr "Изменить цвет"
+
+#: ../preferences/priorityMarkupWidget.js:233
+msgid "Color"
+msgstr "Цвет"
+
+#: ../preferences/priorityMarkupWidget.js:267
+msgid "Bold"
+msgstr "Полужирный"
+
+#: ../preferences/priorityMarkupWidget.js:268
+msgid "Italic"
+msgstr "Курсив"
+
+#: ../preferences/priorityMarkupWidget.js:279
+msgid "Add style"
+msgstr "Добавить стиль"
+
+#: ../preferences/priorityMarkupWidget.js:286
+msgid "Please enter the priority"
+msgstr "Укажите приоритет"
+
+#: ../preferences/priorityMarkupWidget.js:288
+msgid "New priority style"
+msgstr "Новый стиль приоритета"
+
+#: ../preferences/priorityMarkupWidget.js:309
+msgid "Delete"
+msgstr "Удалить"
+
+#: ../preferences/shortcutWidget.js:36
+msgid "Function"
+msgstr "Действие"
+
+#: ../preferences/shortcutWidget.js:78
+msgid "Key"
+msgstr "Сочетание клавиш"
+
+#: ../preferences/subCategoryTab.js:50
+msgid "Help"
+msgstr "Помощь"
+
+# settings.json
+msgid "Location of the text file that contains completed (archived) tasks"
+msgstr "Расположение файла с выполненными (архивированными) задачами"
+
+# settings.json
+msgid "Auto-add creation date to new tasks"
+msgstr "Добавлять дату создания к новым задачам"
+
+# settings.json
+msgid "Expert"
+msgstr "Эксперт"
+
+# settings.json
+msgid "Whether a button is shown to edit a task"
+msgstr "Отображается ли кнопка для редактирования задачи в списке задач"
+
+# settings.json
+msgid "Open task list"
+msgstr "Открыть список задач"
+
+# settings.json
+msgid "Bottom of the file"
+msgstr "В конец файла"
+
+# settings.json
+msgid "Keep open menu after adding new task"
+msgstr "Не закрывать меню после добавления задачи"
+
+# settings.json
+msgid "Top Bar"
+msgstr "Верхняя панель"
+
+# settings.json
+msgid "Files"
+msgstr "Файлы"
+
+# settings.json
+msgid ""
+"Templates can contain the following patterns: \n"
+"\t{undone}: number of tasks that are not completed yet\n"
+"\t{unarchived}: number of tasks that are not archived yet\n"
+"\n"
+"If you surround an expression with pipe characters (|), the pattern will be mathematically evaluated after the replacements have been done.\n"
+"For example: '{unarchived}-{undone}' will render as '3-2' for 3 unarchived and 2 undone tasks, but '|{unarchived}-{undone}| will render as '1'\n"
+"\n"
+"\n"
+"You can also use a prefix to pad a number.\n"
+"The prefix consists of three elements:\n"
+"\tA number indicating the desired width. If the number is wider, no padding will be done\n"
+"\tA letter indicating the padding direction:\n"
+"\t\tl: Pad left\n"
+"\t\tr: Pad right\n"
+"\t\tL: Pad at both sides, but more at left side if uneven padding\n"
+"\t\tR: Pad at both sides, but more at right side if uneven padding\n"
+"\tThe character to pad with (optional, default is a space)\n"
+"\tA ':' to split the prefix and the wildcard\n"
+"\n"
+"Examples:\n"
+"\t{3lx:undone} will render as xx2 for 2 undone tasks\n"
+"\t{4R0:unarchived} will render as 0300 if there are 3 unarchived tasks"
+msgstr "Шаблон может включать следующие паттерны:\n\t{undone}: количество незавершенных задач\n\t{unarchived}: количество задач, не перемещенных в архив\n\nЕсли шаблон заключить в символы канала (|) то после подстановки паттернов шаблон будет вычислен математически.\nНапример: \"{unarchived}-{undone}\" будет отображаться как \"3-2\" для 3-х неархивированных и 2-х невыполненных задач. А \"|{unarchived}-{undone}|\" будет отображаться как \"1\"\n\n\nМожно использовать префиксы для выравнивания значения.\nПрефикс состоит из трех элементов:\n\tЖелаемая ширина. Если получившееся значение имеет больше знаков выравнивания не будет.\n\tБуква, указывающая направление выравнивания:\n\t\tl: выравнивание по левому краю\n\t\tr: выравнивание по правому краю\n\t\tL: выравнивание с обоих сторон, но больше влево\n\t\tR: выравнивание с обоих сторон, но больше вправо\n\tСимвол для заполнения (необязательно, по умолчанию пробел)\n\tдвоеточие для отделения префикса от шаблона\n\nНапример:\n\t{3lx:undone} отобразится как xx2 для 2-х незавершенных задач\n\t{4R0:unarchived}  отобразится как 0300 для 3-х неархивированных задач"
+
+# settings.json
+msgid "Hide if pattern is zero"
+msgstr "Скрывать, если шаблон нулевой"
+
+# settings.json
+msgid ""
+"Where in the text-file the new task will be added. Also moves insert box to "
+"the top of the interface."
+msgstr "В какую позицию файла добавлять новую задачу. Также перемещает поле ввода в начало или конец списка задач"
+
+# settings.json
+msgid "Scroll up/down to contract/expand"
+msgstr "Скроллом"
+
+# settings.json
+msgid "Icon"
+msgstr "Значок"
+
+# settings.json
+msgid "Put ungrouped tasks in separate group"
+msgstr "Поместить несгруппированные задачи в отдельную группу"
+
+# settings.json
+msgid "Both"
+msgstr "Оба"
+
+# settings.json
+msgid "Mark task as done or archive task"
+msgstr "Отметить выполненной/архивной"
+
+# settings.json
+msgid "Whether projects are shown in the interface (does not affect grouping)"
+msgstr "Включает отображение проектов в списке задач (не влияет на группировку)"
+
+# settings.json
+msgid "Extensions"
+msgstr "Дополнения"
+
+# settings.json
+msgid "Debug"
+msgstr ""
+
+# settings.json
+msgid "Display"
+msgstr "Отображение"
+
+# settings.json
+msgid "Show projects"
+msgstr "Показывать проекты"
+
+# settings.json
+msgid "Level of settings that is shown"
+msgstr "Отображаемый уровень настроек плагина"
+
+# settings.json
+msgid "Pattern to match for zero"
+msgstr "Шаблон для совпадения с нулем"
+
+# settings.json
+msgid "Select location of done.txt file"
+msgstr "Расположение файла done.txt"
+
+# settings.json
+msgid "Truncate long tasks"
+msgstr "Обрезать слишком длинные задачи"
+
+# settings.json
+msgid "This color will be used for URLs if 'Custom color' was selected above"
+msgstr "Этот цвет будет использован для URL, если выбран пользовательский цвет"
+
+# settings.json
+msgid "Warning"
+msgstr ""
+
+# settings.json
+msgid "Advanced"
+msgstr "Продвинутый"
+
+# settings.json
+msgid "Same as task"
+msgstr "Как у задачи"
+
+# settings.json
+msgid "Interface elements"
+msgstr "Интерфейс"
+
+# settings.json
+msgid "Show change task priority buttons"
+msgstr "Показывать кнопки изменения приоритета"
+
+# settings.json
+msgid "What to do when a task is clicked"
+msgstr "Что делать при нажатии на задачу в списке"
+
+# settings.json
+msgid "Info"
+msgstr ""
+
+# settings.json
+msgid "Settings level"
+msgstr "Уровень настроек"
+
+# settings.json
+msgid "End"
+msgstr "В конце"
+
+# settings.json
+msgid "Style priorities"
+msgstr "Стили приоритетов"
+
+# settings.json
+msgid "Whether arrows are shown to increase or decrease the task priority"
+msgstr "Отображаются ли в списке задач стрелки для изменения приоритета задачи"
+
+# settings.json
+msgid "The way that tasks with different priorities are displayed"
+msgstr "Как отображать задачи с разными приоритетами в списке"
+
+# settings.json
+msgid "Location to insert new task"
+msgstr "Куда добавлять новую задачу"
+
+# settings.json
+msgid ""
+"If the hidden extension is enabled, tasks containing 'h:1' will not be shown"
+msgstr "Если включены \"скрытые задачи\" то задачи, содержащие 'h:1' не будут отображаться в списке"
+
+# settings.json
+msgid "Location of the text file that contains the tasks in todo.txt syntax"
+msgstr "Расположение текстового файла, содержащего задачи в формате todo.txt"
+
+# settings.json
+msgid "Whether long tasks are truncated if they exceed a specified width"
+msgstr "Обрезается ли текст задач, превышающий заданную длину"
+
+# settings.json
+msgid "Styles"
+msgstr "Стили"
+
+# settings.json
+msgid "Whether contexts are shown in the interface (does not affect grouping)"
+msgstr "Отображается ли контекст в списке задач (не влияет на группировку)"
+
+# settings.json
+msgid "Template string for display"
+msgstr "Шаблон строки для показа"
+
+# settings.json
+msgid "Nothing"
+msgstr "Ничего"
+
+# settings.json
+msgid "Action on clicking task"
+msgstr "Действие при нажатии"
+
+# settings.json
+msgid "Projects"
+msgstr "По проектам"
+
+# settings.json
+msgid ""
+"Tasks will be truncated to this width (specified in pixels) if truncating is"
+" enabled"
+msgstr "Текст задачи будет обрезан до указанной длины (в пикселях)"
+
+# settings.json
+msgid "Select location of todo.txt file"
+msgstr "Выберите расположение файла todo.txt"
+
+# settings.json
+msgid "Priority on task completion"
+msgstr "Приоритет задачи после выполнения"
+
+# settings.json
+msgid ""
+"Whether a menu element is shown to open the todo.txt file in the default "
+"text editor"
+msgstr "Отображается ли пункт меню \"открыть todo.txt в текстовом редакторе\" в списке задач"
+
+# settings.json
+msgid "Behavior"
+msgstr "Поведение"
+
+# settings.json
+msgid "Method to expand/contract truncated tasks"
+msgstr "Как разворачивать обрезанный текст задач"
+
+# settings.json
+msgid "Grouping"
+msgstr "Группировка"
+
+# settings.json
+msgid "Debug level"
+msgstr "Уровень отладки"
+
+# settings.json
+msgid "Custom color for URLS"
+msgstr "Пользовательский цвет для URL"
+
+# settings.json
+msgid "Truncating"
+msgstr "Обрезка"
+
+# settings.json
+msgid "Show done/archive task button"
+msgstr "Показывать кнопку \"выполнено/в архив\""
+
+# settings.json
+msgid ""
+"\n"
+"\n"
+"Note that padding and | cannot be used for the zero-matching pattern"
+msgstr "\n\nОбратите внимание, что выравнивание и | не могут быть применены для нулевого шаблона"
+
+# settings.json
+msgid ""
+"Keeps open the tasks menu after a new task is added. The new task entry will"
+" be focused"
+msgstr "Оставляет список задач открытым после добавления новой задачи. Поле ввода новой задачи будет активным"
+
+# settings.json
+msgid "Whether tasks with a certain priority are shown in a specific style"
+msgstr "Показывать задачи определенных приоритетов в заданном стиле"
+
+# settings.json
+msgid "Detail"
+msgstr ""
+
+# settings.json
+msgid "Start"
+msgstr "В начале"
+
+# settings.json
+msgid "Whether a creation date is automatically added to newly created tasks"
+msgstr "Добавляется ли автоматически дата к создаваемым задачам"
+
+# settings.json
+msgid "Whether a confirmation dialog is shown before deleting a task"
+msgstr "Отображается ли диалоговое окно перед удалением задачи"
+
+# settings.json
+msgid "Basic"
+msgstr "Базовый"
+
+# settings.json
+msgid "Priority markup"
+msgstr "Разметка приоритетов"
+
+# settings.json
+msgid "Confirm task deletion"
+msgstr "Подтверждать удаление"
+
+# settings.json
+msgid ""
+"Whether a button is shown to mark active tasks as completed or to archive "
+"completed tasks, if auto-archive is off"
+msgstr "Отображается ли кнопка для пометки активных задач выполненными или архивации выполненных задач, если авто-архивация отключена"
+
+# settings.json
+msgid "Keep with pri: prefix"
+msgstr "Сохранять с префиксом pri:"
+
+# settings.json
+msgid "Top of the file"
+msgstr "В начало файла"
+
+# settings.json
+msgid "Keep as is (non-standard)"
+msgstr "Сохранять (не стандартно)"
+
+# settings.json
+msgid "Custom color"
+msgstr "Пользовательский цвет"
+
+# settings.json
+msgid "When URLs are detected in a task, they will be displayed in this color"
+msgstr "Обнаруженные URL-ы в задаче будут подсвечены этим цветом"
+
+# settings.json
+msgid "Levels"
+msgstr "Уровни"
+
+# settings.json
+msgid "No grouping"
+msgstr "Без группировки"
+
+# settings.json
+msgid "If this is true, an icon will be shown in the top bar"
+msgstr "Если настройка включена в панели задач будет отображаться иконка"
+
+# settings.json
+msgid "Hidden tasks extension"
+msgstr "Скрытые задачи"
+
+# settings.json
+msgid "Todo.txt location"
+msgstr "Расположение todo.txt"
+
+# settings.json
+msgid ""
+"Tasks that don't have the grouping priority can be put in a special "
+"'ungrouped' group, or shown outside any groups"
+msgstr "Задачи, не имеющие поля для группировки, могут быть сгруппированы в отдельную группу \"без группировки\", либо показаны отдельно от групп"
+
+# settings.json
+msgid "Show number of tasks in group"
+msgstr "Показывать количество задач в группе"
+
+# settings.json
+msgid "Color for detected URLs"
+msgstr "Цвет для обнаруженных URL"
+
+# settings.json
+msgid "Flow"
+msgstr ""
+
+# settings.json
+msgid "Template that determines what is displayed in the top bar"
+msgstr "Шаблон для отображения в панели задач"
+
+# settings.json
+msgid "Priorities"
+msgstr "Приоритеты"
+
+# settings.json
+msgid "Auto-archive done tasks"
+msgstr "Авто-архивация выполненных задач"
+
+# settings.json
+msgid "The number of tasks in a subgroup can be shown in the interface"
+msgstr "Количество задач в подгруппе для, которые могут быть показаны в интерфейсе"
+
+# settings.json
+msgid "Error"
+msgstr ""
+
+# settings.json
+msgid "Maximum task width in pixels"
+msgstr "Максимальная ширина задачи в пикселях"
+
+# settings.json
+msgid "Edit task"
+msgstr "Редактировать"
+
+# settings.json
+msgid "Shortcuts"
+msgstr "Горячие клавиши"
+
+# settings.json
+msgid "Text"
+msgstr "Текст"
+
+# settings.json
+msgid "General"
+msgstr "Общие"
+
+# settings.json
+msgid "Location to truncate long tasks"
+msgstr "Как обрезать длинные задачи"
+
+# settings.json
+msgid "Show icon"
+msgstr "Показывать иконку"
+
+# settings.json
+msgid "Show delete task button"
+msgstr "Показывать кнопку \"удалить задачу\""
+
+# settings.json
+msgid "Show new task entry"
+msgstr "Показывать поле ввода для новой задачи"
+
+# settings.json
+msgid "Level of debug information"
+msgstr "Отображаемый уровень отладочных сообщение"
+
+# settings.json
+msgid "The location in the task text where the ellipsization will occur"
+msgstr "Место в тексте задачи, где будет отображаться многоточие"
+
+# settings.json
+msgid "Show 'open in text editor'"
+msgstr "Показывать пункт \"открыть в текстовом редакторе\""
+
+# settings.json
+msgid "Done.txt location"
+msgstr "Расположение done.txt"
+
+# settings.json
+msgid ""
+"Whether an entry field is shown to create new tasks (new tasks can also be "
+"added by modifying the todo.txt file)"
+msgstr "Отображается ли поле ввода для создания новых задач (новые задачи также могут быть добавлены путем изменения файла todo.txt)"
+
+# settings.json
+msgid "Tasks can be grouped together based on the selected property"
+msgstr "Задачи могут быть сгруппированы в зависимости от выбранной настройки"
+
+# settings.json
+msgid ""
+"Whether completed tasks will be automatically archived (i.e. moved to the "
+"done.txt file)"
+msgstr "Когда задача отмечена выполненной, она будет автоматически архивирована (т.е. перемещена в файл done.txt)"
+
+# settings.json
+msgid ""
+"\n"
+"\n"
+"When using the 'hidden' extension, an extra pattern is available:\n"
+"\t{hidden}: number of hidden tasks"
+msgstr "\n\nКогда используются \"скрытые задачи\" доступен дополнительный паттерн:\n\t{hidden}: количество скрытых задач"
+
+# settings.json
+msgid "Whether a button is shown to delete a task"
+msgstr "Отображается ли кнопка для удаления задачи"
+
+# settings.json
+msgid ""
+"What should be done with the priority of a task when that task is completed"
+msgstr "Что делать с приоритетом задачи после выполнения"
+
+# settings.json
+msgid "Show edit task button"
+msgstr "Показывать кнопку \"редактировать\""
+
+# settings.json
+msgid "Group tasks by"
+msgstr "Группировка задач"
+
+# settings.json
+msgid "Contexts"
+msgstr "По контексту"
+
+# settings.json
+msgid ""
+"If the specified pattern is zero, the elements specified here will be hidden"
+msgstr "Если вычислено нулевое значение шаблона скрыть указанные элементы из панели"
+
+# settings.json
+msgid "Show contexts"
+msgstr "Показывать контекст"
+
+# settings.json
+msgid "Remove"
+msgstr "Убрать"
+
+# settings.json
+msgid "Dedicated button"
+msgstr "Отдельной кнопкой"
+
+# settings.json
+msgid "URL Color"
+msgstr "Цвет URL"
+
+# settings.json
+msgid "Middle"
+msgstr "Посередине"
+
+# settings.json
+msgid "The action that will initiate expansion and contraction of tasks"
+msgstr "Действие для развертывания и свертывания текста задач"
+
+# settings.json
+msgid ""
+"If this template evaluates to zero, the top bar element will be hidden. "
+"Shortcuts still work."
+msgstr "Если вычисленное значение шаблона получится нулевым элемент панели задач будет скрыт. Горячие клавиши будут работать."
+
+# settings.json
+msgid "Get color from theme"
+msgstr "Цвет из темы"
