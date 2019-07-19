@@ -1,5 +1,8 @@
 # Changelog
 
+## v28 "Polyglot"
+* Translation updates
+
 ## v27 "Too hasty"
 * Bugfix so all necessary files are included in the distributed zip
 
