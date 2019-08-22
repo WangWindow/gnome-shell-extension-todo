@@ -1,15 +1,18 @@
 const Clutter = imports.gi.Clutter;
 const ModalDialog = imports.ui.modalDialog;
-const Signals = imports.signals;
-const St = imports.gi.St;
+const {St, GObject} = imports.gi;
 
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
 
-var MessageDialog = class extends ModalDialog.ModalDialog {
+/* exported MessageDialog */
+var MessageDialog = GObject.registerClass({
+    GTypeName: 'MessageDialog',
+    Signals: { 'opened': {}, 'closed': {} }
+}, class extends ModalDialog.ModalDialog {
 
-    constructor(title, message) {
-        super({
+    _init(title, message) {
+        super._init({
             styleClass: 'message-dialog'
         });
 
@@ -53,7 +56,6 @@ var MessageDialog = class extends ModalDialog.ModalDialog {
     open() {
         super.open();
     }
-};
-Signals.addSignalMethods(MessageDialog.prototype);
+});
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */

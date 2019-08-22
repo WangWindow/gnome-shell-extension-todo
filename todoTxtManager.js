@@ -22,6 +22,8 @@ const Errors = Extension.imports.errors;
 const JsTextFile = Extension.imports.jsTextFile;
 const Message = Extension.imports.messageDialog.MessageDialog;
 const MultiButtonDialog = Extension.imports.multiButtonDialog;
+const NewTaskEntry = Extension.imports.newTaskEntry;
+const OpenTextEditorEntry = Extension.imports.openTextEditorEntry;
 const ScrollablePopupMenu = Extension.imports.scrollablePopupMenu.ScrollablePopupMenu;
 const Settings = Extension.imports.settings.Settings;
 const Shared = Extension.imports.sharedConstants;
@@ -68,7 +70,7 @@ const TodoTxtButton = GObject.registerClass({
         this.decorator = new Decorator();
         this.decorator.logger = this.logger.flow;
 
-        this.popupMenu = new ScrollablePopupMenu(this.actor, St.Align.START, St.Side.TOP, logger);
+        this.popupMenu = new ScrollablePopupMenu(this, St.Align.START, St.Side.TOP, logger);
         this.decorator.addLoggingToNamespace(this.popupMenu);
 
         this.setMenu(this.popupMenu);
@@ -92,7 +94,7 @@ const TodoTxtButton = GObject.registerClass({
             busy: true
         });
 
-        this.actor.add_actor(this.topbar.actor);
+        this.add_actor(this.topbar);
 
         this._installShortcuts();
 
@@ -127,37 +129,7 @@ const TodoTxtButton = GObject.registerClass({
     }
 
     _createNewTaskEntry() {
-        this.newTask = new St.Entry({
-            name: 'newTaskEntry',
-            hint_text: _("New task..."),
-            track_hover: true,
-            can_focus: true
-        });
-
-        this.newTask.add_style_class_name('run-dialog-entry');
-
-        const tasksMenu = this.menu;
-        const entryNewTask = this.newTask.clutter_text;
-
-        entryNewTask.connect('key-press-event', Lang.bind(this, function(o, e) {
-            const symbol = e.get_key_symbol();
-            if ((symbol == Clutter.Return) || (symbol == Clutter.KP_Enter)) {
-                const text = o.get_text();
-                o.set_text('');
-                if (!this.keepOpenAfterNew) {
-                    tasksMenu.close();
-                }
-                if (text === '') {
-                    return;
-                }
-                this.topbar.update({
-                    busy: true
-                });
-                const newTask = new JsTodo.TodoTxtItem(text, this.enabledExtensions);
-                this.decorator.addLoggingToNamespace(newTask);
-                this.addTask(newTask);
-            }
-        }));
+        this.newTask = new NewTaskEntry.NewTaskEntry();
     }
 
     _isHiddenTodoItem(task) {
@@ -315,36 +287,17 @@ const TodoTxtButton = GObject.registerClass({
             if (this.insertTaskAtTop === true) {
                 section = 'top';
             }
-            const newTaskSection = new PopupMenu.PopupMenuSection();
             this._createNewTaskEntry();
-            newTaskSection.actor.add_actor(this.newTask);
-            newTaskSection.actor.add_style_class_name('newTaskSection');
-            this.menu.addToSection(section, newTaskSection.actor);
-            this.menu.connect('open-state-changed', Lang.bind(this, function(open) {
+            this.menu.addToSection(section, this.newTask);
+            this.menu.connect('open-state-changed', (open) => {
                 if (open) {
                     this.newTask.grab_key_focus();
                 }
-            }));
+            });
         }
 
         if (this.showOpenInTextEditor) {
-            const editorSection = new PopupMenu.PopupMenuSection();
-            const editorButton = new PopupMenu.PopupMenuItem(_("Open todo.txt file in text editor"));
-            editorButton.connect('activate', Lang.bind(this, function(object, event) {
-                try {
-                    const CURRENT_WORKSPACE = -1;
-                    Gio.AppInfo.launch_default_for_uri(GLib.filename_to_uri(this.todofile, null),
-                        global.create_app_launch_context(event.get_time(), CURRENT_WORKSPACE));
-                } catch (exception) {
-                    const message = new Message(_("Cannot open file"),
-                        _(
-                            "An error occured while trying to launch the default text editor: %(error)"
-                        ).replace('%(error)', exception.message));
-                    message.open();
-                }
-            }));
-            editorSection.addMenuItem(editorButton);
-            this.menu.addToSection('bottom', editorSection.actor);
+            this.menu.addToSection('bottom', new OpenTextEditorEntry.OpenTextEditorEntry());
         }
 
         if (this.menu.isOpen) {
@@ -363,7 +316,6 @@ const TodoTxtButton = GObject.registerClass({
                 this.menu.addMenuItem(item);
             }
         }
-
     }
 
     _createTaskGroups() {
@@ -391,16 +343,16 @@ const TodoTxtButton = GObject.registerClass({
             if (activeChanged) {
                 this.active = active;
                 if (active) {
-                    this.actor.add_style_class_name('selected');
+                    this.add_style_class_name('selected');
                 } else {
-                    this.actor.remove_style_class_name('selected');
+                    this.remove_style_class_name('selected');
                     // Remove the CSS active state if the user press the button and
                     // while holding moves to another menu item, so we don't paint all items.
                     // The correct behaviour would be to set the new item with the CSS
                     // active state as well, but button-press-event is not trigered,
                     // so we should track it in our own, which would involve some work
                     // in the container
-                    this.actor.remove_style_pseudo_class('active');
+                    this.remove_style_pseudo_class('active');
                 }
                 this.emit('active-changed', active);
             }

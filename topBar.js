@@ -1,6 +1,5 @@
-const Clutter = imports.gi.Clutter;
+const {Clutter, GObject, St} = imports.gi;
 const Params = imports.misc.params;
-const St = imports.gi.St;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Formatter = Extension.imports.formatter.Formatter;
@@ -10,12 +9,14 @@ const Utils = Extension.imports.utils;
 const Parser = Extension.imports.third_party.js_expression_eval.parser.Parser;
 
 /* exported TodoTopBar */
-var TodoTopBar = class {
-    constructor(params) {
+var TodoTopBar = GObject.registerClass({
+    GTypeName: 'TodoTopBar'
+}, class extends St.BoxLayout {
+    _init(params) {
         this.buttonText = null;
         this.icon = null;
         this.formatter = null;
-        this.actor = new St.BoxLayout({
+        super._init({
             style_class: 'panel-status-menu-box'
         });
 
@@ -64,7 +65,7 @@ var TodoTopBar = class {
         if (this.showIcon) {
             this._createIcon();
         }
-        this.actor._delegate = this;
+        this._delegate = this;
     }
 
     _setupFormatter() {
@@ -102,7 +103,7 @@ var TodoTopBar = class {
             this.logger.debug(`Could not set y_expand: ${exception.message}`);
         }
         this.buttonText.set_style('text-align:center;');
-        this.actor.add_child(this.buttonText);
+        this.add_child(this.buttonText);
     }
 
     _createIcon() {
@@ -110,7 +111,7 @@ var TodoTopBar = class {
             style_class: 'system-status-icon',
             icon_name: 'object-select-symbolic'
         });
-        this.actor.insert_child_below(this.icon, this.buttonText);
+        this.insert_child_below(this.icon, this.buttonText);
     }
 
     _setBusy() {
@@ -150,8 +151,8 @@ var TodoTopBar = class {
     }
 
     _hideIfMatching() {
-        this.actor.get_parent().remove_style_class_name('panelButtonHidden');
-        this.actor.get_parent().add_style_class_name('panel-button');
+        this.get_parent().remove_style_class_name('panelButtonHidden');
+        this.get_parent().add_style_class_name('panel-button');
         if (this.hideIfPatternZero == Shared.HIDE_ON_PATTERN_ZERO_NOTHING) {
             return;
         }
@@ -174,8 +175,8 @@ var TodoTopBar = class {
             this._hideIcon();
         }
         if (this.hideIfPatternZero == Shared.HIDE_ON_PATTERN_ZERO_BOTH) {
-            this.actor.get_parent().remove_style_class_name('panel-button');
-            this.actor.get_parent().add_style_class_name('panelButtonHidden');
+            this.get_parent().remove_style_class_name('panel-button');
+            this.get_parent().add_style_class_name('panelButtonHidden');
         }
     }
 
@@ -202,7 +203,7 @@ var TodoTopBar = class {
         if (!Utils.isValid(this.icon)) {
             return;
         }
-        this.actor.remove_child(this.icon);
+        this.remove_child(this.icon);
         this.icon = null;
     }
 
@@ -241,5 +242,5 @@ var TodoTopBar = class {
         this.formatter.formatString = this.formatString;
         this.update();
     }
-};
+});
 /* vi: set expandtab tabstop=4 shiftwidth=4: */

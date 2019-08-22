@@ -1,9 +1,7 @@
-const Clutter = imports.gi.Clutter;
+const {Clutter, Gdk, GObject, St} = imports.gi;
 const Ellipsize = imports.gi.Pango.EllipsizeMode;
-const Gdk = imports.gi.Gdk;
 const Params = imports.misc.params;
 const PopupMenu = imports.ui.popupMenu;
-const St = imports.gi.St;
 const GrabHelper = imports.ui.grabHelper;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
@@ -17,11 +15,13 @@ const JsTodo = Third.jsTodoTxt.jsTodoTxt;
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
 
-var TodoMenuItem = class extends PopupMenu.PopupBaseMenuItem {
+var TodoMenuItem = GObject.registerClass({
+    GTypeName: 'TodoMenuItem'
+}, class extends PopupMenu.PopupBaseMenuItem {
 
-    constructor(task, settings, actions, params) {
+    _init(task, settings, actions, params) {
         const valueOrDefault = Utils.getDefaultIfInvalid;
-        super(params);
+        super._init(params);
         this.labelExpanded = false;
         this.buttons = [];
         this.labels = [];
@@ -511,6 +511,6 @@ var TodoMenuItem = class extends PopupMenu.PopupBaseMenuItem {
         }
         this.taskActions.deleteAction(this.task);
     }
-};
+});
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */

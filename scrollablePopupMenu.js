@@ -1,7 +1,6 @@
 const BoxPointer = imports.ui.boxpointer;
-const Gtk = imports.gi.Gtk;
+const {Gtk, St} = imports.gi;
 const PopupMenu = imports.ui.popupMenu;
-const St = imports.gi.St;
 
 /* exported ScrollablePopupMenu */
 var ScrollablePopupMenu = class extends PopupMenu.PopupMenu {
@@ -21,6 +20,7 @@ var ScrollablePopupMenu = class extends PopupMenu.PopupMenu {
             x_align: St.Align.START
         });
         this.actor = this._boxPointer.actor;
+        this.actor._delegate = this._boxPointer.actor;
 
         this.scroller = new St.ScrollView({
             hscrollbar_policy: Gtk.PolicyType.NEVER,
@@ -34,15 +34,15 @@ var ScrollablePopupMenu = class extends PopupMenu.PopupMenu {
         this.scroller.add_actor(this.box);
         this.boxlayout.add(this.scroller);
 
-        this.actor._delegate = this;
-        this.actor.style_class = 'popup-menu-boxpointer';
+        this._delegate = this;
+        this.style_class = 'popup-menu-boxpointer';
 
         this._boxPointer.bin.set_child(this.boxlayout);
-        this.actor.add_style_class_name('popup-menu');
+        this._boxPointer.add_style_class_name('popup-menu');
 
         this.box.set_style('padding-bottom: 0');
-        global.focus_manager.add_group(this.actor);
-        this.actor.reactive = true;
+        // global.focus_manager.add_group(this);
+        this.reactive = true;
 
         this._openedSubMenu = null;
         this._childMenus = [];
@@ -129,7 +129,7 @@ var ScrollablePopupMenu = class extends PopupMenu.PopupMenu {
             this._logger.error(`Tried to add delimiter to invalid section ${name}`);
             return;
         }
-        this[this._getSectionName(name)].add((new PopupMenu.PopupSeparatorMenuItem()).actor);
+        this[this._getSectionName(name)].add((new PopupMenu.PopupSeparatorMenuItem()));
     }
 
     addToSection(section, actor) {
@@ -154,7 +154,6 @@ var ScrollablePopupMenu = class extends PopupMenu.PopupMenu {
         if (section == 'top') {
             const lastChild = this._topSection.get_last_child();
             this._topSection.insert_child_below(actor, lastChild);
-
         }
     }
 
@@ -194,14 +193,14 @@ var ScrollablePopupMenu = class extends PopupMenu.PopupMenu {
                     const NO_HEIGHT_DEFINED = -1;
                     const NATURAL_VALUE = 1;
                     const parent_preferred_height_before =
-                        menu._parent.actor.get_preferred_height(NO_WIDTH_DEFINED)[NATURAL_VALUE];
-                    menu.actor.show();
+                        menu._parent.get_preferred_height(NO_WIDTH_DEFINED)[NATURAL_VALUE];
+                    menu.show();
                     const parent_preferred_height =
-                        menu._parent.actor.get_preferred_height(NO_HEIGHT_DEFINED)[NATURAL_VALUE];
-                    menu.actor.hide();
-                    const preferred_height = menu.actor.get_preferred_height(NO_WIDTH_DEFINED)[NATURAL_VALUE];
+                        menu._parent.get_preferred_height(NO_HEIGHT_DEFINED)[NATURAL_VALUE];
+                    menu.hide();
+                    const preferred_height = menu.get_preferred_height(NO_WIDTH_DEFINED)[NATURAL_VALUE];
 
-                    menu.actor.set_height(this._getHeight(preferred_height,
+                    menu.set_height(this._getHeight(preferred_height,
                         parent_preferred_height_before, parent_preferred_height));
                 }
             });
