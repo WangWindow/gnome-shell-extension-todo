@@ -10,8 +10,6 @@ var ScrollablePopupMenu = class extends PopupMenu.PopupMenu {
         this._bottomSection = null;
         this._validSections = ['top', 'bottom'];
         this._logger = logger;
-        this._arrowAlignment = arrowAlignment;
-        this._arrowSide = arrowSide;
 
         this._boxPointer.bin.set_child(null);
         this.actor = this._boxPointer;
