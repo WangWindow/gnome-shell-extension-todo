@@ -12,7 +12,6 @@ var ScrollablePopupMenu = class extends PopupMenu.PopupMenu {
         this._logger = logger;
 
         this._boxPointer.bin.set_child(null);
-        this.actor = this._boxPointer;
 
         this.scroller = new St.ScrollView({
             hscrollbar_policy: Gtk.PolicyType.NEVER,
