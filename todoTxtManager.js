@@ -297,7 +297,7 @@ const TodoTxtButton = GObject.registerClass({
         }
 
         if (this.showOpenInTextEditor) {
-            this.menu.addToSection('bottom', new OpenTextEditorEntry.OpenTextEditorEntry());
+            this.menu.addToSection('bottom', new OpenTextEditorEntry.OpenTextEditorEntry(this));
         }
 
         if (this.menu.isOpen) {

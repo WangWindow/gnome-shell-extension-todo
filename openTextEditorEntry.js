@@ -10,12 +10,12 @@ const Message = Me.imports.messageDialog.MessageDialog;
 var OpenTextEditorEntry = GObject.registerClass({
     GTypeName: 'OpenTextEditorEntry'
 }, class extends PopupMenu.PopupMenuItem {
-    _init(params) {
+    _init(data, params) {
         super._init(_("Open todo.txt file in text editor"), params);
         this.connect('activate', (object, event) => {
             try {
                 const CURRENT_WORKSPACE = -1;
-                Gio.AppInfo.launch_default_for_uri(GLib.filename_to_uri(this.todofile, null),
+                Gio.AppInfo.launch_default_for_uri(GLib.filename_to_uri(data.todofile, null),
                     global.create_app_launch_context(event.get_time(), CURRENT_WORKSPACE));
             } catch (exception) {
                 const message = new Message(_("Cannot open file"),
