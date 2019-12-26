@@ -24,7 +24,6 @@ var ScrollablePopupMenu = class extends PopupMenu.PopupMenu {
         this.scroller.add_actor(this.box);
         this.boxlayout.add(this.scroller);
 
-        this._delegate = this;
         this.style_class = 'popup-menu-boxpointer';
 
         this._boxPointer.bin.set_child(this.boxlayout);
