@@ -19,7 +19,7 @@ var NewTaskEntry = GObject.registerClass({
         });
 
         this.add_style_class_name('newTaskSection');
-        entry.add_style_class_name('run-dialog-entry');
+        entry.add_style_class_name('newTaskEntry');
 
         const tasksMenu = this.menu;
         const entryNewTask = entry.clutter_text;
