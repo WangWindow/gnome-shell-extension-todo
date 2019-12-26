@@ -1,4 +1,3 @@
-const BoxPointer = imports.ui.boxpointer;
 const {Gtk, St} = imports.gi;
 const PopupMenu = imports.ui.popupMenu;
 
