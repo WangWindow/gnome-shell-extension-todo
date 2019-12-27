@@ -9,7 +9,7 @@ const _ = Gettext.domain('todotxt').gettext;
 var NewTaskEntry = GObject.registerClass({
     GTypeName: 'NewTaskEntry'
 }, class extends PopupMenu.PopupBaseMenuItem {
-    _init(params) {
+    _init(manager, params) {
         super._init(params);
         const entry = new St.Entry({
             name: 'newTaskEntry',
@@ -21,7 +21,7 @@ var NewTaskEntry = GObject.registerClass({
         this.add_style_class_name('newTaskSection');
         entry.add_style_class_name('newTaskEntry');
 
-        const tasksMenu = this.menu;
+        const tasksMenu = manager.menu;
         const entryNewTask = entry.clutter_text;
 
         entryNewTask.connect('key-press-event', (origin, event) => {
@@ -29,18 +29,18 @@ var NewTaskEntry = GObject.registerClass({
             if ((symbol == Clutter.Return) || (symbol == Clutter.KP_Enter)) {
                 const text = origin.get_text();
                 origin.set_text('');
-                if (!this.keepOpenAfterNew) {
+                if (!manager.keepOpenAfterNew) {
                     tasksMenu.close();
                 }
                 if (text === '') {
                     return;
                 }
-                this.topbar.update({
+                manager.topbar.update({
                     busy: true
                 });
                 const newTask = new TodoTxtItem(text, this.enabledExtensions);
-                this.decorator.addLoggingToNamespace(newTask);
-                this.addTask(newTask);
+                manager.decorator.addLoggingToNamespace(newTask);
+                manager.addTask(newTask);
             }
         });
         this.add(entry);

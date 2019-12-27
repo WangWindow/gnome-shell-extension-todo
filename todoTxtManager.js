@@ -129,7 +129,7 @@ const TodoTxtButton = GObject.registerClass({
     }
 
     _createNewTaskEntry() {
-        this.newTask = new NewTaskEntry.NewTaskEntry();
+        this.newTask = new NewTaskEntry.NewTaskEntry(this);
     }
 
     _isHiddenTodoItem(task) {
