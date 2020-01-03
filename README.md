@@ -80,18 +80,18 @@ Parts of this extension are based on:
 * [SettingsCenter](https://extensions.gnome.org/extension/341/settingscenter/) by Xes
 
 Additional code was contributed by:
-Adam Schmalhofer
-Nneko Branche
-Larissa Reis
+* Adam Schmalhofer
+* Nneko Branche
+* Larissa Reis
 
 Translators:
-gmg (Chinese)
-Nuno Martins (Portuguese)
-jonnius (German)
-Maestroschan (French)
-caos30 (Catalan)
-Giulio Favaro (Italian)
-Роман Каверин (Russian)
+* gmg (Chinese)
+* Nuno Martins (Portuguese)
+* jonnius (German)
+* Maestroschan (French)
+* caos30 (Catalan)
+* Giulio Favaro (Italian)
+* Роман Каверин (Russian)
 
 
 Interface mock-ups:

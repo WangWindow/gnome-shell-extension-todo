@@ -1,5 +1,8 @@
 # Changelog
 
+## v29 "Thank you Adam!"
+*  Gnome 3.34 compatibility done by Adam Schmalhofer. Backwards compatibility with older versions is broken, sorry!
+
 ## v28 "Polyglot"
 * Translation updates
 
