@@ -1,6 +1,5 @@
 const ModalDialog = imports.ui.modalDialog;
-const Signals = imports.signals;
-const St = imports.gi.St;
+const {St, GObject} = imports.gi;
 const valueOrDefault = imports.misc.extensionUtils.getCurrentExtension().imports.utils.getDefaultIfInvalid;
 
 /* exported ButtonMapping */
@@ -12,9 +11,13 @@ var ButtonMapping = class {
     }
 };
 
-var MultiButtonDialog = class extends ModalDialog.ModalDialog {
-    constructor(title, question, buttonMappings) {
-        super({
+/* exported MultiButtonDialog */
+var MultiButtonDialog = GObject.registerClass({
+    GTypeName: 'MultiButtonDialog',
+    Signals: { 'opened': {}, 'closed': {} }
+}, class extends ModalDialog.ModalDialog {
+    _init(title, question, buttonMappings) {
+        super._init({
             styleClass: 'confirm-dialog'
         });
         this.question = valueOrDefault(question, null);
@@ -57,7 +60,6 @@ var MultiButtonDialog = class extends ModalDialog.ModalDialog {
 
         this.setButtons(buttons);
     }
-};
-Signals.addSignalMethods(MultiButtonDialog.prototype);
+});
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
