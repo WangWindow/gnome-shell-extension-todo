@@ -11,7 +11,7 @@ var NewTaskEntry = GObject.registerClass({
 }, class extends PopupMenu.PopupBaseMenuItem {
     _init(manager, params) {
         super._init(params);
-        const entry = new St.Entry({
+        this.stEntry = new St.Entry({
             name: 'newTaskEntry',
             hint_text: _("New task..."),
             track_hover: true,
@@ -19,10 +19,10 @@ var NewTaskEntry = GObject.registerClass({
         });
 
         this.add_style_class_name('newTaskSection');
-        entry.add_style_class_name('newTaskEntry');
+        this.stEntry.add_style_class_name('newTaskEntry');
 
         const tasksMenu = manager.menu;
-        const entryNewTask = entry.clutter_text;
+        const entryNewTask = this.stEntry.clutter_text;
 
         entryNewTask.connect('key-press-event', (origin, event) => {
             const symbol = event.get_key_symbol();
@@ -43,7 +43,11 @@ var NewTaskEntry = GObject.registerClass({
                 manager.addTask(newTask);
             }
         });
-        this.add(entry);
+        this.add(this.stEntry);
+    }
+
+    grab_key_focus() {
+        this.stEntry.grab_key_focus();
     }
 });
 
