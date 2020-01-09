@@ -339,10 +339,10 @@ var TodoMenuItem = GObject.registerClass({
         });
     }
 
-    setActive(active) {
+    set active(active) {
         const activeChanged = active != this.active;
         if (activeChanged) {
-            this.active = active;
+            this._active = active;
             if (active) {
                 this.actor.add_style_class_name('selected');
             } else {
@@ -355,7 +355,7 @@ var TodoMenuItem = GObject.registerClass({
                 // in the container
                 this.actor.remove_style_pseudo_class('active');
             }
-            this.emit('active-changed', active);
+            this.notify('active');
         }
     }
 
