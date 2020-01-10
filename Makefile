@@ -2,19 +2,19 @@ FILES=$(shell find -iname '*.js' -and -not \( -name 'run.js' -or -path ./third_p
 
 .PHONY: test check
 help:
-	@echo "Following targets are available:"
-	@echo "\thelp      show this help (default action if no target specified)"
-	@echo "\ttest      run unit tests"
-	@echo "\tcheck     perform eslint checks on project code"
-	@echo "\tbeautify  style the code with eslint"
-	@echo "\tdep       download and setup external depencies"
-	@echo "\tclean     remove all temporary files (*.rej, *.orig, *.porig, *~)"
-	@echo "\trealclean remove all temporary files and external dependencies"
-	@echo "\trelease   tags repo with new version and creates a new zip file for distribution"
-	@echo "\tvalidate  validates settings.json file"
-	@echo "\txml       creates settings xml file, based on json file"
-	@echo "\tschema    compiles settings xml into schema"
-	@echo "\tinstall   prepares directory to be used as extension in gnome-shell"
+	@printf "Following targets are available:\n"
+	@printf "\thelp      show this help (default action if no target specified)\n"
+	@printf "\ttest      run unit tests\n"
+	@printf "\tcheck     perform eslint checks on project code\n"
+	@printf "\tbeautify  style the code with eslint\n"
+	@printf "\tdep       download and setup external depencies\n"
+	@printf "\tclean     remove all temporary files (*.rej, *.orig, *.porig, *~)\n"
+	@printf "\trealclean remove all temporary files and external dependencies\n"
+	@printf "\trelease   tags repo with new version and creates a new zip file for distribution\n"
+	@printf "\tvalidate  validates settings.json file\n"
+	@printf "\txml       creates settings xml file, based on json file\n"
+	@printf "\tschema    compiles settings xml into schema\n"
+	@printf "\tinstall   prepares directory to be used as extension in gnome-shell\n"
 
 test:
 	@$(if $(COVERAGE),GJS_COVERAGE_PREFIXES=$(shell pwd) GJS_COVERAGE_OUTPUT=.coverage,) $(firstword $(JASMINE) jasmine) $(if $(MAKE_TERMOUT),--color,--no-color) $(if $(V),--verbose,)
