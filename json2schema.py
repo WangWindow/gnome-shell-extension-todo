@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 ''' Converts the settings.json file to gsettings schema '''
 import json
 import os
