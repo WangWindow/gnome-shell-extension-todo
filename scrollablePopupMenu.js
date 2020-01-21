@@ -182,14 +182,14 @@ var ScrollablePopupMenu = class extends PopupMenu.PopupMenu {
                     const NO_HEIGHT_DEFINED = -1;
                     const NATURAL_VALUE = 1;
                     const parent_preferred_height_before =
-                        menu._parent.get_preferred_height(NO_WIDTH_DEFINED)[NATURAL_VALUE];
-                    menu.show();
+                        menu._parent.actor.get_preferred_height(NO_WIDTH_DEFINED)[NATURAL_VALUE];
+                    menu.actor.show();
                     const parent_preferred_height =
-                        menu._parent.get_preferred_height(NO_HEIGHT_DEFINED)[NATURAL_VALUE];
-                    menu.hide();
-                    const preferred_height = menu.get_preferred_height(NO_WIDTH_DEFINED)[NATURAL_VALUE];
+                        menu._parent.actor.get_preferred_height(NO_HEIGHT_DEFINED)[NATURAL_VALUE];
+                    menu.actor.hide();
+                    const preferred_height = menu.actor.get_preferred_height(NO_WIDTH_DEFINED)[NATURAL_VALUE];
 
-                    menu.set_height(this._getHeight(preferred_height,
+                    menu.actor.set_height(this._getHeight(preferred_height,
                         parent_preferred_height_before, parent_preferred_height));
                 }
             });
