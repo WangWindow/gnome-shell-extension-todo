@@ -3,6 +3,7 @@ variables:
 
 stages:
   - verify
+  - package
 
 test:
   image: bartl/todo-txt-gnome-shell-extension-unit:latest
@@ -20,3 +21,12 @@ lint:
   script:
     - npm install
     - make check
+
+create_zip:
+  image: bartl/todo-txt-gnome-shell-extension-package:latest
+  stage: package
+  script:
+    - ./make_dev.sh
+  artifacts:
+    paths:
+      - todo*.zip
