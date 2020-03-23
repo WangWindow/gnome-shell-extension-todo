@@ -83,6 +83,7 @@ Additional code was contributed by:
 * Adam Schmalhofer
 * Nneko Branche
 * Larissa Reis
+* Vladislav Svitlichniy
 
 Translators:
 * gmg (Chinese)
