@@ -177,7 +177,7 @@ var TodoMenuItem = GObject.registerClass({
             };
         }
         this.highlighter = new UrlHighlighter.TaskURLHighlighter(this.task.text, false, true, markupFunction);
-        this.label = this.highlighter.actor;
+        this.label = this.highlighter;
         this.label.x_expand = true;
     }
 
@@ -380,7 +380,7 @@ var TodoMenuItem = GObject.registerClass({
 
     exitEditMode() {
         this.highlighter.actor.set_text(this.task.text);
-        this.label = this.highlighter.actor;
+        this.label = this.highlighter;
         this.actor.remove_child(this.editTask);
         const TASK_POSITION = 1;
         this.actor.insert_child_at_index(this.label, TASK_POSITION);
