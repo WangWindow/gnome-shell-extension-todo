@@ -26,7 +26,7 @@ var NewTaskEntry = GObject.registerClass({
 
         entryNewTask.connect('key-press-event', (origin, event) => {
             const symbol = event.get_key_symbol();
-            if ((symbol == Clutter.Return) || (symbol == Clutter.KP_Enter)) {
+            if (symbol == Clutter.KEY_Return || symbol == Clutter.KEY_KP_Enter || symbol == Clutter.KEY_ISO_Enter) {
                 const text = origin.get_text();
                 origin.set_text('');
                 if (!manager.keepOpenAfterNew) {
