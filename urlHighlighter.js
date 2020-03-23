@@ -1,21 +1,9 @@
 const GObject = imports.gi.GObject;
-
-function getParentHighlighter() {
-    if (typeof imports.ui.messageTray.URLHighlighter != 'undefined') {
-        return imports.ui.messageTray.URLHighlighter;
-    }
-    try {
-        return imports.ui.messageList.URLHighlighter;
-    } catch (err) {
-        return imports.ui.calendar.URLHighlighter;
-    }
-}
-const Highlighter = getParentHighlighter();
 const Util = imports.misc.util;
 const getDefaultIfInvalid = imports.misc.extensionUtils.getCurrentExtension().imports.utils.getDefaultIfInvalid;
 
 /* exported TaskURLHighlighter */
-var TaskURLHighlighter = GObject.registerClass(class extends Highlighter {
+var TaskURLHighlighter = GObject.registerClass(class extends imports.ui.messageList.URLHighlighter {
     _init(text, lineWrap, allowMarkup, urlMarkupFunction) {
         super._init(text, lineWrap, allowMarkup);
         this.markupFunction = getDefaultIfInvalid(urlMarkupFunction, null);
@@ -37,7 +25,7 @@ var TaskURLHighlighter = GObject.registerClass(class extends Highlighter {
             pos = url.pos + url.url.length;
         }
         markup += this._text.substr(pos);
-        this.actor.clutter_text.set_markup(markup);
+        this.clutter_text.set_markup(markup);
     }
 });
 
