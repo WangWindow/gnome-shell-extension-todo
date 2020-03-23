@@ -1,3 +1,5 @@
+const GObject = imports.gi.GObject;
+
 function getParentHighlighter() {
     if (typeof imports.ui.messageTray.URLHighlighter != 'undefined') {
         return imports.ui.messageTray.URLHighlighter;
@@ -13,9 +15,9 @@ const Util = imports.misc.util;
 const getDefaultIfInvalid = imports.misc.extensionUtils.getCurrentExtension().imports.utils.getDefaultIfInvalid;
 
 /* exported TaskURLHighlighter */
-var TaskURLHighlighter = class extends Highlighter {
-    constructor(text, lineWrap, allowMarkup, urlMarkupFunction) {
-        super(text, lineWrap, allowMarkup);
+var TaskURLHighlighter = GObject.registerClass(class extends Highlighter {
+    _init(text, lineWrap, allowMarkup, urlMarkupFunction) {
+        super._init(text, lineWrap, allowMarkup);
         this.markupFunction = getDefaultIfInvalid(urlMarkupFunction, null);
         this._highlightUrls();
     }
@@ -37,6 +39,6 @@ var TaskURLHighlighter = class extends Highlighter {
         markup += this._text.substr(pos);
         this.actor.clutter_text.set_markup(markup);
     }
-};
+});
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
