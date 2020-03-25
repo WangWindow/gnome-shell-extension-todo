@@ -37,21 +37,9 @@ var PreferenceWidget = GObject.registerClass({
 
         const PADDING = 0;
 
-        if (Utils.isValid(Gtk.Revealer)) {
-            this.revealer = new Gtk.Revealer({
-                reveal_child: () => {
-                    this.isVisible();
-                }
-            });
-            this.revealer.add(this.box);
-        } else {
-            this.revealer = new Gtk.Box({
-                visible: () => {
-                    this.isVisible();
-                }
-            });
-            this.revealer.pack_start(this.box, true, true, PADDING);
-        }
+        this.revealer = new Gtk.Revealer();
+        this.revealer.set_reveal_child(this.isVisible());
+        this.revealer.add(this.box);
 
         this.pack_start(this.revealer, true, true, PADDING);
         this._registerLevel();
