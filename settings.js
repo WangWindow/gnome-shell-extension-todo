@@ -1,6 +1,5 @@
 const GLib = imports.gi.GLib;
 const Gio = imports.gi.Gio;
-const Params = imports.misc.params;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Errors = Extension.imports.errors;
@@ -10,12 +9,12 @@ const Utils = Extension.imports.utils;
 /* exported Settings */
 var Settings = class {
     constructor(params) {
-        const parameters = Params.parse(params, {
+        const parameters = Object.assign({
             settingsFile: undefined,
             schema: null,
             schemaDir: null,
             logger: null
-        });
+        }, params);
         if (typeof parameters.logger == 'undefined' || parameters.logger === null) {
             this.logger = Utils.getDefaultLogger();
             this.logger.warning('Using default logger instead of injected one');

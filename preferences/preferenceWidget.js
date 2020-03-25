@@ -1,6 +1,5 @@
 const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
-const Params = imports.misc.params;
 const Signals = imports.signals;
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Utils = Extension.imports.utils;
@@ -19,7 +18,7 @@ var PreferenceWidget = GObject.registerClass({
         this.spacing = 6;
         this.orientation = Gtk.Orientation.HORIZONTAL;
 
-        this._params = Params.parse(settings.getExtraParams(settingName), {
+        this._params = Object.assign({
             sensitivity: null,
             description: _("No description"),
             options: ['No options defined'],
@@ -29,7 +28,7 @@ var PreferenceWidget = GObject.registerClass({
                 'max': 65535,
                 'step': 1
             }
-        });
+        }, settings.getExtraParams(settingName));
 
         this.box = new Gtk.Box({
             orientation: Gtk.Orientation.HORIZONTAL,
