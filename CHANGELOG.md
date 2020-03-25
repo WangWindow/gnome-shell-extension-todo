@@ -1,5 +1,8 @@
 # Changelog
 
+## v30
+* Gnome 3.36 compatibility with input from Vladislav Svitlichniy. Backwards compatibility is again broken, sorry!
+
 ## v29 "Thank you Adam!"
 *  Gnome 3.34 compatibility done by Adam Schmalhofer. Backwards compatibility with older versions is broken, sorry!
 
