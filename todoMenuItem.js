@@ -379,7 +379,7 @@ var TodoMenuItem = GObject.registerClass({
     }
 
     exitEditMode() {
-        this.highlighter.actor.set_text(this.task.text);
+        this.highlighter.set_text(this.task.text);
         this.label = this.highlighter;
         this.actor.remove_child(this.editTask);
         const TASK_POSITION = 1;
