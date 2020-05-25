@@ -12,9 +12,6 @@ const Utils = Extension.imports.utils;
 
 /* exported init */
 function init(ignored_metadata) {
-    const path = Utils.getFirstValidChild(Extension, ['path', 'metadata.path']);
-    const theme = imports.gi.Gtk.IconTheme.get_default();
-    theme.append_search_path(`${path}/icons`);
     Utils.initTranslations(Extension);
     const logger = Utils.getDefaultLogger();
     return new TodoTxtManager.TodoTxtManager(logger);
