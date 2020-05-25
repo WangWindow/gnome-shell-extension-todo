@@ -21,6 +21,9 @@ locale/it/LC_MESSAGES/todotxt.mo
 locale/nl/
 locale/nl/LC_MESSAGES/
 locale/nl/LC_MESSAGES/todotxt.mo
+locale/pt_BR/
+locale/pt_BR/LC_MESSAGES/
+locale/pt_BR/LC_MESSAGES/todotxt.mo
 locale/pt_PT/
 locale/pt_PT/LC_MESSAGES/
 locale/pt_PT/LC_MESSAGES/todotxt.mo

@@ -93,6 +93,7 @@ Translators:
 * caos30 (Catalan)
 * Giulio Favaro (Italian)
 * Роман Каверин (Russian)
+* Danton Medrado (Brazilian Portuguese)
 
 
 Interface mock-ups:
