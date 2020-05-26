@@ -94,6 +94,7 @@ Translators:
 * Giulio Favaro (Italian)
 * Роман Каверин (Russian)
 * Danton Medrado (Brazilian Portuguese)
+* F H (Slovakian)
 
 
 Interface mock-ups:
