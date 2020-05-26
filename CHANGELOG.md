@@ -3,6 +3,7 @@
 ## v31
 * Fix compatibility with newer GTK versions
 * Add Brazilian Portuguese translation (thanks Danton Medrado)
+* Add Slovakian translation (thanks F H)
 
 ## v30
 * Gnome 3.36 compatibility with input from Vladislav Svitlichniy. Backwards compatibility is again broken, sorry!
