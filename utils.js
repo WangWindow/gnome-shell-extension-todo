@@ -1,7 +1,6 @@
-const GLib = imports.gi.GLib;
-const Gettext = imports.gettext;
-const Gtk = imports.gi.Gtk;
 const ByteArray = imports.byteArray;
+const {Gio, GLib} = imports.gi;
+const Gettext = imports.gettext;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Logger = Extension.imports.third_party.logger.logger.Logger;
@@ -60,18 +59,15 @@ function initTranslations(extension) {
     }
 }
 
-/* exported getFirstExistingIcon */
-function getFirstExistingIcon(names) {
+/* exported getIconFromNames */
+function getIconFromNames(names) {
     if (!isValid(names)) {
-        return '';
+        return null;
     }
-    const theme = Gtk.IconTheme.get_default();
-    for (let i = 0, len = names.length; i < len; i++) {
-        if (theme.has_icon(names[i])) {
-            return names[i];
-        }
+    if (!(names instanceof Array)) {
+        names = [ names ];
     }
-    return '';
+    return Gio.ThemedIcon.new_from_names(names);
 }
 
 function getDottedChild(object, string) {

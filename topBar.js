@@ -130,7 +130,7 @@ var TodoTopBar = GObject.registerClass({
             'action-unavailable'
         ];
 
-        this._changeIcon(Utils.getFirstExistingIcon(iconNames));
+        this._changeIcon(iconNames);
     }
 
     _setError() {
@@ -147,7 +147,7 @@ var TodoTopBar = GObject.registerClass({
             return;
         }
         this._showIcon();
-        this.icon.icon_name = iconName;
+        this.icon.gicon = Utils.getIconFromNames(iconName);
     }
 
     _hideIfMatching() {

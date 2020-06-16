@@ -258,7 +258,7 @@ var TodoMenuItem = GObject.registerClass({
             'zoom-original'
         ];
 
-        const expandButton = this._createButton(Utils.getFirstExistingIcon(iconNames),
+        const expandButton = this._createButton(iconNames,
             _('Expand %(task)'.replace('%(task)', this.task.text)));
         expandButton.connect('clicked', () => {
             if (this.labelExpanded) {
@@ -279,10 +279,11 @@ var TodoMenuItem = GObject.registerClass({
         this.addActor(doneButton);
     }
 
-    _createButton(icon, accessible_name, dont_store) {
+    _createButton(iconNames, accessible_name, dont_store) {
+        const gicon = Utils.getIconFromNames(iconNames);
         const button = new St.Button({
             child: new St.Icon({
-                icon_name: icon,
+                gicon,
                 y_expand: false
             }),
             y_align: St.Align.START,
@@ -448,7 +449,7 @@ var TodoMenuItem = GObject.registerClass({
             'gtk-ok'
         ];
 
-        return this._createButton(Utils.getFirstExistingIcon(iconNames),
+        return this._createButton(iconNames,
             _('Delete %(task)'.replace('%(task)', this.task.text)), true);
     }
 
@@ -470,7 +471,7 @@ var TodoMenuItem = GObject.registerClass({
             'edit-clear'
         ];
 
-        return this._createButton(Utils.getFirstExistingIcon(iconNames),
+        return this._createButton(iconNames,
             _('Undo delete %(task)'.replace('%(task)', this.task.text)), true);
     }
 
