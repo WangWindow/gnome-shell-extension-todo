@@ -1,5 +1,8 @@
 # Changelog
 
+## v32
+* Fix compatibility with newer GTK/GDK versions
+
 ## v31
 * Fix compatibility with newer GTK versions
 * Add Brazilian Portuguese translation (thanks Danton Medrado)
