@@ -45,9 +45,18 @@ Preferences:
 ![Preferences screenshot](https://gitlab.com/bartl/todo-txt-gnome-shell-extension/raw/master/images/preferences.png "Todo.txt preferences")
 
 ## Installation
-The preferred way is to use [the Gnome extensions web page](https://extensions.gnome.org/extension/570/todotxt/)
 
-If you cannot use that site or want to use the latest code, you can follow the instructions below.
+### Gnome extensions webpage
+
+This the preferred way for most systems, go to [the Gnome extensions web page](https://extensions.gnome.org/extension/570/todotxt/) and click the on/off switch.
+
+### AUR
+
+This extension has been packaged for [Arch Linux](https://archlinux.org) by otaj. Two versions are available in the AUR: [the
+latest release](https://aur.archlinux.org/packages/gnome-shell-extension-todotxt/) or [the (potentially unstable!) git
+version](https://aur.archlinux.org/packages/gnome-shell-extension-todotxt-git/)
+
+### From source
 
 * Obtain the source code, either by cloning the repository or by downloading a tarball from [the GitLab page](https://gitlab.com/bartl/todo-txt-gnome-shell-extension/)
 * Extract, copy or move the code to the directory ~/.local/share/gnome-shell/extensions/todo.txt@bart.libert.gmail.com
@@ -99,6 +108,9 @@ Translators:
 
 Interface mock-ups:
 Stephen Michel
+
+Packaging:
+ * otaj (Arch Linux)
 
 Thank you!
 
