@@ -292,7 +292,6 @@ var TodoMenuItem = GObject.registerClass({
             track_hover: true,
             style_class: 'todo-txt-task-button',
             y_expand: false,
-            y_fill: false
         });
         dont_store = dont_store || false;
         if (Utils.isValid(accessible_name)) {
