@@ -1,5 +1,8 @@
 # Changelog
 
+## v33
+*  Gnome 3.38 compatibility done by Adam Schmalhofer.
+
 ## v32
 * Fix compatibility with newer GTK/GDK versions
 
