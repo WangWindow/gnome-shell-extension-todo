@@ -263,13 +263,12 @@ var PriorityMarkupWidget = GObject.registerClass({
         scroller.set_child(treeview);
         this.box.append(scroller);
 
-        const toolbar = new Gtk.Toolbar();
-        toolbar.get_style_context().add_class(Gtk.STYLE_CLASS_INLINE_TOOLBAR);
+        const toolbar = new Gtk.Box();
+        toolbar.add_css_class('toolbar');
 
-        const addButton = new Gtk.ToolButton({
-            icon_name: Gtk.STOCK_ADD,
-            label: _("Add style"),
-            is_important: true
+        const addButton = new Gtk.Button({
+            icon_name: 'list-add',
+            label: _("Add style")
         });
         toolbar.append(addButton);
         addButton.connect('clicked', () => {
@@ -298,8 +297,8 @@ var PriorityMarkupWidget = GObject.registerClass({
             }
             dialog.destroy();
         });
-        const deleteButton = new Gtk.ToolButton({
-            stock_id: Gtk.STOCK_DELETE,
+        const deleteButton = new Gtk.Button({
+            icon_name: 'edit-delete',
             label: _("Delete")
         });
         toolbar.append(deleteButton);

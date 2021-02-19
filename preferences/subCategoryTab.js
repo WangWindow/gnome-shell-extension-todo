@@ -47,8 +47,9 @@ var SubCategoryTab = GObject.registerClass({
             label: _("Help"),
         });
 
-        this._buttonBox = new Gtk.HButtonBox({
-            layout_style: Gtk.ButtonBoxStyle.END
+        this._buttonBox = new Gtk.Box({
+            orientation: Gtk.Orientation.HORIZONTAL,
+            halign: Gtk.Align.END
         });
 
         helpButton.connect('clicked', (ignored_object) => {
