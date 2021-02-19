@@ -30,11 +30,12 @@ var SubCategorySection = GObject.registerClass({
 
     _updateVisibility() {
         this._visible = false;
-        for (const child in this.vbox.get_children()) {
-            if (Object.prototype.hasOwnProperty.call(this.vbox.get_children(),child)) {
-                if (Utils.isValid(this.vbox.get_children()[child].isVisible)) {
-                    this._visible = this._visible || this.vbox.get_children()[child].isVisible();
-                }
+        let child = this.vbox.get_first_child();
+        while (Utils.isValid(child)) {
+            try {
+                this._visible = this._visible || child.isVisible();
+            } finally {
+                child = child.get_next_sibling();
             }
         }
     }

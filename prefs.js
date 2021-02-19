@@ -106,13 +106,10 @@ var Prefs = class {
 
 
     _visibilityHasChanged() {
-        let updated = this._showHiddenSectionsIfApplicable();
-        updated = updated || this._hideSectionsIfApplicable();
-        updated = updated || this._showHiddenCategoriesIfApplicable();
-        updated = updated || this._hideCategoriesIfApplicable();
-        if (updated) {
-            this.frame.show_all();
-        }
+        this._showHiddenSectionsIfApplicable();
+        this._hideSectionsIfApplicable();
+        this._showHiddenCategoriesIfApplicable();
+        this._hideCategoriesIfApplicable();
     }
 
     buildSubCategorySection(category, subcategory) {
@@ -166,7 +163,6 @@ var Prefs = class {
             orientation: Gtk.Orientation.VERTICAL
         });
 
-        this.frame.show_all();
         this.frame.append(this.notebook);
 
         return this.frame;
