@@ -13,7 +13,6 @@ var CategoryTab = GObject.registerClass({
         super._init();
         this._visible = false;
         this.orientation = Gtk.Orientation.VERTICAL;
-        this.border_width = 10;
         this.vexpand = true;
         this.spacing = 6;
 

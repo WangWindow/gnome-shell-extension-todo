@@ -32,7 +32,6 @@ var PreferenceWidget = GObject.registerClass({
 
         this.box = new Gtk.Box({
             orientation: Gtk.Orientation.HORIZONTAL,
-            margin: 3
         });
 
         this.revealer = new Gtk.Revealer();
@@ -148,7 +147,6 @@ var PreferenceWidget = GObject.registerClass({
         this._addHelp(preferenceLabel);
         return preferenceLabel;
     }
-
 });
 Signals.addSignalMethods(PreferenceWidget.prototype);
 

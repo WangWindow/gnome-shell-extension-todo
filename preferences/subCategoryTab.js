@@ -6,8 +6,6 @@ const Utils = Extension.imports.utils;
 
 const _ = imports.gettext.domain('todotxt').gettext;
 
-const PADDING = 0;
-
 /* exported SubCategoryTab */
 var SubCategoryTab = GObject.registerClass({
     GTypeName: 'SubCategoryTab'
@@ -25,7 +23,6 @@ var SubCategoryTab = GObject.registerClass({
         this.orientation = Gtk.Orientation.VERTICAL;
         this.vbox = new Gtk.Box({
             orientation: Gtk.Orientation.VERTICAL,
-            border_width: 10,
             vexpand: true,
         });
         Gtk.Box.prototype.append.call(this, this.vbox);

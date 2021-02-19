@@ -163,8 +163,7 @@ var Prefs = class {
             }
         }
         this.frame = new Gtk.Box({
-            orientation: Gtk.Orientation.VERTICAL,
-            border_width: 10,
+            orientation: Gtk.Orientation.VERTICAL
         });
 
         this.frame.show_all();
