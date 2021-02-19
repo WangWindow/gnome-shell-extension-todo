@@ -49,12 +49,15 @@ var PathWidget = GObject.registerClass({
         const locationBrowse = new Gtk.Button({
             label: _("Browse")
         });
-        locationBrowse.connect('clicked', () => {
-            this.launchFileChooser(locationValue, (this._params.description), setting, settings);
-        });
-        locationValue.connect('focus-out-event', (ignored_object) => {
+        const focusController = new Gtk.EventControllerFocus();
+        focusController.connect('leave', (ignored_object) => {
             log(`Setting ${setting} to ${locationValue.get_text()}`);
             settings.set(setting, locationValue.get_text());
+        });
+
+        locationValue.add_controller(focusController);
+        locationBrowse.connect('clicked', () => {
+            this.launchFileChooser(locationValue, (this._params.description), setting, settings);
         });
         locationValue.connect('activate', (ignored_object) => {
             log(`Setting ${setting} to ${locationValue.get_text()}`);
