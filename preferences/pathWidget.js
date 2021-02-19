@@ -22,20 +22,20 @@ var PathWidget = GObject.registerClass({
             modal: true
         });
 
-        const CANCEL = 0;
-        const OPEN = 1;
-        chooser.add_button(Gtk.STOCK_CANCEL, CANCEL);
-        chooser.add_button(Gtk.STOCK_OPEN, OPEN);
-        chooser.set_default_response(OPEN);
-        let filename = null;
-        if (chooser.run() == OPEN) {
-            filename = chooser.get_filename();
-            if (filename) {
-                entryTarget.set_text(filename);
-                settings.set(setting, filename);
+        chooser.add_button(_("Cancel"), Gtk.ResponseType.CANCEL);
+        chooser.add_button(_("Open"), Gtk.ResponseType.OK);
+        chooser.set_default_response(Gtk.ResponseType.OK);
+        chooser.connect('response', (dialog, response_id) => {
+            if (response_id === Gtk.ResponseType.OK) {
+                const file = dialog.get_file();
+                if (file) {
+                    entryTarget.set_text(file.get_path());
+                    settings.set(setting, file.get_path());
+                }
             }
-        }
-        chooser.destroy();
+            dialog.destroy();
+        });
+        chooser.show();
     }
 
     _init(setting, settings) {
