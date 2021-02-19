@@ -34,14 +34,12 @@ var ShortcutWidget = GObject.registerClass({
         }
 
         const treeview = new Gtk.TreeView({
-            'expand': true,
             model
         });
 
         let cellrend = new Gtk.CellRendererText();
         let col = new Gtk.TreeViewColumn({
             'title': _("Function"),
-            'expand': true
         });
 
         col.pack_start(cellrend, true);
@@ -91,6 +89,7 @@ var ShortcutWidget = GObject.registerClass({
         col.add_attribute(cellrend, 'accel-key', KEYS);
 
         treeview.append_column(col);
+        treeview.expand_all();
         this.box.append(treeview);
     }
 });

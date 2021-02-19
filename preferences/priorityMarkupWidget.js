@@ -139,7 +139,6 @@ var PriorityMarkupWidget = GObject.registerClass({
     _buildToggleColumn(title, attribute_column, model) {
         const column = new Gtk.TreeViewColumn({
             title,
-            'expand': true
         });
 
         const renderer = new Gtk.CellRendererToggle({
@@ -197,13 +196,11 @@ var PriorityMarkupWidget = GObject.registerClass({
         const START_ROW = 1;
         this._buildPrioritiesFromSettings(model, START_ROW);
         const treeview = new Gtk.TreeView({
-            'expand': true,
             model
         });
 
         const prioCol = new Gtk.TreeViewColumn({
             'title': _("Priority"),
-            'expand': true,
             'sort-indicator': true,
             'sort-column-id': COL_PRIORITY,
         });
@@ -230,7 +227,6 @@ var PriorityMarkupWidget = GObject.registerClass({
 
         const colorCol = new Gtk.TreeViewColumn({
             'title': _("Color"),
-            'expand': true,
         });
 
         const colorRend = new ButtonCellRenderer.ButtonCellRenderer({
@@ -261,6 +257,7 @@ var PriorityMarkupWidget = GObject.registerClass({
 
         treeview.append_column(this._buildToggleColumn(_("Bold"), COL_BOLD, model));
         treeview.append_column(this._buildToggleColumn(_("Italic"), COL_ITALIC, model));
+        treeview.expand_all();
 
         model.set_sort_column_id(COL_PRIORITY, Gtk.SortType.ASCENDING);
         scroller.set_child(treeview);
