@@ -75,6 +75,7 @@ var Prefs = class {
         for (const section in this.shownSections) {
             if (Object.prototype.hasOwnProperty.call(this.shownSections,section)) {
                 if (this.shownSections[section][SECTION].isVisible() === false) {
+                    log(`FOO: ${this.shownSections[section][SECTION]}`);
                     this.shownSections[section][PAGE].remove(this.shownSections[section][SECTION]);
                     updated = true;
                     removeMe.push(this.shownSections[section]);

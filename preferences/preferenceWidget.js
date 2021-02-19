@@ -30,8 +30,13 @@ var PreferenceWidget = GObject.registerClass({
             }
         }, settings.getExtraParams(settingName));
 
+        const MARGIN = 5;
         this.box = new Gtk.Box({
             orientation: Gtk.Orientation.HORIZONTAL,
+            margin_top: MARGIN,
+            margin_bottom: MARGIN,
+            margin_start: MARGIN,
+            margin_end: MARGIN
         });
 
         this.revealer = new Gtk.Revealer();
@@ -141,7 +146,8 @@ var PreferenceWidget = GObject.registerClass({
     _getLabel() {
         const preferenceLabel = new Gtk.Label({
             label: _(this._settings.getHumanName(this._settingName)),
-            xalign: 0
+            xalign: 0,
+            hexpand: true
         });
 
         this._addHelp(preferenceLabel);
