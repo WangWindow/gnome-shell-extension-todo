@@ -167,9 +167,8 @@ var Prefs = class {
             border_width: 10,
         });
 
-        this.frame.add(this.notebook);
-
         this.frame.show_all();
+        this.frame.append(this.notebook);
 
         return this.frame;
     }

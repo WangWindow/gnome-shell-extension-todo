@@ -263,8 +263,8 @@ var PriorityMarkupWidget = GObject.registerClass({
         treeview.append_column(this._buildToggleColumn(_("Italic"), COL_ITALIC, model));
 
         model.set_sort_column_id(COL_PRIORITY, Gtk.SortType.ASCENDING);
-        scroller.add(treeview);
-        this.box.add(scroller);
+        scroller.set_child(treeview);
+        this.box.append(scroller);
 
         const toolbar = new Gtk.Toolbar();
         toolbar.get_style_context().add_class(Gtk.STYLE_CLASS_INLINE_TOOLBAR);
@@ -274,7 +274,7 @@ var PriorityMarkupWidget = GObject.registerClass({
             label: _("Add style"),
             is_important: true
         });
-        toolbar.add(addButton);
+        toolbar.append(addButton);
         addButton.connect('clicked', () => {
             const dialog = new Gtk.MessageDialog({
                 buttons: Gtk.ButtonsType.OK_CANCEL,
@@ -305,7 +305,7 @@ var PriorityMarkupWidget = GObject.registerClass({
             stock_id: Gtk.STOCK_DELETE,
             label: _("Delete")
         });
-        toolbar.add(deleteButton);
+        toolbar.append(deleteButton);
         deleteButton.connect('clicked', () => {
             const [success, model, iter] = treeview.get_selection().get_selected();
             this._removePriorityStyle(model.get_value(iter, COL_PRIORITY));
@@ -313,7 +313,7 @@ var PriorityMarkupWidget = GObject.registerClass({
                 model.remove(iter);
             }
         });
-        this.box.add(toolbar);
+        this.box.append(toolbar);
     }
 });
 

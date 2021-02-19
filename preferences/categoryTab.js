@@ -45,7 +45,7 @@ var CategoryTab = GObject.registerClass({
     }
 
     add(child) {
-        super.add(child);
+        super.append(child);
         this._updateVisibility();
     }
 });

@@ -35,13 +35,11 @@ var PreferenceWidget = GObject.registerClass({
             margin: 3
         });
 
-        const PADDING = 0;
-
         this.revealer = new Gtk.Revealer();
         this.revealer.set_reveal_child(this.isVisible());
-        this.revealer.add(this.box);
+        this.revealer.set_child(this.box);
 
-        this.pack_start(this.revealer, true, true, PADDING);
+        this.prepend(this.revealer);
         this._registerLevel();
         this._registerSensitivity(this._params.sensitivity, () => {
             this._updateRevealerVisibility();
@@ -52,7 +50,7 @@ var PreferenceWidget = GObject.registerClass({
             return;
         }
 
-        this.box.pack_start(this._getLabel(), true, true, PADDING);
+        this.box.prepend(this._getLabel());
     }
 
     _isSensitive(sensitivityArray) {

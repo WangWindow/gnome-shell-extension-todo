@@ -28,7 +28,7 @@ var SubCategoryTab = GObject.registerClass({
             border_width: 10,
             vexpand: true,
         });
-        Gtk.Box.prototype.add.call(this, this.vbox);
+        Gtk.Box.prototype.append.call(this, this.vbox);
         this._helpWidgets = [];
     }
 
@@ -109,7 +109,7 @@ var SubCategoryTab = GObject.registerClass({
             return;
         }
 
-        this.vbox.add(child);
+        this.vbox.append(child);
         this._updateVisibility();
     }
 

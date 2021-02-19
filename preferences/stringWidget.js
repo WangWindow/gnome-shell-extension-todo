@@ -24,7 +24,7 @@ var StringWidget = GObject.registerClass({
             this._settings.set(setting, textFieldValue.get_text());
         });
         this._addHelp(textFieldValue);
-        this.box.add(textFieldValue);
+        this.box.append(textFieldValue);
     }
 });
 

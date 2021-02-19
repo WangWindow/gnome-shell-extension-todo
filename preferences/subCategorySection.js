@@ -24,8 +24,8 @@ var SubCategorySection = GObject.registerClass({
             orientation: Gtk.Orientation.VERTICAL,
             margin_start: 20,
         });
-        Gtk.Box.prototype.add.call(this, this.label);
-        Gtk.Box.prototype.add.call(this, this.vbox);
+        Gtk.Box.prototype.append.call(this, this.label);
+        Gtk.Box.prototype.append.call(this, this.vbox);
     }
 
     _updateVisibility() {
@@ -48,7 +48,7 @@ var SubCategorySection = GObject.registerClass({
         if (child === null) {
             return;
         }
-        this.vbox.add(child);
+        this.vbox.append(child);
         this._updateVisibility();
     }
 
