@@ -60,8 +60,10 @@ var SubCategoryTab = GObject.registerClass({
                 text: _(this._getHelpText()),
                 message_type: Gtk.MessageType.INFO
             });
-            dialog.run();
-            dialog.destroy();
+            dialog.connect('response', (dialog, ignored_response_id) => {
+                dialog.destroy();
+            });
+            dialog.show();
         });
         this._buttonBox.append(helpButton);
         this.vbox.append(this._buttonBox);
