@@ -49,7 +49,9 @@ var SubCategoryTab = GObject.registerClass({
 
         this._buttonBox = new Gtk.Box({
             orientation: Gtk.Orientation.HORIZONTAL,
-            halign: Gtk.Align.END
+            halign: Gtk.Align.END,
+            vexpand: true,
+            valign: Gtk.Align.END
         });
 
         helpButton.connect('clicked', (ignored_object) => {
@@ -108,7 +110,7 @@ var SubCategoryTab = GObject.registerClass({
             return;
         }
 
-        this.vbox.append(child);
+        child.insert_before(this.vbox, this._buttonBox);
         this._updateVisibility();
     }
 
