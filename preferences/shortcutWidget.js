@@ -20,6 +20,18 @@ var ShortcutWidget = GObject.registerClass({
 
     _init(setting, settings) {
         super._init(setting, settings, true);
+        this.box.orientation = Gtk.Orientation.VERTICAL;
+
+        const MARGIN = 5;
+        const instructions = new Gtk.Label({
+            label: _("Select the shortcut and then press the new combination to change it"),
+            margin_top: MARGIN,
+            margin_bottom: MARGIN,
+            margin_start: MARGIN,
+            margin_end: MARGIN
+        });
+
+        this.box.append(instructions);
 
         const model = new Gtk.ListStore();
         model.set_column_types([
