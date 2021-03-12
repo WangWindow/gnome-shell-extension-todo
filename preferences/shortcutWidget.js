@@ -1,5 +1,6 @@
 const GObject = imports.gi.GObject;
 const Gtk = imports.gi.Gtk;
+const Gdk = imports.gi.Gdk;
 
 const _ = imports.gettext.domain('todotxt').gettext;
 
@@ -9,6 +10,8 @@ const ID = 0;
 const DESCRIPTION = 1;
 const MODIFIERS = 2;
 const KEYS = 3;
+
+const EMPTY = 0;
 
 /* exported ShortcutWidget */
 var ShortcutWidget = GObject.registerClass({
@@ -20,16 +23,16 @@ var ShortcutWidget = GObject.registerClass({
 
         const model = new Gtk.ListStore();
         model.set_column_types([
-            GObject.TYPE_STRING, GObject.TYPE_STRING, GObject.TYPE_INT, GObject.TYPE_INT
+            GObject.TYPE_STRING, GObject.TYPE_STRING, Gdk.ModifierType, GObject.TYPE_INT
         ]);
 
         for (const shortcut in this._params.shortcuts) {
             if (Object.prototype.hasOwnProperty.call(this._params.shortcuts,shortcut)) {
                 const NEW_ROW_POSITION = 10;
                 const row = model.insert(NEW_ROW_POSITION);
-                const [key, mods] = Gtk.accelerator_parse(settings.get(shortcut));
+                const [ok, key, mods] = Gtk.accelerator_parse(settings.get(shortcut));
                 model.set(row, [ID, DESCRIPTION, MODIFIERS, KEYS],
-                    [shortcut, _(this._params.shortcuts[shortcut]), mods, key]);
+                    [shortcut, _(this._params.shortcuts[shortcut]), ok ? mods : EMPTY, ok ? key : EMPTY]);
             }
         }
 
@@ -51,10 +54,10 @@ var ShortcutWidget = GObject.registerClass({
             'editable': true,
             'accel-mode': Gtk.CellRendererAccelMode.GTK
         });
-        cellrend.connect('accel-edited', (rend, iter, key, mods) => {
-            const value = Gtk.accelerator_name(key, mods);
+        cellrend.connect('accel-edited', (renderer, path_string, accel_key, accel_mods, ignored_hw_keycode) => {
+            const value = Gtk.accelerator_name(accel_key, accel_mods);
 
-            const [succ, iterator] = model.get_iter_from_string(iter);
+            const [succ, iterator] = model.get_iter_from_string(path_string);
 
             if (!succ) {
                 throw new Error('Something is broken!');
@@ -62,19 +65,18 @@ var ShortcutWidget = GObject.registerClass({
 
             const name = model.get_value(iterator, ID);
 
-            model.set(iterator, [MODIFIERS, KEYS], [mods, key]);
+            model.set(iterator, [MODIFIERS, KEYS], [accel_mods, accel_key]);
 
             settings.set(name, value);
         });
 
-        cellrend.connect('accel-cleared', (rend, iter) => {
-            const [succ, iterator] = model.get_iter_from_string(iter);
+        cellrend.connect('accel-cleared', (renderer, path_string) => {
+            const [succ, iterator] = model.get_iter_from_string(path_string);
 
             if (!succ) {
                 throw new Error('Something is broken!');
             }
 
-            const EMPTY = 0;
             model.set(iterator, [KEYS], [EMPTY]);
             const name = model.get_value(iterator, ID);
             settings.set(name, '');
