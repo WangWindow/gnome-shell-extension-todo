@@ -1,5 +1,8 @@
 # Changelog
 
+# v35
+* Make sure extension works on all versions of gnome 40
+
 # v34
 
 * Port preferences to GTK4.0 (for Gnome 40 compatibility).
