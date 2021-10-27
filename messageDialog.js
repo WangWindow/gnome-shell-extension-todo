@@ -21,21 +21,19 @@ var MessageDialog = GObject.registerClass({
 
         const tlabel = new St.Label({
             style_class: 'message-dialog-title',
-            text: this.title
-        });
-        this.contentLayout.add(tlabel, {
+            text: this.title,
             x_align: St.Align.MIDDLE,
             y_align: St.Align.START
         });
+        this.contentLayout.add(tlabel);
 
         const label = new St.Label({
             style_class: 'message-dialog-label',
             text: this.message,
-        });
-        label.clutter_text.line_wrap = true;
-        this.contentLayout.add(label, {
             y_align: St.Align.MIDDLE
         });
+        label.clutter_text.line_wrap = true;
+        this.contentLayout.add(label);
 
         const buttons = [{
             label: _("Ok"),

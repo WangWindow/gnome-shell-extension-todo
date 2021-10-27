@@ -25,20 +25,18 @@ var MultiButtonDialog = GObject.registerClass({
 
         const tlabel = new St.Label({
             style_class: 'confirm-dialog-title',
-            text: this.title
-        });
-        this.contentLayout.add(tlabel, {
+            text: this.title,
             x_align: St.Align.MIDDLE,
             y_align: St.Align.START
         });
+        this.contentLayout.add(tlabel);
 
         const label = new St.Label({
             style_class: 'confirm-dialog-label',
-            text: this.question
-        });
-        this.contentLayout.add(label, {
+            text: this.question,
             y_align: St.Align.MIDDLE
         });
+        this.contentLayout.add(label);
 
         const buttons = [];
         for (const i in buttonMappings) {
