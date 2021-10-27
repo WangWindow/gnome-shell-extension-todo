@@ -257,12 +257,12 @@ describe('settings', () => {
         this.settings.set('angua', false);
         this.settings.registerForChange('angua', dummyCallback2);
 
-        expect(dummyCalls).toBe(2);
+        expect(dummyCalls).toBe(1);
         expect(dummyCalls2).toBe(0);
 
         this.settings.set('angua', true);
 
-        expect(dummyCalls).toBe(3);
+        expect(dummyCalls).toBe(2);
         expect(dummyCalls2).toBe(1);
         this.settings.unregisterCallbacks();
     });
@@ -284,6 +284,7 @@ describe('settings', () => {
         expect(dummyCalls2).toBe(1);
 
         this.settings.unregisterCallbacks();
+        this.settings.set('angua', true);
         this.settings.set('angua', false);
 
         expect(dummyCalls).toBe(1);
@@ -291,7 +292,7 @@ describe('settings', () => {
 
         this.settings.registerForChange('angua', dummyCallback);
         this.settings.registerForChange('angua', dummyCallback2);
-        this.settings.set('angua', false);
+        this.settings.set('angua', true);
 
         expect(dummyCalls).toBe(2);
         expect(dummyCalls2).toBe(2);
