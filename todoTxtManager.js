@@ -9,7 +9,6 @@ const Clutter = imports.gi.Clutter;
 const GLib = imports.gi.GLib;
 const GObject = imports.gi.GObject;
 const Gio = imports.gi.Gio;
-const Lang = imports.lang;
 const Main = imports.ui.main;
 const Meta = imports.gi.Meta;
 const PanelMenu = imports.ui.panelMenu;
@@ -144,33 +143,33 @@ const TodoTxtButton = GObject.registerClass({
             return null;
         }
         const actions = {
-            doneAction: Lang.bind(this, function(task) {
+            doneAction: (task) => {
                 this.topbar.update({
                     busy: true
                 });
                 this.completeTask(task);
-            }),
-            archiveAction: Lang.bind(this, function(task) {
+            },
+            archiveAction: (task) => {
                 this.topbar.update({
                     busy: true
                 });
                 this.archiveTask(task);
-            }),
-            deleteAction: Lang.bind(this, function(task) {
+            },
+            deleteAction: (task) => {
                 this.topbar.update({
                     busy: true
                 });
                 this.removeTask(task);
-            }),
-            editAction: Lang.bind(this, function(oldTask, newTask) {
+            },
+            editAction: (oldTask, newTask) => {
                 this.modifyTask(oldTask, newTask, true);
-            }),
-            priorityAction: Lang.bind(this, function(task, up) {
+            },
+            priorityAction: (task, up) => {
                 this.topbar.update({
                     busy: true
                 });
                 this.modifyTaskPriority(task, up);
-            })
+            }
         };
         return new TodoMenuItem(task, this.settings, actions);
     }
@@ -206,40 +205,40 @@ const TodoTxtButton = GObject.registerClass({
     }
 
     _connectSettingsSignals() {
-        this.settings.registerForChange('auto-archive', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('todotxt-location', Lang.bind(this, this.onTodoFileChanged));
-        this.settings.registerForChange('donetxt-location', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('debug-level', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('group-by', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('group-ungrouped', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('priorities-markup', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('show-done-or-archive-button', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('show-delete-button', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('show-projects-label', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('show-contexts-label', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('show-new-task-entry', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('show-open-in-text-editor', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('style-priorities', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('add-creation-date', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('show-edit-button', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('show-priority-buttons', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('click-action', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('open-key', Lang.bind(this, this.onShortcutChanged));
-        this.settings.registerForChange('confirm-delete', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('url-color', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('custom-url-color', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('long-tasks-expansion-mode', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('truncate-long-tasks', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('long-tasks-max-width', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('long-tasks-ellipsize-mode', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('priority-on-done', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('show-number-of-group-elements', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('enable-hidden-extension', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('keep-open-after-new', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('task-insert-location', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('order-by-priority', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('only-show-priority-above', Lang.bind(this, this.onParamChanged));
-        this.settings.registerForChange('show-done', Lang.bind(this, this.onParamChanged));
+        this.settings.registerForChange('auto-archive', () => this.onParamChanged);
+        this.settings.registerForChange('todotxt-location', () => this.onTodoFileChanged);
+        this.settings.registerForChange('donetxt-location', () => this.onParamChanged);
+        this.settings.registerForChange('debug-level', () => this.onParamChanged);
+        this.settings.registerForChange('group-by', () => this.onParamChanged);
+        this.settings.registerForChange('group-ungrouped', () => this.onParamChanged);
+        this.settings.registerForChange('priorities-markup', () => this.onParamChanged);
+        this.settings.registerForChange('show-done-or-archive-button', () => this.onParamChanged);
+        this.settings.registerForChange('show-delete-button', () => this.onParamChanged);
+        this.settings.registerForChange('show-projects-label', () => this.onParamChanged);
+        this.settings.registerForChange('show-contexts-label', () => this.onParamChanged);
+        this.settings.registerForChange('show-new-task-entry', () => this.onParamChanged);
+        this.settings.registerForChange('show-open-in-text-editor', () => this.onParamChanged);
+        this.settings.registerForChange('style-priorities', () => this.onParamChanged);
+        this.settings.registerForChange('add-creation-date', () => this.onParamChanged);
+        this.settings.registerForChange('show-edit-button', () => this.onParamChanged);
+        this.settings.registerForChange('show-priority-buttons', () => this.onParamChanged);
+        this.settings.registerForChange('click-action', () => this.onParamChanged);
+        this.settings.registerForChange('open-key', () => this.onShortcutChanged);
+        this.settings.registerForChange('confirm-delete', () => this.onParamChanged);
+        this.settings.registerForChange('url-color', () => this.onParamChanged);
+        this.settings.registerForChange('custom-url-color', () => this.onParamChanged);
+        this.settings.registerForChange('long-tasks-expansion-mode', () => this.onParamChanged);
+        this.settings.registerForChange('truncate-long-tasks', () => this.onParamChanged);
+        this.settings.registerForChange('long-tasks-max-width', () => this.onParamChanged);
+        this.settings.registerForChange('long-tasks-ellipsize-mode', () => this.onParamChanged);
+        this.settings.registerForChange('priority-on-done', () => this.onParamChanged);
+        this.settings.registerForChange('show-number-of-group-elements', () => this.onParamChanged);
+        this.settings.registerForChange('enable-hidden-extension', () => this.onParamChanged);
+        this.settings.registerForChange('keep-open-after-new', () => this.onParamChanged);
+        this.settings.registerForChange('task-insert-location', () => this.onParamChanged);
+        this.settings.registerForChange('order-by-priority', () => this.onParamChanged);
+        this.settings.registerForChange('only-show-priority-above', () => this.onParamChanged);
+        this.settings.registerForChange('show-done', () => this.onParamChanged);
     }
 
     _loadExtensions() {
@@ -328,7 +327,7 @@ const TodoTxtButton = GObject.registerClass({
 
     _sortTaskGroups(groupedTasks) {
         for (const groupArray in groupedTasks) {
-            if (Object.prototype.hasOwnProperty.call(groupedTasks,groupArray)) {
+            if (Object.prototype.hasOwnProperty.call(groupedTasks, groupArray)) {
                 if (this.orderByPriority) {
                     groupedTasks[groupArray].sort(this.sortByPriority);
                 }
@@ -338,7 +337,7 @@ const TodoTxtButton = GObject.registerClass({
 
     _createGroupSubMenu(name, tasks) {
         const groupItem = new PopupMenu.PopupSubMenuMenuItem(name);
-        groupItem.setActive = Lang.bind(groupItem, function(active) {
+        groupItem.setActive = (active) => {
             const activeChanged = active != this.active;
             if (activeChanged) {
                 this.active = active;
@@ -356,7 +355,7 @@ const TodoTxtButton = GObject.registerClass({
                 }
                 this.emit('active-changed', active);
             }
-        });
+        };
         for (let i = 0; i < tasks.length; i++) {
             const item = this._createTodoItem(tasks[i]);
             if (item !== null) {
@@ -374,7 +373,7 @@ const TodoTxtButton = GObject.registerClass({
         const groupedTasks = this._createTaskGroups();
         this._sortTaskGroups(groupedTasks);
         for (const group in groupedTasks) {
-            if (Object.prototype.hasOwnProperty.call(groupedTasks,group)) {
+            if (Object.prototype.hasOwnProperty.call(groupedTasks, group)) {
                 let groupItem = null;
                 if (group == '"__nogroup__"') {
                     if (this.groupUngrouped) {
@@ -417,7 +416,7 @@ const TodoTxtButton = GObject.registerClass({
             groups = ['__nogroup__'];
         }
         for (const group in groups) {
-            if (Object.prototype.hasOwnProperty.call(groups,group)) {
+            if (Object.prototype.hasOwnProperty.call(groups, group)) {
                 const groupName = `"${groups[group]}"`;
                 if (typeof groupedTasks[groupName] == 'undefined') {
                     groupedTasks[groupName] = [task];
@@ -455,7 +454,7 @@ const TodoTxtButton = GObject.registerClass({
                 this.linkMonitor.cancel();
             }
             this.linkMonitor = gFile.monitor(Gio.FileMonitorFlags.NONE, null);
-            this.linkMonitor.connect('changed', Lang.bind(this, this._linkChanged));
+            this.linkMonitor.connect('changed', () => this._linkChanged);
             return this._get_symlink_target_absolute(gFile);
         }
         return null;
@@ -497,20 +496,20 @@ const TodoTxtButton = GObject.registerClass({
             return;
         }
         const useExistingButton = new MultiButtonDialog.ButtonMapping(_("Use existing file"), null,
-            Lang.bind(this, function() {
+            () => {
                 this.logger.debug('Using existing file');
                 this.settings.set(setting, file);
-            }));
+            });
         const overwriteExistingButton = new MultiButtonDialog.ButtonMapping(_("Create new file"), null,
-            Lang.bind(this, function() {
+            () => {
                 this.logger.debug('Creating new file');
                 GLib.file_set_contents(file, '');
                 this.settings.set(setting, file);
-            }));
+            });
         const openSettingsButton = new MultiButtonDialog.ButtonMapping(_("Open settings"), Clutter.Return,
-            Lang.bind(this, function() {
+            () => {
                 this._launchPreferences();
-            }));
+            });
         const cancelButton = new MultiButtonDialog.ButtonMapping(_("Cancel"), Clutter.Escape, null);
         const buttons = [useExistingButton, overwriteExistingButton, openSettingsButton, cancelButton];
         const dialog = new MultiButtonDialog.MultiButtonDialog(
@@ -536,15 +535,15 @@ const TodoTxtButton = GObject.registerClass({
         const errorItem = new PopupMenu.PopupMenuItem(
             _("No valid %(filename) file specified").replace('%(filename)', file));
         const chooseItem = new PopupMenu.PopupMenuItem(`> ${_("Select location in settings")}`);
-        chooseItem.connect('activate', Lang.bind(this, function() {
+        chooseItem.connect('activate', () => {
             this._launchPreferences();
-        }));
+        });
         const createItem = new PopupMenu.PopupMenuItem(`> ${_(
             "Create todo.txt and done.txt file in %(path)").replace(
             '%(path)', this._getDefaultConfigPath())}`);
-        createItem.connect('activate', Lang.bind(this, function() {
+        createItem.connect('activate', () => {
             this._createDefaultFiles();
-        }));
+        });
         this.menu.removeAll();
         this.menu.clearSection('top');
         this.menu.clearSection('bottom');
@@ -568,8 +567,8 @@ const TodoTxtButton = GObject.registerClass({
 
     _monitorMounts() {
         this.volumeMonitor = Gio.VolumeMonitor.get();
-        this.volumeMonitor.connect('mount-added', Lang.bind(this, this._mountChanged));
-        this.volumeMonitor.connect('mount-removed', Lang.bind(this, this._mountChanged));
+        this.volumeMonitor.connect('mount-added', () => this._mountChanged);
+        this.volumeMonitor.connect('mount-removed', () => this._mountChanged);
     }
 
     _checkForFile() {
@@ -596,7 +595,7 @@ const TodoTxtButton = GObject.registerClass({
         this.logger.debug(`Monitoring ${fileM.get_path()}`);
         this.monitor = fileM.monitor(Gio.FileMonitorFlags.WATCH_MOUNTS | Gio.FileMonitorFlags.WATCH_MOVES,
             null);
-        this.monitor.connect('changed', Lang.bind(this, this._monitored));
+        this.monitor.connect('changed', () => this._monitored);
         if (this._checkForFile()) {
             this._refresh();
         }
@@ -707,9 +706,9 @@ const TodoTxtButton = GObject.registerClass({
     }
 
     _installShortcuts() {
-        this._addKeyBinding(openKey, Lang.bind(this, function() {
+        this._addKeyBinding(openKey, () => {
             this.menu.open();
-        }));
+        });
     }
 
     onShortcutChanged() {
