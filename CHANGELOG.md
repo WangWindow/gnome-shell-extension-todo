@@ -1,5 +1,10 @@
 # Changelog
 
+# v36
+* Gnome 41 compatibility
+* Fix some deprecation warnings about St ContentLayout
+* Remove use of deprecated Lang module
+
 # v35
 * Make sure extension works on all versions of gnome 40
 
