@@ -16,7 +16,8 @@ const PopupMenu = imports.ui.popupMenu;
 const Shell = imports.gi.Shell;
 const St = imports.gi.St;
 
-const Extension = imports.misc.extensionUtils.getCurrentExtension();
+const ExtensionUtils = imports.misc.extensionUtils;
+const Extension = ExtensionUtils.getCurrentExtension();
 const Errors = Extension.imports.errors;
 const JsTextFile = Extension.imports.jsTextFile;
 const Message = Extension.imports.messageDialog.MessageDialog;
@@ -473,8 +474,7 @@ const TodoTxtButton = GObject.registerClass({
     }
 
     _launchPreferences() {
-        const runPrefs = `gnome-shell-extension-prefs ${Extension.metadata.uuid}`;
-        Main.Util.trySpawnCommandLine(runPrefs);
+        ExtensionUtils.openPrefs();
     }
 
     _getDefaultConfigPath() {
