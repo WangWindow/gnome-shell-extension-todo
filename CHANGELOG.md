@@ -1,5 +1,8 @@
 # Changelog
 
+# vxx
+* Allow pressing Escape to cancel task edit
+
 # v36
 * Gnome 41 compatibility
 * Fix some deprecation warnings about St ContentLayout
