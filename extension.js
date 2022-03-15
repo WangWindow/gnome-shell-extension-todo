@@ -6,13 +6,14 @@
 //
 // Licence: GPLv2+
 
-const Extension = imports.misc.extensionUtils.getCurrentExtension();
+const ExtensionUtils = imports.misc.extensionUtils;
+const Extension = ExtensionUtils.getCurrentExtension();
 const TodoTxtManager = Extension.imports.todoTxtManager;
 const Utils = Extension.imports.utils;
 
 /* exported init */
 function init(ignored_metadata) {
-    Utils.initTranslations(Extension);
+    ExtensionUtils.initTranslations();
     const logger = Utils.getDefaultLogger();
     return new TodoTxtManager.TodoTxtManager(logger);
 }

@@ -1,6 +1,5 @@
 const ByteArray = imports.byteArray;
-const {Gio, GLib} = imports.gi;
-const Gettext = imports.gettext;
+const Gio = imports.gi.Gio;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Logger = Extension.imports.third_party.logger.logger.Logger;
@@ -44,19 +43,6 @@ function getDefaultIfInvalid(object, defaultValue) {
         return defaultValue;
     }
     return object;
-}
-
-/* exported initTranslations */
-function initTranslations(extension) {
-    const localeDir = extension.dir.get_child('locale').get_path();
-
-    if (GLib.file_test(localeDir, GLib.FileTest.EXISTS)) {
-        // Extension installed in .local
-        Gettext.bindtextdomain('todotxt', localeDir);
-    } else {
-        // Extension installed system-wide
-        Gettext.bindtextdomain('todotxt', extension.metadata.locale);
-    }
 }
 
 /* exported getIconFromNames */
