@@ -1,7 +1,7 @@
 const GLib = imports.gi.GLib;
-const Gio = imports.gi.Gio;
 
-const Extension = imports.misc.extensionUtils.getCurrentExtension();
+const ExtensionUtils = imports.misc.extensionUtils;
+const Extension = ExtensionUtils.getCurrentExtension();
 const Errors = Extension.imports.errors;
 const File = Extension.imports.jsTextFile.JsTextFile;
 const Utils = Extension.imports.utils;
@@ -12,7 +12,6 @@ var Settings = class {
         const parameters = Object.assign({
             settingsFile: undefined,
             schema: null,
-            schemaDir: null,
             logger: null
         }, params);
         if (typeof parameters.logger == 'undefined' || parameters.logger === null) {
@@ -23,8 +22,7 @@ var Settings = class {
         }
         this._loadedSettings = Utils.getDefaultIfInvalid(this._jsonFileToDictionary(parameters.settingsFile), null);
         this._flatSettings = this._getFlatSettings();
-        this._settings = null,
-        this._createGioSettings(parameters.schema, parameters.schemaDir);
+        this._settings = ExtensionUtils.getSettings(parameters.schema);
         this._connectedSignals = [];
     }
 
@@ -41,30 +39,6 @@ var Settings = class {
             }
             throw err;
         }
-    }
-
-    _createGioSettings(schema, schemaDir) {
-        if (Utils.isValid(schemaDir)) {
-            schemaDir = Gio.File.new_for_path(schemaDir);
-        } else {
-            schemaDir = Extension.dir.get_child('schemas');
-        }
-        let schemaSource;
-        const GioSSS = Gio.SettingsSchemaSource;
-        if (schemaDir.query_exists(null)) {
-            schemaSource = GioSSS.new_from_directory(schemaDir.get_path(), GioSSS.get_default(), false);
-        } else {
-            schemaSource = GioSSS.get_default();
-        }
-        const schemaObj = schemaSource.lookup(schema, true);
-        if (!schemaObj) {
-            throw new Error(`Schema ${schema} could not be found for extension ${Extension.metadata.uuid
-            }. Please check your installation.`);
-        }
-
-        this._settings = new Gio.Settings({
-            settings_schema: schemaObj
-        });
     }
 
     _getFlatRecursive(toFlatten, resultDict) {
