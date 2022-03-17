@@ -46,7 +46,7 @@ const TodoTxtButton = GObject.registerClass({
     GTypeName: 'TodoTxtButton'
 }, class TodoTxtButton extends PanelMenu.Button {
 
-    _init(logger) {
+    _init() {
         super._init(St.Align.START, 'todo.txt', true);
         this.settings = null;
         this.autoarchive = false;
@@ -61,7 +61,7 @@ const TodoTxtButton = GObject.registerClass({
         this.keepOpenAfterNew = true;
         this.insertTaskAtTop = false;
         this.schema = schema;
-        this.logger = logger;
+        this.logger = Utils.getDefaultLogger();
         this._initSettings();
         this._loadSettings();
 
@@ -70,7 +70,7 @@ const TodoTxtButton = GObject.registerClass({
         this.decorator = new Decorator();
         this.decorator.logger = this.logger.flow;
 
-        this.popupMenu = new ScrollablePopupMenu(this, St.Align.START, St.Side.TOP, logger);
+        this.popupMenu = new ScrollablePopupMenu(this, St.Align.START, St.Side.TOP, this.logger);
         this.decorator.addLoggingToNamespace(this.popupMenu);
 
         this.setMenu(this.popupMenu);
