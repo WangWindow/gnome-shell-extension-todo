@@ -46,7 +46,7 @@ const TodoTxtButton = GObject.registerClass({
     GTypeName: 'TodoTxtButton'
 }, class TodoTxtButton extends PanelMenu.Button {
 
-    _init() {
+    _init(logger) {
         super._init(St.Align.START, 'todo.txt', true);
         this.settings = null;
         this.autoarchive = false;
@@ -61,7 +61,7 @@ const TodoTxtButton = GObject.registerClass({
         this.keepOpenAfterNew = true;
         this.insertTaskAtTop = false;
         this.schema = schema;
-        this.logger = Utils.getDefaultLogger();
+        this.logger = logger;
         this._initSettings();
         this._loadSettings();
 
@@ -70,7 +70,7 @@ const TodoTxtButton = GObject.registerClass({
         this.decorator = new Decorator();
         this.decorator.logger = this.logger.flow;
 
-        this.popupMenu = new ScrollablePopupMenu(this, St.Align.START, St.Side.TOP, this.logger);
+        this.popupMenu = new ScrollablePopupMenu(this, St.Align.START, St.Side.TOP, logger);
         this.decorator.addLoggingToNamespace(this.popupMenu);
 
         this.setMenu(this.popupMenu);
@@ -892,12 +892,13 @@ const TodoTxtButton = GObject.registerClass({
 
 /* exported TodoTxtManager */
 var TodoTxtManager = class TodoTxtManager {
-    constructor(logger) {
-        this.logger = logger;
+    constructor() {
         this._button = null;
+        this._logger = null;
     }
 
     enable() {
+        this.logger = Utils.getDefaultLogger();
         this._button = new TodoTxtButton(this.logger);
         const decorator = new Decorator();
         decorator.logger = this.logger.flow;
@@ -909,12 +910,15 @@ var TodoTxtManager = class TodoTxtManager {
     disable() {
         if (this._button !== null) {
             this._button.disable();
-            this._button.destroy();
-            this._button = null;
         }
+        this.destroy();
     }
 
     destroy() {
+        if (this.logger !== null) {
+            this._logger.destroy();
+            this._logger = null;
+        }
         if (this._button !== null) {
             this._button.destroy();
             this._button = null;

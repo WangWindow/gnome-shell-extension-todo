@@ -7,7 +7,8 @@
 // Licence: GPLv2+
 
 const ExtensionUtils = imports.misc.extensionUtils;
-const TodoTxtManager = ExtensionUtils.getCurrentExtension().imports.todoTxtManager;
+const Extension = ExtensionUtils.getCurrentExtension();
+const TodoTxtManager = Extension.imports.todoTxtManager;
 
 /* exported init */
 function init(ignored_metadata) {
