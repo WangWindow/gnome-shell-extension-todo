@@ -24,6 +24,7 @@ const Message = Extension.imports.messageDialog.MessageDialog;
 const MultiButtonDialog = Extension.imports.multiButtonDialog;
 const NewTaskEntry = Extension.imports.newTaskEntry;
 const OpenTextEditorEntry = Extension.imports.openTextEditorEntry;
+const OpenPreferencesEntry = Extension.imports.openPreferencesEntry;
 const ScrollablePopupMenu = Extension.imports.scrollablePopupMenu.ScrollablePopupMenu;
 const Settings = Extension.imports.settings.Settings;
 const Shared = Extension.imports.sharedConstants;
@@ -203,6 +204,7 @@ const TodoTxtButton = GObject.registerClass({
         this.orderByPriority = this.settings.get('order-by-priority');
         this.onlyShowPrioritiesAbove = this.settings.get('only-show-priority-above').trim().toUpperCase();
         this.showDoneTasks = this.settings.get('show-done');
+        this.showOpenPreferences = this.settings.get('show-open-preferences');
     }
 
     _connectSettingsSignals() {
@@ -240,6 +242,7 @@ const TodoTxtButton = GObject.registerClass({
         this.settings.registerForChange('order-by-priority', this.onParamChanged.bind(this));
         this.settings.registerForChange('only-show-priority-above', this.onParamChanged.bind(this));
         this.settings.registerForChange('show-done', this.onParamChanged.bind(this));
+        this.settings.registerForChange('show-open-preferences', this.onParamChanged.bind(this));
     }
 
     _loadExtensions() {
@@ -278,10 +281,6 @@ const TodoTxtButton = GObject.registerClass({
 
         this.topbar.update();
 
-        if (!this.showNewTaskEntry && !this.showOpenInTextEditor) {
-            return true;
-        }
-
         if (this.showNewTaskEntry) {
             let section = 'bottom';
             if (this.insertTaskAtTop === true) {
@@ -298,6 +297,10 @@ const TodoTxtButton = GObject.registerClass({
 
         if (this.showOpenInTextEditor) {
             this.menu.addToSection('bottom', new OpenTextEditorEntry.OpenTextEditorEntry(this));
+        }
+
+        if (this.showOpenPreferences) {
+            this.menu.addToSection('bottom', new OpenPreferencesEntry.OpenPreferencesEntry(this));
         }
 
         if (this.menu.isOpen) {

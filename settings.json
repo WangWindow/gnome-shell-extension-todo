@@ -319,6 +319,15 @@
                 "human_name":"Show 'open in text editor'",
                 "help":"Whether a menu element is shown to open the todo.txt file in the default text editor",
                 "level":"250"
+            },
+            "show-open-preferences":
+            {
+                "type": "boolean",
+                "default_value": "true",
+                "summary": "Whether 'open preferences' is shown",
+                "human_name":"Show 'open preferences'",
+                "help":"Whether a menu element is shown to open the extension's preferences",
+                "level":"100"
             }
         },
         "URL Color":
