@@ -1,8 +1,8 @@
 const Gtk = imports.gi.Gtk;
 
-const Extension = imports.misc.extensionUtils.getCurrentExtension();
+const ExtensionUtils = imports.misc.extensionUtils;
+const Extension = ExtensionUtils.getCurrentExtension();
 const Settings = Extension.imports.settings.Settings;
-const Utils = Extension.imports.utils;
 
 
 const schema = 'org.gnome.shell.extensions.TodoTxt';
@@ -172,7 +172,7 @@ var Prefs = class {
 
 /* exported init */
 function init() {
-    Utils.initTranslations(Extension);
+    ExtensionUtils.initTranslations();
 }
 
 /* exported buildPrefsWidget */
