@@ -1,0 +1,461 @@
+<?xml version='1.0' encoding='utf-8'?>
+<interface>
+  <object class="AdwPreferencesPage" id="general">
+    <property name="name">general</property>
+    <property name="title" translatable="yes">General</property>
+    <property name="icon-name">preferences-other-symbolic</property>
+    <child>
+      <object class="AdwPreferencesGroup" id="general-files">
+        <property name="title" translatable="yes">Files</property>
+        <child>
+          <object class="AdwActionRow" id="files-todotxt-location">
+            <property name="title" translatable="yes">Todo.txt location</property>
+            <property name="tooltip-text" translatable="yes">Location of the text file that contains the tasks in todo.txt syntax</property>
+            <property name="subtitle" />
+            <property name="activatable">True</property>
+            <child>
+              <object class="GtkImage" id="files-todotxt-location_image">
+                <property name="icon-name">document-open-symbolic</property>
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwActionRow" id="files-donetxt-location">
+            <property name="title" translatable="yes">Done.txt location</property>
+            <property name="tooltip-text" translatable="yes">Location of the text file that contains completed (archived) tasks</property>
+            <property name="subtitle" />
+            <property name="activatable">True</property>
+            <child>
+              <object class="GtkImage" id="files-donetxt-location_image">
+                <property name="icon-name">document-open-symbolic</property>
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="AdwPreferencesGroup" id="general-behavior">
+        <property name="title" translatable="yes">Behavior</property>
+        <child>
+          <object class="AdwActionRow" id="behavior-auto-archive">
+            <property name="title" translatable="yes">Auto-archive done tasks</property>
+            <property name="tooltip-text" translatable="yes">Whether completed tasks will be automatically archived (i.e. moved to the done.txt file)</property>
+            <property name="activatable-widget">behavior-auto-archive_switch</property>
+            <child>
+              <object class="GtkSwitch" id="behavior-auto-archive_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwActionRow" id="behavior-show-done">
+            <property name="title" translatable="yes">Show done tasks</property>
+            <property name="tooltip-text" translatable="yes">Whether completed tasks that are not archived will be shown</property>
+            <property name="activatable-widget">behavior-show-done_switch</property>
+            <child>
+              <object class="GtkSwitch" id="behavior-show-done_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwActionRow" id="behavior-add-creation-date">
+            <property name="title" translatable="yes">Auto-add creation date to new tasks</property>
+            <property name="tooltip-text" translatable="yes">Whether a creation date is automatically added to newly created tasks</property>
+            <property name="activatable-widget">behavior-add-creation-date_switch</property>
+            <child>
+              <object class="GtkSwitch" id="behavior-add-creation-date_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwComboRow" id="behavior-click-action">
+            <property name="title" translatable="yes">Action on clicking task</property>
+            <property name="tooltip-text" translatable="yes">What to do when a task is clicked</property>
+            <property name="model">
+              <object class="GtkStringList">
+                <items>
+                  <item translatable="yes">Edit task</item>
+                  <item translatable="yes">Mark task as done or archive task</item>
+                  <item translatable="yes">Nothing</item>
+                </items>
+              </object>
+            </property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwActionRow" id="behavior-confirm-delete">
+            <property name="title" translatable="yes">Confirm task deletion</property>
+            <property name="tooltip-text" translatable="yes">Whether a confirmation dialog is shown before deleting a task</property>
+            <property name="activatable-widget">behavior-confirm-delete_switch</property>
+            <child>
+              <object class="GtkSwitch" id="behavior-confirm-delete_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwActionRow" id="behavior-keep-open-after-new">
+            <property name="title" translatable="yes">Keep open menu after adding new task</property>
+            <property name="tooltip-text" translatable="yes">Keeps open the tasks menu after a new task is added. The new task entry will be focused</property>
+            <property name="activatable-widget">behavior-keep-open-after-new_switch</property>
+            <child>
+              <object class="GtkSwitch" id="behavior-keep-open-after-new_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwComboRow" id="behavior-task-insert-location">
+            <property name="title" translatable="yes">Location to insert new task</property>
+            <property name="tooltip-text" translatable="yes">Where in the text-file the new task will be added. Also moves insert box to the top of the interface.</property>
+            <property name="model">
+              <object class="GtkStringList">
+                <items>
+                  <item translatable="yes">Bottom of the file</item>
+                  <item translatable="yes">Top of the file</item>
+                </items>
+              </object>
+            </property>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="AdwPreferencesGroup" id="general-shortcuts">
+        <property name="title" translatable="yes">Shortcuts</property>
+      </object>
+    </child>
+    <child>
+      <object class="AdwPreferencesGroup" id="general-levels">
+        <property name="title" translatable="yes">Levels</property>
+        <child>
+          <object class="AdwComboRow" id="levels-debug-level">
+            <property name="title" translatable="yes">Debug level</property>
+            <property name="tooltip-text" translatable="yes">Level of debug information</property>
+            <property name="model">
+              <object class="GtkStringList">
+                <items>
+                  <item translatable="yes">Flow</item>
+                  <item translatable="yes">Debug</item>
+                  <item translatable="yes">Detail</item>
+                  <item translatable="yes">Info</item>
+                  <item translatable="yes">Warning</item>
+                  <item translatable="yes">Error</item>
+                </items>
+              </object>
+            </property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwComboRow" id="levels-settings-level">
+            <property name="title" translatable="yes">Settings level</property>
+            <property name="tooltip-text" translatable="yes">Level of settings that is shown</property>
+            <property name="model">
+              <object class="GtkStringList">
+                <items>
+                  <item translatable="yes">Basic</item>
+                  <item translatable="yes">Advanced</item>
+                  <item translatable="yes">Expert</item>
+                </items>
+              </object>
+            </property>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+  <object class="AdwPreferencesPage" id="display">
+    <property name="name">display</property>
+    <property name="title" translatable="yes">Display</property>
+    <property name="icon-name">applications-graphics-symbolic</property>
+    <child>
+      <object class="AdwPreferencesGroup" id="display-grouping">
+        <property name="title" translatable="yes">Grouping</property>
+        <child>
+          <object class="AdwComboRow" id="grouping-group-by">
+            <property name="title" translatable="yes">Group tasks by</property>
+            <property name="tooltip-text" translatable="yes">Tasks can be grouped together based on the selected property</property>
+            <property name="model">
+              <object class="GtkStringList">
+                <items>
+                  <item translatable="yes">No grouping</item>
+                  <item translatable="yes">Projects</item>
+                  <item translatable="yes">Contexts</item>
+                </items>
+              </object>
+            </property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwActionRow" id="grouping-group-ungrouped">
+            <property name="title" translatable="yes">Put ungrouped tasks in separate group</property>
+            <property name="tooltip-text" translatable="yes">Tasks that don't have the grouping priority can be put in a special 'ungrouped' group, or shown outside any groups</property>
+            <property name="activatable-widget">grouping-group-ungrouped_switch</property>
+            <child>
+              <object class="GtkSwitch" id="grouping-group-ungrouped_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwActionRow" id="grouping-show-number-of-group-elements">
+            <property name="title" translatable="yes">Show number of tasks in group</property>
+            <property name="tooltip-text" translatable="yes">The number of tasks in a subgroup can be shown in the interface</property>
+            <property name="activatable-widget">grouping-show-number-of-group-elements_switch</property>
+            <child>
+              <object class="GtkSwitch" id="grouping-show-number-of-group-elements_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="AdwPreferencesGroup" id="display-interface-elements">
+        <property name="title" translatable="yes">Interface elements</property>
+        <child>
+          <object class="AdwActionRow" id="interface-elements-show-done-or-archive-button">
+            <property name="title" translatable="yes">Show done/archive task button</property>
+            <property name="tooltip-text" translatable="yes">Whether a button is shown to mark active tasks as completed or to archive completed tasks, if auto-archive is off</property>
+            <property name="activatable-widget">interface-elements-show-done-or-archive-button_switch</property>
+            <child>
+              <object class="GtkSwitch" id="interface-elements-show-done-or-archive-button_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwActionRow" id="interface-elements-show-delete-button">
+            <property name="title" translatable="yes">Show delete task button</property>
+            <property name="tooltip-text" translatable="yes">Whether a button is shown to delete a task</property>
+            <property name="activatable-widget">interface-elements-show-delete-button_switch</property>
+            <child>
+              <object class="GtkSwitch" id="interface-elements-show-delete-button_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwActionRow" id="interface-elements-show-edit-button">
+            <property name="title" translatable="yes">Show edit task button</property>
+            <property name="tooltip-text" translatable="yes">Whether a button is shown to edit a task</property>
+            <property name="activatable-widget">interface-elements-show-edit-button_switch</property>
+            <child>
+              <object class="GtkSwitch" id="interface-elements-show-edit-button_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwActionRow" id="interface-elements-show-priority-buttons">
+            <property name="title" translatable="yes">Show change task priority buttons</property>
+            <property name="tooltip-text" translatable="yes">Whether arrows are shown to increase or decrease the task priority</property>
+            <property name="activatable-widget">interface-elements-show-priority-buttons_switch</property>
+            <child>
+              <object class="GtkSwitch" id="interface-elements-show-priority-buttons_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwActionRow" id="interface-elements-show-projects-label">
+            <property name="title" translatable="yes">Show projects</property>
+            <property name="tooltip-text" translatable="yes">Whether projects are shown in the interface (does not affect grouping)</property>
+            <property name="activatable-widget">interface-elements-show-projects-label_switch</property>
+            <child>
+              <object class="GtkSwitch" id="interface-elements-show-projects-label_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwActionRow" id="interface-elements-show-contexts-label">
+            <property name="title" translatable="yes">Show contexts</property>
+            <property name="tooltip-text" translatable="yes">Whether contexts are shown in the interface (does not affect grouping)</property>
+            <property name="activatable-widget">interface-elements-show-contexts-label_switch</property>
+            <child>
+              <object class="GtkSwitch" id="interface-elements-show-contexts-label_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwActionRow" id="interface-elements-show-new-task-entry">
+            <property name="title" translatable="yes">Show new task entry</property>
+            <property name="tooltip-text" translatable="yes">Whether an entry field is shown to create new tasks (new tasks can also be added by modifying the todo.txt file)</property>
+            <property name="activatable-widget">interface-elements-show-new-task-entry_switch</property>
+            <child>
+              <object class="GtkSwitch" id="interface-elements-show-new-task-entry_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwActionRow" id="interface-elements-show-open-in-text-editor">
+            <property name="title" translatable="yes">Show 'open in text editor'</property>
+            <property name="tooltip-text" translatable="yes">Whether a menu element is shown to open the todo.txt file in the default text editor</property>
+            <property name="activatable-widget">interface-elements-show-open-in-text-editor_switch</property>
+            <child>
+              <object class="GtkSwitch" id="interface-elements-show-open-in-text-editor_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwActionRow" id="interface-elements-show-open-preferences">
+            <property name="title" translatable="yes">Show 'open preferences'</property>
+            <property name="tooltip-text" translatable="yes">Whether a menu element is shown to open the extension's preferences</property>
+            <property name="activatable-widget">interface-elements-show-open-preferences_switch</property>
+            <child>
+              <object class="GtkSwitch" id="interface-elements-show-open-preferences_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="AdwPreferencesGroup" id="display-url-color">
+        <property name="title" translatable="yes">URL Color</property>
+        <child>
+          <object class="AdwComboRow" id="url-color-url-color">
+            <property name="title" translatable="yes">Color for detected URLs</property>
+            <property name="tooltip-text" translatable="yes">When URLs are detected in a task, they will be displayed in this color</property>
+            <property name="model">
+              <object class="GtkStringList">
+                <items>
+                  <item translatable="yes">Same as task</item>
+                  <item translatable="yes">Get color from theme</item>
+                  <item translatable="yes">Custom color</item>
+                </items>
+              </object>
+            </property>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="AdwPreferencesGroup" id="display-truncating">
+        <property name="title" translatable="yes">Truncating</property>
+        <child>
+          <object class="AdwActionRow" id="truncating-truncate-long-tasks">
+            <property name="title" translatable="yes">Truncate long tasks</property>
+            <property name="tooltip-text" translatable="yes">Whether long tasks are truncated if they exceed a specified width</property>
+            <property name="activatable-widget">truncating-truncate-long-tasks_switch</property>
+            <child>
+              <object class="GtkSwitch" id="truncating-truncate-long-tasks_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwComboRow" id="truncating-long-tasks-max-width">
+            <property name="title" translatable="yes">Maximum task width in pixels</property>
+            <property name="tooltip-text" translatable="yes">Tasks will be truncated to this width (specified in pixels) if truncating is enabled</property>
+            <property name="model">
+              <object class="GtkStringList">
+                <items />
+              </object>
+            </property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwComboRow" id="truncating-long-tasks-expansion-mode">
+            <property name="title" translatable="yes">Method to expand/contract truncated tasks</property>
+            <property name="tooltip-text" translatable="yes">The action that will initiate expansion and contraction of tasks</property>
+            <property name="model">
+              <object class="GtkStringList">
+                <items>
+                  <item translatable="yes">Scroll up/down to contract/expand</item>
+                  <item translatable="yes">Dedicated button</item>
+                  <item translatable="yes">Both</item>
+                </items>
+              </object>
+            </property>
+          </object>
+        </child>
+        <child>
+          <object class="AdwComboRow" id="truncating-long-tasks-ellipsize-mode">
+            <property name="title" translatable="yes">Location to truncate long tasks</property>
+            <property name="tooltip-text" translatable="yes">The location in the task text where the ellipsization will occur</property>
+            <property name="model">
+              <object class="GtkStringList">
+                <items>
+                  <item translatable="yes">Start</item>
+                  <item translatable="yes">Middle</item>
+                  <item translatable="yes">End</item>
+                </items>
+              </object>
+            </property>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child>
+      <object class="AdwPreferencesGroup" id="display-top-bar">
+        <property name="title" translatable="yes">Top Bar</property>
+        <child>
+          <object class="AdwActionRow" id="top-bar-show-status-icon">
+            <property name="title" translatable="yes">Show icon</property>
+            <property name="tooltip-text" translatable="yes">If this is true, an icon will be shown in the top bar</property>
+            <property name="activatable-widget">top-bar-show-status-icon_switch</property>
+            <child>
+              <object class="GtkSwitch" id="top-bar-show-status-icon_switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwComboRow" id="top-bar-hide-if-pattern-zero">
+            <property name="title" translatable="yes">Hide if pattern is zero</property>
+            <property name="tooltip-text" translatable="yes">If the specified pattern is zero, the elements specified here will be hidden</property>
+            <property name="model">
+              <object class="GtkStringList">
+                <items>
+                  <item translatable="yes">Nothing</item>
+                  <item translatable="yes">Text</item>
+                  <item translatable="yes">Icon</item>
+                  <item translatable="yes">Both</item>
+                </items>
+              </object>
+            </property>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+  <object class="AdwPreferencesPage" id="priorities">
+    <property name="name">priorities</property>
+    <property name="title" translatable="yes">Priorities</property>
+    <property name="icon-name">emblem-important-symbolic</property>
+  </object>
+  <object class="AdwPreferencesPage" id="extensions">
+    <property name="name">extensions</property>
+    <property name="title" translatable="yes">Extensions</property>
+    <property name="icon-name">applications-utilities-symbolic</property>
+  </object>
+</interface>

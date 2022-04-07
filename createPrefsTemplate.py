@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+import json
+import xml.etree.ElementTree as ET
+import sys
+
+
+def generate_id(name, parent_name):
+    return (parent_name + '-' + name).lower().replace(' ', '-')
+
+
+def set_row_texts(row, data):
+    row.find('./property[@name="title"]').text = data['human_name']
+    row.find('./property[@name="tooltip-text"]').text = data['help']
+
+
+def prepare_widget(widget, name, parent_name, data):
+    row = widget.find('./object[@id="widget-id"]')
+    row.set('id', generate_id(name, parent_name))
+    set_row_texts(row, data)
+
+
+def create_path_field(name, data, parent, parent_name):
+    widget = ET.parse('preferences/pathWidget.xml')
+    prepare_widget(widget, name, parent_name, data)
+
+    image = widget.find('./object/child/object[@id="image-id"]')
+    image.set('id', generate_id(name, parent_name) + '_image')
+
+    parent.append(widget.getroot())
+
+
+def create_boolean_field(name, data, parent, parent_name):
+    widget = ET.parse('preferences/booleanWidget.xml')
+    prepare_widget(widget, name, parent_name, data)
+
+    activatable_widget_name = generate_id(name, parent_name) + '_switch'
+    widget.find('./object/property[@name="activatable-widget"]').text = activatable_widget_name
+
+    widget.find('./object/child/object[@id="switch-id"]').set('id', activatable_widget_name)
+
+    parent.append(widget.getroot())
+
+
+def create_integer_field(name, data, parent, parent_name):
+    widget = ET.parse('preferences/integerWidget.xml')
+    prepare_widget(widget, name, parent_name, data)
+    items = widget.find('./object/property[@name="model"]/object/items')
+    if 'extra_params' in data and 'options' in data['extra_params']:
+        for item in data['extra_params']['options']:
+            ET.SubElement(items, 'item', {'translatable': 'yes'}).text = data['extra_params']['options'][item]
+
+    parent.append(widget.getroot())
+
+
+def create_setting(name, data, parent, parent_name):
+    if data['type'] == 'path':
+        create_path_field(name, data, parent, parent_name)
+    elif data['type'] == 'boolean':
+        create_boolean_field(name, data, parent, parent_name)
+    elif data['type'] == 'integer':
+        create_integer_field(name, data, parent, parent_name)
+    else:
+        print('Unhandled type: ' + data['type'], file=sys.stderr)
+
+
+def create_subcategory(name, data, parent, parent_name):
+    child = ET.SubElement(parent, 'child')
+    subcat = ET.SubElement(child, 'object', {'class': 'AdwPreferencesGroup', 'id': generate_id(name, parent_name)})
+    ET.SubElement(subcat, 'property', {'name': 'title', 'translatable': 'yes'}).text = name
+    for setting in [setting for setting in data if 'type' in data[setting] and data[setting]['type'] != 'subcategory']:
+        create_setting(setting, data[setting], subcat, name)
+
+
+def create_category(name, data, parent):
+    cat = ET.SubElement(parent, 'object', {'class': 'AdwPreferencesPage', 'id': name.lower().replace(' ', '-')})
+    ET.SubElement(cat, 'property', {'name': 'name'}).text = name.lower()
+    ET.SubElement(cat, 'property', {'name': 'title', 'translatable': 'yes'}).text = name
+    ET.SubElement(cat, 'property', {'name': 'icon-name'}).text = data['icon-name']
+    for subcategory in [subcat for subcat in data if 'type' in data[subcat] and data[subcat]['type'] == 'subcategory']:
+        create_subcategory(subcategory, data[subcategory], cat, name)
+
+
+with open('settings.json') as settings:
+    data = json.load(settings)
+
+template = ET.Element('interface')
+for category in [cat for cat in data if data[cat]['type'] == 'category']:
+    create_category(category, data[category], template)
+
+ET.indent(template)
+ET.ElementTree(template).write('prefs.xml', xml_declaration=True, encoding='utf-8')
