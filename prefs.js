@@ -4,6 +4,9 @@ const ExtensionUtils = imports.misc.extensionUtils;
 const Extension = ExtensionUtils.getCurrentExtension();
 const Settings = Extension.imports.settings.Settings;
 
+const Gettext = imports.gettext.domain('todotxt');
+const _ = Gettext.gettext;
+
 
 const schema = 'org.gnome.shell.extensions.TodoTxt';
 //
@@ -57,14 +60,58 @@ var Prefs = class {
         }
     }
 
+    _selectPath(entryTarget, title, setting) {
+        let dialogTitle = _("Select file");
+        if (title !== null) {
+            dialogTitle = title;
+        }
+        const chooser = new Gtk.FileChooserDialog({
+            title: dialogTitle,
+            action: Gtk.FileChooserAction.OPEN,
+            modal: true
+        });
+
+        chooser.add_button(_("Cancel"), Gtk.ResponseType.CANCEL);
+        chooser.add_button(_("Open"), Gtk.ResponseType.OK);
+        chooser.set_default_response(Gtk.ResponseType.OK);
+        chooser.connect('response', (dialog, response_id) => {
+            if (response_id === Gtk.ResponseType.OK) {
+                const file = dialog.get_file();
+                if (file) {
+                    log(`changing path ${setting} to ${file.get_path()}`);
+                    entryTarget.set_subtitle(file.get_path());
+                    this.settings.set(setting, file.get_path());
+                }
+            }
+            dialog.destroy();
+        });
+        chooser.show();
+    }
+
+    _connectPaths() {
+        for (const [path, ] of this.settings.getAll('path')) {
+            const row = this.builder.get_object(`${path}-path`);
+            if (row === null) {
+                log(`${path} not supported`);
+                continue;
+            }
+            row.connect('activated', (ignored_object) => {
+                this._selectPath(row, _(this.settings.getExtraParams(path)['description']), path);
+            });
+            row.set_subtitle(this.settings.get(path));
+        }
+    }
+
 
     fillPreferencesWindow(window) {
         const pages = ['general', 'display', 'priorities', 'extensions'];
         for (const page of pages) {
+            print (page);
             window.add(this.builder.get_object(`${page}-page`));
         }
         this._connectBooleans();
         this._connectIntegers();
+        this._connectPaths();
     }
 //
 //     _removeFromArray(array, toRemove) {
