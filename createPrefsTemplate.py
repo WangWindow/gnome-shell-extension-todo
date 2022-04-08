@@ -67,7 +67,8 @@ def create_subcategory(name, data, parent, parent_name):
     child = ET.SubElement(parent, 'child')
     subcat = ET.SubElement(child, 'object', {'class': 'AdwPreferencesGroup', 'id': generate_id(name, 'group')})
     ET.SubElement(subcat, 'property', {'name': 'title', 'translatable': 'yes'}).text = name
-    for setting in [setting for setting in data if 'type' in data[setting] and data[setting]['type'] != 'subcategory']:
+    for setting in [setting for setting in data if 'type' in data[setting] and data[setting]['type'] not in
+                    ['subcategory', 'subsection']]:
         create_setting(setting, data[setting], subcat, name)
 
 
@@ -76,7 +77,8 @@ def create_category(name, data, parent):
     ET.SubElement(cat, 'property', {'name': 'name'}).text = name.lower()
     ET.SubElement(cat, 'property', {'name': 'title', 'translatable': 'yes'}).text = name
     ET.SubElement(cat, 'property', {'name': 'icon-name'}).text = data['icon-name']
-    for subcategory in [subcat for subcat in data if 'type' in data[subcat] and data[subcat]['type'] == 'subcategory']:
+    for subcategory in [subcat for subcat in data if 'type' in data[subcat] and data[subcat]['type'] in ['subcategory',
+                                                                                                         'subsection']]:
         create_subcategory(subcategory, data[subcategory], cat, name)
 
 
