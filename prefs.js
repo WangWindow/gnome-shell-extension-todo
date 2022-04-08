@@ -42,12 +42,29 @@ var Prefs = class {
         }
     }
 
+    _connectIntegers() {
+        for (const [integer, ] of this.settings.getAll('integer')) {
+            const combo = this.builder.get_object(`${integer}-combo`);
+            if (combo === null) {
+                log(`${integer} not supported`);
+                continue;
+            }
+            combo.connect('notify::selected', (object) => {
+                log(`changing integer ${integer} to ${object.get_selected()}`);
+                this.settings.set(integer, object.get_selected());
+            });
+            combo.set_selected(this.settings.get(integer));
+        }
+    }
+
+
     fillPreferencesWindow(window) {
         const pages = ['general', 'display', 'priorities', 'extensions'];
         for (const page of pages) {
             window.add(this.builder.get_object(`${page}-page`));
         }
         this._connectBooleans();
+        this._connectIntegers();
     }
 //
 //     _removeFromArray(array, toRemove) {
