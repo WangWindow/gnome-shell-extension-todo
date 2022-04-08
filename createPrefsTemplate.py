@@ -13,41 +13,50 @@ def set_row_texts(row, data):
     row.find('./property[@name="tooltip-text"]').text = data['help']
 
 
-def prepare_widget(widget, name, widget_type, data):
+def create_widget(template, name, widget_type, data):
+    widget = ET.parse(template)
     row = widget.find('./object[@id="widget-id"]')
     row.set('id', generate_id(name, widget_type))
     set_row_texts(row, data)
+    return widget
 
 
 def create_path_field(name, data, parent):
-    widget = ET.parse('preferences/pathWidget.xml')
-    prepare_widget(widget, name, 'path', data)
+    widget = create_widget('preferences/pathWidget.xml', name, 'path', data)
 
-    image = widget.find('./object/child/object[@id="image-id"]')
-    image.set('id', generate_id(name, 'image'))
+    widget.find('.//object[@id="image-id"]').set('id', generate_id(name, 'image'))
 
     parent.append(widget.getroot())
 
 
 def create_boolean_field(name, data, parent):
-    widget = ET.parse('preferences/booleanWidget.xml')
-    prepare_widget(widget, name, 'row', data)
+    widget = create_widget('preferences/booleanWidget.xml', name, 'row', data)
 
     activatable_widget_name = generate_id(name, 'switch')
-    widget.find('./object/property[@name="activatable-widget"]').text = activatable_widget_name
+    widget.find('.//property[@name="activatable-widget"]').text = activatable_widget_name
 
-    widget.find('./object/child/object[@id="switch-id"]').set('id', activatable_widget_name)
+    widget.find('.//object[@id="switch-id"]').set('id', activatable_widget_name)
 
     parent.append(widget.getroot())
 
 
 def create_integer_field(name, data, parent):
-    widget = ET.parse('preferences/integerWidget.xml')
-    prepare_widget(widget, name, 'combo', data)
-    items = widget.find('./object/property[@name="model"]/object/items')
+    widget = create_widget('preferences/integerWidget.xml', name, 'combo', data)
+    items = widget.find('.//property[@name="model"]/object/items')
     if 'extra_params' in data and 'options' in data['extra_params']:
         for item in data['extra_params']['options']:
             ET.SubElement(items, 'item', {'translatable': 'yes'}).text = data['extra_params']['options'][item]
+
+    parent.append(widget.getroot())
+
+
+def create_string_field(name, data, parent):
+    widget = create_widget('preferences/stringWidget.xml', name, 'string', data)
+
+    activatable_widget_name = generate_id(name, 'entry')
+    widget.find('.//property[@name="activatable-widget"]').text = activatable_widget_name
+
+    widget.find('.//object[@id="entry-id"]').set('id', activatable_widget_name)
 
     parent.append(widget.getroot())
 
@@ -59,6 +68,8 @@ def create_setting(name, data, parent, parent_name):
         create_boolean_field(name, data, parent)
     elif data['type'] == 'integer':
         create_integer_field(name, data, parent)
+    elif data['type'] == 'string':
+        create_string_field(name, data, parent)
     else:
         print('Unhandled type: ' + data['type'], file=sys.stderr)
 

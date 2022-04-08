@@ -102,16 +102,38 @@ var Prefs = class {
         }
     }
 
+    _connectStrings() {
+        for (const [string, ] of this.settings.getAll('string')) {
+            const entry = this.builder.get_object(`${string}-entry`);
+            if (entry === null) {
+                log(`${string} not supported`);
+                continue;
+            }
+            const focusController = new Gtk.EventControllerFocus();
+            focusController.connect('leave', (ignored_object) => {
+                log(`Setting ${string} to ${entry.get_text()}`);
+                this.settings.set(string, entry.get_text());
+            });
+            entry.add_controller(focusController);
+
+            entry.connect('activate', (ignored_object) => {
+                log(`Setting ${string} to ${entry.get_text()}`);
+                this.settings.set(string, entry.get_text());
+            });
+            entry.set_text(this.settings.get(string));
+        }
+    }
+
 
     fillPreferencesWindow(window) {
         const pages = ['general', 'display', 'priorities', 'extensions'];
         for (const page of pages) {
-            print (page);
             window.add(this.builder.get_object(`${page}-page`));
         }
         this._connectBooleans();
         this._connectIntegers();
         this._connectPaths();
+        this._connectStrings();
     }
 //
 //     _removeFromArray(array, toRemove) {
