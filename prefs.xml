@@ -355,12 +355,12 @@
           </object>
         </child>
         <child>
-          <object class="AdwActionRow" id="custom-url-color-string">
+          <object class="AdwActionRow" id="custom-url-color-color">
             <property name="title" translatable="yes">Custom color for URLS</property>
             <property name="tooltip-text" translatable="yes">This color will be used for URLs if 'Custom color' was selected above</property>
-            <property name="activatable-widget">custom-url-color-entry</property>
+            <property name="activatable-widget">custom-url-color-color-button</property>
             <child>
-              <object class="GtkEntry" id="custom-url-color-entry">
+              <object class="GtkColorButton" id="custom-url-color-color-button">
                 <property name="valign">center</property>
               </object>
             </child>
@@ -381,17 +381,6 @@
                 <property name="valign">center</property>
               </object>
             </child>
-          </object>
-        </child>
-        <child>
-          <object class="AdwComboRow" id="long-tasks-max-width-combo">
-            <property name="title" translatable="yes">Maximum task width in pixels</property>
-            <property name="tooltip-text" translatable="yes">Tasks will be truncated to this width (specified in pixels) if truncating is enabled</property>
-            <property name="model">
-              <object class="GtkStringList">
-                <items />
-              </object>
-            </property>
           </object>
         </child>
         <child>

@@ -1,4 +1,4 @@
-const Gtk = imports.gi.Gtk;
+const { Gtk, Gdk } = imports.gi;
 
 const ExtensionUtils = imports.misc.extensionUtils;
 const Extension = ExtensionUtils.getCurrentExtension();
@@ -103,7 +103,10 @@ var Prefs = class {
     }
 
     _connectStrings() {
-        for (const [string, ] of this.settings.getAll('string')) {
+        for (const [string, data] of this.settings.getAll('string')) {
+            if (data['widget'] !== undefined) {
+                continue;
+            }
             const entry = this.builder.get_object(`${string}-entry`);
             if (entry === null) {
                 log(`${string} not supported`);
@@ -124,6 +127,29 @@ var Prefs = class {
         }
     }
 
+    _connectColors() {
+        for (const [string, data] of this.settings.getAll('string')) {
+            if (data['widget'] !== 'color') {
+                continue;
+            }
+
+            const button = this.builder.get_object(`${string}-color-button`);
+            if (button === null) {
+                log(`${string} not supported`);
+                continue;
+            }
+
+            const currentColor = new Gdk.RGBA();
+            currentColor.parse(this.settings.get(string));
+            button.set_rgba(currentColor);
+
+            button.connect('color-set', (ignored_object) => {
+                const color = button.get_rgba().to_string();
+                log(`Setting ${string} to ${color}`);
+                this.settings.set(string, color);
+            });
+        }
+    }
 
     fillPreferencesWindow(window) {
         const pages = ['general', 'display', 'priorities', 'extensions'];
@@ -134,6 +160,7 @@ var Prefs = class {
         this._connectIntegers();
         this._connectPaths();
         this._connectStrings();
+        this._connectColors();
     }
 //
 //     _removeFromArray(array, toRemove) {

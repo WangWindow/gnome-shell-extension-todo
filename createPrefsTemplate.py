@@ -61,8 +61,28 @@ def create_string_field(name, data, parent):
     parent.append(widget.getroot())
 
 
+def create_color_widget(name, data, parent):
+    widget = create_widget('preferences/colorWidget.xml', name, 'color', data)
+
+    activatable_widget_name = generate_id(name, 'color-button')
+    widget.find('.//property[@name="activatable-widget"]').text = activatable_widget_name
+
+    widget.find('.//object[@id="color-button-id"]').set('id', activatable_widget_name)
+
+    parent.append(widget.getroot())
+
+
+def create_custom_widget_field(name, data, parent):
+    if data['widget'] == 'color':
+        create_color_widget(name, data, parent)
+    else:
+        print('Unhandled custom widget: ' + data['widget'])
+
+
 def create_setting(name, data, parent, parent_name):
-    if data['type'] == 'path':
+    if 'widget' in data:
+        create_custom_widget_field(name, data, parent)
+    elif data['type'] == 'path':
         create_path_field(name, data, parent)
     elif data['type'] == 'boolean':
         create_boolean_field(name, data, parent)
