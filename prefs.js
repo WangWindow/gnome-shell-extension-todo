@@ -2,29 +2,53 @@ const Gtk = imports.gi.Gtk;
 
 const ExtensionUtils = imports.misc.extensionUtils;
 const Extension = ExtensionUtils.getCurrentExtension();
-// const Settings = Extension.imports.settings.Settings;
-//
-//
-// const schema = 'org.gnome.shell.extensions.TodoTxt';
+const Settings = Extension.imports.settings.Settings;
+
+
+const schema = 'org.gnome.shell.extensions.TodoTxt';
 //
 // const PAGE = 0;
 // const SECTION = 1;
 //
-// var Prefs = class {
-//
-//     constructor(schema) {
-//         const params = {
-//             settingsFile: `${Extension.path}/settings.json`,
-//             schema
-//         };
-//         this.hiddenTabs = [];
-//         this.hiddenSections = [];
-//         this.shownSections = [];
-//         this.shownTabs = [];
-//         this.settings = new Settings(params);
-//         this.creator = new Extension.imports.prefsCreator.PrefsCreator(this.settings);
-//     }
-//
+var Prefs = class {
+
+    constructor(schema) {
+        const params = {
+            settingsFile: `${Extension.path}/settings.json`,
+            schema
+        };
+        // this.hiddenTabs = [];
+        // this.hiddenSections = [];
+        // this.shownSections = [];
+        // this.shownTabs = [];
+        this.settings = new Settings(params);
+        this.builder = Gtk.Builder.new();
+        this.builder.add_from_file(`${Extension.path}/prefs.xml`);
+        // this.creator = new Extension.imports.prefsCreator.PrefsCreator(this.settings);
+    }
+
+    _connectBooleans() {
+        for (const [boolean, ] of this.settings.getAll('boolean')) {
+            const button = this.builder.get_object(`${boolean}-switch`);
+            if (button === null) {
+                log(`${boolean} not supported`);
+                continue;
+            }
+            button.connect('state-set', (object) => {
+                log(`changing boolean ${boolean} to ${object.active}`);
+                this.settings.set(boolean, object.active);
+            });
+            button.set_active(this.settings.get(boolean));
+        }
+    }
+
+    fillPreferencesWindow(window) {
+        const pages = ['general', 'display', 'priorities', 'extensions'];
+        for (const page of pages) {
+            window.add(this.builder.get_object(`${page}-page`));
+        }
+        this._connectBooleans();
+    }
 //
 //     _removeFromArray(array, toRemove) {
 //         for (const remove in toRemove) {
@@ -168,8 +192,8 @@ const Extension = ExtensionUtils.getCurrentExtension();
 //
 //         return this.frame;
 //     }
-// };
-//
+};
+
 /* exported init */
 function init() {
     ExtensionUtils.initTranslations();
@@ -186,10 +210,6 @@ function init() {
 
 /* exported fillPreferencesWindow */
 function fillPreferencesWindow(window) {
-    const builder = Gtk.Builder.new();
-    const pages = ['general', 'display', 'priorities', 'extensions'];
-    builder.add_from_file(`${Extension.path}/prefs.xml`);
-    for (const page of pages) {
-        window.add(builder.get_object(page));
-    }
+    const prefs = new Prefs(schema);
+    prefs.fillPreferencesWindow(window);
 }
