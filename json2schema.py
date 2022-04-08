@@ -16,6 +16,8 @@ def get_settings(json_dict):
     ''' Filters the json to only keep the settings '''
     settings = []
     for key, element in iteritems(json_dict):
+        if 'type' not in element:
+            continue
         if element['type'] == 'category':
             try:
                 del element['type']
