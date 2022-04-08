@@ -72,9 +72,29 @@ def create_color_widget(name, data, parent):
     parent.append(widget.getroot())
 
 
+def create_spin_widget(name, data, parent):
+    widget = create_widget('preferences/spinWidget.xml', name, 'spin', data)
+
+    adjustment_id = generate_id(name, 'adjustment')
+    widget.find('.//object[@id="spin-button-id"]/property[@name="adjustment"]').text = adjustment_id
+    widget.find('.//object[@id="spin-button-id"]').set('id', generate_id(name, 'spin-button'))
+
+    widget.find(
+        './/object[@id="adjustment-id"]/property[@name="lower"]').text = str(data['extra_params']['range']['min'])
+    widget.find(
+        './/object[@id="adjustment-id"]/property[@name="upper"]').text = str(data['extra_params']['range']['max'])
+    widget.find(
+        './/object[@id="adjustment-id"]/property[@name="step_increment"]').text = str(data['extra_params']['range']['step'])
+    widget.find('.//object[@id="adjustment-id"]').set('id', adjustment_id)
+
+    parent.append(widget.getroot())
+
+
 def create_custom_widget_field(name, data, parent):
     if data['widget'] == 'color':
         create_color_widget(name, data, parent)
+    elif data['widget'] == 'spin':
+        create_spin_widget(name, data, parent)
     else:
         print('Unhandled custom widget: ' + data['widget'])
 

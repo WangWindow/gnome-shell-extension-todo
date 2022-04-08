@@ -384,6 +384,24 @@
           </object>
         </child>
         <child>
+          <object class="AdwActionRow" id="long-tasks-max-width-spin">
+            <property name="title" translatable="yes">Maximum task width in pixels</property>
+            <property name="tooltip-text" translatable="yes">Tasks will be truncated to this width (specified in pixels) if truncating is enabled</property>
+            <child>
+              <object class="GtkAdjustment" id="long-tasks-max-width-adjustment">
+                <property name="lower">1</property>
+                <property name="upper">65535</property>
+                <property name="step_increment">1</property>
+              </object>
+              <object class="GtkSpinButton" id="long-tasks-max-width-spin-button">
+                <property name="valign">center</property>
+                <property name="snap_to_ticks">true</property>
+                <property name="adjustment">long-tasks-max-width-adjustment</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
           <object class="AdwComboRow" id="long-tasks-expansion-mode-combo">
             <property name="title" translatable="yes">Method to expand/contract truncated tasks</property>
             <property name="tooltip-text" translatable="yes">The action that will initiate expansion and contraction of tasks</property>

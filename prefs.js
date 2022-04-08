@@ -151,6 +151,27 @@ var Prefs = class {
         }
     }
 
+    _connectSpins() {
+        for (const [integer, data] of this.settings.getAll('integer')) {
+            if (data['widget'] !== 'spin') {
+                continue;
+            }
+
+            const button = this.builder.get_object(`${integer}-spin-button`);
+            if (button === null) {
+                log(`${integer} not supported`);
+                continue;
+            }
+
+            button.set_value(this.settings.get(integer));
+
+            button.connect('value-changed', (entry) => {
+                log(`Setting ${integer} to ${entry.get_value_as_int()}`);
+                this.settings.set(integer, entry.get_value_as_int());
+            });
+        }
+    }
+
     fillPreferencesWindow(window) {
         const pages = ['general', 'display', 'priorities', 'extensions'];
         for (const page of pages) {
@@ -161,6 +182,7 @@ var Prefs = class {
         this._connectPaths();
         this._connectStrings();
         this._connectColors();
+        this._connectSpins();
     }
 //
 //     _removeFromArray(array, toRemove) {
