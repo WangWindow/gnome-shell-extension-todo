@@ -4,8 +4,8 @@ import xml.etree.ElementTree as ET
 import sys
 
 
-def generate_id(name, parent_name):
-    return (parent_name + '-' + name).lower().replace(' ', '-')
+def generate_id(name, suffix):
+    return name.lower().replace(' ', '-') + "-" + suffix
 
 
 def set_row_texts(row, data):
@@ -13,27 +13,27 @@ def set_row_texts(row, data):
     row.find('./property[@name="tooltip-text"]').text = data['help']
 
 
-def prepare_widget(widget, name, parent_name, data):
+def prepare_widget(widget, name, widget_type, data):
     row = widget.find('./object[@id="widget-id"]')
-    row.set('id', generate_id(name, parent_name))
+    row.set('id', generate_id(name, widget_type))
     set_row_texts(row, data)
 
 
-def create_path_field(name, data, parent, parent_name):
+def create_path_field(name, data, parent):
     widget = ET.parse('preferences/pathWidget.xml')
-    prepare_widget(widget, name, parent_name, data)
+    prepare_widget(widget, name, 'path', data)
 
     image = widget.find('./object/child/object[@id="image-id"]')
-    image.set('id', generate_id(name, parent_name) + '_image')
+    image.set('id', generate_id(name, 'image'))
 
     parent.append(widget.getroot())
 
 
-def create_boolean_field(name, data, parent, parent_name):
+def create_boolean_field(name, data, parent):
     widget = ET.parse('preferences/booleanWidget.xml')
-    prepare_widget(widget, name, parent_name, data)
+    prepare_widget(widget, name, 'row', data)
 
-    activatable_widget_name = generate_id(name, parent_name) + '_switch'
+    activatable_widget_name = generate_id(name, 'switch')
     widget.find('./object/property[@name="activatable-widget"]').text = activatable_widget_name
 
     widget.find('./object/child/object[@id="switch-id"]').set('id', activatable_widget_name)
@@ -41,9 +41,9 @@ def create_boolean_field(name, data, parent, parent_name):
     parent.append(widget.getroot())
 
 
-def create_integer_field(name, data, parent, parent_name):
+def create_integer_field(name, data, parent):
     widget = ET.parse('preferences/integerWidget.xml')
-    prepare_widget(widget, name, parent_name, data)
+    prepare_widget(widget, name, 'combo', data)
     items = widget.find('./object/property[@name="model"]/object/items')
     if 'extra_params' in data and 'options' in data['extra_params']:
         for item in data['extra_params']['options']:
@@ -54,25 +54,25 @@ def create_integer_field(name, data, parent, parent_name):
 
 def create_setting(name, data, parent, parent_name):
     if data['type'] == 'path':
-        create_path_field(name, data, parent, parent_name)
+        create_path_field(name, data, parent)
     elif data['type'] == 'boolean':
-        create_boolean_field(name, data, parent, parent_name)
+        create_boolean_field(name, data, parent)
     elif data['type'] == 'integer':
-        create_integer_field(name, data, parent, parent_name)
+        create_integer_field(name, data, parent)
     else:
         print('Unhandled type: ' + data['type'], file=sys.stderr)
 
 
 def create_subcategory(name, data, parent, parent_name):
     child = ET.SubElement(parent, 'child')
-    subcat = ET.SubElement(child, 'object', {'class': 'AdwPreferencesGroup', 'id': generate_id(name, parent_name)})
+    subcat = ET.SubElement(child, 'object', {'class': 'AdwPreferencesGroup', 'id': generate_id(name, 'group')})
     ET.SubElement(subcat, 'property', {'name': 'title', 'translatable': 'yes'}).text = name
     for setting in [setting for setting in data if 'type' in data[setting] and data[setting]['type'] != 'subcategory']:
         create_setting(setting, data[setting], subcat, name)
 
 
 def create_category(name, data, parent):
-    cat = ET.SubElement(parent, 'object', {'class': 'AdwPreferencesPage', 'id': name.lower().replace(' ', '-')})
+    cat = ET.SubElement(parent, 'object', {'class': 'AdwPreferencesPage', 'id': generate_id(name, 'page')})
     ET.SubElement(cat, 'property', {'name': 'name'}).text = name.lower()
     ET.SubElement(cat, 'property', {'name': 'title', 'translatable': 'yes'}).text = name
     ET.SubElement(cat, 'property', {'name': 'icon-name'}).text = data['icon-name']
