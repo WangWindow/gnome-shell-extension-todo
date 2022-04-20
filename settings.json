@@ -125,14 +125,9 @@
                 "type": "shortcut",
                 "default_value": "['<Super>t']",
                 "summary":"Shortcut key to open the todo.txt extension and focus the new task entry field",
-                "level":"0",
-                "extra_params":
-                {
-                    "shortcuts":
-                    {
-                        "open-key":"Open task list"
-                    }
-                }
+                "human_name": "Open task list",
+                "help": "Keyboard shortcut to open the task list",
+                "level":"0"
             }
         },
         "Levels":

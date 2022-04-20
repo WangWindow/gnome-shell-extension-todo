@@ -3,6 +3,7 @@ const { Gtk, Gdk, Gio } = imports.gi;
 const ExtensionUtils = imports.misc.extensionUtils;
 const Extension = ExtensionUtils.getCurrentExtension();
 const Settings = Extension.imports.settings.Settings;
+const Utils = Extension.imports.utils;
 
 const Gettext = imports.gettext.domain('todotxt');
 const _ = Gettext.gettext;
@@ -192,6 +193,68 @@ var Prefs = class {
         }
     }
 
+    _connectShortcuts() {
+        this.builder.add_from_file(`${Extension.path}/preferences/shortcutEditor.xml`);
+        for (const [shortcut, ] of this.settings.getAll('shortcut')) {
+            const accelerator_label = this.builder.get_object(`${shortcut}-shortcut-accelerator-label`);
+            if (accelerator_label === null) {
+                log(`${shortcut} not supported`);
+                continue;
+            }
+
+            const row = this.builder.get_object(`${shortcut}-shortcut`);
+            if (row === null) {
+                log(`${shortcut} not supported`);
+                continue;
+            }
+
+            const currentSetting = this.settings.get(shortcut);
+            accelerator_label.set_text(currentSetting);
+            row.connect('activated', (ignored_object) => {
+                const dialog = this.builder.get_object('shortcut-editor-dialog');
+                const controller = this.builder.get_object('shortcut-editor-event-controller');
+                controller.connect('key-pressed', (widget, keyval, keycode, state) => {
+                    let mask = state & Gtk.accelerator_get_default_mod_mask();
+                    mask &= ~Gdk.ModifierType.LOCK_MASK;
+
+                    if (mask === 0 && keyval === Gdk.KEY_Escape) { // eslint-disable-line no-magic-numbers
+                        log(`${shortcut} not changed`);
+                        dialog.close();
+                        return Gdk.EVENT_STOP;
+                    }
+
+                    if (mask === 0 && keyval === Gdk.KEY_BackSpace) { // eslint-disable-line no-magic-numbers
+                        log(`${shortcut} cleared`);
+                        this.settings.set(shortcut, '');
+                        dialog.close();
+                        return Gdk.EVENT_STOP;
+                    }
+
+                    if (
+                        !Utils.isBindingValid({ mask, keycode, keyval }) ||
+                        !Utils.isAccelValid({ mask, keyval })
+                    ) {
+                        return Gdk.EVENT_STOP;
+                    }
+
+
+                    const keybinding = Gtk.accelerator_name_with_keycode(
+                        null,
+                        keyval,
+                        keycode,
+                        mask
+                    );
+                    log(`Setting ${shortcut} to ${keybinding}`);
+                    this.settings.set(shortcut, keybinding);
+                    accelerator_label.set_text(keybinding);
+                    dialog.close();
+                    return Gdk.EVENT_STOP;
+                });
+                dialog.present();
+            });
+        }
+    }
+
     fillPreferencesWindow(window) {
         const pages = ['general', 'display', 'priorities', 'extensions'];
         for (const page of pages) {
@@ -204,6 +267,7 @@ var Prefs = class {
         this._connectColors();
         this._connectSpins();
         this._connectHelps();
+        this._connectShortcuts();
     }
 //
 //     _removeFromArray(array, toRemove) {

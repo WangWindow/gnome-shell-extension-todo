@@ -110,6 +110,12 @@ def create_help_field(name, data, parent):
     parent.append(widget.getroot())
 
 
+def create_shortcut_field(name, data, parent):
+    widget = create_widget('preferences/shortcutWidget.xml', name, 'shortcut', data)
+    widget.find('.//object[@id="accelerator_label"]').set('id', generate_id(name, 'shortcut-accelerator-label'))
+    parent.append(widget.getroot())
+
+
 def create_setting(name, data, parent, parent_name):
     if 'widget' in data:
         create_custom_widget_field(name, data, parent)
@@ -123,6 +129,8 @@ def create_setting(name, data, parent, parent_name):
         create_string_field(name, data, parent)
     elif data['type'] == 'help':
         create_help_field(name, data, parent)
+    elif data['type'] == 'shortcut':
+        create_shortcut_field(name, data, parent)
     else:
         print('Unhandled type: ' + data['type'], file=sys.stderr)
 

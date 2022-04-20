@@ -87,6 +87,7 @@ Parts of this extension are based on:
 
 * [Todo list](https://extensions.gnome.org/extension/162/todo-list/) by bsaleil
 * [SettingsCenter](https://extensions.gnome.org/extension/341/settingscenter/) by Xes
+* [Night Theme Switcher](https://nightthemeswitcher.romainvigier.fr/) by Romain Vigier
 
 Additional code was contributed by:
 * Adam Schmalhofer
