@@ -436,6 +436,12 @@
     <child>
       <object class="AdwPreferencesGroup" id="top-bar-group">
         <property name="title" translatable="yes">Top Bar</property>
+        <property name="header-suffix">
+          <object class="GtkButton" id="help-templates-help-button">
+            <property name="valign">center</property>
+            <property name="icon-name">system-help-symbolic</property>
+          </object>
+        </property>
         <child>
           <object class="AdwActionRow" id="show-status-icon-row">
             <property name="title" translatable="yes">Show icon</property>

@@ -99,6 +99,17 @@ def create_custom_widget_field(name, data, parent):
         print('Unhandled custom widget: ' + data['widget'])
 
 
+def create_help_field(name, data, parent):
+    header_suffix = parent.find('.//property[@name="header-suffix"]')
+    if header_suffix:
+        raise OverflowError("{0} can only contain one help link".format(parent.find('./property[@name="title"]').text))
+
+    widget = ET.parse('preferences/helpWidget.xml')
+    button = widget.find('./object[@id="button-id"]')
+    button.set('id', generate_id(name, 'help-button'))
+    parent.append(widget.getroot())
+
+
 def create_setting(name, data, parent, parent_name):
     if 'widget' in data:
         create_custom_widget_field(name, data, parent)
@@ -110,6 +121,8 @@ def create_setting(name, data, parent, parent_name):
         create_integer_field(name, data, parent)
     elif data['type'] == 'string':
         create_string_field(name, data, parent)
+    elif data['type'] == 'help':
+        create_help_field(name, data, parent)
     else:
         print('Unhandled type: ' + data['type'], file=sys.stderr)
 

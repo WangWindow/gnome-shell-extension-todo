@@ -1,4 +1,4 @@
-const { Gtk, Gdk } = imports.gi;
+const { Gtk, Gdk, Gio } = imports.gi;
 
 const ExtensionUtils = imports.misc.extensionUtils;
 const Extension = ExtensionUtils.getCurrentExtension();
@@ -172,6 +172,26 @@ var Prefs = class {
         }
     }
 
+    _connectHelps() {
+        for (const [help, data] of this.settings.getAll('help')) {
+            const button = this.builder.get_object(`${help}-help-button`);
+            if (button === null) {
+                log(`${help} not supported`);
+                continue;
+            }
+
+            print(data);
+            if (data['url'] === null || data['url'] === undefined) {
+                log(`${help} has no url`);
+                continue;
+            }
+
+            button.connect('clicked', (ignored_object) => {
+                Gio.AppInfo.launch_default_for_uri_async(data['url'], null, null, null);
+            });
+        }
+    }
+
     fillPreferencesWindow(window) {
         const pages = ['general', 'display', 'priorities', 'extensions'];
         for (const page of pages) {
@@ -183,6 +203,7 @@ var Prefs = class {
         this._connectStrings();
         this._connectColors();
         this._connectSpins();
+        this._connectHelps();
     }
 //
 //     _removeFromArray(array, toRemove) {
