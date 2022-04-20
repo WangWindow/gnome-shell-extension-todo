@@ -115,19 +115,27 @@ def create_setting(name, data, parent, parent_name):
 
 
 def create_subcategory(name, data, parent, parent_name):
-    child = ET.SubElement(parent, 'child')
-    subcat = ET.SubElement(child, 'object', {'class': 'AdwPreferencesGroup', 'id': generate_id(name, 'group')})
-    ET.SubElement(subcat, 'property', {'name': 'title', 'translatable': 'yes'}).text = name
+    child = ET.parse('preferences/subcategoryWidget.xml').getroot()
+    subcat = child.find('.//object[@id="group-id"]')
+    subcat.find('./property[@name="title"]').text = name
+    subcat.set('id', generate_id(name, 'group'))
+
+    parent.append(child)
+
     for setting in [setting for setting in data if 'type' in data[setting] and data[setting]['type'] not in
                     ['subcategory', 'subsection']]:
         create_setting(setting, data[setting], subcat, name)
 
 
 def create_category(name, data, parent):
-    cat = ET.SubElement(parent, 'object', {'class': 'AdwPreferencesPage', 'id': generate_id(name, 'page')})
-    ET.SubElement(cat, 'property', {'name': 'name'}).text = name.lower()
-    ET.SubElement(cat, 'property', {'name': 'title', 'translatable': 'yes'}).text = name
-    ET.SubElement(cat, 'property', {'name': 'icon-name'}).text = data['icon-name']
+    cat = ET.parse('preferences/categoryWidget.xml').getroot()
+    cat.set('id', generate_id(name, 'page'))
+    cat.find('./property[@name="name"]').text = name.lower()
+    cat.find('./property[@name="title"]').text = name
+    cat.find('./property[@name="icon-name"]').text = data['icon-name']
+
+    parent.append(cat)
+
     for subcategory in [subcat for subcat in data if 'type' in data[subcat] and data[subcat]['type'] in ['subcategory',
                                                                                                          'subsection']]:
         create_subcategory(subcategory, data[subcategory], cat, name)
