@@ -439,7 +439,7 @@
             "long-tasks-ellipsize-mode":
             {
                 "type": "integer",
-                "default_value": "1",
+                "default_value": "2",
                 "summary": "How truncated tasks are ellipsized. Valid values: 0 (omit start characters), 1 (omit middle characters), 2 (omit end characters)",
                 "human_name":"Location to truncate long tasks",
                 "help":"The location in the task text where the ellipsization will occur",
