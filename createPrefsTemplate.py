@@ -166,6 +166,7 @@ with open('settings.json') as settings:
     data = json.load(settings)
 
 template = ET.Element('interface')
+template.set('domain', 'todotxt')
 for category in [cat for cat in data if data[cat]['type'] == 'category']:
     create_category(category, data[category], template)
 

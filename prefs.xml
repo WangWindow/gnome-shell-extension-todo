@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<interface>
+<interface domain="todotxt">
   <object class="AdwPreferencesPage" id="general-page">
     <property name="name">general</property>
     <property name="title" translatable="yes">General</property>
