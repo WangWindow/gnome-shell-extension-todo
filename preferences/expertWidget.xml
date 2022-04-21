@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<child>
+    <object class="AdwExpanderRow" id="group-expert-id">
+        <property name="title" translatable="yes">Expert</property>
+    </object>
+</child>
