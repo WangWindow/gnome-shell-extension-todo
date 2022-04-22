@@ -92,11 +92,12 @@ def create_spin_widget(name, data):
 
 def create_custom_widget_field(name, data):
     if data['widget'] == 'color':
-        create_color_widget(name, data)
+        return create_color_widget(name, data)
     elif data['widget'] == 'spin':
-        create_spin_widget(name, data)
+        return create_spin_widget(name, data)
     else:
         print('Unhandled custom widget: ' + data['widget'], file=sys.stderr)
+        return None
 
 
 def create_help_field(name, data, parent):

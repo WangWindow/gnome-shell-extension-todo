@@ -404,6 +404,18 @@
                 </property>
               </object>
             </child>
+            <child>
+              <object class="AdwActionRow" id="custom-url-color-color">
+                <property name="title" translatable="yes">Custom color for URLS</property>
+                <property name="tooltip-text" translatable="yes">This color will be used for URLs if 'Custom color' was selected above</property>
+                <property name="activatable-widget">custom-url-color-color-button</property>
+                <child>
+                  <object class="GtkColorButton" id="custom-url-color-color-button">
+                    <property name="valign">center</property>
+                  </object>
+                </child>
+              </object>
+            </child>
           </object>
         </child>
       </object>
@@ -444,6 +456,24 @@
             <child>
               <object class="AdwExpanderRow" id="truncating-group-expert">
                 <property name="title" translatable="yes">Expert</property>
+                <child>
+                  <object class="AdwActionRow" id="long-tasks-max-width-spin">
+                    <property name="title" translatable="yes">Maximum task width in pixels</property>
+                    <property name="tooltip-text" translatable="yes">Tasks will be truncated to this width (specified in pixels) if truncating is enabled</property>
+                    <child>
+                      <object class="GtkAdjustment" id="long-tasks-max-width-adjustment">
+                        <property name="lower">1</property>
+                        <property name="upper">65535</property>
+                        <property name="step_increment">1</property>
+                      </object>
+                      <object class="GtkSpinButton" id="long-tasks-max-width-spin-button">
+                        <property name="valign">center</property>
+                        <property name="snap_to_ticks">true</property>
+                        <property name="adjustment">long-tasks-max-width-adjustment</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
                 <child>
                   <object class="AdwComboRow" id="long-tasks-ellipsize-mode-combo">
                     <property name="title" translatable="yes">Location to truncate long tasks</property>
