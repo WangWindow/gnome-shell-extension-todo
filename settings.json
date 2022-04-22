@@ -31,6 +31,27 @@
                 {
                     "description": "Select location of done.txt file"
                 }
+            },
+            "debug-level":
+            {
+                "type": "integer",
+                "default_value": "250",
+                "summary": "Debug level. The lower this is, the more information will be shown. Valid values: 0 (flow), 50 (debug), 100 (detail), 150 (info), 200 (warning), 250 (error)",
+                "human_name":"Debug level",
+                "help":"Level of debug information",
+                "extra_params":
+                {
+                    "options":
+                    {
+                        "#SharedConstants.LOG_FLOW#":"Flow",
+                        "#SharedConstants.LOG_DEBUG#":"Debug",
+                        "#SharedConstants.LOG_DETAIL#":"Detail",
+                        "#SharedConstants.LOG_INFO#":"Info",
+                        "#SharedConstants.LOG_WARNING#":"Warning",
+                        "#SharedConstants.LOG_ERROR#":"Error"
+                    }
+                },
+                "level":"250"
             }
         },
         "Behavior":
@@ -127,49 +148,6 @@
                 "summary":"Shortcut key to open the todo.txt extension and focus the new task entry field",
                 "human_name": "Open task list",
                 "help": "Keyboard shortcut to open the task list",
-                "level":"0"
-            }
-        },
-        "Levels":
-        {
-            "type":"subcategory",
-            "debug-level":
-            {
-                "type": "integer",
-                "default_value": "250",
-                "summary": "Debug level. The lower this is, the more information will be shown. Valid values: 0 (flow), 50 (debug), 100 (detail), 150 (info), 200 (warning), 250 (error)",
-                "human_name":"Debug level",
-                "help":"Level of debug information",
-                "extra_params":
-                {
-                    "options":
-                    {
-                        "#SharedConstants.LOG_FLOW#":"Flow",
-                        "#SharedConstants.LOG_DEBUG#":"Debug",
-                        "#SharedConstants.LOG_DETAIL#":"Detail",
-                        "#SharedConstants.LOG_INFO#":"Info",
-                        "#SharedConstants.LOG_WARNING#":"Warning",
-                        "#SharedConstants.LOG_ERROR#":"Error"
-                    }
-                },
-                "level":"250"
-            },
-            "settings-level":
-            {
-                "type":"integer",
-                "default_value":"0",
-                "summary":"Settings level. Depending on this setting, more settings will be available. Valid values: 0 (basic), 100 (advanced), 250 (expert)",
-                "human_name": "Settings level",
-                "help":"Level of settings that is shown",
-                "extra_params":
-                {
-                    "options":
-                    {
-                        "#SharedConstants.SETTINGS_BASIC#":"Basic",
-                        "#SharedConstants.SETTINGS_ADVANCED#":"Advanced",
-                        "#SharedConstants.SETTINGS_EXPERT#":"Expert"
-                    }
-                },
                 "level":"0"
             }
         }

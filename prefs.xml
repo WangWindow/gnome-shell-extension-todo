@@ -35,6 +35,29 @@
             </child>
           </object>
         </child>
+        <child>
+          <object class="AdwExpanderRow" id="files-group-expert">
+            <property name="title" translatable="yes">Expert</property>
+            <child>
+              <object class="AdwComboRow" id="debug-level-combo">
+                <property name="title" translatable="yes">Debug level</property>
+                <property name="tooltip-text" translatable="yes">Level of debug information</property>
+                <property name="model">
+                  <object class="GtkStringList">
+                    <items>
+                      <item translatable="yes">Flow</item>
+                      <item translatable="yes">Debug</item>
+                      <item translatable="yes">Detail</item>
+                      <item translatable="yes">Info</item>
+                      <item translatable="yes">Warning</item>
+                      <item translatable="yes">Error</item>
+                    </items>
+                  </object>
+                </property>
+              </object>
+            </child>
+          </object>
+        </child>
       </object>
     </child>
     <child>
@@ -157,49 +180,6 @@
                 <style>
                   <class name="dim-label" />
                 </style>
-              </object>
-            </child>
-          </object>
-        </child>
-      </object>
-    </child>
-    <child>
-      <object class="AdwPreferencesGroup" id="levels-group">
-        <property name="title" translatable="yes">Levels</property>
-        <child>
-          <object class="AdwComboRow" id="settings-level-combo">
-            <property name="title" translatable="yes">Settings level</property>
-            <property name="tooltip-text" translatable="yes">Level of settings that is shown</property>
-            <property name="model">
-              <object class="GtkStringList">
-                <items>
-                  <item translatable="yes">Basic</item>
-                  <item translatable="yes">Advanced</item>
-                  <item translatable="yes">Expert</item>
-                </items>
-              </object>
-            </property>
-          </object>
-        </child>
-        <child>
-          <object class="AdwExpanderRow" id="levels-group-expert">
-            <property name="title" translatable="yes">Expert</property>
-            <child>
-              <object class="AdwComboRow" id="debug-level-combo">
-                <property name="title" translatable="yes">Debug level</property>
-                <property name="tooltip-text" translatable="yes">Level of debug information</property>
-                <property name="model">
-                  <object class="GtkStringList">
-                    <items>
-                      <item translatable="yes">Flow</item>
-                      <item translatable="yes">Debug</item>
-                      <item translatable="yes">Detail</item>
-                      <item translatable="yes">Info</item>
-                      <item translatable="yes">Warning</item>
-                      <item translatable="yes">Error</item>
-                    </items>
-                  </object>
-                </property>
               </object>
             </child>
           </object>
