@@ -112,12 +112,12 @@ var Settings = class {
                 const valueArray = valueObject.split('.');
                 let ctr = Extension.imports;
                 for (const element in valueArray) {
-                    if (Object.prototype.hasOwnProperty.call(valueArray,element)) {
+                    if (Object.prototype.hasOwnProperty.call(valueArray, element)) {
                         ctr = ctr[valueArray[element]];
                     }
                 }
                 for (const key in dictionary) {
-                    if (Object.prototype.hasOwnProperty.call(dictionary,key)) {
+                    if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
                         dictionary[key] = new ctr(dictionary[key]);
                     }
                 }
@@ -173,6 +173,9 @@ var Settings = class {
         if (this.getType(setting) === null) {
             return null;
         }
+        if (this.getType(setting) === 'help') {
+            return null;
+        }
         if (this._keyExistsInSchema(setting)) {
             return this._getFromSchema(setting);
         }
@@ -185,7 +188,7 @@ var Settings = class {
     }
 
     set(setting, value) {
-        this.logger.debug(`Setting ${setting} to ${value}`);
+        this.logger.info(`Setting ${this.getType(setting)} ${setting} to ${value}`);
 
         if (this.getType(setting) == 'boolean') {
             this._settings.set_boolean(setting, value);
@@ -218,7 +221,7 @@ var Settings = class {
                 const keyType = new GLib.VariantType(this.getSignature(setting)).element().key();
                 const dictToWrite = [];
                 for (const key in value) {
-                    if (Object.prototype.hasOwnProperty.call(value,key)) {
+                    if (Object.prototype.hasOwnProperty.call(value, key)) {
                         dictToWrite.push(GLib.Variant.new_dict_entry(new GLib.Variant(keyType.dup_string(),
                             key), value[key].toVariant()));
                     }
@@ -263,7 +266,7 @@ var Settings = class {
     }
 
     getCategory(name) {
-        const [setting, category, ] = this._recursiveSearch(name, this._loadedSettings);
+        const [setting, category,] = this._recursiveSearch(name, this._loadedSettings);
         if (!Utils.isValid(setting)) {
             return null;
         }
@@ -290,13 +293,13 @@ var Settings = class {
         const toReturn = [];
         const catArr = this._loadedSettings[category];
         for (const key in catArr) {
-            if (Object.prototype.hasOwnProperty.call(catArr,key)) {
+            if (Object.prototype.hasOwnProperty.call(catArr, key)) {
                 if (key == 'type') {
                     continue;
                 }
                 if (this._isSubcontainer(catArr[key])) {
                     for (const subkey in catArr[key]) {
-                        if (Object.prototype.hasOwnProperty.call(catArr[key],subkey)) {
+                        if (Object.prototype.hasOwnProperty.call(catArr[key], subkey)) {
                             if (subkey == 'type') {
                                 continue;
                             }
@@ -320,7 +323,7 @@ var Settings = class {
         }
         const toReturn = [];
         for (const key in this._loadedSettings[category][subcontainer]) {
-            if (Object.prototype.hasOwnProperty.call(this._loadedSettings[category][subcontainer],key)) {
+            if (Object.prototype.hasOwnProperty.call(this._loadedSettings[category][subcontainer], key)) {
                 if (key == 'type') {
                     continue;
                 }
@@ -331,9 +334,14 @@ var Settings = class {
     }
 
     getAll(type) {
+        let anyType = false;
+        if (!Utils.isValid(type)) {
+            anyType = true;
+            type = 'get_all';
+        }
         const toReturn = [];
         for (const setting in this._flatSettings) {
-            if (this.getType(setting) == type) {
+            if (this.getType(setting) == type || (anyType && this._isSetting(setting))) {
                 toReturn.push([setting, this._flatSettings[setting]]);
             }
         }
@@ -343,7 +351,7 @@ var Settings = class {
     getAllCategories() {
         const toReturn = [];
         for (const category in this.getAll('category')) {
-            if (Object.prototype.hasOwnProperty.call(this.getAll('category'),category)) {
+            if (Object.prototype.hasOwnProperty.call(this.getAll('category'), category)) {
                 const NAME = 0;
                 toReturn.push(this.getAll('category')[category][NAME]);
             }
@@ -354,7 +362,7 @@ var Settings = class {
     getAllSubContainers(category) {
         const toReturn = [];
         for (const element in this._loadedSettings[category]) {
-            if (Object.prototype.hasOwnProperty.call(this._loadedSettings[category],element)) {
+            if (Object.prototype.hasOwnProperty.call(this._loadedSettings[category], element)) {
                 if (element == 'type') {
                     continue;
                 }
@@ -415,7 +423,7 @@ var Settings = class {
         lastCategory = Utils.getDefaultIfInvalid(lastCategory, null);
         lastSubcontainer = Utils.getDefaultIfInvalid(lastSubcontainer, null);
         for (const element in haystack) {
-            if (Object.prototype.hasOwnProperty.call(haystack,element)) {
+            if (Object.prototype.hasOwnProperty.call(haystack, element)) {
                 let result = null;
                 if (this._isContainer(haystack[element])) {
                     if (this._isSubcontainer(haystack[element])) {
@@ -439,7 +447,7 @@ var Settings = class {
 
     _getSetting(name, inCategory) {
         const searchRoot = Utils.getFirstValidChild(this, [`_loadedSettings.${inCategory}`, '_loadedSettings']);
-        const [setting, ] = this._recursiveSearch(name, searchRoot);
+        const [setting,] = this._recursiveSearch(name, searchRoot);
         if (setting === null) {
             this.logger.info(`Non-existing setting requested: ${name}`);
         }
@@ -454,6 +462,10 @@ var Settings = class {
             }
         }
         return false;
+    }
+
+    _isSetting(name) {
+        return ['boolean', 'dictionary', 'integer', 'path', 'shortcut', 'string', 'help'].includes(this.getType(name));
     }
 };
 
