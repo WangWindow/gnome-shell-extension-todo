@@ -3,6 +3,7 @@ const { Gtk, Gdk, Gio } = imports.gi;
 const ExtensionUtils = imports.misc.extensionUtils;
 const Extension = ExtensionUtils.getCurrentExtension();
 const Settings = Extension.imports.settings.Settings;
+const Shared = Extension.imports.sharedConstants;
 const Utils = Extension.imports.utils;
 
 const Gettext = imports.gettext.domain('todotxt');
@@ -10,58 +11,147 @@ const _ = Gettext.gettext;
 
 
 const schema = 'org.gnome.shell.extensions.TodoTxt';
-//
-// const PAGE = 0;
-// const SECTION = 1;
-//
-var Prefs = class {
 
-    constructor(schema) {
-        const params = {
-            settingsFile: `${Extension.path}/settings.json`,
-            schema
-        };
-        // this.hiddenTabs = [];
-        // this.hiddenSections = [];
-        // this.shownSections = [];
-        // this.shownTabs = [];
-        this.settings = new Settings(params);
-        this.builder = Gtk.Builder.new();
-        this.builder.add_from_file(`${Extension.path}/prefs.xml`);
-        // this.creator = new Extension.imports.prefsCreator.PrefsCreator(this.settings);
+const SettingsType = class {
+    get_widget() {
+        return 'unknown';
     }
 
-    _connectBooleans() {
-        for (const [boolean, ] of this.settings.getAll('boolean')) {
-            const button = this.builder.get_object(`${boolean}-switch`);
-            if (button === null) {
-                log(`${boolean} not supported`);
-                continue;
-            }
-            button.connect('state-set', (object) => {
-                log(`changing boolean ${boolean} to ${object.active}`);
-                this.settings.set(boolean, object.active);
-            });
-            button.set_active(this.settings.get(boolean));
-        }
+    get_row() {
+        return this.get_widget();
     }
 
-    _connectIntegers() {
-        for (const [integer, ] of this.settings.getAll('integer')) {
-            const combo = this.builder.get_object(`${integer}-combo`);
-            if (combo === null) {
-                log(`${integer} not supported`);
-                continue;
-            }
-            combo.connect('notify::selected', (object) => {
-                log(`changing integer ${integer} to ${object.get_selected()}`);
-                this.settings.set(integer, object.get_selected());
-            });
-            combo.set_selected(this.settings.get(integer));
-        }
+    get_signal() {
+        return null;
     }
 
-    _selectPath(entryTarget, title, setting) {
+    get_value_from_widget(ignored_object) {
+        return null;
+    }
+
+    update_widget(ignored_widget, ignored_setting_value) {
+    }
+
+    validate(ignored_setting, ignored_setting_data) {
+        return [true, ''];
+    }
+
+    extra(ignored_params) {
+    }
+
+    additional_templates() {
+        return [];
+    }
+
+};
+
+const BooleanSetting = class extends SettingsType {
+    get_widget() {
+        return 'switch';
+    }
+
+    get_row() {
+        return 'row';
+    }
+
+    get_signal() {
+        return 'state-set';
+    }
+
+    get_value_from_widget(object) {
+        return object.active;
+    }
+
+    update_widget(widget, setting_value) {
+        widget.set_active(setting_value);
+    }
+};
+
+const IntegerSetting = class extends SettingsType {
+    get_widget() {
+        return 'combo';
+    }
+
+    get_signal() {
+        return 'notify::selected';
+    }
+
+    get_value_from_widget(object) {
+        return object.get_selected();
+    }
+
+    update_widget(widget, setting_value) {
+        widget.set_selected(setting_value);
+    }
+};
+
+const StringSetting = class extends SettingsType {
+    get_widget() {
+        return 'entry';
+    }
+
+    get_signal() {
+        return 'activate';
+    }
+
+    get_value_from_widget(object) {
+        return object.get_text();
+    }
+
+    update_widget(widget, setting_value) {
+        widget.set_text(setting_value);
+    }
+
+    extra(params) {
+        const focusController = new Gtk.EventControllerFocus();
+        focusController.connect('leave', (ignored_object) => {
+            params.settings.set(params.setting, this.get_value_from_widget(params.widget));
+            this.update_widget(params.widget, this.get_value_from_widget(params.widget));
+        });
+        params.widget.add_controller(focusController);
+    }
+};
+
+const ColorSetting = class extends SettingsType {
+    get_widget() {
+        return 'color-button';
+    }
+
+    get_signal() {
+        return 'color-set';
+    }
+
+    get_value_from_widget(object) {
+        return object.get_rgba().to_string();
+    }
+
+    update_widget(widget, setting_value) {
+        const currentColor = new Gdk.RGBA();
+        currentColor.parse(setting_value);
+        widget.set_rgba(currentColor);
+    }
+};
+
+const SpinSetting = class extends SettingsType {
+    get_widget() {
+        return 'spin-button';
+    }
+
+    get_signal() {
+        return 'value-changed';
+    }
+
+    get_value_from_widget(object) {
+        return object.get_value_as_int();
+    }
+
+    update_widget(widget, setting_value) {
+        widget.set_value(setting_value);
+    }
+};
+
+const PathSetting = class extends SettingsType {
+    _selectPath(entryTarget, title, setting, settings, prefsWindow) {
         let dialogTitle = _("Select file");
         if (title !== null) {
             dialogTitle = title;
@@ -69,7 +159,8 @@ var Prefs = class {
         const chooser = new Gtk.FileChooserDialog({
             title: dialogTitle,
             action: Gtk.FileChooserAction.OPEN,
-            modal: true
+            modal: true,
+            transient_for: prefsWindow
         });
 
         chooser.add_button(_("Cancel"), Gtk.ResponseType.CANCEL);
@@ -79,9 +170,8 @@ var Prefs = class {
             if (response_id === Gtk.ResponseType.OK) {
                 const file = dialog.get_file();
                 if (file) {
-                    log(`changing path ${setting} to ${file.get_path()}`);
                     entryTarget.set_subtitle(file.get_path());
-                    this.settings.set(setting, file.get_path());
+                    settings.set(setting, file.get_path());
                 }
             }
             dialog.destroy();
@@ -89,169 +179,302 @@ var Prefs = class {
         chooser.show();
     }
 
-    _connectPaths() {
-        for (const [path, ] of this.settings.getAll('path')) {
-            const row = this.builder.get_object(`${path}-path`);
-            if (row === null) {
-                log(`${path} not supported`);
-                continue;
+    get_widget() {
+        return 'path';
+    }
+
+    get_row() {
+        return this.get_widget();
+    }
+
+    get_signal() {
+        return null;
+    }
+
+    get_value_from_widget(ignored_object) {
+        return null;
+    }
+
+    update_widget(widget, setting_value) {
+        widget.set_subtitle(setting_value);
+    }
+
+    extra(params) {
+        params.widget.connect('activated', (ignored_object) => {
+            this._selectPath(params.widget, _(params.settings.getExtraParams(params.setting)['description']),
+                params.setting, params.settings, params.prefsWindow);
+        });
+    }
+};
+
+const HelpSetting = class extends SettingsType {
+    get_widget() {
+        return 'help-button';
+    }
+
+    get_row() {
+        return this.get_widget();
+    }
+
+    get_signal() {
+        return null;
+    }
+
+    get_value_from_widget(ignored_object) {
+        return null;
+    }
+
+    validate(setting, setting_data) {
+        if (setting_data['url'] === null || setting_data['url'] === undefined) {
+            return [false, `${setting} has no url`];
+        }
+        return [true, ''];
+    }
+
+    extra(params) {
+        params.widget.connect('clicked', (ignored_object) => {
+            Gio.AppInfo.launch_default_for_uri_async(params.setting_data['url'], null, null, null);
+        });
+    }
+};
+
+const ShortcutSetting = class extends SettingsType {
+    get_widget() {
+        return 'shortcut';
+    }
+
+    get_row() {
+        return this.get_widget();
+    }
+
+    extra(params) {
+        const accelerator_label = params.builder.get_object(`${params.setting}-shortcut-accelerator-label`);
+        if (accelerator_label === null) {
+            params.logger.error(`No accelerator_label for ${params.setting}`);
+            return;
+        }
+        accelerator_label.set_text(params.settings.get(params.setting));
+        params.widget.connect('activated', (ignored_object) => {
+            this._selectShortcut(params.setting, params.settings, accelerator_label, params.builder, params.logger);
+        });
+    }
+
+    additional_templates() {
+        return [`${Extension.path}/preferences/shortcutEditor.xml`];
+    }
+
+    _selectShortcut(shortcut, settings, label, builder, logger) {
+        const dialog = builder.get_object('shortcut-editor-dialog');
+        if (dialog === null) {
+            logger.error(`No dialog for ${shortcut}`);
+            return;
+        }
+        const controller = builder.get_object('shortcut-editor-event-controller');
+        if (controller === null) {
+            logger.error(`No controller for ${shortcut}`);
+            return;
+        }
+        const accelerator_label = builder.get_object(`${shortcut}-shortcut-accelerator-label`);
+        if (accelerator_label === null) {
+            logger.error(`No accelerator_label for ${shortcut}`);
+            return;
+        }
+        accelerator_label.set_text(settings.get(shortcut));
+        controller.connect('key-pressed', (widget, keyval, keycode, state) => {
+            let mask = state & Gtk.accelerator_get_default_mod_mask();
+            mask &= ~Gdk.ModifierType.LOCK_MASK;
+
+            if (mask === 0 && keyval === Gdk.KEY_Escape) { // eslint-disable-line no-magic-numbers
+                logger.info(`${shortcut} not changed`);
+                dialog.close();
+                return Gdk.EVENT_STOP;
             }
-            row.connect('activated', (ignored_object) => {
-                this._selectPath(row, _(this.settings.getExtraParams(path)['description']), path);
-            });
-            row.set_subtitle(this.settings.get(path));
+
+            if (mask === 0 && keyval === Gdk.KEY_BackSpace) { // eslint-disable-line no-magic-numbers
+                settings.set(shortcut, '');
+                label.set_text('');
+                dialog.close();
+                return Gdk.EVENT_STOP;
+            }
+
+            if (
+                !Utils.isBindingValid({ mask, keycode, keyval }) ||
+                !Utils.isAccelValid({ mask, keyval })
+            ) {
+                return Gdk.EVENT_STOP;
+            }
+
+
+            const keybinding = Gtk.accelerator_name_with_keycode(
+                null,
+                keyval,
+                keycode,
+                mask
+            );
+            settings.set(shortcut, keybinding);
+            label.set_text(keybinding);
+            dialog.close();
+            return Gdk.EVENT_STOP;
+        });
+        dialog.present();
+    }
+};
+
+var Prefs = class {
+
+    constructor(schema, prefsWindow) {
+        this.logger = Utils.getDefaultLogger();
+        this.logger.level = Shared.LOG_INFO;
+        const params = {
+            settingsFile: `${Extension.path}/settings.json`,
+            schema,
+            logger: this.logger
+        };
+
+        this.settings = new Settings(params);
+        this.builder = Gtk.Builder.new();
+        this.builder.add_from_file(`${Extension.path}/prefs.xml`);
+        this.window = prefsWindow;
+    }
+
+    _optionToInteger(option) {
+        const result = /^#(.*)#$/.exec(option);
+        if (result !== null) {
+            // eslint-disable-next-line no-magic-numbers
+            const importPath = result[1].charAt(0).toLowerCase() + result[1].substring(1);
+            const parts = importPath.split('.');
+            const FIRST_PART = 0;
+            let temp = Extension.imports[parts[FIRST_PART]];
+            for (let i = 1; i < parts.length; i++) {
+                temp = temp[parts[i]];
+            }
+            return parseInt(temp);
+        }
+        return parseInt(option);
+    }
+
+    _convertOptionArrayToIndexedArray(optionArray) {
+        const indexedOptions = {};
+        for (const option in optionArray) {
+            if (Object.prototype.hasOwnProperty.call(optionArray, option)) {
+                indexedOptions[this._optionToInteger(option)] = optionArray[option];
+            }
+        }
+        return indexedOptions;
+    }
+
+    _getSensitivityArrayFromData(data) {
+        if (!Utils.isChildValid(data, 'extra_params')) {
+            return null;
+        }
+        if (!Utils.isChildValid(data['extra_params'], 'sensitivity')) {
+            return null;
+        }
+        return data['extra_params']['sensitivity'];
+    }
+
+    _isSensitive(data) {
+        const sensitivityArray = this._getSensitivityArrayFromData(data);
+        if (sensitivityArray === null) {
+            return true;
+        }
+        for (const checkSetting in sensitivityArray) {
+            if (Object.prototype.hasOwnProperty.call(sensitivityArray, checkSetting)) {
+                let checkSettingArray = sensitivityArray[checkSetting];
+                if (this.settings.getType(checkSetting) == 'integer') {
+                    checkSettingArray = this._convertOptionArrayToIndexedArray(sensitivityArray[
+                        checkSetting]);
+                }
+                const currentCheckSettingValue = this.settings.get(checkSetting);
+                if (typeof checkSettingArray[currentCheckSettingValue] != 'undefined') {
+                    return checkSettingArray[currentCheckSettingValue];
+                }
+            }
+        }
+        return true;
+    }
+
+    _registerSensitivity(data, callback) {
+        const sensitivityArray = this._getSensitivityArrayFromData(data);
+        if (sensitivityArray === null) {
+            return;
+        }
+        for (const sensitivitySetting in sensitivityArray) {
+            if (Object.prototype.hasOwnProperty.call(sensitivityArray, sensitivitySetting)) {
+                this.settings.registerForChange(sensitivitySetting, callback);
+            }
         }
     }
 
-    _connectStrings() {
-        for (const [string, data] of this.settings.getAll('string')) {
-            if (data['widget'] !== undefined) {
-                continue;
+    _getType(data) {
+        if (Utils.isChildValid(data, 'widget')) {
+            if (data['widget'] == 'spin') {
+                return new SpinSetting();
             }
-            const entry = this.builder.get_object(`${string}-entry`);
-            if (entry === null) {
-                log(`${string} not supported`);
-                continue;
+            if (data['widget'] == 'color') {
+                return new ColorSetting();
             }
-            const focusController = new Gtk.EventControllerFocus();
-            focusController.connect('leave', (ignored_object) => {
-                log(`Setting ${string} to ${entry.get_text()}`);
-                this.settings.set(string, entry.get_text());
-            });
-            entry.add_controller(focusController);
-
-            entry.connect('activate', (ignored_object) => {
-                log(`Setting ${string} to ${entry.get_text()}`);
-                this.settings.set(string, entry.get_text());
-            });
-            entry.set_text(this.settings.get(string));
         }
+        if (data['type'] == 'boolean') {
+            return new BooleanSetting();
+        }
+        if (data['type'] == 'integer') {
+            return new IntegerSetting();
+        }
+        if (data['type'] == 'string') {
+            return new StringSetting();
+        }
+        if (data['type'] == 'path') {
+            return new PathSetting();
+        }
+        if (data['type'] == 'help') {
+            return new HelpSetting();
+        }
+        if (data['type'] == 'shortcut') {
+            return new ShortcutSetting();
+        }
+        return null;
     }
 
-    _connectColors() {
-        for (const [string, data] of this.settings.getAll('string')) {
-            if (data['widget'] !== 'color') {
+    _connectSettings() {
+        for (const [setting, data] of this.settings.getAll()) {
+            const type = this._getType(data);
+            if (type === null) {
+                this.logger.error(`No type for ${setting}`);
                 continue;
             }
-
-            const button = this.builder.get_object(`${string}-color-button`);
-            if (button === null) {
-                log(`${string} not supported`);
+            const [valid, error] = type.validate(setting, data);
+            if (!valid) {
+                this.logger.error(error);
                 continue;
             }
-
-            const currentColor = new Gdk.RGBA();
-            currentColor.parse(this.settings.get(string));
-            button.set_rgba(currentColor);
-
-            button.connect('color-set', (ignored_object) => {
-                const color = button.get_rgba().to_string();
-                log(`Setting ${string} to ${color}`);
-                this.settings.set(string, color);
-            });
-        }
-    }
-
-    _connectSpins() {
-        for (const [integer, data] of this.settings.getAll('integer')) {
-            if (data['widget'] !== 'spin') {
+            const widget = this.builder.get_object(`${setting}-${type.get_widget()}`);
+            if (widget === null) {
+                this.logger.error(`No widget for ${setting}`);
                 continue;
             }
-
-            const button = this.builder.get_object(`${integer}-spin-button`);
-            if (button === null) {
-                log(`${integer} not supported`);
-                continue;
+            for (const template of type.additional_templates()) {
+                this.builder.add_from_file(template);
             }
-
-            button.set_value(this.settings.get(integer));
-
-            button.connect('value-changed', (entry) => {
-                log(`Setting ${integer} to ${entry.get_value_as_int()}`);
-                this.settings.set(integer, entry.get_value_as_int());
-            });
-        }
-    }
-
-    _connectHelps() {
-        for (const [help, data] of this.settings.getAll('help')) {
-            const button = this.builder.get_object(`${help}-help-button`);
-            if (button === null) {
-                log(`${help} not supported`);
-                continue;
-            }
-
-            print(data);
-            if (data['url'] === null || data['url'] === undefined) {
-                log(`${help} has no url`);
-                continue;
-            }
-
-            button.connect('clicked', (ignored_object) => {
-                Gio.AppInfo.launch_default_for_uri_async(data['url'], null, null, null);
-            });
-        }
-    }
-
-    _connectShortcuts() {
-        this.builder.add_from_file(`${Extension.path}/preferences/shortcutEditor.xml`);
-        for (const [shortcut, ] of this.settings.getAll('shortcut')) {
-            const accelerator_label = this.builder.get_object(`${shortcut}-shortcut-accelerator-label`);
-            if (accelerator_label === null) {
-                log(`${shortcut} not supported`);
-                continue;
-            }
-
-            const row = this.builder.get_object(`${shortcut}-shortcut`);
-            if (row === null) {
-                log(`${shortcut} not supported`);
-                continue;
-            }
-
-            const currentSetting = this.settings.get(shortcut);
-            accelerator_label.set_text(currentSetting);
-            row.connect('activated', (ignored_object) => {
-                const dialog = this.builder.get_object('shortcut-editor-dialog');
-                const controller = this.builder.get_object('shortcut-editor-event-controller');
-                controller.connect('key-pressed', (widget, keyval, keycode, state) => {
-                    let mask = state & Gtk.accelerator_get_default_mod_mask();
-                    mask &= ~Gdk.ModifierType.LOCK_MASK;
-
-                    if (mask === 0 && keyval === Gdk.KEY_Escape) { // eslint-disable-line no-magic-numbers
-                        log(`${shortcut} not changed`);
-                        dialog.close();
-                        return Gdk.EVENT_STOP;
-                    }
-
-                    if (mask === 0 && keyval === Gdk.KEY_BackSpace) { // eslint-disable-line no-magic-numbers
-                        log(`${shortcut} cleared`);
-                        this.settings.set(shortcut, '');
-                        dialog.close();
-                        return Gdk.EVENT_STOP;
-                    }
-
-                    if (
-                        !Utils.isBindingValid({ mask, keycode, keyval }) ||
-                        !Utils.isAccelValid({ mask, keyval })
-                    ) {
-                        return Gdk.EVENT_STOP;
-                    }
-
-
-                    const keybinding = Gtk.accelerator_name_with_keycode(
-                        null,
-                        keyval,
-                        keycode,
-                        mask
-                    );
-                    log(`Setting ${shortcut} to ${keybinding}`);
-                    this.settings.set(shortcut, keybinding);
-                    accelerator_label.set_text(keybinding);
-                    dialog.close();
-                    return Gdk.EVENT_STOP;
+            if (type.get_signal() !== null) {
+                widget.connect(type.get_signal(), (object) => {
+                    this.settings.set(setting, type.get_value_from_widget(object));
                 });
-                dialog.present();
+            }
+            const params = {
+                widget,
+                setting,
+                settings: this.settings,
+                setting_data: data,
+                builder: this.builder,
+                prefsWindow: this.window
+            };
+            type.extra(params);
+            type.update_widget(widget, this.settings.get(setting));
+            this._registerSensitivity(data, () => {
+                this.builder.get_object(`${setting}-${type.get_row()}`).sensitive = this._isSensitive(data);
             });
+            this.builder.get_object(`${setting}-${type.get_row()}`).sensitive = this._isSensitive(data);
         }
     }
 
@@ -260,176 +483,18 @@ var Prefs = class {
         for (const page of pages) {
             window.add(this.builder.get_object(`${page}-page`));
         }
-        this._connectBooleans();
-        this._connectIntegers();
-        this._connectPaths();
-        this._connectStrings();
-        this._connectColors();
-        this._connectSpins();
-        this._connectHelps();
-        this._connectShortcuts();
+        this._connectSettings();
     }
-//
-//     _removeFromArray(array, toRemove) {
-//         for (const remove in toRemove) {
-//             if (Object.prototype.hasOwnProperty.call(toRemove,remove)) {
-//                 const index = array.indexOf(toRemove[remove]);
-//                 const NOT_FOUND = -1;
-//                 const NUMBER_OF_ITEMS_TO_REMOVE = 1;
-//                 if (index > NOT_FOUND) {
-//                     array.splice(index, NUMBER_OF_ITEMS_TO_REMOVE);
-//                 }
-//             }
-//         }
-//     }
-//
-//     _showHiddenSectionsIfApplicable() {
-//         let updated = false;
-//         const removeMe = [];
-//         for (const section in this.hiddenSections) {
-//             if (this.hiddenSections[section][SECTION].isVisible()) {
-//                 this.hiddenSections[section][PAGE].add(this.hiddenSections[section][SECTION]);
-//                 updated = true;
-//                 removeMe.push(this.hiddenSections[section]);
-//                 this.shownSections.push(this.hiddenSections[section]);
-//             }
-//         }
-//         this._removeFromArray(this.hiddenSections, removeMe);
-//         return updated;
-//     }
-//
-//     _showHiddenCategoriesIfApplicable() {
-//         let updated = false;
-//         const removeMe = [];
-//         for (const category in this.hiddenTabs) {
-//             if (this.hiddenTabs[category].isVisible()) {
-//                 this.notebook.append_page(this.hiddenTabs[category], this.hiddenTabs[category].getTitle());
-//                 updated = true;
-//                 removeMe.push(this.hiddenTabs[category]);
-//                 this.shownTabs.push(this.hiddenTabs[category]);
-//             }
-//         }
-//         this._removeFromArray(this.hiddenTabs, removeMe);
-//         return updated;
-//     }
-//
-//     _hideSectionsIfApplicable() {
-//         let updated = false;
-//         const removeMe = [];
-//         for (const section in this.shownSections) {
-//             if (Object.prototype.hasOwnProperty.call(this.shownSections,section)) {
-//                 if (this.shownSections[section][SECTION].isVisible() === false) {
-//                     log(`FOO: ${this.shownSections[section][SECTION]}`);
-//                     this.shownSections[section][PAGE].remove(this.shownSections[section][SECTION]);
-//                     updated = true;
-//                     removeMe.push(this.shownSections[section]);
-//                     this.hiddenSections.push(this.shownSections[section]);
-//                 }
-//             }
-//         }
-//         this._removeFromArray(this.shownSections, removeMe);
-//         return updated;
-//     }
-//
-//     _hideCategoriesIfApplicable() {
-//         let updated = false;
-//         const removeMe = [];
-//         for (const category in this.shownTabs) {
-//             if (Object.prototype.hasOwnProperty.call(this.shownTabs,category)) {
-//                 if (this.shownTabs[category].isVisible() === false) {
-//                     const page = this.notebook.page_num(this.shownTabs[category]);
-//                     this.notebook.remove_page(page);
-//                     updated = true;
-//                     removeMe.push(this.shownTabs[category]);
-//                     this.hiddenTabs.push(this.shownTabs[category]);
-//                 }
-//             }
-//         }
-//         this._removeFromArray(this.shownTabs, removeMe);
-//         return updated;
-//     }
-//
-//
-//     _visibilityHasChanged() {
-//         this._showHiddenSectionsIfApplicable();
-//         this._hideSectionsIfApplicable();
-//         this._showHiddenCategoriesIfApplicable();
-//         this._hideCategoriesIfApplicable();
-//     }
-//
-//     buildSubCategorySection(category, subcategory) {
-//         const section = this.creator.getSubCategoryWidget(category, subcategory);
-//         const allInSubContainer = this.settings.getAllInSubcontainer(category, subcategory);
-//         for (const setting in allInSubContainer) {
-//             if (Object.prototype.hasOwnProperty.call(allInSubContainer,setting)) {
-//                 const SETTING_NAME = 0;
-//                 const widget = this.creator.getWidget(allInSubContainer[setting][SETTING_NAME]);
-//                 section.add(widget);
-//                 if (widget !== null) {
-//                     widget.connect('visibility-changed', () => this._visibilityHasChanged());
-//                 }
-//             }
-//         }
-//         return section;
-//     }
-//
-//     buildCategoryTab(category) {
-//         const page = this.creator.getCategoryWidget(category);
-//         const allSubContainers = this.settings.getAllSubContainers(category);
-//         for (const subCategory in allSubContainers) {
-//             if (Object.prototype.hasOwnProperty.call(allSubContainers,subCategory)) {
-//                 const section = this.buildSubCategorySection(category, allSubContainers[subCategory]);
-//                 if (section.isVisible()) {
-//                     page.add(section);
-//                     this.shownSections.push([page, section]);
-//                 } else {
-//                     this.hiddenSections.push([page, section]);
-//                 }
-//             }
-//         }
-//         return page;
-//     }
-//
-//     buildPrefsWidget() {
-//         this.notebook = new Gtk.Notebook();
-//         this.notebook.set_tab_pos(Gtk.PositionType.TOP);
-//         const allCategories = this.settings.getAllCategories();
-//         for (const category in allCategories) {
-//             if (Object.prototype.hasOwnProperty.call(allCategories,category)) {
-//                 const tab = this.buildCategoryTab(allCategories[category]);
-//                 if (tab.isVisible()) {
-//                     this.notebook.append_page(tab, tab.getTitle());
-//                 } else {
-//                     this.hiddenTabs.push(tab);
-//                 }
-//             }
-//         }
-//         this.frame = new Gtk.Box({
-//             orientation: Gtk.Orientation.VERTICAL
-//         });
-//
-//         this.frame.append(this.notebook);
-//
-//         return this.frame;
-//     }
 };
 
 /* exported init */
 function init() {
     ExtensionUtils.initTranslations();
 }
-//
-// /* exported buildPrefsWidget */
-// function buildPrefsWidget() {
-//     const prefs = new Prefs(schema);
-//     return prefs.buildPrefsWidget();
-// }
-//
-// /* vi: set expandtab tabstop=4 shiftwidth=4: */
-//
 
 /* exported fillPreferencesWindow */
 function fillPreferencesWindow(window) {
-    const prefs = new Prefs(schema);
+    const prefs = new Prefs(schema, window);
     prefs.fillPreferencesWindow(window);
 }
+/* vi: set expandtab tabstop=4 shiftwidth=4: */
