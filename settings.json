@@ -95,8 +95,8 @@
                 {
                     "options":
                     {
-                        "#SharedConstants.CLICK_ACTION_EDIT#":"Edit task",
-                        "#SharedConstants.CLICK_ACTION_DONE#":"Mark task as done or archive task",
+                        "#SharedConstants.CLICK_ACTION_EDIT#":"Edit",
+                        "#SharedConstants.CLICK_ACTION_DONE#":"Mark as done or archive",
                         "#SharedConstants.CLICK_ACTION_NONE#":"Nothing"
                     }
                 },
@@ -399,7 +399,7 @@
                 {
                     "options":
                     {
-                        "#SharedConstants.TASK_EXPAND_SCROLL#":"Scroll up/down to contract/expand",
+                        "#SharedConstants.TASK_EXPAND_SCROLL#":"Scroll up/down",
                         "#SharedConstants.TASK_EXPAND_BUTTON#":"Dedicated button",
                         "#SharedConstants.TASK_EXPAND_BOTH#":"Both"
                     },

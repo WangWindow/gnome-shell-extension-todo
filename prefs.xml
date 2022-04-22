@@ -150,8 +150,8 @@
                     <property name="model">
                       <object class="GtkStringList">
                         <items>
-                          <item translatable="yes">Edit task</item>
-                          <item translatable="yes">Mark task as done or archive task</item>
+                          <item translatable="yes">Edit</item>
+                          <item translatable="yes">Mark as done or archive</item>
                           <item translatable="yes">Nothing</item>
                         </items>
                       </object>
@@ -425,7 +425,7 @@
                 <property name="model">
                   <object class="GtkStringList">
                     <items>
-                      <item translatable="yes">Scroll up/down to contract/expand</item>
+                      <item translatable="yes">Scroll up/down</item>
                       <item translatable="yes">Dedicated button</item>
                       <item translatable="yes">Both</item>
                     </items>
