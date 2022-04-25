@@ -901,10 +901,10 @@ var TodoTxtManager = class TodoTxtManager {
     }
 
     enable() {
-        this.logger = Utils.getDefaultLogger();
-        this._button = new TodoTxtButton(this.logger);
+        this._logger = Utils.getDefaultLogger();
+        this._button = new TodoTxtButton(this._logger);
         const decorator = new Decorator();
-        decorator.logger = this.logger.flow;
+        decorator.logger = this._logger.flow;
         decorator.addLoggingToNamespace(this._button);
         Main.panel.addToStatusArea('todoTxt', this._button);
         this._button.enable();
@@ -918,7 +918,7 @@ var TodoTxtManager = class TodoTxtManager {
     }
 
     destroy() {
-        if (this.logger !== null) {
+        if (this._logger !== null) {
             this._logger.destroy();
             this._logger = null;
         }
