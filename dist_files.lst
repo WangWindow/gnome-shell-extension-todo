@@ -68,7 +68,7 @@ prefs.js
 schemas/
 schemas/gschemas.compiled
 schemas/org.gnome.shell.extensions.TodoTxt.gschema.xml
-scrollablePopupMenu.js
+libs/scrollablePopupMenu.js
 settings.json
 stylesheet.css
 third_party/jsTodoTxt/LICENSE
