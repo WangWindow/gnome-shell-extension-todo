@@ -9,9 +9,9 @@ const Message = Me.imports.libs.messageDialog.MessageDialog;
 /* exported OpenTextEditorEntry */
 var OpenTextEditorEntry = GObject.registerClass({
     GTypeName: 'OpenTextEditorEntry'
-}, class extends PopupMenu.PopupMenuItem {
+}, class extends PopupMenu.PopupImageMenuItem {
     _init(data, params) {
-        super._init(_("Open todo.txt file in text editor"), params);
+        super._init(_("Open todo.txt file in text editor"), 'editor-symbolic', params);
         this.connect('activate', (object, event) => {
             try {
                 const CURRENT_WORKSPACE = -1;
