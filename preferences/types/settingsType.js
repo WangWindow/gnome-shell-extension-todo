@@ -1,6 +1,6 @@
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Types = Extension.imports.preferences.types;
-const Utils = Extension.imports.utils;
+const Utils = Extension.imports.libs.utils;
 
 /* exported SettingsType */
 var SettingsType = class {

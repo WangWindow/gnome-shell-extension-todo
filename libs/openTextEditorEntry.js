@@ -4,7 +4,7 @@ const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
 
 const Me = imports.misc.extensionUtils.getCurrentExtension();
-const Message = Me.imports.messageDialog.MessageDialog;
+const Message = Me.imports.libs.messageDialog.MessageDialog;
 
 /* exported OpenTextEditorEntry */
 var OpenTextEditorEntry = GObject.registerClass({

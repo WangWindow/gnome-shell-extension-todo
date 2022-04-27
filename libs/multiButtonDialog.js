@@ -1,6 +1,6 @@
 const ModalDialog = imports.ui.modalDialog;
 const {St, GObject} = imports.gi;
-const valueOrDefault = imports.misc.extensionUtils.getCurrentExtension().imports.utils.getDefaultIfInvalid;
+const valueOrDefault = imports.misc.extensionUtils.getCurrentExtension().imports.libs.utils.getDefaultIfInvalid;
 
 /* exported ButtonMapping */
 var ButtonMapping = class {

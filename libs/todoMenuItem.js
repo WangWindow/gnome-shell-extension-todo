@@ -5,9 +5,9 @@ const PopupMenu = imports.ui.popupMenu;
 const GrabHelper = imports.ui.grabHelper;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const Shared = Extension.imports.sharedConstants;
-const UrlHighlighter = Extension.imports.urlHighlighter;
-const Utils = Extension.imports.utils;
+const Shared = Extension.imports.libs.sharedConstants;
+const UrlHighlighter = Extension.imports.libs.urlHighlighter;
+const Utils = Extension.imports.libs.utils;
 
 const Third = Extension.imports.third_party;
 const JsTodo = Third.jsTodoTxt.jsTodoTxt;

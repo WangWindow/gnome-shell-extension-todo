@@ -2,9 +2,9 @@ const { Gdk, Gio, GObject, Gtk } = imports.gi;
 
 const ExtensionUtils = imports.misc.extensionUtils;
 const Extension = ExtensionUtils.getCurrentExtension();
-const Markup = Extension.imports.markup.Markup;
+const Markup = Extension.imports.libs.markup.Markup;
 const SettingsType = Extension.imports.preferences.types.settingsType.SettingsType;
-const Utils = Extension.imports.utils;
+const Utils = Extension.imports.libs.utils;
 
 const Gettext = imports.gettext.domain('todotxt');
 const _ = Gettext.gettext;

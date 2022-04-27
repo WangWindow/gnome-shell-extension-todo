@@ -2,8 +2,8 @@ const GLib = imports.gi.GLib;
 const Gio = imports.gi.Gio;
 
 const Me = imports.misc.extensionUtils.getCurrentExtension();
-const Errors = Me.imports.errors;
-const Utils = Me.imports.utils;
+const Errors = Me.imports.libs.errors;
+const Utils = Me.imports.libs.utils;
 
 const LINE_NOT_FOUND = -1;
 

@@ -4,7 +4,7 @@ const GLib = imports.gi.GLib;
 const Gio = imports.gi.Gio;
 const Helper = imports.spec.lib.utest_helpers;
 const Params = imports.misc.params;
-const Settings = imports.settings.Settings;
+const Settings = imports.libs.settings.Settings;
 
 /* eslint-disable no-magic-numbers */
 describe('settings', () => {

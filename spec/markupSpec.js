@@ -1,6 +1,6 @@
 const GLib = imports.gi.GLib;
 const Gdk = imports.gi.Gdk;
-const Markup = imports.markup;
+const Markup = imports.libs.markup;
 
 /* eslint-disable no-magic-numbers */
 describe('markup', () => {

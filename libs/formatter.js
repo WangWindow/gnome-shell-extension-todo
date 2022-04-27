@@ -1,8 +1,8 @@
 const Params = imports.misc.params;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const Errors = Extension.imports.errors;
-const Utils = Extension.imports.utils;
+const Errors = Extension.imports.libs.errors;
+const Utils = Extension.imports.libs.utils;
 
 const DEFAULT_LEFT_DELIMITER = '%';
 const DEFAULT_RIGHT_DELIMITER = '';

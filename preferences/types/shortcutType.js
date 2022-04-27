@@ -3,7 +3,7 @@ const { Gtk, Gdk } = imports.gi;
 const ExtensionUtils = imports.misc.extensionUtils;
 const Extension = ExtensionUtils.getCurrentExtension();
 const SettingsType = Extension.imports.preferences.types.settingsType.SettingsType;
-const Utils = Extension.imports.utils;
+const Utils = Extension.imports.libs.utils;
 
 /* exported ShortcutType */
 var ShortcutType = class extends SettingsType {

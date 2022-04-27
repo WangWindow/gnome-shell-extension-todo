@@ -3,7 +3,7 @@ const {Gio, Gdk, Gtk} = imports.gi;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Logger = Extension.imports.third_party.logger.logger.Logger;
-const Shared = Extension.imports.sharedConstants;
+const Shared = Extension.imports.libs.sharedConstants;
 
 /* exported getDefaultLogger */
 function getDefaultLogger() {

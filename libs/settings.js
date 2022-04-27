@@ -2,9 +2,9 @@ const GLib = imports.gi.GLib;
 
 const ExtensionUtils = imports.misc.extensionUtils;
 const Extension = ExtensionUtils.getCurrentExtension();
-const Errors = Extension.imports.errors;
-const File = Extension.imports.jsTextFile.JsTextFile;
-const Utils = Extension.imports.utils;
+const Errors = Extension.imports.libs.errors;
+const File = Extension.imports.libs.jsTextFile.JsTextFile;
+const Utils = Extension.imports.libs.utils;
 
 /* exported Settings */
 var Settings = class {
@@ -110,7 +110,7 @@ var Settings = class {
             if (valueObject !== null) {
                 const dictionary = value.unpack();
                 const valueArray = valueObject.split('.');
-                let ctr = Extension.imports;
+                let ctr = Extension.imports.libs;
                 for (const element in valueArray) {
                     if (Object.prototype.hasOwnProperty.call(valueArray, element)) {
                         ctr = ctr[valueArray[element]];

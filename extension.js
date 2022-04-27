@@ -8,7 +8,7 @@
 
 const ExtensionUtils = imports.misc.extensionUtils;
 const Extension = ExtensionUtils.getCurrentExtension();
-const TodoTxtManager = Extension.imports.todoTxtManager;
+const TodoTxtManager = Extension.imports.libs.todoTxtManager;
 
 /* exported init */
 function init(ignored_metadata) {

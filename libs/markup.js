@@ -2,8 +2,8 @@ const GLib = imports.gi.GLib;
 const Gdk = imports.gi.Gdk;
 
 const Me = imports.misc.extensionUtils.getCurrentExtension();
-const Shared = Me.imports.sharedConstants;
-const Utils = Me.imports.utils;
+const Shared = Me.imports.libs.sharedConstants;
+const Utils = Me.imports.libs.utils;
 
 /* exported Markup */
 var Markup = class {

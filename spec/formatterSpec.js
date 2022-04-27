@@ -1,4 +1,4 @@
-const Formatter = imports.formatter;
+const Formatter = imports.libs.formatter;
 
 /* eslint-disable no-magic-numbers */
 const TestReplacementProvider = class {

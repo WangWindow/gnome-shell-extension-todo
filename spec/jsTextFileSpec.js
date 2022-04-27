@@ -1,7 +1,7 @@
 const Helper = imports.spec.lib.utest_helpers;
-const JsTextFile = imports.jsTextFile;
+const JsTextFile = imports.libs.jsTextFile;
 
-const Utils = imports.utils;
+const Utils = imports.libs.utils;
 
 /* eslint-disable no-magic-numbers */
 describe('jsTextFile initialization', () => {

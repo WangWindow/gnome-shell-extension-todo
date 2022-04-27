@@ -2,9 +2,9 @@ const { Gtk } = imports.gi;
 
 const ExtensionUtils = imports.misc.extensionUtils;
 const Extension = ExtensionUtils.getCurrentExtension();
-const Settings = Extension.imports.settings.Settings;
-const Shared = Extension.imports.sharedConstants;
-const Utils = Extension.imports.utils;
+const Settings = Extension.imports.libs.settings.Settings;
+const Shared = Extension.imports.libs.sharedConstants;
+const Utils = Extension.imports.libs.utils;
 
 const Preferences = Extension.imports.preferences;
 
@@ -33,7 +33,7 @@ var Prefs = class {
             const importPath = result[1].charAt(0).toLowerCase() + result[1].substring(1);
             const parts = importPath.split('.');
             const FIRST_PART = 0;
-            let temp = Extension.imports[parts[FIRST_PART]];
+            let temp = Extension.imports[`libs/${parts[FIRST_PART]}`];
             for (let i = 1; i < parts.length; i++) {
                 temp = temp[parts[i]];
             }

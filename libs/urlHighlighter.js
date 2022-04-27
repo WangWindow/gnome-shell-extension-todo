@@ -1,6 +1,6 @@
 const GObject = imports.gi.GObject;
 const Util = imports.misc.util;
-const getDefaultIfInvalid = imports.misc.extensionUtils.getCurrentExtension().imports.utils.getDefaultIfInvalid;
+const getDefaultIfInvalid = imports.misc.extensionUtils.getCurrentExtension().imports.libs.utils.getDefaultIfInvalid;
 
 /* exported TaskURLHighlighter */
 var TaskURLHighlighter = GObject.registerClass(class extends imports.ui.messageList.URLHighlighter {

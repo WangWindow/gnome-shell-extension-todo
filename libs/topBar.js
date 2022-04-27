@@ -2,9 +2,9 @@ const {Clutter, GObject, St} = imports.gi;
 const Params = imports.misc.params;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const Formatter = Extension.imports.formatter.Formatter;
-const Shared = Extension.imports.sharedConstants;
-const Utils = Extension.imports.utils;
+const Formatter = Extension.imports.libs.formatter.Formatter;
+const Shared = Extension.imports.libs.sharedConstants;
+const Utils = Extension.imports.libs.utils;
 
 const Parser = Extension.imports.third_party.js_expression_eval.parser.Parser;
 
