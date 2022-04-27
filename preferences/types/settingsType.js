@@ -1,5 +1,5 @@
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const Preferences = Extension.imports.preferences;
+const Types = Extension.imports.preferences.types;
 const Utils = Extension.imports.utils;
 
 /* exported SettingsType */
@@ -39,32 +39,32 @@ var SettingsType = class {
 function getType(data) {
     if (Utils.isChildValid(data, 'widget')) {
         if (data['widget'] == 'spin') {
-            return new Preferences.spinType.SpinType();
+            return new Types.spinType.SpinType();
         }
         if (data['widget'] == 'color') {
-            return new Preferences.colorType.ColorType();
+            return new Types.colorType.ColorType();
         }
         if (data['widget'] == 'priorityMarkup') {
-            return new Preferences.priorityMarkupType.PriorityMarkupType();
+            return new Types.priorityMarkupType.PriorityMarkupType();
         }
     }
     if (data['type'] == 'boolean') {
-        return new Preferences.booleanType.BooleanType();
+        return new Types.booleanType.BooleanType();
     }
     if (data['type'] == 'integer') {
-        return new Preferences.integerType.IntegerType();
+        return new Types.integerType.IntegerType();
     }
     if (data['type'] == 'string') {
-        return new Preferences.stringType.StringType();
+        return new Types.stringType.StringType();
     }
     if (data['type'] == 'path') {
-        return new Preferences.pathType.PathType();
+        return new Types.pathType.PathType();
     }
     if (data['type'] == 'help') {
-        return new Preferences.helpType.HelpType();
+        return new Types.helpType.HelpType();
     }
     if (data['type'] == 'shortcut') {
-        return new Preferences.shortcutType.ShortcutType();
+        return new Types.shortcutType.ShortcutType();
     }
     return null;
 }

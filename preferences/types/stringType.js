@@ -1,7 +1,7 @@
 const { Gtk } = imports.gi;
 
 const ExtensionUtils = imports.misc.extensionUtils;
-const SettingsType = ExtensionUtils.getCurrentExtension().imports.preferences.settingsType.SettingsType;
+const SettingsType = ExtensionUtils.getCurrentExtension().imports.preferences.types.settingsType.SettingsType;
 
 /* exported StringType */
 var StringType = class extends SettingsType {

@@ -1,7 +1,7 @@
 const { Gio } = imports.gi;
 
 const ExtensionUtils = imports.misc.extensionUtils;
-const SettingsType = ExtensionUtils.getCurrentExtension().imports.preferences.settingsType.SettingsType;
+const SettingsType = ExtensionUtils.getCurrentExtension().imports.preferences.types.settingsType.SettingsType;
 
 /* exported HelpType */
 var HelpType = class extends SettingsType {

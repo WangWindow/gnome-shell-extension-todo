@@ -2,7 +2,7 @@ const { Gtk, Gdk } = imports.gi;
 
 const ExtensionUtils = imports.misc.extensionUtils;
 const Extension = ExtensionUtils.getCurrentExtension();
-const SettingsType = Extension.imports.preferences.settingsType.SettingsType;
+const SettingsType = Extension.imports.preferences.types.settingsType.SettingsType;
 const Utils = Extension.imports.utils;
 
 /* exported ShortcutType */
@@ -28,7 +28,7 @@ var ShortcutType = class extends SettingsType {
     }
 
     additional_templates() {
-        return [`${Extension.path}/preferences/shortcutEditor.xml`];
+        return [`${Extension.path}/preferences/ui/shortcutEditor.xml`];
     }
 
     _selectShortcut(shortcut, settings, label, builder, logger) {

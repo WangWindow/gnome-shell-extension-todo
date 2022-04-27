@@ -1,7 +1,7 @@
 const { Gdk } = imports.gi;
 
 const ExtensionUtils = imports.misc.extensionUtils;
-const SettingsType = ExtensionUtils.getCurrentExtension().imports.preferences.settingsType.SettingsType;
+const SettingsType = ExtensionUtils.getCurrentExtension().imports.preferences.types.settingsType.SettingsType;
 
 /* exported ColorType */
 var ColorType = class extends SettingsType {

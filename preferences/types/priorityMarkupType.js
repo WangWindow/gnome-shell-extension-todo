@@ -3,7 +3,7 @@ const { Gdk, Gio, GObject, Gtk } = imports.gi;
 const ExtensionUtils = imports.misc.extensionUtils;
 const Extension = ExtensionUtils.getCurrentExtension();
 const Markup = Extension.imports.markup.Markup;
-const SettingsType = Extension.imports.preferences.settingsType.SettingsType;
+const SettingsType = Extension.imports.preferences.types.settingsType.SettingsType;
 const Utils = Extension.imports.utils;
 
 const Gettext = imports.gettext.domain('todotxt');
@@ -126,7 +126,7 @@ var PriorityMarkupType = class extends SettingsType {
                 params.logger.info(`setting prio ${item.priority} ${params.attribute} to ${button.active}`);
                 item[params.attribute] = button.active;
                 this._updatePriorityStylingFromListItem({
-                    listItem: listItem,
+                    listItem,
                     prefsWindow: params.prefsWindow,
                     setting: params.setting,
                     settings: params.settings

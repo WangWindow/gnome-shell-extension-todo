@@ -3,7 +3,7 @@ const Gettext = imports.gettext.domain('todotxt');
 const _ = Gettext.gettext;
 
 const ExtensionUtils = imports.misc.extensionUtils;
-const SettingsType = ExtensionUtils.getCurrentExtension().imports.preferences.settingsType.SettingsType;
+const SettingsType = ExtensionUtils.getCurrentExtension().imports.preferences.types.settingsType.SettingsType;
 
 /* exported PathType */
 var PathType = class extends SettingsType {

@@ -2,6 +2,7 @@
 import json
 import xml.etree.ElementTree as ET
 import sys
+import os
 
 
 def generate_id(name, suffix):
@@ -21,16 +22,16 @@ def create_widget(template, name, widget_type, data):
     return widget
 
 
-def create_path_field(name, data):
-    widget = create_widget('preferences/pathWidget.xml', name, 'path', data)
+def create_path_field(name, data, ui_folder):
+    widget = create_widget(os.path.join(ui_folder, 'pathWidget.xml'), name, 'path', data)
 
     widget.find('.//object[@id="image-id"]').set('id', generate_id(name, 'image'))
 
     return widget.getroot()
 
 
-def create_boolean_field(name, data):
-    widget = create_widget('preferences/booleanWidget.xml', name, 'row', data)
+def create_boolean_field(name, data, ui_folder):
+    widget = create_widget(os.path.join(ui_folder, 'booleanWidget.xml'), name, 'row', data)
 
     activatable_widget_name = generate_id(name, 'switch')
     widget.find('.//property[@name="activatable-widget"]').text = activatable_widget_name
@@ -40,8 +41,8 @@ def create_boolean_field(name, data):
     return widget.getroot()
 
 
-def create_integer_field(name, data):
-    widget = create_widget('preferences/integerWidget.xml', name, 'combo', data)
+def create_integer_field(name, data, ui_folder):
+    widget = create_widget(os.path.join(ui_folder, 'integerWidget.xml'), name, 'combo', data)
     items = widget.find('.//property[@name="model"]/object/items')
     if 'extra_params' in data and 'options' in data['extra_params']:
         for item in data['extra_params']['options']:
@@ -50,8 +51,8 @@ def create_integer_field(name, data):
     return widget.getroot()
 
 
-def create_string_field(name, data):
-    widget = create_widget('preferences/stringWidget.xml', name, 'string', data)
+def create_string_field(name, data, ui_folder):
+    widget = create_widget(os.path.join(ui_folder, 'stringWidget.xml'), name, 'string', data)
 
     activatable_widget_name = generate_id(name, 'entry')
     widget.find('.//property[@name="activatable-widget"]').text = activatable_widget_name
@@ -61,8 +62,8 @@ def create_string_field(name, data):
     return widget.getroot()
 
 
-def create_color_widget(name, data):
-    widget = create_widget('preferences/colorWidget.xml', name, 'color', data)
+def create_color_widget(name, data, ui_folder):
+    widget = create_widget(os.path.join(ui_folder, 'colorWidget.xml'), name, 'color', data)
 
     activatable_widget_name = generate_id(name, 'color-button')
     widget.find('.//property[@name="activatable-widget"]').text = activatable_widget_name
@@ -72,8 +73,8 @@ def create_color_widget(name, data):
     return widget.getroot()
 
 
-def create_spin_widget(name, data):
-    widget = create_widget('preferences/spinWidget.xml', name, 'spin', data)
+def create_spin_widget(name, data, ui_folder):
+    widget = create_widget(os.path.join(ui_folder, 'spinWidget.xml'), name, 'spin', data)
 
     adjustment_id = generate_id(name, 'adjustment')
     widget.find('.//object[@id="spin-button-id"]/property[@name="adjustment"]').text = adjustment_id
@@ -90,8 +91,8 @@ def create_spin_widget(name, data):
     return widget.getroot()
 
 
-def create_priority_markup_widget(name, data):
-    widget = ET.parse('preferences/priorityMarkupWidget.xml')
+def create_priority_markup_widget(name, data, ui_folder):
+    widget = ET.parse(os.path.join(ui_folder, 'priorityMarkupWidget.xml'))
     row = widget.find('./object[@id="widget-id"]')
     row.set('id', generate_id(name, 'row'))
     widget.find('.//object[@id="view-id"]').set('id', generate_id(name, 'view'))
@@ -106,31 +107,31 @@ def create_priority_markup_widget(name, data):
     return widget.getroot()
 
 
-def create_custom_widget_field(name, data):
+def create_custom_widget_field(name, data, ui_folder):
     if data['widget'] == 'color':
-        return create_color_widget(name, data)
+        return create_color_widget(name, data, ui_folder)
     elif data['widget'] == 'spin':
-        return create_spin_widget(name, data)
+        return create_spin_widget(name, data, ui_folder)
     elif data['widget'] == 'priorityMarkup':
-        return create_priority_markup_widget(name, data)
+        return create_priority_markup_widget(name, data, ui_folder)
     else:
         print('Unhandled custom widget: ' + data['widget'], file=sys.stderr)
         return None
 
 
-def create_help_field(name, data, parent):
+def create_help_field(name, data, parent, ui_folder):
     header_suffix = parent.find('.//property[@name="header-suffix"]')
     if header_suffix:
         raise OverflowError("{0} can only contain one help link".format(parent.find('./property[@name="title"]').text))
 
-    widget = ET.parse('preferences/helpWidget.xml')
+    widget = ET.parse(os.path.join(ui_folder, 'helpWidget.xml'))
     button = widget.find('./object[@id="button-id"]')
     button.set('id', generate_id(name, 'help-button'))
     return widget.getroot()
 
 
-def create_shortcut_field(name, data):
-    widget = create_widget('preferences/shortcutWidget.xml', name, 'shortcut', data)
+def create_shortcut_field(name, data, ui_folder):
+    widget = create_widget(os.path.join(ui_folder, 'shortcutWidget.xml'), name, 'shortcut', data)
     widget.find('.//object[@id="accelerator_label"]').set('id', generate_id(name, 'shortcut-accelerator-label'))
     return widget.getroot()
 
@@ -139,17 +140,17 @@ def has_level_revealer(parent, parent_name, level):
     return parent.find('.//object[@id="{0}"]'.format(generate_id(parent_name, 'group-' + level))) is not None
 
 
-def create_level_revealer(parent, parent_name, level):
+def create_level_revealer(parent, parent_name, level, ui_folder):
     # if an advanced revealer exists already, add expert settings to it
     if level == 'expert' and has_level_revealer(parent, parent_name, 'advanced'):
-        parent = get_level_revealer(parent, parent_name, 'advanced')
+        parent = get_level_revealer(parent, parent_name, 'advanced', ui_folder)
 
     # if an expert exists already, add it to the new advanced one
     expert = None
     if level == 'advanced' and has_level_revealer(parent, parent_name, 'expert'):
-        expert = get_level_revealer(parent, parent_name, 'expert')
+        expert = get_level_revealer(parent, parent_name, 'expert', ui_folder)
 
-    revealer = ET.parse('preferences/{0}Widget.xml'.format(level))
+    revealer = ET.parse(os.path.join(ui_folder, '{0}Widget.xml'.format(level)))
     revealer.find('.//object[@id="group-{0}-id"]'.format(level)).set('id', generate_id(parent_name, 'group-' + level))
     if expert:
         parent.remove(expert)
@@ -158,10 +159,10 @@ def create_level_revealer(parent, parent_name, level):
     return revealer
 
 
-def get_level_revealer(parent, parent_name, level):
+def get_level_revealer(parent, parent_name, level, ui_folder):
     revealer = parent.find('.//object[@id="{0}"]'.format(generate_id(parent_name, 'group-' + level)))
     if not revealer:
-        create_level_revealer(parent, parent_name, level)
+        create_level_revealer(parent, parent_name, level, ui_folder)
         revealer = parent.find('.//object[@id="{0}"]'.format(generate_id(parent_name, 'group-' + level)))
     return revealer
 
@@ -170,45 +171,45 @@ def get_level_revealer_child(parent, parent_name, level):
     return parent.find('.//object[@id="{0}"]/..'.format(generate_id(parent_name, 'group-' + level)))
 
 
-def get_parent(data, parent, parent_name):
+def get_parent(data, parent, parent_name, ui_folder):
     if 'level' not in data:
         return parent
     if data['level'] == '0':
         return parent
     if data['level'] == '100':
-        return get_level_revealer(parent, parent_name, 'advanced')
+        return get_level_revealer(parent, parent_name, 'advanced', ui_folder)
     if data['level'] == '250':
-        return get_level_revealer(parent, parent_name, 'expert')
+        return get_level_revealer(parent, parent_name, 'expert', ui_folder)
     return parent
 
 
-def create_setting(name, data, subcategory):
+def create_setting(name, data, subcategory, ui_folder):
     if 'widget' in data:
-        return create_custom_widget_field(name, data)
+        return create_custom_widget_field(name, data, ui_folder)
     if data['type'] == 'path':
-        return create_path_field(name, data)
+        return create_path_field(name, data, ui_folder)
     if data['type'] == 'boolean':
-        return create_boolean_field(name, data)
+        return create_boolean_field(name, data, ui_folder)
     if data['type'] == 'integer':
-        return create_integer_field(name, data)
+        return create_integer_field(name, data, ui_folder)
     if data['type'] == 'string':
-        return create_string_field(name, data)
+        return create_string_field(name, data, ui_folder)
     if data['type'] == 'help':
-        return create_help_field(name, data, subcategory)
+        return create_help_field(name, data, subcategory, ui_folder)
     if data['type'] == 'shortcut':
-        return create_shortcut_field(name, data)
+        return create_shortcut_field(name, data, ui_folder)
     print('Unhandled type: ' + data['type'], file=sys.stderr)
     return None
 
 
-def add_settings_widget(name, data, subcategory, subcategory_name):
-    widget = create_setting(name, data, subcategory)
-    parent = get_parent(data, subcategory, subcategory_name)
+def add_settings_widget(name, data, subcategory, subcategory_name, ui_folder):
+    widget = create_setting(name, data, subcategory, ui_folder)
+    parent = get_parent(data, subcategory, subcategory_name, ui_folder)
     if widget:
         parent.append(widget)
 
 
-def put_revealers_at_end(parent, parent_name):
+def put_revealers_at_end(parent, parent_name, ui_folder):
     if has_level_revealer(parent, parent_name, 'advanced'):
         revealer = get_level_revealer_child(parent, parent_name, 'advanced')
         parent.remove(revealer)
@@ -216,13 +217,13 @@ def put_revealers_at_end(parent, parent_name):
     if has_level_revealer(parent, parent_name, 'expert'):
         revealer = get_level_revealer_child(parent, parent_name, 'expert')
         if has_level_revealer(parent, parent_name, 'advanced'):
-            parent = get_level_revealer(parent, parent_name, 'advanced')
+            parent = get_level_revealer(parent, parent_name, 'advanced', ui_folder)
         parent.remove(revealer)
         parent.append(revealer)
 
 
-def create_subcategory(name, data, parent):
-    child = ET.parse('preferences/subcategoryWidget.xml').getroot()
+def create_subcategory(name, data, parent, ui_folder):
+    child = ET.parse(os.path.join(ui_folder, 'subcategoryWidget.xml')).getroot()
     subcat = child.find('.//object[@id="group-id"]')
     subcat.find('./property[@name="title"]').text = name
     subcat.set('id', generate_id(name, 'group'))
@@ -231,12 +232,12 @@ def create_subcategory(name, data, parent):
 
     for setting in [setting for setting in data if 'type' in data[setting] and data[setting]['type'] not in
                     ['subcategory', 'subsection']]:
-        add_settings_widget(setting, data[setting], subcat, name)
-    put_revealers_at_end(subcat, name)
+        add_settings_widget(setting, data[setting], subcat, name, ui_folder)
+    put_revealers_at_end(subcat, name, ui_folder)
 
 
-def create_category(name, data, parent):
-    cat = ET.parse('preferences/categoryWidget.xml').getroot()
+def create_category(name, data, parent, ui_folder):
+    cat = ET.parse(os.path.join(ui_folder, 'categoryWidget.xml')).getroot()
     cat.set('id', generate_id(name, 'page'))
     cat.find('./property[@name="name"]').text = name.lower()
     cat.find('./property[@name="title"]').text = name
@@ -246,16 +247,19 @@ def create_category(name, data, parent):
 
     for subcategory in [subcat for subcat in data if 'type' in data[subcat] and data[subcat]['type'] in ['subcategory',
                                                                                                          'subsection']]:
-        create_subcategory(subcategory, data[subcategory], cat)
+        create_subcategory(subcategory, data[subcategory], cat, ui_folder)
 
 
-with open('settings.json') as settings:
+prefs_folder = os.path.dirname(os.path.abspath(sys.argv[0]))
+extension_folder = os.path.split(prefs_folder)[0]
+ui_folder = os.path.join(prefs_folder, 'ui')
+with open(os.path.join(extension_folder, 'settings.json')) as settings:
     data = json.load(settings)
 
 template = ET.Element('interface')
 template.set('domain', 'todotxt')
 for category in [cat for cat in data if data[cat]['type'] == 'category']:
-    create_category(category, data[category], template)
+    create_category(category, data[category], template, os.path.join(prefs_folder, ui_folder))
 
 ET.indent(template)
-ET.ElementTree(template).write('prefs.xml', xml_declaration=True, encoding='utf-8')
+ET.ElementTree(template).write(os.path.join(ui_folder, 'prefs.xml'), xml_declaration=True, encoding='utf-8')
