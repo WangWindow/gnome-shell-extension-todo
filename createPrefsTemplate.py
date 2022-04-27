@@ -90,11 +90,29 @@ def create_spin_widget(name, data):
     return widget.getroot()
 
 
+def create_priority_markup_widget(name, data):
+    widget = ET.parse('preferences/priorityMarkupWidget.xml')
+    row = widget.find('./object[@id="widget-id"]')
+    row.set('id', generate_id(name, 'row'))
+    widget.find('.//object[@id="view-id"]').set('id', generate_id(name, 'view'))
+    widget.find('.//object[@id="prio-col-id"]').set('id', generate_id(name, 'prio-col'))
+    widget.find('.//object[@id="change-color-col-id"]').set('id', generate_id(name, 'change-color-col'))
+    widget.find('.//object[@id="color-col-id"]').set('id', generate_id(name, 'color-col'))
+    widget.find('.//object[@id="bold-col-id"]').set('id', generate_id(name, 'bold-col'))
+    widget.find('.//object[@id="italic-col-id"]').set('id', generate_id(name, 'italic-col'))
+    widget.find('.//object[@id="add-button-id"]').set('id', generate_id(name, 'add-button'))
+    widget.find('.//object[@id="delete-button-id"]').set('id', generate_id(name, 'delete-button'))
+
+    return widget.getroot()
+
+
 def create_custom_widget_field(name, data):
     if data['widget'] == 'color':
         return create_color_widget(name, data)
     elif data['widget'] == 'spin':
         return create_spin_widget(name, data)
+    elif data['widget'] == 'priorityMarkup':
+        return create_priority_markup_widget(name, data)
     else:
         print('Unhandled custom widget: ' + data['widget'], file=sys.stderr)
         return None

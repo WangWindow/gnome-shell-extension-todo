@@ -96,7 +96,7 @@ var Prefs = class {
         }
     }
 
-    _connectSettings() {
+    _connectSettings(window) {
         for (const [setting, data] of this.settings.getAll()) {
             const type = Preferences.settingsType.getType(data);
             if (type === null) {
@@ -127,7 +127,8 @@ var Prefs = class {
                 settings: this.settings,
                 setting_data: data,
                 builder: this.builder,
-                prefsWindow: this.window
+                prefsWindow: window,
+                logger: this.logger
             };
             type.extra(params);
             type.update_widget(widget, this.settings.get(setting));
@@ -143,7 +144,7 @@ var Prefs = class {
         for (const page of pages) {
             window.add(this.builder.get_object(`${page}-page`));
         }
-        this._connectSettings();
+        this._connectSettings(window);
     }
 };
 

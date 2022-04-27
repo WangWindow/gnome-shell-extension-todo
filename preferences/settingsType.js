@@ -44,6 +44,9 @@ function getType(data) {
         if (data['widget'] == 'color') {
             return new Preferences.colorType.ColorType();
         }
+        if (data['widget'] == 'priorityMarkup') {
+            return new Preferences.priorityMarkupType.PriorityMarkupType();
+        }
     }
     if (data['type'] == 'boolean') {
         return new Preferences.booleanType.BooleanType();
