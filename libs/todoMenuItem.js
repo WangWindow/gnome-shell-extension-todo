@@ -425,15 +425,12 @@ var TodoMenuItem = GObject.registerClass({
         this.editTask.connect('secondary-icon-clicked', () => this.exitEditMode());
         this.editTask.clutter_text.connect('key-press-event', (actor, event) => {
             const symbol = event.get_key_symbol();
-            const modifiers = event.get_state();
             if (symbol == Clutter.KEY_Return || symbol == Clutter.KEY_KP_Enter || symbol ==
                 Clutter.KEY_ISO_Enter) {
                 this.taskActions.editAction(oldTask, new JsTodo.TodoTxtItem(this.editTask.get_text()));
                 return Clutter.EVENT_STOP;
             }
-            const isCtrlModifier =
-                (modifiers & Clutter.ModifierType.CONTROL_MASK) !== 0; // eslint-disable-line no-magic-numbers
-            if ((isCtrlModifier && (symbol == Clutter.KEY_c)) || (symbol == Clutter.KEY_Escape)) {
+            if (symbol == Clutter.KEY_Escape) {
                 this.exitEditMode();
                 return Clutter.EVENT_STOP;
             }
