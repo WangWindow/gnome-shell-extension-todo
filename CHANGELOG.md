@@ -1,5 +1,8 @@
 # Changelog
 
+# vxx
+* Port preferences to libadwaita
+
 # v37
 * Allow pressing Escape to cancel task edit
 * Fix display issues with some shell themes
