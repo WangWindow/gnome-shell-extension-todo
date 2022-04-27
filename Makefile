@@ -14,6 +14,7 @@ help:
 	@printf "\tvalidate  validates settings.json file\n"
 	@printf "\txml       creates settings xml file, based on json file\n"
 	@printf "\tschema    compiles settings xml into schema\n"
+	@printf "\prefs_ui   create prefs.xml ui file\n"
 	@printf "\tinstall   prepares directory to be used as extension in gnome-shell\n"
 
 test:
@@ -67,4 +68,7 @@ xml:
 schema: xml
 	@glib-compile-schemas schemas
 
-install: realclean dep schema
+prefs_ui:
+	@python ./preferences/createPrefsTemplate.py
+
+install: realclean dep schema prefs_ui
