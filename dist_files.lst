@@ -11,6 +11,7 @@ libs/multiButtonDialog.js
 libs/newTaskEntry.js
 libs/openPreferencesEntry.js
 libs/openTextEditorEntry.js
+libs/scrollablePopupMenu.js
 libs/settings.js
 libs/sharedConstants.js
 libs/todoMenuItem.js
@@ -64,11 +65,11 @@ preferences/types/shortcutType.js
 preferences/types/spinType.js
 preferences/types/stringType.js
 preferences/ui/prefs.xml
+preferences/ui/shortcutEditor.xml
 prefs.js
 schemas/
 schemas/gschemas.compiled
 schemas/org.gnome.shell.extensions.TodoTxt.gschema.xml
-libs/scrollablePopupMenu.js
 settings.json
 stylesheet.css
 third_party/jsTodoTxt/LICENSE
