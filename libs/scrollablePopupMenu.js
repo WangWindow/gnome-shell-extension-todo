@@ -1,4 +1,4 @@
-const {Gtk, St} = imports.gi;
+const { Gtk, St } = imports.gi;
 const PopupMenu = imports.ui.popupMenu;
 
 /* exported ScrollablePopupMenu */
@@ -171,7 +171,7 @@ var ScrollablePopupMenu = class extends PopupMenu.PopupMenu {
         return third;
     }
 
-    itemActivated(ignored_animate) {}
+    itemActivated(ignored_animate) { }
 
     addMenuItem(menuItem, position) {
         super.addMenuItem(menuItem, position);
@@ -194,7 +194,18 @@ var ScrollablePopupMenu = class extends PopupMenu.PopupMenu {
                         parent_preferred_height_before, parent_preferred_height));
                 }
             });
-            menu.itemActivated = function(ignored_animate) {};
+            menu.itemActivated = function(ignored_animate) { };
+            menu.actor.connect('scroll-event', (ignored_event) => {
+                if (!menu.actor.vscrollbar_visible) {
+                    // scroll the parent if the child menu has no scrollbar
+                    menu.actor.enable_mouse_scrolling = false;
+                    return false;
+                }
+                if (menu.actor.enable_mouse_scrolling == false) {
+                    menu.actor.enable_mouse_scrolling = true;
+                }
+                return false;
+            });
         }
     }
 };
