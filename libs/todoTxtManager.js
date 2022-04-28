@@ -919,7 +919,6 @@ var TodoTxtManager = class TodoTxtManager {
 
     destroy() {
         if (this._logger !== null) {
-            this._logger.destroy();
             this._logger = null;
         }
         if (this._button !== null) {
