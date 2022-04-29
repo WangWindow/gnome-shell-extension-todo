@@ -41,7 +41,6 @@
                     "oneOf": [
                         { "$ref":"#/definitions/setting" },
                         { "$ref":"#/definitions/integer_setting" },
-                        { "$ref":"#/definitions/shortcut_setting" },
                         { "$ref":"#/definitions/help_setting" }
                     ]
                 }
@@ -54,7 +53,7 @@
             "properties": {
                 "type": {
                     "type": "string",
-                    "enum": ["boolean", "string", "dictionary", "path"]
+                    "enum": ["boolean", "string", "dictionary", "path", "shortcut"]
                 },
                 "help": {
                     "type":"string"
@@ -124,33 +123,6 @@
             },
             "additionalProperties": false,
             "required": ["type", "help", "human_name", "default_value", "summary", "extra_params", "level"]
-        },
-        "shortcut_setting" :{
-            "type":"object",
-            "properties": {
-                "type": {
-                    "type": "string",
-                    "enum": ["shortcut"]
-                },
-                "default_value": {
-                    "type":"string"
-                },
-                "summary": {
-                    "type":"string"
-                },
-                "extra_params": {
-                    "type":"object"
-                },
-                "widget": {
-                    "type": "string"
-                },
-                "level": {
-                    "type": "string",
-                    "enum": ["0", "100", "250"]
-                }
-            },
-            "additionalProperties": false,
-            "required": ["type", "default_value", "summary", "level"]
         },
         "help_setting" :{
             "type":"object",
