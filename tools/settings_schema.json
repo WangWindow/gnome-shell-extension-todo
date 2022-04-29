@@ -131,7 +131,7 @@
                     "type": "string",
                     "enum": ["help"]
                 },
-                "help": {
+                "url": {
                     "type":"string"
                 },
                 "widget": {
@@ -146,7 +146,7 @@
                 }
             },
             "additionalProperties": false,
-            "required": ["type", "help", "level"]
+            "required": ["type", "url", "level"]
         }
     }
 }
