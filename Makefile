@@ -14,7 +14,7 @@ help:
 	@printf "\tvalidate  validates settings.json file\n"
 	@printf "\txml       creates settings xml file, based on json file\n"
 	@printf "\tschema    compiles settings xml into schema\n"
-	@printf "\prefs_ui   create prefs.xml ui file\n"
+	@printf "\tprefs_ui   create prefs.xml ui file\n"
 	@printf "\tinstall   prepares directory to be used as extension in gnome-shell\n"
 
 test:
@@ -54,16 +54,16 @@ beautify: FIX=1
 beautify: check
 
 release:
-	@./make_release.sh
+	@./tools/make_release.sh
 
 dep:
-	@./get_libs.sh
+	@./tools/get_libs.sh
 
 validate:
-	@python ./validate_settings.py
+	@python ./tools/validate_settings.py
 
 xml:
-	@python ./json2schema.py
+	@python ./tools/json2schema.py
 
 schema: xml
 	@glib-compile-schemas schemas
