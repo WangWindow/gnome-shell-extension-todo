@@ -1,3 +1,6 @@
+imports.gi.versions.Gtk = '4.0';
+imports.gi.versions.Gdk = '4.0';
+
 const ByteArray = imports.byteArray;
 const {Gio, Gdk, Gtk} = imports.gi;
 
