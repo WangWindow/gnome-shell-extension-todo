@@ -3,7 +3,6 @@ const FileUtils = imports.spec.lib.fileUtils;
 const GLib = imports.gi.GLib;
 const Gio = imports.gi.Gio;
 const Helper = imports.spec.lib.utest_helpers;
-const Params = imports.misc.params;
 const Settings = imports.libs.settings.Settings;
 
 /* eslint-disable no-magic-numbers */
@@ -463,10 +462,10 @@ describe('settings', () => {
 
     it('can get the extra parameters for a setting', function() {
         expect(this.settings.getExtraParams('angua')).not.toBeNull();
-        const params = Params.parse(this.settings.getExtraParams('angua'), {
+        const params = Object.assign({
             changing: 'Yes please',
             loving: 'Maybe'
-        });
+        }, this.settings.getExtraParams('angua'));
 
         expect(params.changing).toBe('not currently');
         expect(params.loving).toBe('Maybe');

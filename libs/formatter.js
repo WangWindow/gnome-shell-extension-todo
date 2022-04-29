@@ -1,5 +1,3 @@
-const Params = imports.misc.params;
-
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Errors = Extension.imports.libs.errors;
 const Utils = Extension.imports.libs.utils;
@@ -218,10 +216,10 @@ var Formatter = class {
     }
 
     getString(params) {
-        const parameters = Params.parse(params, {
+        const parameters = Object.assign({
             formatString: this._format,
             overrideReplacements: null
-        });
+        }, params);
         const format = parameters.formatString;
         this._verifyConfiguration();
         const tokenPattern = this._getTokenPattern();

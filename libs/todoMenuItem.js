@@ -1,6 +1,5 @@
 const {Clutter, Gdk, GObject, St} = imports.gi;
 const Ellipsize = imports.gi.Pango.EllipsizeMode;
-const Params = imports.misc.params;
 const PopupMenu = imports.ui.popupMenu;
 const GrabHelper = imports.ui.grabHelper;
 
@@ -25,13 +24,13 @@ var TodoMenuItem = GObject.registerClass({
         this.labelExpanded = false;
         this.buttons = [];
         this.labels = [];
-        this.taskActions = Params.parse(actions, {
+        this.taskActions = Object.assign({
             'doneAction': null,
             'archiveAction': null,
             'deleteAction': null,
             'editAction': null,
             'priorityAction': null
-        });
+        }, actions);
         this.task = valueOrDefault(task, null);
         this.ellipsizeMode = valueOrDefault(settings.get('long-tasks-ellipsize-mode'), Shared.TASK_ELLIPSIZE_MIDDLE);
         this.maxWidth = valueOrDefault(settings.get('long-tasks-max-width'), undefined);

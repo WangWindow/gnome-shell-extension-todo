@@ -1,5 +1,4 @@
 const {Clutter, GObject, St} = imports.gi;
-const Params = imports.misc.params;
 
 const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Formatter = Extension.imports.libs.formatter.Formatter;
@@ -20,13 +19,13 @@ var TodoTopBar = GObject.registerClass({
             style_class: 'panel-status-menu-box'
         });
 
-        const parameters = Params.parse(params, {
+        const parameters = Object.assign({
             initialText: '...',
             logger: null,
             decorator: null,
             taskInfoProvider: null,
             settings: null
-        });
+        }, params);
 
         const valueOrDefault = Utils.getDefaultIfInvalid;
         this.logger = valueOrDefault(parameters.logger, Utils.getDefaultLogger());
@@ -208,10 +207,10 @@ var TodoTopBar = GObject.registerClass({
     }
 
     update(params) {
-        const parameters = Params.parse(params, {
+        const parameters = Object.assign({
             busy: false,
             error: false
-        });
+        }, params);
         if (parameters.busy === true && parameters.error === true) {
             this.logger.error(
                 'Top bar cannot be busy and in error at the same time. Using error as default');
