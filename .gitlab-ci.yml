@@ -26,7 +26,7 @@ create_zip:
   image: bartl/todo-txt-gnome-shell-extension-package:latest
   stage: package
   script:
-    - ./make_dev.sh
+    - ./tools/make_dev.sh
   artifacts:
     paths:
       - todo*.zip
