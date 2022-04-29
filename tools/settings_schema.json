@@ -15,15 +15,18 @@
                 "type": {
                     "type":"string",
                     "enum":["category"]
+                },
+                "icon-name": {
+                    "type":"string"
                 }
             },
             "patternProperties": {
-                "^(?!type$)([A-Za-z \\-_])+$": {
+                "^(?!(type|icon-name)$)([A-Za-z \\-_])+$": {
                     "$ref":"#/definitions/subcontainer"
                 }
             },
             "additionalProperties": false,
-            "required": ["type"]
+            "required": ["type", "icon-name"]
         },
         "subcontainer":{
             "type":"object",
