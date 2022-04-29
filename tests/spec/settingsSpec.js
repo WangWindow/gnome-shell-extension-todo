@@ -10,8 +10,8 @@ const Settings = imports.libs.settings.Settings;
 describe('settings', () => {
     beforeEach(function() {
         this.logger = jasmine.createSpyObj('logger', ['error', 'debug', 'info']);
-        this._settingsJSON = GLib.build_filenamev([Extension.path, 'spec', 'resources', 'test.json']);
-        this._xmlpath = GLib.build_filenamev([Extension.path, 'spec', 'resources', 'schemas']);
+        this._settingsJSON = GLib.build_filenamev([Extension.path, 'tests', 'spec', 'resources', 'test.json']);
+        this._xmlpath = GLib.build_filenamev([Extension.path, 'tests', 'spec', 'resources', 'schemas']);
         GLib.spawn_command_line_sync(`glib-compile-schemas ${this._xmlpath}`);
         const parameters = {
             settingsFile: this._settingsJSON,

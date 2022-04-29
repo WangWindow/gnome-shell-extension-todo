@@ -18,7 +18,7 @@ help:
 	@printf "\tinstall   prepares directory to be used as extension in gnome-shell\n"
 
 test:
-	@$(if $(COVERAGE),GJS_COVERAGE_PREFIXES=$(shell pwd) GJS_COVERAGE_OUTPUT=.coverage,) $(firstword $(JASMINE) jasmine) $(if $(MAKE_TERMOUT),--color,--no-color) $(if $(V),--verbose,)
+	@$(if $(COVERAGE),GJS_COVERAGE_PREFIXES=$(shell pwd) GJS_COVERAGE_OUTPUT=.coverage,) $(firstword $(JASMINE) jasmine) $(if $(MAKE_TERMOUT),--color,--no-color) $(if $(V),--verbose,) --config tests/jasmine.json
 	@$(if $(COVERAGE),lcov -r .coverage/coverage.lcov "**/third_party/**/*" "**/unit/**/*" "**/spec/*" -o .coverage/coverage.lcov)
 
 .coverage/coverage.lcov: COVERAGE=1

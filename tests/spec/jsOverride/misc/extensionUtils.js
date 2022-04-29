@@ -26,7 +26,7 @@ function getCurrentExtension() {
 function getSettings(schema) {
     const GioSSS = Gio.SettingsSchemaSource;
 
-    const schemaDir = getCurrentExtension().dir.get_child('spec/resources/schemas');
+    const schemaDir = getCurrentExtension().dir.get_child('tests/spec/resources/schemas');
     const schemaSource = GioSSS.new_from_directory(schemaDir.get_path(),
         GioSSS.get_default(),
         false);

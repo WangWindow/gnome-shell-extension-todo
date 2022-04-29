@@ -1,7 +1,8 @@
 {
     "include_paths": [
+        "..",
         ".",
-        "spec/jsOverride"
+        "./spec/jsOverride"
     ],
     "spec_files": [
         "spec"
