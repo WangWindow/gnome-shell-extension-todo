@@ -10,12 +10,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@gitlab.com/bartl/todo-txt-gnome-shell-extension.git"
+    "url": "git+ssh://git@gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension.git"
   },
   "author": "Bart Libert",
   "license": "GPL-2.0+",
   "bugs": {
-    "url": "https://gitlab.com/bartl/todo-txt-gnome-shell-extension/issues"
+    "url": "https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension/issues"
   },
-  "homepage": "https://gitlab.com/bartl/todo-txt-gnome-shell-extension#readme"
+  "homepage": "https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension#readme"
 }

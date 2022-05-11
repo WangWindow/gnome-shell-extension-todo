@@ -447,7 +447,7 @@
             "help-templates":
             {
                 "type": "help",
-                "url": "https://gitlab.com/bartl/todo-txt-gnome-shell-extension/-/wikis/Templates",
+                "url": "https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension/-/wikis/Templates",
                 "level":"0"
             },
             "show-status-icon":

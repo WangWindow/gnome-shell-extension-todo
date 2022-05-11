@@ -27,7 +27,7 @@ This extension enables you to manage your [todo.txt](http://todotxt.com/ "Todo.t
 * One task with an URL, shown with default gnome theme color for URLs
 
 
-![Ungrouped todo.txt screenshot](https://gitlab.com/bartl/todo-txt-gnome-shell-extension/raw/master/images/basic.png "Todo.txt in ungrouped mode")
+![Ungrouped todo.txt screenshot](https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension/raw/master/images/basic.png "Todo.txt in ungrouped mode")
 
 * Grouped by projects
 * Ungrouped tasks not in a separate group
@@ -38,11 +38,11 @@ This extension enables you to manage your [todo.txt](http://todotxt.com/ "Todo.t
 * Long tasks are truncated
 * Buttons to change priority
 
-![Grouped todo.txt screenshot](https://gitlab.com/bartl/todo-txt-gnome-shell-extension/raw/master/images/advanced.png "Todo.txt with advanced settings")
+![Grouped todo.txt screenshot](https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension/raw/master/images/advanced.png "Todo.txt with advanced settings")
 
 Preferences:
 
-![Preferences screenshot](https://gitlab.com/bartl/todo-txt-gnome-shell-extension/raw/master/images/preferences.png "Todo.txt preferences")
+![Preferences screenshot](https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension/raw/master/images/preferences.png "Todo.txt preferences")
 
 ## Installation
 
@@ -58,7 +58,7 @@ version](https://aur.archlinux.org/packages/gnome-shell-extension-todotxt-git/)
 
 ### From source
 
-* Obtain the source code, either by cloning the repository or by downloading a tarball from [the GitLab page](https://gitlab.com/bartl/todo-txt-gnome-shell-extension/)
+* Obtain the source code, either by cloning the repository or by downloading a tarball from [the GitLab page](https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension/)
 * Extract, copy or move the code to the directory ~/.local/share/gnome-shell/extensions/todo.txt@bart.libert.gmail.com
 *Note: only this directory name will work, so pay attention*
 * Make sure the following dependencies are installed on your system:
@@ -74,8 +74,8 @@ version](https://aur.archlinux.org/packages/gnome-shell-extension-todotxt-git/)
 ## Contributing
 If you want to contribute to the extension, you have several options:
 
-* Use the extension and report bugs or requests for new features at the [issue tracker](https://gitlab.com/bartl/todo-txt-gnome-shell-extension/issues)
-* Contibute code by forking the repo at the [homepage](https://gitlab.com/bartl/todo-txt-gnome-shell-extension) and
+* Use the extension and report bugs or requests for new features at the [issue tracker](https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension/issues)
+* Contibute code by forking the repo at the [homepage](https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension) and
   issueing a merge request
 * Translate the extension by going to [transifex](https://www.transifex.com/bart-libert/todotxt-gnome-shell-extension/)
 
