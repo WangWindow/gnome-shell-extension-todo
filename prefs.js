@@ -12,6 +12,7 @@ function init() {
 /* exported fillPreferencesWindow */
 function fillPreferencesWindow(window) {
     const prefs = new Prefs(schema, window);
+    window.search_enabled = true;
     prefs.fillPreferencesWindow(window);
 }
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
