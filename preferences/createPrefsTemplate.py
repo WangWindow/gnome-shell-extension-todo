@@ -136,53 +136,6 @@ def create_shortcut_field(name, data, ui_folder):
     return widget.getroot()
 
 
-def has_level_revealer(parent, parent_name, level):
-    return parent.find('.//object[@id="{0}"]'.format(generate_id(parent_name, 'group-' + level))) is not None
-
-
-def create_level_revealer(parent, parent_name, level, ui_folder):
-    # if an advanced revealer exists already, add expert settings to it
-    if level == 'expert' and has_level_revealer(parent, parent_name, 'advanced'):
-        parent = get_level_revealer(parent, parent_name, 'advanced', ui_folder)
-
-    # if an expert exists already, add it to the new advanced one
-    expert = None
-    if level == 'advanced' and has_level_revealer(parent, parent_name, 'expert'):
-        expert = get_level_revealer(parent, parent_name, 'expert', ui_folder)
-
-    revealer = ET.parse(os.path.join(ui_folder, '{0}Widget.xml'.format(level)))
-    revealer.find('.//object[@id="group-{0}-id"]'.format(level)).set('id', generate_id(parent_name, 'group-' + level))
-    if expert:
-        parent.remove(expert)
-        revealer.append(expert.getroot())
-    parent.append(revealer.getroot())
-    return revealer
-
-
-def get_level_revealer(parent, parent_name, level, ui_folder):
-    revealer = parent.find('.//object[@id="{0}"]'.format(generate_id(parent_name, 'group-' + level)))
-    if not revealer:
-        create_level_revealer(parent, parent_name, level, ui_folder)
-        revealer = parent.find('.//object[@id="{0}"]'.format(generate_id(parent_name, 'group-' + level)))
-    return revealer
-
-
-def get_level_revealer_child(parent, parent_name, level):
-    return parent.find('.//object[@id="{0}"]/..'.format(generate_id(parent_name, 'group-' + level)))
-
-
-def get_parent(data, parent, parent_name, ui_folder):
-    if 'level' not in data:
-        return parent
-    if data['level'] == '0':
-        return parent
-    if data['level'] == '100':
-        return get_level_revealer(parent, parent_name, 'advanced', ui_folder)
-    if data['level'] == '250':
-        return get_level_revealer(parent, parent_name, 'expert', ui_folder)
-    return parent
-
-
 def create_setting(name, data, subcategory, ui_folder):
     if 'widget' in data:
         return create_custom_widget_field(name, data, ui_folder)
@@ -204,22 +157,8 @@ def create_setting(name, data, subcategory, ui_folder):
 
 def add_settings_widget(name, data, subcategory, subcategory_name, ui_folder):
     widget = create_setting(name, data, subcategory, ui_folder)
-    parent = get_parent(data, subcategory, subcategory_name, ui_folder)
     if widget:
-        parent.append(widget)
-
-
-def put_revealers_at_end(parent, parent_name, ui_folder):
-    if has_level_revealer(parent, parent_name, 'advanced'):
-        revealer = get_level_revealer_child(parent, parent_name, 'advanced')
-        parent.remove(revealer)
-        parent.append(revealer)
-    if has_level_revealer(parent, parent_name, 'expert'):
-        revealer = get_level_revealer_child(parent, parent_name, 'expert')
-        if has_level_revealer(parent, parent_name, 'advanced'):
-            parent = get_level_revealer(parent, parent_name, 'advanced', ui_folder)
-        parent.remove(revealer)
-        parent.append(revealer)
+        subcategory.append(widget)
 
 
 def create_subcategory(name, data, parent, ui_folder):
@@ -233,7 +172,6 @@ def create_subcategory(name, data, parent, ui_folder):
     for setting in [setting for setting in data if 'type' in data[setting] and data[setting]['type'] not in
                     ['subcategory', 'subsection']]:
         add_settings_widget(setting, data[setting], subcat, name, ui_folder)
-    put_revealers_at_end(subcat, name, ui_folder)
 
 
 def create_category(name, data, parent, ui_folder):
