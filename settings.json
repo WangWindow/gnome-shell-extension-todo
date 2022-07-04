@@ -74,7 +74,7 @@
                 "default_value": "true",
                 "summary": "The tasks menu will be kept open after a new task is added and the new task entry will be focused",
                 "human_name": "Keep open menu after adding new task",
-                "help": "Keeps open the tasks menu after a new task is added. The new task entry will be focused"
+                "help": "Keeps open the tasks menu after a new task is added. The new task entry will be focused."
             },
             "task-insert-location": {
                 "type": "integer",
