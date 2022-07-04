@@ -77,7 +77,7 @@ If you want to contribute to the extension, you have several options:
 * Use the extension and report bugs or requests for new features at the [issue tracker](https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension/issues)
 * Contibute code by forking the repo at the [homepage](https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension) and
   issueing a merge request
-* Translate the extension by going to [transifex](https://www.transifex.com/bart-libert/todotxt-gnome-shell-extension/)
+* Translate the extension by going to [weblate](https://hosted.weblate.org/projects/todo-txt-gnome-shell-extension/)
 
 ## Credits
 This extension uses [jsTodoTxt](https://github.com/jmhobbs/jsTodoTxt "jsTodoTxt homepage") by John Hobbs and [JavaScript
