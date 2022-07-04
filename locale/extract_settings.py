@@ -10,13 +10,13 @@ def is_category(testme):
         if testme['type'] == 'category' or testme['type'] == 'subcategory' or testme['type'] == 'subsection':
             return True
         return False
-    except:
+    except Exception:
         return False
 
 
 def is_translatable(key, value):
     if key == 'open-key' or key == 'open-focus-key':
-        if not (isinstance(value, str) or isinstance(value, unicode)):
+        if not (isinstance(value, str)):
             return False
         if key == 'type':
             return False
@@ -33,8 +33,8 @@ def is_translatable(key, value):
         if key == 'level':
             return False
         return True
-        pass
-    if not (isinstance(value, str) or isinstance(value, unicode)):
+
+    if not (isinstance(value, str)):
         return False
     if key == 'type':
         return False
@@ -54,7 +54,7 @@ def is_translatable(key, value):
 
 
 def get_strings(dictionary, result):
-    for key, value in dictionary.iteritems():
+    for key, value in dictionary.items():
         if is_category(value):
             result.add(key)
         if isinstance(value, dict):
