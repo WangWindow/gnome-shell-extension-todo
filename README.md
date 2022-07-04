@@ -1,5 +1,20 @@
 # todo.txt gnome-shell extension
 
+<!-- vim-markdown-toc GitLab -->
+
+* [Supported features](#supported-features)
+* [Known issues/missing features](#known-issuesmissing-features)
+* [Screenshots](#screenshots)
+* [Installation](#installation)
+    * [Gnome extensions webpage](#gnome-extensions-webpage)
+    * [AUR](#aur)
+    * [From source](#from-source)
+* [Contributing](#contributing)
+* [Credits](#credits)
+* [Licence](#licence)
+
+<!-- vim-markdown-toc -->
+
 This extension enables you to manage your [todo.txt](http://todotxt.com/ "Todo.txt homepage") file from gnome-shell.
 
 ## Supported features
@@ -18,7 +33,7 @@ This extension enables you to manage your [todo.txt](http://todotxt.com/ "Todo.t
 ## Known issues/missing features
 * Task priority is not shown (but is considered for sorting)
 * There is no possibility to show archived tasks
-* ...
+* …
 
 ## Screenshots
 * Ungrouped mode
