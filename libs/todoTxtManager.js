@@ -83,7 +83,7 @@ const TodoTxtButton = GObject.registerClass({
         this.groupedTasksParameter[Shared.GROUP_BY_CONTEXTS] = 'contexts';
 
         this.topbar = new TopBar({
-            initialText: '[...]',
+            initialText: '[…]',
             logger: this.logger,
             decorator: this.decorator,
             taskInfoProvider: this,

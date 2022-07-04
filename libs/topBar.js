@@ -20,7 +20,7 @@ var TodoTopBar = GObject.registerClass({
         });
 
         const parameters = Object.assign({
-            initialText: '...',
+            initialText: '…',
             logger: null,
             decorator: null,
             taskInfoProvider: null,
@@ -115,9 +115,9 @@ var TodoTopBar = GObject.registerClass({
 
     _setBusy() {
         this._updateButtonText({
-            'unarchived': '...',
-            'undone': '...',
-            'hidden': '...'
+            'unarchived': '…',
+            'undone': '…',
+            'hidden': '…'
         });
 
         const iconNames = [

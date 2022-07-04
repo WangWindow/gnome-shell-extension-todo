@@ -13,7 +13,7 @@ var NewTaskEntry = GObject.registerClass({
         super._init(params);
         this.stEntry = new St.Entry({
             name: 'newTaskEntry',
-            hint_text: _("New task..."),
+            hint_text: _("New task…"),
             track_hover: true,
             can_focus: true
         });
