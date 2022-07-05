@@ -10,7 +10,7 @@ test:
   stage: verify
   script:
     - RUNNER=xvfb-run make coverage
-    - lcov_cobertura .coverage/coverage.lcov --output coverage/coverage.xml
+    - lcov_cobertura ${CI_BUILDS_DIR}/.coverage/coverage.lcov --output coverage/coverage.xml
   artifacts:
     reports:
       coverage_report:
