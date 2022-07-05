@@ -25,6 +25,7 @@ test:
 .coverage/coverage.lcov: test
 
 coverage: .coverage/coverage.lcov
+	@rm -rf .coverage/
 	@lcov --list .coverage/coverage.lcov
 
 html-coverage: .coverage/coverage.lcov
