@@ -1,4 +1,5 @@
 FILES=$(shell find -iname '*.js' -and -not \( -name 'run.js' -or -path ./third_party/\* -or -path ./node_modules/\* \))
+LCOV_OUTPUT=$(if $(LCOV_DIR),$(LCOV_DIR),.coverage)
 
 .PHONY: test check
 help:
@@ -18,23 +19,21 @@ help:
 	@printf "\tinstall   prepares directory to be used as extension in gnome-shell\n"
 
 test:
-	@$(if $(COVERAGE),GJS_COVERAGE_PREFIXES=libs GJS_COVERAGE_OUTPUT=.coverage,) $(RUNNER) $(firstword $(JASMINE) jasmine) $(if $(MAKE_TERMOUT),--color,--no-color) $(if $(V),--verbose,) --config tests/jasmine.json
-	@$(if $(COVERAGE),lcov -r .coverage/coverage.lcov "**/third_party/**/*" "**/unit/**/*" "**/spec/*" "**/org/gnome/**" -o .coverage/coverage.lcov)
+	@$(if $(COVERAGE),rm -rf $(LCOV_OUTPUT),)
+	@$(if $(COVERAGE),GJS_COVERAGE_PREFIXES=libs GJS_COVERAGE_OUTPUT=$(LCOV_OUTPUT),) $(RUNNER) $(firstword $(JASMINE) jasmine) $(if $(MAKE_TERMOUT),--color,--no-color) $(if $(V),--verbose,) --config tests/jasmine.json
+	@$(if $(COVERAGE),lcov -r $(LCOV_OUTPUT)/coverage.lcov "**/third_party/**/*" "**/unit/**/*" "**/spec/*" "**/org/gnome/**" -o $(LCOV_OUTPUT)/coverage.lcov)
 
-.coverage/coverage.lcov: COVERAGE=1
-.coverage/coverage.lcov: test
+coverage: COVERAGE=1
+coverage: test
+	@lcov --list $(LCOV_OUTPUT)/coverage.lcov
 
-coverage: .coverage/coverage.lcov
-	@rm -rf .coverage/
-	@lcov --list .coverage/coverage.lcov
-
-html-coverage: .coverage/coverage.lcov
+html-coverage: coverage
 	@rm -rf coverage
-	@$(firstword $(GEN_HTML) genhtml) --output-directory coverage --branch-coverage .coverage/coverage.lcov
+	@$(firstword $(GEN_HTML) genhtml) --output-directory coverage --branch-coverage $(LCOV_OUTPUT)/coverage.lcov
 
 clean:
 	@find \( -name '*.rej' -or -name '*.orig' -or -name '*.porig' -or -name '*~' \) -exec rm -v '{}' \;
-	@rm -rfv .coverage
+	@rm -rfv $(LCOV_OUTPUT)
 
 realclean: clean
 	@git submodule deinit --all
