@@ -9,8 +9,8 @@ test:
   image: bartl/todo-txt-gnome-shell-extension-unit:latest
   stage: verify
   script:
-    - RUNNER=xvfb-run LCOV_DIR=${CI_BUILDS_DIR}/.coverage make coverage
-    - lcov_cobertura ${CI_BUILDS_DIR}/.coverage/coverage.lcov --output coverage/coverage.xml
+    - RUNNER=xvfb-run make coverage
+    - lcov_cobertura .coverage/coverage.lcov --output coverage/coverage.xml
   artifacts:
     reports:
       coverage_report:
