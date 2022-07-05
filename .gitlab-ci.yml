@@ -9,11 +9,13 @@ test:
   image: bartl/todo-txt-gnome-shell-extension-unit:latest
   stage: verify
   script:
-    - export GJS_COVERAGE_PREFIXES=$(pwd)
-    - export GJS_COVERAGE_OUTPUT=.coverage
-    - xvfb-run jasmine
-    - lcov -r .coverage/coverage.lcov "**/third_party/**/*" "**/unit/**/*" "**/spec/*" -o .coverage/coverage.lcov
-    - lcov --list .coverage/coverage.lcov
+    - RUNNER=xvfb-run make coverage
+    - lcov_cobertura .coverage/coverage.lcov --output coverage/coverage.xml
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
 
 lint:
   stage: verify
