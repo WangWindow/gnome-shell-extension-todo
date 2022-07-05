@@ -18,11 +18,14 @@ help:
 	@printf "\tinstall   prepares directory to be used as extension in gnome-shell\n"
 
 test:
-	@$(if $(COVERAGE),GJS_COVERAGE_PREFIXES=$(shell pwd) GJS_COVERAGE_OUTPUT=.coverage,) $(firstword $(JASMINE) jasmine) $(if $(MAKE_TERMOUT),--color,--no-color) $(if $(V),--verbose,) --config tests/jasmine.json
-	@$(if $(COVERAGE),lcov -r .coverage/coverage.lcov "**/third_party/**/*" "**/unit/**/*" "**/spec/*" -o .coverage/coverage.lcov)
+	@$(if $(COVERAGE),GJS_COVERAGE_PREFIXES=libs GJS_COVERAGE_OUTPUT=.coverage,) $(firstword $(JASMINE) jasmine) $(if $(MAKE_TERMOUT),--color,--no-color) $(if $(V),--verbose,) --config tests/jasmine.json
+	@$(if $(COVERAGE),lcov -r .coverage/coverage.lcov "**/third_party/**/*" "**/unit/**/*" "**/spec/*" "**/org/gnome/**" -o .coverage/coverage.lcov)
 
 .coverage/coverage.lcov: COVERAGE=1
 .coverage/coverage.lcov: test
+
+coverage: .coverage/coverage.lcov
+	@lcov --list .coverage/coverage.lcov
 
 html-coverage: .coverage/coverage.lcov
 	@rm -rf coverage
