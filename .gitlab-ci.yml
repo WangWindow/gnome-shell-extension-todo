@@ -10,6 +10,7 @@ test:
   stage: verify
   script:
     - RUNNER=xvfb-run make coverage
+    - mkdir -p coverage
     - lcov_cobertura .coverage/coverage.lcov --output coverage/coverage.xml
   artifacts:
     reports:
