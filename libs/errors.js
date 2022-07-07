@@ -25,7 +25,7 @@ const TodoTxtError = class extends Error {
 /* exported FileWritePermissionError */
 var FileWritePermissionError = class extends TodoTxtError {
     constructor(filename, logFunction) {
-        super(_("%(file) cannot be written. Please check its permissions").replace('%(file)', filename),
+        super(_("%(file) cannot be written. Please check its permissions.").replace('%(file)', filename),
             logFunction);
         this.type = TodoTxtErrorTypes.FILE_WRITE_PERMISSION_ERROR;
     }
@@ -76,7 +76,7 @@ var JsonError = class extends TodoTxtError {
 var SettingsTypeError = class extends TodoTxtError {
     constructor(setting, expectedType, value) {
         super(`Expected value of type ${expectedType}, but got ${typeof value
-        } while setting ${setting}`);
+        } while setting ${setting}.`);
         this.name = 'SettingsTypeError';
     }
 };
