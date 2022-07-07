@@ -32,6 +32,10 @@ def is_translatable(key, value):
             return False
         if key == 'level':
             return False
+        if key == 'url':
+            return False
+        if key == 'icon-name':
+            return False
         return True
 
     if not (isinstance(value, str)):
@@ -49,6 +53,10 @@ def is_translatable(key, value):
     if key == 'signature':
         return False
     if key == 'level':
+        return False
+    if key == 'url':
+        return False
+    if key == 'icon-name':
         return False
     return True
 

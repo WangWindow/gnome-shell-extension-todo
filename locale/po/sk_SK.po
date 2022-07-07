@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-07-07 13:01+0200\n"
+"POT-Creation-Date: 2022-07-07 13:50+0200\n"
 "PO-Revision-Date: 2022-07-07 08:29+0000\n"
 "Last-Translator: Bart Libert <weblate@bart.libert.email>\n"
 "Language-Team: Slovak <https://hosted.weblate.org/projects/todo-txt-gnome-"
@@ -26,70 +26,68 @@ msgstr ""
 msgid "%(file) cannot be written. Please check its permissions."
 msgstr "%(file) nie je možné zapísať. Skontrolujte práva"
 
-#: ../libs/todoTxtManager.js:519 ../extension.js:556
+#: ../libs/todoTxtManager.js:519
 msgid "%(file) exists already"
 msgstr "%(file) už existuje"
 
-#: ../libs/openTextEditorEntry.js:23 ../extension.js:332
+#: ../libs/openTextEditorEntry.js:23
 msgid ""
 "An error occured while trying to launch the default text editor: %(error)"
 msgstr "Nastala chyba pri spúšťaní editoru: %(error)"
 
-#: ../libs/errors.js:37 ../errors.js:45
+#: ../libs/errors.js:37
 msgid "An error occured while writing to %(file): %(error)"
 msgstr "Chyba pri písaní do súboru %(file): %(error)"
 
-#: ../libs/todoMenuItem.js:240 ../todoMenuItem.js:201
+#: ../libs/todoMenuItem.js:240
 msgid "Archive %(task)"
 msgstr "Archivovať %(task)"
 
-#: ../libs/todoMenuItem.js:493 ../todoMenuItem.js:489
+#: ../libs/todoMenuItem.js:493
 msgid "Are you sure?"
 msgstr "Ste si istá(ý)?"
 
-#: ../libs/todoTxtManager.js:516 ../extension.js:553
+#: ../libs/todoTxtManager.js:516
 msgid "Cancel"
 msgstr "Zrušiť"
 
-#: ../libs/openTextEditorEntry.js:21 ../extension.js:330
+#: ../libs/openTextEditorEntry.js:21
 msgid "Cannot open file"
 msgstr "Nedokážem otvoriť súbor"
 
-#: ../libs/todoTxtManager.js:506 ../extension.js:543
+#: ../libs/todoTxtManager.js:506
 msgid "Create new file"
 msgstr "Vytvoriť nový súbor"
 
-#: ../libs/todoTxtManager.js:545 ../extension.js:581
+#: ../libs/todoTxtManager.js:545
 msgid "Create todo.txt and done.txt file in %(path)"
 msgstr "Vytvoriť súbory todo.txt a done.txt v ceste %(path)"
 
-#: ../libs/todoMenuItem.js:225 ../todoMenuItem.js:186
+#: ../libs/todoMenuItem.js:225
 msgid "Decrease %(task) priority"
 msgstr "Znížiť prioritu %(task)"
 
 #: ../libs/todoMenuItem.js:250 ../libs/todoMenuItem.js:461
-#: ../todoMenuItem.js:211 ../todoMenuItem.js:457
 msgid "Delete %(task)"
 msgstr "Zmazať %(task)"
 
-#: ../libs/todoMenuItem.js:216 ../todoMenuItem.js:175
+#: ../libs/todoMenuItem.js:216
 msgid "Edit %(task)"
 msgstr "Upraviť %(task)"
 
 #: ../libs/todoTxtManager.js:806 ../libs/todoTxtManager.js:863
-#: ../extension.js:837 ../extension.js:895
 msgid "Error writing file"
 msgstr "Chyba pri zapisovaní súboru"
 
-#: ../libs/todoMenuItem.js:269 ../todoMenuItem.js:232
+#: ../libs/todoMenuItem.js:269
 msgid "Expand %(task)"
 msgstr "Otvoriť %(task)"
 
-#: ../libs/todoMenuItem.js:224 ../todoMenuItem.js:185
+#: ../libs/todoMenuItem.js:224
 msgid "Increase %(task) priority"
 msgstr "Zvýšiť prioritu %(task)"
 
-#: ../libs/todoMenuItem.js:282 ../todoMenuItem.js:246
+#: ../libs/todoMenuItem.js:282
 msgid "Mark %(task) as done"
 msgstr "Označiť %(task) ako hotová"
 
@@ -98,11 +96,11 @@ msgstr "Označiť %(task) ako hotová"
 msgid "New task…"
 msgstr "Nová úloha"
 
-#: ../libs/todoTxtManager.js:539 ../extension.js:575
+#: ../libs/todoTxtManager.js:539
 msgid "No valid %(filename) file specified"
 msgstr "Nezadali ste platné meno súboru - %(filename)"
 
-#: ../libs/messageDialog.js:39 ../messageDialog.js:40
+#: ../libs/messageDialog.js:39
 msgid "Ok"
 msgstr "Ok"
 
@@ -110,36 +108,35 @@ msgstr "Ok"
 msgid "Open preferences"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:512 ../extension.js:549
+#: ../libs/todoTxtManager.js:512
 msgid "Open settings"
 msgstr "Nastavenia"
 
-#: ../libs/openTextEditorEntry.js:14 ../extension.js:323
+#: ../libs/openTextEditorEntry.js:14
 msgid "Open todo.txt file in text editor"
 msgstr "Otvoriť todo.txt v editore"
 
-#: ../libs/todoTxtManager.js:520 ../extension.js:557
+#: ../libs/todoTxtManager.js:520
 msgid "Please choose what you want to do"
 msgstr "Vyberte akciu"
 
-#: ../libs/todoTxtManager.js:540 ../extension.js:576
+#: ../libs/todoTxtManager.js:540
 msgid "Select location in settings"
 msgstr "Zvoľte lokalitu v nastaveniach"
 
-#: ../libs/todoMenuItem.js:483 ../todoMenuItem.js:479
+#: ../libs/todoMenuItem.js:483
 msgid "Undo delete %(task)"
 msgstr "Obnoviť úlohu %(task)"
 
-#: ../libs/todoTxtManager.js:384 ../extension.js:417
+#: ../libs/todoTxtManager.js:384
 msgid "Ungrouped"
 msgstr "Voľné"
 
 #: ../libs/todoTxtManager.js:815 ../libs/todoTxtManager.js:869
-#: ../extension.js:848 ../extension.js:902
 msgid "Unknown error during file write: %(error)"
 msgstr "Nastala neznáma chyba pri zapisovaní súboru: %(error)"
 
-#: ../libs/todoTxtManager.js:501 ../extension.js:538
+#: ../libs/todoTxtManager.js:501
 msgid "Use existing file"
 msgstr "Použiť existujúci súbor"
 
@@ -677,233 +674,193 @@ msgid ""
 "list or the order should be left as in the todo.txt file"
 msgstr ""
 
-# settings.json
-msgid "applications-graphics-symbolic"
-msgstr ""
+#~ msgid "Select file"
+#~ msgstr "Vybrať súbor"
+
+#~ msgid "Browse"
+#~ msgstr "Prehliadať"
+
+#~ msgid "No description"
+#~ msgstr "Bez popisu"
+
+#~ msgid "Wrong priority"
+#~ msgstr "Zlá priorita"
+
+#~ msgid "Duplicate priority: %(priority)"
+#~ msgstr "Zdvojená priorita: %(priority)"
+
+#~ msgid "Priority"
+#~ msgstr "Priorita"
+
+#~ msgid "Change color"
+#~ msgstr "Zmeniť farbu"
+
+#~ msgid "Color"
+#~ msgstr "Farba"
+
+#~ msgid "Bold"
+#~ msgstr "Tučné"
+
+#~ msgid "Italic"
+#~ msgstr "Kurzíva"
+
+#~ msgid "Add style"
+#~ msgstr "Pridať štýl"
+
+#~ msgid "New priority style"
+#~ msgstr "Nový štýl pre prioritu"
+
+#~ msgid "Delete"
+#~ msgstr "Zmazať"
+
+#~ msgid "Function"
+#~ msgstr "Funkcia"
+
+#~ msgid "Key"
+#~ msgstr "Kľúč"
+
+#~ msgid "Help"
+#~ msgstr "Pomoc"
 
 # settings.json
-msgid "applications-utilities-symbolic"
-msgstr ""
+#~ msgid "Expert"
+#~ msgstr "Expert"
 
 # settings.json
-msgid "emblem-important-symbolic"
-msgstr ""
+#~ msgid ""
+#~ "Templates can contain the following patterns: \n"
+#~ "\t{undone}: number of tasks that are not completed yet\n"
+#~ "\t{unarchived}: number of tasks that are not archived yet\n"
+#~ "\n"
+#~ "If you surround an expression with pipe characters (|), the pattern will "
+#~ "be mathematically evaluated after the replacements have been done.\n"
+#~ "For example: '{unarchived}-{undone}' will render as '3-2' for 3 "
+#~ "unarchived and 2 undone tasks, but '|{unarchived}-{undone}| will render "
+#~ "as '1'\n"
+#~ "\n"
+#~ "\n"
+#~ "You can also use a prefix to pad a number.\n"
+#~ "The prefix consists of three elements:\n"
+#~ "\tA number indicating the desired width. If the number is wider, no "
+#~ "padding will be done\n"
+#~ "\tA letter indicating the padding direction:\n"
+#~ "\t\tl: Pad left\n"
+#~ "\t\tr: Pad right\n"
+#~ "\t\tL: Pad at both sides, but more at left side if uneven padding\n"
+#~ "\t\tR: Pad at both sides, but more at right side if uneven padding\n"
+#~ "\tThe character to pad with (optional, default is a space)\n"
+#~ "\tA ':' to split the prefix and the wildcard\n"
+#~ "\n"
+#~ "Examples:\n"
+#~ "\t{3lx:undone} will render as xx2 for 2 undone tasks\n"
+#~ "\t{4R0:unarchived} will render as 0300 if there are 3 unarchived tasks"
+#~ msgstr ""
+#~ "Šablóny môžu obsahovať nasledujúce vzory: \n"
+#~ "\t{undone}: počet nedokončených úloh\n"
+#~ "\t{unarchived}: počet nearchivovanýcu úloh\n"
+#~ "\n"
+#~ "Ak výraz obklopíte znakmi pipe  (|) bude vzor vyhodnotený matematicky "
+#~ "ihneď potom ako nastanú zámeny textu.\n"
+#~ "Príklad: '{unarchived}-{undone}' zobrazí '3-2' pre 3 nearchivované a 2 "
+#~ "medokončené úlohy, ale '|{unarchived}-{undone}| zobrazí čislo '1'\n"
+#~ "\n"
+#~ "\n"
+#~ "Pre odsadenie čísiel môžete použiť predponu.\n"
+#~ "Predpona pozostáva z troch prvkov:\n"
+#~ "\tČíslo, ktoré určuje šírku. Ak je väčšie ako šírka, odsadenie sa "
+#~ "neuskutoční\n"
+#~ "\tPísmeno určujúce smer odsadenia:\n"
+#~ "\t\tl: ľavé\n"
+#~ "\t\tr: pravé\n"
+#~ "\t\tL: Obojstranné - vľavo viac ak je nepárne\n"
+#~ "\t\tR: Opačne\n"
+#~ "\t Oddeľovač (voľiteľné - predvolená medzera)\n"
+#~ "\t ':' na oddelenie predpony od wildcard znaku\n"
+#~ "\n"
+#~ "Príklady:\n"
+#~ "\t{3lx:undone} zobrazí xx2 pre 2 nedokončené úlohy\n"
+#~ "\t{4R0:unarchived} zobrazí 0300 ak sú 3 nearchivované úloha"
 
 # settings.json
-msgid ""
-"https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-"
-"extension/-/wikis/Templates"
-msgstr ""
+#~ msgid "Scroll up/down to contract/expand"
+#~ msgstr "Skrolujte hore/dole pre otvorenie/zatvorenie"
 
 # settings.json
-msgid "preferences-other-symbolic"
-msgstr ""
-
-#: ../preferences/pathWidget.js:16
-msgid "Select file"
-msgstr "Vybrať súbor"
-
-#: ../preferences/pathWidget.js:49
-msgid "Browse"
-msgstr "Prehliadať"
-
-#: ../preferences/preferenceWidget.js:124
-msgid "No description"
-msgstr "Bez popisu"
-
-#: ../preferences/priorityMarkupWidget.js:93
-msgid "Wrong priority"
-msgstr "Zlá priorita"
-
-#: ../preferences/priorityMarkupWidget.js:107
-msgid "Duplicate priority: %(priority)"
-msgstr "Zdvojená priorita: %(priority)"
-
-#: ../preferences/priorityMarkupWidget.js:206
-msgid "Priority"
-msgstr "Priorita"
-
-#: ../preferences/priorityMarkupWidget.js:230
-msgid "Change color"
-msgstr "Zmeniť farbu"
-
-#: ../preferences/priorityMarkupWidget.js:233
-msgid "Color"
-msgstr "Farba"
-
-#: ../preferences/priorityMarkupWidget.js:267
-msgid "Bold"
-msgstr "Tučné"
-
-#: ../preferences/priorityMarkupWidget.js:268
-msgid "Italic"
-msgstr "Kurzíva"
-
-#: ../preferences/priorityMarkupWidget.js:279
-msgid "Add style"
-msgstr "Pridať štýl"
-
-#: ../preferences/priorityMarkupWidget.js:288
-msgid "New priority style"
-msgstr "Nový štýl pre prioritu"
-
-#: ../preferences/priorityMarkupWidget.js:309
-msgid "Delete"
-msgstr "Zmazať"
-
-#: ../preferences/shortcutWidget.js:36
-msgid "Function"
-msgstr "Funkcia"
-
-#: ../preferences/shortcutWidget.js:78
-msgid "Key"
-msgstr "Kľúč"
-
-#: ../preferences/subCategoryTab.js:50
-msgid "Help"
-msgstr "Pomoc"
+#~ msgid "Level of settings that is shown"
+#~ msgstr "Úroveň nastavení"
 
 # settings.json
-msgid "Expert"
-msgstr "Expert"
+#~ msgid "Advanced"
+#~ msgstr "Rozšírené"
 
 # settings.json
-msgid ""
-"Templates can contain the following patterns: \n"
-"\t{undone}: number of tasks that are not completed yet\n"
-"\t{unarchived}: number of tasks that are not archived yet\n"
-"\n"
-"If you surround an expression with pipe characters (|), the pattern will be "
-"mathematically evaluated after the replacements have been done.\n"
-"For example: '{unarchived}-{undone}' will render as '3-2' for 3 unarchived "
-"and 2 undone tasks, but '|{unarchived}-{undone}| will render as '1'\n"
-"\n"
-"\n"
-"You can also use a prefix to pad a number.\n"
-"The prefix consists of three elements:\n"
-"\tA number indicating the desired width. If the number is wider, no padding "
-"will be done\n"
-"\tA letter indicating the padding direction:\n"
-"\t\tl: Pad left\n"
-"\t\tr: Pad right\n"
-"\t\tL: Pad at both sides, but more at left side if uneven padding\n"
-"\t\tR: Pad at both sides, but more at right side if uneven padding\n"
-"\tThe character to pad with (optional, default is a space)\n"
-"\tA ':' to split the prefix and the wildcard\n"
-"\n"
-"Examples:\n"
-"\t{3lx:undone} will render as xx2 for 2 undone tasks\n"
-"\t{4R0:unarchived} will render as 0300 if there are 3 unarchived tasks"
-msgstr ""
-"Šablóny môžu obsahovať nasledujúce vzory: \n"
-"\t{undone}: počet nedokončených úloh\n"
-"\t{unarchived}: počet nearchivovanýcu úloh\n"
-"\n"
-"Ak výraz obklopíte znakmi pipe  (|) bude vzor vyhodnotený matematicky ihneď "
-"potom ako nastanú zámeny textu.\n"
-"Príklad: '{unarchived}-{undone}' zobrazí '3-2' pre 3 nearchivované a 2 "
-"medokončené úlohy, ale '|{unarchived}-{undone}| zobrazí čislo '1'\n"
-"\n"
-"\n"
-"Pre odsadenie čísiel môžete použiť predponu.\n"
-"Predpona pozostáva z troch prvkov:\n"
-"\tČíslo, ktoré určuje šírku. Ak je väčšie ako šírka, odsadenie sa "
-"neuskutoční\n"
-"\tPísmeno určujúce smer odsadenia:\n"
-"\t\tl: ľavé\n"
-"\t\tr: pravé\n"
-"\t\tL: Obojstranné - vľavo viac ak je nepárne\n"
-"\t\tR: Opačne\n"
-"\t Oddeľovač (voľiteľné - predvolená medzera)\n"
-"\t ':' na oddelenie predpony od wildcard znaku\n"
-"\n"
-"Príklady:\n"
-"\t{3lx:undone} zobrazí xx2 pre 2 nedokončené úlohy\n"
-"\t{4R0:unarchived} zobrazí 0300 ak sú 3 nearchivované úloha"
+#~ msgid "Settings level"
+#~ msgstr "Úroveň nastavení"
 
 # settings.json
-msgid "Scroll up/down to contract/expand"
-msgstr "Skrolujte hore/dole pre otvorenie/zatvorenie"
+#~ msgid ""
+#~ "\n"
+#~ "\n"
+#~ "Note that padding and | cannot be used for the zero-matching pattern"
+#~ msgstr ""
+#~ "\n"
+#~ "\n"
+#~ "Pozor - znak odsadenia a znak | nesmú byť použité ako vzor prázdneho znaku"
 
 # settings.json
-msgid "Level of settings that is shown"
-msgstr "Úroveň nastavení"
+#~ msgid "Basic"
+#~ msgstr "Základné"
 
 # settings.json
-msgid "Advanced"
-msgstr "Rozšírené"
+#~ msgid "Levels"
+#~ msgstr "Úrovne"
 
 # settings.json
-msgid "Settings level"
-msgstr "Úroveň nastavení"
+#~ msgid ""
+#~ "\n"
+#~ "\n"
+#~ "When using the 'hidden' extension, an extra pattern is available:\n"
+#~ "\t{hidden}: number of hidden tasks"
+#~ msgstr ""
+#~ "\n"
+#~ "\n"
+#~ "Pri použití rozšírenia 'skryté úlohy' je k dispozícii nový vzor:\n"
+#~ "\t{hidden}: počet skrytých úloh"
+
+#~ msgid "%(file) cannot be written. Please check its permissions"
+#~ msgstr "%(file) nie je možné zapísať. Skontrolujte práva"
+
+#~ msgid "New task..."
+#~ msgstr "Nová úloha"
+
+#~ msgid "Please enter the priority"
+#~ msgstr "Vložte prioritu"
 
 # settings.json
-msgid ""
-"\n"
-"\n"
-"Note that padding and | cannot be used for the zero-matching pattern"
-msgstr ""
-"\n"
-"\n"
-"Pozor - znak odsadenia a znak | nesmú byť použité ako vzor prázdneho znaku"
+#~ msgid "Mark task as done or archive task"
+#~ msgstr "Označit ako hotové / archivovať"
 
 # settings.json
-msgid "Basic"
-msgstr "Základné"
+#~ msgid ""
+#~ "Tasks will be truncated to this width (specified in pixels) if truncating "
+#~ "is enabled"
+#~ msgstr "Úlohy budú skrátené na túto šírku (v pixeloch)"
 
 # settings.json
-msgid "Levels"
-msgstr "Úrovne"
+#~ msgid ""
+#~ "Keeps open the tasks menu after a new task is added. The new task entry "
+#~ "will be focused"
+#~ msgstr ""
+#~ "Ponechať menu otvorené po pridaní úlohy. Nastaví fokus na pridanie úlohy"
 
 # settings.json
-msgid ""
-"\n"
-"\n"
-"When using the 'hidden' extension, an extra pattern is available:\n"
-"\t{hidden}: number of hidden tasks"
-msgstr ""
-"\n"
-"\n"
-"Pri použití rozšírenia 'skryté úlohy' je k dispozícii nový vzor:\n"
-"\t{hidden}: počet skrytých úloh"
-
-#: ../errors.js:34
-msgid "%(file) cannot be written. Please check its permissions"
-msgstr "%(file) nie je možné zapísať. Skontrolujte práva"
-
-#: ../extension.js:137
-msgid "New task..."
-msgstr "Nová úloha"
-
-#: ../preferences/priorityMarkupWidget.js:286
-msgid "Please enter the priority"
-msgstr "Vložte prioritu"
+#~ msgid ""
+#~ "Whether a button is shown to mark active tasks as completed or to archive "
+#~ "completed tasks, if auto-archive is off"
+#~ msgstr ""
+#~ "Zobraziť tlačidlo pre dokončenie úloh alebo archivovanie ak je vypnuté "
+#~ "automatické archivovanie"
 
 # settings.json
-msgid "Mark task as done or archive task"
-msgstr "Označit ako hotové / archivovať"
-
-# settings.json
-msgid ""
-"Tasks will be truncated to this width (specified in pixels) if truncating is "
-"enabled"
-msgstr "Úlohy budú skrátené na túto šírku (v pixeloch)"
-
-# settings.json
-msgid ""
-"Keeps open the tasks menu after a new task is added. The new task entry will "
-"be focused"
-msgstr ""
-"Ponechať menu otvorené po pridaní úlohy. Nastaví fokus na pridanie úlohy"
-
-# settings.json
-msgid ""
-"Whether a button is shown to mark active tasks as completed or to archive "
-"completed tasks, if auto-archive is off"
-msgstr ""
-"Zobraziť tlačidlo pre dokončenie úloh alebo archivovanie ak je vypnuté "
-"automatické archivovanie"
-
-# settings.json
-msgid "Edit task"
-msgstr "Zmeniť úlohu"
+#~ msgid "Edit task"
+#~ msgstr "Zmeniť úlohu"

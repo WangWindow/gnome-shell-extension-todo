@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-07-07 13:01+0200\n"
+"POT-Creation-Date: 2022-07-07 13:50+0200\n"
 "PO-Revision-Date: 2022-07-07 08:29+0000\n"
 "Last-Translator: Bart Libert <weblate@bart.libert.email>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/todo-txt-gnome-"
@@ -26,70 +26,68 @@ msgid "%(file) cannot be written. Please check its permissions."
 msgstr ""
 "El fitxer %(file) no és escrivible. Comproveu els seus permisos d'escriptura."
 
-#: ../libs/todoTxtManager.js:519 ../extension.js:556
+#: ../libs/todoTxtManager.js:519
 msgid "%(file) exists already"
 msgstr "El fitxer %(file) ja existeix"
 
-#: ../libs/openTextEditorEntry.js:23 ../extension.js:332
+#: ../libs/openTextEditorEntry.js:23
 msgid ""
 "An error occured while trying to launch the default text editor: %(error)"
 msgstr "Ha succeït un error tractant d'obrir l'editor de text: %(error)"
 
-#: ../libs/errors.js:37 ../errors.js:45
+#: ../libs/errors.js:37
 msgid "An error occured while writing to %(file): %(error)"
 msgstr "Hi ha hagut un problema escrivint al fitxer %(file): %(error)"
 
-#: ../libs/todoMenuItem.js:240 ../todoMenuItem.js:201
+#: ../libs/todoMenuItem.js:240
 msgid "Archive %(task)"
 msgstr "Arxivar %(task)"
 
-#: ../libs/todoMenuItem.js:493 ../todoMenuItem.js:489
+#: ../libs/todoMenuItem.js:493
 msgid "Are you sure?"
 msgstr "Esteu segurs?"
 
-#: ../libs/todoTxtManager.js:516 ../extension.js:553
+#: ../libs/todoTxtManager.js:516
 msgid "Cancel"
 msgstr "Cancel·lar"
 
-#: ../libs/openTextEditorEntry.js:21 ../extension.js:330
+#: ../libs/openTextEditorEntry.js:21
 msgid "Cannot open file"
 msgstr "No es pot obrir el fitxer"
 
-#: ../libs/todoTxtManager.js:506 ../extension.js:543
+#: ../libs/todoTxtManager.js:506
 msgid "Create new file"
 msgstr "Crear un nou fitxer"
 
-#: ../libs/todoTxtManager.js:545 ../extension.js:581
+#: ../libs/todoTxtManager.js:545
 msgid "Create todo.txt and done.txt file in %(path)"
 msgstr "Crear els fitxers todo.txt i done.txt a %(path)"
 
-#: ../libs/todoMenuItem.js:225 ../todoMenuItem.js:186
+#: ../libs/todoMenuItem.js:225
 msgid "Decrease %(task) priority"
 msgstr "Disminuir la prioritat de %(task)"
 
 #: ../libs/todoMenuItem.js:250 ../libs/todoMenuItem.js:461
-#: ../todoMenuItem.js:211 ../todoMenuItem.js:457
 msgid "Delete %(task)"
 msgstr "Esborrar %(task)"
 
-#: ../libs/todoMenuItem.js:216 ../todoMenuItem.js:175
+#: ../libs/todoMenuItem.js:216
 msgid "Edit %(task)"
 msgstr "Editar %(task)"
 
 #: ../libs/todoTxtManager.js:806 ../libs/todoTxtManager.js:863
-#: ../extension.js:837 ../extension.js:895
 msgid "Error writing file"
 msgstr "Hi ha hagut un error provant d'escriure al fitxer"
 
-#: ../libs/todoMenuItem.js:269 ../todoMenuItem.js:232
+#: ../libs/todoMenuItem.js:269
 msgid "Expand %(task)"
 msgstr "Expandir %(task)"
 
-#: ../libs/todoMenuItem.js:224 ../todoMenuItem.js:185
+#: ../libs/todoMenuItem.js:224
 msgid "Increase %(task) priority"
 msgstr "Augmentar la prioritat de %(task)"
 
-#: ../libs/todoMenuItem.js:282 ../todoMenuItem.js:246
+#: ../libs/todoMenuItem.js:282
 msgid "Mark %(task) as done"
 msgstr "Marcar %(task) com feta"
 
@@ -98,11 +96,11 @@ msgstr "Marcar %(task) com feta"
 msgid "New task…"
 msgstr "Nova tasca..."
 
-#: ../libs/todoTxtManager.js:539 ../extension.js:575
+#: ../libs/todoTxtManager.js:539
 msgid "No valid %(filename) file specified"
 msgstr "El fitxer especificat %(filename) no és vàlid"
 
-#: ../libs/messageDialog.js:39 ../messageDialog.js:40
+#: ../libs/messageDialog.js:39
 msgid "Ok"
 msgstr "Ok"
 
@@ -110,36 +108,35 @@ msgstr "Ok"
 msgid "Open preferences"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:512 ../extension.js:549
+#: ../libs/todoTxtManager.js:512
 msgid "Open settings"
 msgstr "Obrir la configuració"
 
-#: ../libs/openTextEditorEntry.js:14 ../extension.js:323
+#: ../libs/openTextEditorEntry.js:14
 msgid "Open todo.txt file in text editor"
 msgstr "Obrir el fitxer todo.txt a l'editor de text"
 
-#: ../libs/todoTxtManager.js:520 ../extension.js:557
+#: ../libs/todoTxtManager.js:520
 msgid "Please choose what you want to do"
 msgstr "Escolliu què voleu fer"
 
-#: ../libs/todoTxtManager.js:540 ../extension.js:576
+#: ../libs/todoTxtManager.js:540
 msgid "Select location in settings"
 msgstr "Escollir ubicació a la configuració"
 
-#: ../libs/todoMenuItem.js:483 ../todoMenuItem.js:479
+#: ../libs/todoMenuItem.js:483
 msgid "Undo delete %(task)"
 msgstr "Desfer esborrar %(task)"
 
-#: ../libs/todoTxtManager.js:384 ../extension.js:417
+#: ../libs/todoTxtManager.js:384
 msgid "Ungrouped"
 msgstr "No agrupada"
 
 #: ../libs/todoTxtManager.js:815 ../libs/todoTxtManager.js:869
-#: ../extension.js:848 ../extension.js:902
 msgid "Unknown error during file write: %(error)"
 msgstr "Error desconegut provant d'escriure al fitxer: %(error)"
 
-#: ../libs/todoTxtManager.js:501 ../extension.js:538
+#: ../libs/todoTxtManager.js:501
 msgid "Use existing file"
 msgstr "Emprar fitxer existent"
 
@@ -709,242 +706,203 @@ msgid ""
 "list or the order should be left as in the todo.txt file"
 msgstr ""
 
-# settings.json
-msgid "applications-graphics-symbolic"
-msgstr ""
+#~ msgid "Select file"
+#~ msgstr "Escolliu un fitxer"
+
+#~ msgid "Browse"
+#~ msgstr "Explorar"
+
+#~ msgid "No description"
+#~ msgstr "Sense descripció"
+
+#~ msgid "Wrong priority"
+#~ msgstr "Prioritat incorrecte"
+
+#~ msgid "Duplicate priority: %(priority)"
+#~ msgstr "Prioritat duplicada: %(priority)"
+
+#~ msgid "Priority"
+#~ msgstr "Prioritat"
+
+#~ msgid "Change color"
+#~ msgstr "Canviar el color"
+
+#~ msgid "Color"
+#~ msgstr "Color"
+
+#~ msgid "Bold"
+#~ msgstr "Negreta"
+
+#~ msgid "Italic"
+#~ msgstr "Cursiva"
+
+#~ msgid "Add style"
+#~ msgstr "Afegir estil"
+
+#~ msgid "New priority style"
+#~ msgstr "Nou estil de prioritat"
+
+#~ msgid "Delete"
+#~ msgstr "Esborrar"
+
+#~ msgid "Function"
+#~ msgstr "Funció"
+
+#~ msgid "Key"
+#~ msgstr "Clau"
+
+#~ msgid "Help"
+#~ msgstr "Ajuda"
 
 # settings.json
-msgid "applications-utilities-symbolic"
-msgstr ""
+#~ msgid "Expert"
+#~ msgstr "Expert"
 
 # settings.json
-msgid "emblem-important-symbolic"
-msgstr ""
+#~ msgid ""
+#~ "Templates can contain the following patterns: \n"
+#~ "\t{undone}: number of tasks that are not completed yet\n"
+#~ "\t{unarchived}: number of tasks that are not archived yet\n"
+#~ "\n"
+#~ "If you surround an expression with pipe characters (|), the pattern will "
+#~ "be mathematically evaluated after the replacements have been done.\n"
+#~ "For example: '{unarchived}-{undone}' will render as '3-2' for 3 "
+#~ "unarchived and 2 undone tasks, but '|{unarchived}-{undone}| will render "
+#~ "as '1'\n"
+#~ "\n"
+#~ "\n"
+#~ "You can also use a prefix to pad a number.\n"
+#~ "The prefix consists of three elements:\n"
+#~ "\tA number indicating the desired width. If the number is wider, no "
+#~ "padding will be done\n"
+#~ "\tA letter indicating the padding direction:\n"
+#~ "\t\tl: Pad left\n"
+#~ "\t\tr: Pad right\n"
+#~ "\t\tL: Pad at both sides, but more at left side if uneven padding\n"
+#~ "\t\tR: Pad at both sides, but more at right side if uneven padding\n"
+#~ "\tThe character to pad with (optional, default is a space)\n"
+#~ "\tA ':' to split the prefix and the wildcard\n"
+#~ "\n"
+#~ "Examples:\n"
+#~ "\t{3lx:undone} will render as xx2 for 2 undone tasks\n"
+#~ "\t{4R0:unarchived} will render as 0300 if there are 3 unarchived tasks"
+#~ msgstr ""
+#~ "Les plantilles poden contenir les següents expressions: \n"
+#~ "\t{undone}: nombre de tasques encara sense fer\n"
+#~ "\t{unarchived}: nombre de tasques no arxivades\n"
+#~ "\n"
+#~ "Si envolteu una expressió amb dos símbols \"pipe\" (|), l'expressió serà "
+#~ "matemàticament avaluada després que s'hagi fet el reemplaçament.\n"
+#~ "Per exemple: '{unarchived}-{undone}' es renderitzarà com a '3-2' si hi ha "
+#~ "3 tasques no arxivades i 2 tasques sense fer, però '|{unarchived}-"
+#~ "{undone}| es renderitzarà com a '1'\n"
+#~ "\n"
+#~ "\n"
+#~ "Podeu emprar també un prefix per separar un nombre.\n"
+#~ "El prefix consta de 3 elements:\n"
+#~ "\tUn nombre indicant l'amplada desitjada. Si el nombre ocupa més espai "
+#~ "que l'indicat llavors no es separarà gens\n"
+#~ "\tUna lletra indicant la direcció de la separació:\n"
+#~ "\t\tl: Separació a l'esquerra\n"
+#~ "\t\tr: Separació a la dreta\n"
+#~ "\t\tL: Separació a ambdós costats, però més a l'esquerra si la separació "
+#~ "és desigual\n"
+#~ "\t\tR: Separació a ambdós costats, però més a l'esquerra si la separació "
+#~ "és desigual\n"
+#~ "\tEl caràcter amb el que fer la separació (és opcional, i per defecte es "
+#~ "pren un espai en blanc)\n"
+#~ "\tDos punts ':' per a separar el prefix del comodí\n"
+#~ "\n"
+#~ "Exemples:\n"
+#~ "\t{3lx:undone} renderitzarà xx2 per a 2 tasques sense fer\n"
+#~ "\t{4R0:unarchived} renderitzarà 0300 si hi ha 3 tasques no arxivades"
 
 # settings.json
-msgid ""
-"https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-"
-"extension/-/wikis/Templates"
-msgstr ""
+#~ msgid "Scroll up/down to contract/expand"
+#~ msgstr "Amb la roda del ratolí amunt i avall per contraure o expandir."
 
 # settings.json
-msgid "preferences-other-symbolic"
-msgstr ""
-
-#: ../preferences/pathWidget.js:16
-msgid "Select file"
-msgstr "Escolliu un fitxer"
-
-#: ../preferences/pathWidget.js:49
-msgid "Browse"
-msgstr "Explorar"
-
-#: ../preferences/preferenceWidget.js:124
-msgid "No description"
-msgstr "Sense descripció"
-
-#: ../preferences/priorityMarkupWidget.js:93
-msgid "Wrong priority"
-msgstr "Prioritat incorrecte"
-
-#: ../preferences/priorityMarkupWidget.js:107
-msgid "Duplicate priority: %(priority)"
-msgstr "Prioritat duplicada: %(priority)"
-
-#: ../preferences/priorityMarkupWidget.js:206
-msgid "Priority"
-msgstr "Prioritat"
-
-#: ../preferences/priorityMarkupWidget.js:230
-msgid "Change color"
-msgstr "Canviar el color"
-
-#: ../preferences/priorityMarkupWidget.js:233
-msgid "Color"
-msgstr "Color"
-
-#: ../preferences/priorityMarkupWidget.js:267
-msgid "Bold"
-msgstr "Negreta"
-
-#: ../preferences/priorityMarkupWidget.js:268
-msgid "Italic"
-msgstr "Cursiva"
-
-#: ../preferences/priorityMarkupWidget.js:279
-msgid "Add style"
-msgstr "Afegir estil"
-
-#: ../preferences/priorityMarkupWidget.js:288
-msgid "New priority style"
-msgstr "Nou estil de prioritat"
-
-#: ../preferences/priorityMarkupWidget.js:309
-msgid "Delete"
-msgstr "Esborrar"
-
-#: ../preferences/shortcutWidget.js:36
-msgid "Function"
-msgstr "Funció"
-
-#: ../preferences/shortcutWidget.js:78
-msgid "Key"
-msgstr "Clau"
-
-#: ../preferences/subCategoryTab.js:50
-msgid "Help"
-msgstr "Ajuda"
+#~ msgid "Level of settings that is shown"
+#~ msgstr "Nivell d'opcions de configuració a mostrar"
 
 # settings.json
-msgid "Expert"
-msgstr "Expert"
+#~ msgid "Advanced"
+#~ msgstr "Avançat"
 
 # settings.json
-msgid ""
-"Templates can contain the following patterns: \n"
-"\t{undone}: number of tasks that are not completed yet\n"
-"\t{unarchived}: number of tasks that are not archived yet\n"
-"\n"
-"If you surround an expression with pipe characters (|), the pattern will be "
-"mathematically evaluated after the replacements have been done.\n"
-"For example: '{unarchived}-{undone}' will render as '3-2' for 3 unarchived "
-"and 2 undone tasks, but '|{unarchived}-{undone}| will render as '1'\n"
-"\n"
-"\n"
-"You can also use a prefix to pad a number.\n"
-"The prefix consists of three elements:\n"
-"\tA number indicating the desired width. If the number is wider, no padding "
-"will be done\n"
-"\tA letter indicating the padding direction:\n"
-"\t\tl: Pad left\n"
-"\t\tr: Pad right\n"
-"\t\tL: Pad at both sides, but more at left side if uneven padding\n"
-"\t\tR: Pad at both sides, but more at right side if uneven padding\n"
-"\tThe character to pad with (optional, default is a space)\n"
-"\tA ':' to split the prefix and the wildcard\n"
-"\n"
-"Examples:\n"
-"\t{3lx:undone} will render as xx2 for 2 undone tasks\n"
-"\t{4R0:unarchived} will render as 0300 if there are 3 unarchived tasks"
-msgstr ""
-"Les plantilles poden contenir les següents expressions: \n"
-"\t{undone}: nombre de tasques encara sense fer\n"
-"\t{unarchived}: nombre de tasques no arxivades\n"
-"\n"
-"Si envolteu una expressió amb dos símbols \"pipe\" (|), l'expressió serà "
-"matemàticament avaluada després que s'hagi fet el reemplaçament.\n"
-"Per exemple: '{unarchived}-{undone}' es renderitzarà com a '3-2' si hi ha 3 "
-"tasques no arxivades i 2 tasques sense fer, però '|{unarchived}-{undone}| es "
-"renderitzarà com a '1'\n"
-"\n"
-"\n"
-"Podeu emprar també un prefix per separar un nombre.\n"
-"El prefix consta de 3 elements:\n"
-"\tUn nombre indicant l'amplada desitjada. Si el nombre ocupa més espai que "
-"l'indicat llavors no es separarà gens\n"
-"\tUna lletra indicant la direcció de la separació:\n"
-"\t\tl: Separació a l'esquerra\n"
-"\t\tr: Separació a la dreta\n"
-"\t\tL: Separació a ambdós costats, però més a l'esquerra si la separació és "
-"desigual\n"
-"\t\tR: Separació a ambdós costats, però més a l'esquerra si la separació és "
-"desigual\n"
-"\tEl caràcter amb el que fer la separació (és opcional, i per defecte es "
-"pren un espai en blanc)\n"
-"\tDos punts ':' per a separar el prefix del comodí\n"
-"\n"
-"Exemples:\n"
-"\t{3lx:undone} renderitzarà xx2 per a 2 tasques sense fer\n"
-"\t{4R0:unarchived} renderitzarà 0300 si hi ha 3 tasques no arxivades"
+#~ msgid "Settings level"
+#~ msgstr "Nivell de configuració"
 
 # settings.json
-msgid "Scroll up/down to contract/expand"
-msgstr "Amb la roda del ratolí amunt i avall per contraure o expandir."
+#~ msgid ""
+#~ "\n"
+#~ "\n"
+#~ "Note that padding and | cannot be used for the zero-matching pattern"
+#~ msgstr ""
+#~ "\n"
+#~ "\n"
+#~ "Tingueu en compte que no la separació i el | (pipe) no poden emprar-se "
+#~ "per a la expressió de coincidència zero"
 
 # settings.json
-msgid "Level of settings that is shown"
-msgstr "Nivell d'opcions de configuració a mostrar"
+#~ msgid "Basic"
+#~ msgstr "Bàsic"
 
 # settings.json
-msgid "Advanced"
-msgstr "Avançat"
+#~ msgid "Levels"
+#~ msgstr "Nivells"
 
 # settings.json
-msgid "Settings level"
-msgstr "Nivell de configuració"
+#~ msgid ""
+#~ "\n"
+#~ "\n"
+#~ "When using the 'hidden' extension, an extra pattern is available:\n"
+#~ "\t{hidden}: number of hidden tasks"
+#~ msgstr ""
+#~ "\n"
+#~ "\n"
+#~ "Quan s'empri l'extensió 'hidden', serà disponible un altra expressió:\n"
+#~ "\t{hidden}: nombre de tasques ocultes"
+
+#~ msgid "%(file) cannot be written. Please check its permissions"
+#~ msgstr ""
+#~ "El fitxer %(file) no és escrivible. Comproveu els seus permisos "
+#~ "d'escriptura."
+
+#~ msgid "New task..."
+#~ msgstr "Nova tasca..."
+
+#~ msgid "Please enter the priority"
+#~ msgstr "Indiqueu la prioritat"
 
 # settings.json
-msgid ""
-"\n"
-"\n"
-"Note that padding and | cannot be used for the zero-matching pattern"
-msgstr ""
-"\n"
-"\n"
-"Tingueu en compte que no la separació i el | (pipe) no poden emprar-se per a "
-"la expressió de coincidència zero"
+#~ msgid "Mark task as done or archive task"
+#~ msgstr "Marcar la tasca com a feta o arxivada"
 
 # settings.json
-msgid "Basic"
-msgstr "Bàsic"
+#~ msgid ""
+#~ "Tasks will be truncated to this width (specified in pixels) if truncating "
+#~ "is enabled"
+#~ msgstr ""
+#~ "El nom de les tasques serà truncat amb aquesta amplada (especificada en "
+#~ "píxels) si s'habilita el truncament"
 
 # settings.json
-msgid "Levels"
-msgstr "Nivells"
+#~ msgid ""
+#~ "Keeps open the tasks menu after a new task is added. The new task entry "
+#~ "will be focused"
+#~ msgstr ""
+#~ "Mantenir obert el menú de tasques un cop que s'ha afegit una nova tasca. "
+#~ "Aquesta rebrà el focus."
 
 # settings.json
-msgid ""
-"\n"
-"\n"
-"When using the 'hidden' extension, an extra pattern is available:\n"
-"\t{hidden}: number of hidden tasks"
-msgstr ""
-"\n"
-"\n"
-"Quan s'empri l'extensió 'hidden', serà disponible un altra expressió:\n"
-"\t{hidden}: nombre de tasques ocultes"
-
-#: ../errors.js:34
-msgid "%(file) cannot be written. Please check its permissions"
-msgstr ""
-"El fitxer %(file) no és escrivible. Comproveu els seus permisos d'escriptura."
-
-#: ../extension.js:137
-msgid "New task..."
-msgstr "Nova tasca..."
-
-#: ../preferences/priorityMarkupWidget.js:286
-msgid "Please enter the priority"
-msgstr "Indiqueu la prioritat"
+#~ msgid ""
+#~ "Whether a button is shown to mark active tasks as completed or to archive "
+#~ "completed tasks, if auto-archive is off"
+#~ msgstr ""
+#~ "Si es mostra un botó per marcar les tasques actives com a fetes o per "
+#~ "arxivar tasques completades, si és que l'auto-arxivament no està habilitat"
 
 # settings.json
-msgid "Mark task as done or archive task"
-msgstr "Marcar la tasca com a feta o arxivada"
-
-# settings.json
-msgid ""
-"Tasks will be truncated to this width (specified in pixels) if truncating is "
-"enabled"
-msgstr ""
-"El nom de les tasques serà truncat amb aquesta amplada (especificada en "
-"píxels) si s'habilita el truncament"
-
-# settings.json
-msgid ""
-"Keeps open the tasks menu after a new task is added. The new task entry will "
-"be focused"
-msgstr ""
-"Mantenir obert el menú de tasques un cop que s'ha afegit una nova tasca. "
-"Aquesta rebrà el focus."
-
-# settings.json
-msgid ""
-"Whether a button is shown to mark active tasks as completed or to archive "
-"completed tasks, if auto-archive is off"
-msgstr ""
-"Si es mostra un botó per marcar les tasques actives com a fetes o per "
-"arxivar tasques completades, si és que l'auto-arxivament no està habilitat"
-
-# settings.json
-msgid "Edit task"
-msgstr "Editar la tasca"
+#~ msgid "Edit task"
+#~ msgstr "Editar la tasca"
