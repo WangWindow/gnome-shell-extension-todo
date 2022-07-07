@@ -19,9 +19,8 @@ msgstr ""
 "X-Generator: Weblate 4.13.1-dev\n"
 
 #: ../libs/errors.js:28
-#, fuzzy
 msgid "%(file) cannot be written. Please check its permissions."
-msgstr "%(file) kan niet geschreven worden. Controleer zijn permissies"
+msgstr "%(file) kan niet geschreven worden. Controleer zijn permissies."
 
 #: ../libs/todoTxtManager.js:519
 msgid "%(file) exists already"
@@ -91,9 +90,8 @@ msgid "Mark %(task) as done"
 msgstr "Markeer %(task) als gedaan"
 
 #: ../libs/newTaskEntry.js:16
-#, fuzzy
 msgid "New task…"
-msgstr "Nieuwe taak..."
+msgstr "Nieuwe taak.."
 
 #: ../libs/todoTxtManager.js:539
 msgid "No valid %(filename) file specified"
@@ -105,7 +103,7 @@ msgstr "Ok"
 
 #: ../libs/openPreferencesEntry.js:12
 msgid "Open preferences"
-msgstr ""
+msgstr "Instellingen openen"
 
 #: ../libs/todoTxtManager.js:512
 msgid "Open settings"
@@ -192,9 +190,8 @@ msgid "Debug level"
 msgstr "Debugniveau"
 
 # settings.json
-#, fuzzy
 msgid "Debugging"
-msgstr "Debug"
+msgstr "Debuggen"
 
 # settings.json
 msgid "Dedicated button"
@@ -213,9 +210,8 @@ msgid "Done.txt location"
 msgstr "Locatie van done.txt"
 
 # settings.json
-#, fuzzy
 msgid "Edit"
-msgstr "Bewerk taak"
+msgstr "Bewerken"
 
 # settings.json
 msgid "End"
@@ -312,7 +308,6 @@ msgid "Keep with pri: prefix"
 msgstr "Behouden met prefix pri:"
 
 # settings.json
-#, fuzzy
 msgid ""
 "Keeps open the tasks menu after a new task is added. The new task entry will "
 "be focused."
@@ -322,7 +317,7 @@ msgstr ""
 
 # settings.json
 msgid "Keyboard shortcut to open the task list"
-msgstr ""
+msgstr "Sneltoets om de takenlijst te openen"
 
 # settings.json
 msgid "Level of debug information"
@@ -345,7 +340,6 @@ msgid "Location to truncate long tasks"
 msgstr "Plaats om lange taken in te korten"
 
 # settings.json
-#, fuzzy
 msgid "Mark as done or archive"
 msgstr "Taak markeren als gedaan of gearchiveerd"
 
@@ -374,18 +368,19 @@ msgid ""
 "Only show tasks with a given or higher priority. Leave empty to show all "
 "tasks."
 msgstr ""
+"Toon alleen taken met deze prioriteit of hoger. Laat leeg om alle taken te "
+"tonen."
 
 # settings.json
 msgid "Only show tasks with a priority of or above"
-msgstr ""
+msgstr "Toon alleen taken met prioriteit hoger dan"
 
 # settings.json
 msgid "Open task list"
 msgstr "Takenlijst openen"
 
-#, fuzzy
 msgid "Order elements by their priority"
-msgstr "Geef de prioriteit op"
+msgstr "Sorteer taken volgens prioriteit"
 
 # settings.json
 msgid "Pattern to match for zero"
@@ -421,7 +416,7 @@ msgstr "Zelfde als taak"
 
 # settings.json
 msgid "Scroll up/down"
-msgstr ""
+msgstr "Op en neer scrollen"
 
 # settings.json
 msgid "Select location of done.txt file"
@@ -440,9 +435,8 @@ msgid "Show 'open in text editor'"
 msgstr "Toon 'openen in tekstbewerker'"
 
 # settings.json
-#, fuzzy
 msgid "Show 'open preferences'"
-msgstr "Toon 'openen in tekstbewerker'"
+msgstr "Toon 'instellingen openen'"
 
 # settings.json
 msgid "Show change task priority buttons"
@@ -457,9 +451,8 @@ msgid "Show delete task button"
 msgstr "Toon verwijder taak knop"
 
 # settings.json
-#, fuzzy
 msgid "Show done tasks"
-msgstr "Toon contexten"
+msgstr "Toon afgeronde taken"
 
 # settings.json
 msgid "Show done/archive task button"
@@ -511,13 +504,12 @@ msgstr ""
 "gegroepeerde' groep geplaatst"
 
 # settings.json
-#, fuzzy
 msgid ""
 "Tasks will be truncated to this width (specified in pixels) if truncating is "
 "enabled."
 msgstr ""
 "Taken zullen ingekort worden tot deze breedte (in pixels) als inkorting "
-"geactiveerd is"
+"geactiveerd is."
 
 # settings.json
 msgid "Template string for display"
@@ -615,13 +607,12 @@ msgid "Whether a button is shown to edit a task"
 msgstr "Of er al dan niet een bewerkknop getoond wordt"
 
 # settings.json
-#, fuzzy
 msgid ""
 "Whether a button is shown to mark active tasks as completed or to archive "
 "completed tasks, if auto-archive is off."
 msgstr ""
 "Of er al dan niet een knop wordt getoond om actieve taken als afgewerkt te "
-"markeren of om afgewerkte taken te archiveren als auto-archiveren uit staat"
+"markeren of om afgewerkte taken te archiveren als auto-archiveren uit staat."
 
 # settings.json
 msgid "Whether a confirmation dialog is shown before deleting a task"
@@ -634,11 +625,10 @@ msgid "Whether a creation date is automatically added to newly created tasks"
 msgstr "Of een aanmaakdatum al dan niet toegevoegd wordt aan nieuwe taken"
 
 # settings.json
-#, fuzzy
 msgid "Whether a menu element is shown to open the extension's preferences"
 msgstr ""
-"Of er een menu-element wordt getoond om het todo.txt-bestand te openen in "
-"het standaard tekstbewerkingsprogramma"
+"Of er een menu-element wordt getoond om de instellingen van de extensie te "
+"openen"
 
 # settings.json
 msgid ""
@@ -663,11 +653,8 @@ msgstr ""
 "Of er al dan niet pijlen getoond worden om de taakprioriteit aan te passen"
 
 # settings.json
-#, fuzzy
 msgid "Whether completed tasks that are not archived will be shown"
-msgstr ""
-"Of gedane taken al dan niet automatisch gearchiveerd worden (d.i. verplaatst "
-"naar het done.txt bestand)"
+msgstr "Of afgeronde taken die niet gearchiveerd zijn getoond worden"
 
 # settings.json
 msgid ""
@@ -704,6 +691,30 @@ msgstr ""
 msgid ""
 "Whether the tasks with a higher priority should be shown higher up in the "
 "list or the order should be left as in the todo.txt file"
+msgstr ""
+"Of taken met een hogere prioriteit hoger in de lijst getoond worden of de "
+"volgorde gelaten wordt zoals in het todo.txt bestand"
+
+# settings.json
+msgid "applications-graphics-symbolic"
+msgstr ""
+
+# settings.json
+msgid "applications-utilities-symbolic"
+msgstr ""
+
+# settings.json
+msgid "emblem-important-symbolic"
+msgstr ""
+
+# settings.json
+msgid ""
+"https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-"
+"extension/-/wikis/Templates"
+msgstr ""
+
+# settings.json
+msgid "preferences-other-symbolic"
 msgstr ""
 
 #~ msgid "Select file"
