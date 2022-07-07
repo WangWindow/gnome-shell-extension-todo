@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-07-07 13:50+0200\n"
+"POT-Creation-Date: 2022-07-07 15:17+0200\n"
 "PO-Revision-Date: 2022-07-04 08:37+0000\n"
 "Last-Translator: Bart Libert <weblate@bart.libert.email>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/todo-txt-gnome-"
@@ -694,28 +694,6 @@ msgid ""
 msgstr ""
 "Of taken met een hogere prioriteit hoger in de lijst getoond worden of de "
 "volgorde gelaten wordt zoals in het todo.txt bestand"
-
-# settings.json
-msgid "applications-graphics-symbolic"
-msgstr ""
-
-# settings.json
-msgid "applications-utilities-symbolic"
-msgstr ""
-
-# settings.json
-msgid "emblem-important-symbolic"
-msgstr ""
-
-# settings.json
-msgid ""
-"https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-"
-"extension/-/wikis/Templates"
-msgstr ""
-
-# settings.json
-msgid "preferences-other-symbolic"
-msgstr ""
 
 #~ msgid "Select file"
 #~ msgstr "Selecteer bestand"
