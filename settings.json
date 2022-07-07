@@ -180,7 +180,7 @@
                 "default_value": "true",
                 "summary": "Whether the 'mark as done' or 'archive' button is visible",
                 "human_name": "Show done/archive task button",
-                "help": "Whether a button is shown to mark active tasks as completed or to archive completed tasks, if auto-archive is off"
+                "help": "Whether a button is shown to mark active tasks as completed or to archive completed tasks, if auto-archive is off."
             },
             "show-delete-button": {
                 "type": "boolean",
@@ -287,7 +287,7 @@
                 "default_value": "300",
                 "summary": "Max width in pixels for tasks labels",
                 "human_name": "Maximum task width in pixels",
-                "help": "Tasks will be truncated to this width (specified in pixels) if truncating is enabled",
+                "help": "Tasks will be truncated to this width (specified in pixels) if truncating is enabled.",
                 "widget": "spin",
                 "extra_params": {
                     "range": {
