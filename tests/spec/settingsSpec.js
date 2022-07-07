@@ -133,7 +133,7 @@ describe('settings', () => {
 
     it('throws an error when setting a string with the wrong type', function() {
         expect(() => this.settings.set('carrot', true)).toThrowError(
-            'Expected value of type string, but got boolean while setting carrot');
+            'Expected value of type string, but got boolean while setting carrot.');
 
         expect(this.settings.get('carrot')).toBe('dwarf');
     });
@@ -150,7 +150,7 @@ describe('settings', () => {
 
     it('throws an error when setting a path with a wrong type', function() {
         expect(() => this.settings.set('nobby', true)).toThrowError(
-            'Expected value of type string, but got boolean while setting nobby');
+            'Expected value of type string, but got boolean while setting nobby.');
 
         expect(this.settings.get('nobby')).toBe(`${GLib.get_home_dir()}/undefined/creature.txt`);
     });
@@ -171,7 +171,7 @@ describe('settings', () => {
 
     it('throws an error when setting an integer with a wrong type', function() {
         expect(() => this.settings.set('cheery', 'one')).toThrowError(
-            'Expected value of type integer, but got string while setting cheery');
+            'Expected value of type integer, but got string while setting cheery.');
 
         expect(this.settings.get('cheery')).toBe(1);
     });
