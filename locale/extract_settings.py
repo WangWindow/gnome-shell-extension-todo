@@ -66,7 +66,7 @@ def get_strings(dictionary, result):
 result = set()
 get_strings(json_data, result)
 with open('messages.pot', 'a') as potfile:
-    for string in result:
+    for string in sorted(result):
         potfile.write('# settings.json\n')
         if len(string.splitlines()) > 1:
             potfile.write('msgid ""\n')
