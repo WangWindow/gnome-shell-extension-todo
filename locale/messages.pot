@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-07-07 10:29+0200\n"
+"POT-Creation-Date: 2022-07-07 13:01+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,343 +21,120 @@ msgstr ""
 msgid "%(file) cannot be written. Please check its permissions."
 msgstr ""
 
-#: ../libs/errors.js:37
-msgid "An error occured while writing to %(file): %(error)"
-msgstr ""
-
-#: ../libs/messageDialog.js:39
-msgid "Ok"
-msgstr ""
-
-#: ../libs/newTaskEntry.js:16
-msgid "New task…"
-msgstr ""
-
-#: ../libs/openPreferencesEntry.js:12
-msgid "Open preferences"
-msgstr ""
-
-#: ../libs/openTextEditorEntry.js:14
-msgid "Open todo.txt file in text editor"
-msgstr ""
-
-#: ../libs/openTextEditorEntry.js:21
-msgid "Cannot open file"
+#: ../libs/todoTxtManager.js:519
+msgid "%(file) exists already"
 msgstr ""
 
 #: ../libs/openTextEditorEntry.js:23
-msgid "An error occured while trying to launch the default text editor: %(error)"
+msgid ""
+"An error occured while trying to launch the default text editor: %(error)"
 msgstr ""
 
-#: ../libs/todoMenuItem.js:216
-msgid "Edit %(task)"
-msgstr ""
-
-#: ../libs/todoMenuItem.js:224
-msgid "Increase %(task) priority"
-msgstr ""
-
-#: ../libs/todoMenuItem.js:225
-msgid "Decrease %(task) priority"
+#: ../libs/errors.js:37
+msgid "An error occured while writing to %(file): %(error)"
 msgstr ""
 
 #: ../libs/todoMenuItem.js:240
 msgid "Archive %(task)"
 msgstr ""
 
-#: ../libs/todoMenuItem.js:250 ../libs/todoMenuItem.js:461
-msgid "Delete %(task)"
-msgstr ""
-
-#: ../libs/todoMenuItem.js:269
-msgid "Expand %(task)"
-msgstr ""
-
-#: ../libs/todoMenuItem.js:282
-msgid "Mark %(task) as done"
-msgstr ""
-
-#: ../libs/todoMenuItem.js:483
-msgid "Undo delete %(task)"
-msgstr ""
-
 #: ../libs/todoMenuItem.js:493
 msgid "Are you sure?"
-msgstr ""
-
-#: ../libs/todoTxtManager.js:384
-msgid "Ungrouped"
-msgstr ""
-
-#: ../libs/todoTxtManager.js:501
-msgid "Use existing file"
-msgstr ""
-
-#: ../libs/todoTxtManager.js:506
-msgid "Create new file"
-msgstr ""
-
-#: ../libs/todoTxtManager.js:512
-msgid "Open settings"
 msgstr ""
 
 #: ../libs/todoTxtManager.js:516
 msgid "Cancel"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:519
-msgid "%(file) exists already"
+#: ../libs/openTextEditorEntry.js:21
+msgid "Cannot open file"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:520
-msgid "Please choose what you want to do"
-msgstr ""
-
-#: ../libs/todoTxtManager.js:539
-msgid "No valid %(filename) file specified"
-msgstr ""
-
-#: ../libs/todoTxtManager.js:540
-msgid "Select location in settings"
+#: ../libs/todoTxtManager.js:506
+msgid "Create new file"
 msgstr ""
 
 #: ../libs/todoTxtManager.js:545
 msgid "Create todo.txt and done.txt file in %(path)"
 msgstr ""
 
+#: ../libs/todoMenuItem.js:225
+msgid "Decrease %(task) priority"
+msgstr ""
+
+#: ../libs/todoMenuItem.js:250 ../libs/todoMenuItem.js:461
+msgid "Delete %(task)"
+msgstr ""
+
+#: ../libs/todoMenuItem.js:216
+msgid "Edit %(task)"
+msgstr ""
+
 #: ../libs/todoTxtManager.js:806 ../libs/todoTxtManager.js:863
 msgid "Error writing file"
+msgstr ""
+
+#: ../libs/todoMenuItem.js:269
+msgid "Expand %(task)"
+msgstr ""
+
+#: ../libs/todoMenuItem.js:224
+msgid "Increase %(task) priority"
+msgstr ""
+
+#: ../libs/todoMenuItem.js:282
+msgid "Mark %(task) as done"
+msgstr ""
+
+#: ../libs/newTaskEntry.js:16
+msgid "New task…"
+msgstr ""
+
+#: ../libs/todoTxtManager.js:539
+msgid "No valid %(filename) file specified"
+msgstr ""
+
+#: ../libs/messageDialog.js:39
+msgid "Ok"
+msgstr ""
+
+#: ../libs/openPreferencesEntry.js:12
+msgid "Open preferences"
+msgstr ""
+
+#: ../libs/todoTxtManager.js:512
+msgid "Open settings"
+msgstr ""
+
+#: ../libs/openTextEditorEntry.js:14
+msgid "Open todo.txt file in text editor"
+msgstr ""
+
+#: ../libs/todoTxtManager.js:520
+msgid "Please choose what you want to do"
+msgstr ""
+
+#: ../libs/todoTxtManager.js:540
+msgid "Select location in settings"
+msgstr ""
+
+#: ../libs/todoMenuItem.js:483
+msgid "Undo delete %(task)"
+msgstr ""
+
+#: ../libs/todoTxtManager.js:384
+msgid "Ungrouped"
 msgstr ""
 
 #: ../libs/todoTxtManager.js:815 ../libs/todoTxtManager.js:869
 msgid "Unknown error during file write: %(error)"
 msgstr ""
-# settings.json
-msgid "Warning"
-msgstr ""
 
-# settings.json
-msgid "Same as task"
+#: ../libs/todoTxtManager.js:501
+msgid "Use existing file"
 msgstr ""
-
 # settings.json
-msgid "The way that tasks with different priorities are displayed"
-msgstr ""
-
-# settings.json
-msgid "If this template evaluates to zero, the top bar element will be hidden. Shortcuts still work."
-msgstr ""
-
-# settings.json
-msgid "When URLs are detected in a task, they will be displayed in this color"
-msgstr ""
-
-# settings.json
-msgid "Interface elements"
-msgstr ""
-
-# settings.json
-msgid "Keyboard shortcut to open the task list"
-msgstr ""
-
-# settings.json
-msgid "Location of the text file that contains completed (archived) tasks"
-msgstr ""
-
-# settings.json
-msgid "Show icon"
-msgstr ""
-
-# settings.json
-msgid "Keep as is (non-standard)"
-msgstr ""
-
-# settings.json
-msgid "Files"
-msgstr ""
-
-# settings.json
-msgid "Whether a button is shown to edit a task"
-msgstr ""
-
-# settings.json
-msgid "Top Bar"
-msgstr ""
-
-# settings.json
-msgid "Show 'open in text editor'"
-msgstr ""
-
-# settings.json
-msgid "Confirm task deletion"
-msgstr ""
-
-# settings.json
-msgid "Group tasks by"
-msgstr ""
-
-# settings.json
-msgid "Remove"
-msgstr ""
-
-# settings.json
-msgid "Template string for display"
-msgstr ""
-
-# settings.json
-msgid "Truncate long tasks"
-msgstr ""
-
-# settings.json
-msgid "Middle"
-msgstr ""
-
-# settings.json
-msgid "emblem-important-symbolic"
-msgstr ""
-
-# settings.json
-msgid "Whether projects are shown in the interface (does not affect grouping)"
-msgstr ""
-
-# settings.json
-msgid "Error"
-msgstr ""
-
-# settings.json
-msgid "Debugging"
-msgstr ""
-
-# settings.json
-msgid "Display"
-msgstr ""
-
-# settings.json
-msgid "Nothing"
-msgstr ""
-
-# settings.json
-msgid "Select location of todo.txt file"
-msgstr ""
-
-# settings.json
-msgid "Dedicated button"
-msgstr ""
-
-# settings.json
-msgid "Level of debug information"
-msgstr ""
-
-# settings.json
-msgid "Whether arrows are shown to increase or decrease the task priority"
-msgstr ""
-
-# settings.json
-msgid "Debug level"
-msgstr ""
-
-# settings.json
-msgid "Hide if pattern is zero"
-msgstr ""
-
-# settings.json
-msgid "What to do when a task is clicked"
-msgstr ""
-
-# settings.json
-msgid "Show done/archive task button"
-msgstr ""
-
-# settings.json
-msgid "Whether tasks with a certain priority are shown in a specific style"
-msgstr ""
-
-# settings.json
-msgid "Whether a confirmation dialog is shown before deleting a task"
-msgstr ""
-
-# settings.json
-msgid "Debug"
-msgstr ""
-
-# settings.json
-msgid "Custom color for URLS"
-msgstr ""
-
-# settings.json
-msgid "Show number of tasks in group"
-msgstr ""
-
-# settings.json
-msgid "Whether completed tasks will be automatically archived (i.e. moved to the done.txt file)"
-msgstr ""
-
-# settings.json
-msgid "Open task list"
-msgstr ""
-
-# settings.json
-msgid "The number of tasks in a subgroup can be shown in the interface"
-msgstr ""
-
-# settings.json
-msgid "URL Color"
-msgstr ""
-
-# settings.json
-msgid "Method to expand/contract truncated tasks"
-msgstr ""
-
-# settings.json
-msgid "Projects"
-msgstr ""
-
-# settings.json
-msgid "Color for detected URLs"
-msgstr ""
-
-# settings.json
-msgid "Whether the tasks with a higher priority should be shown higher up in the list or the order should be left as in the todo.txt file"
-msgstr ""
-
-# settings.json
-msgid "Top of the file"
-msgstr ""
-
-# settings.json
-msgid "Grouping"
-msgstr ""
-
-# settings.json
-msgid "Extensions"
-msgstr ""
-
-# settings.json
-msgid "Info"
-msgstr ""
-
-# settings.json
-msgid "The action that will initiate expansion and contraction of tasks"
-msgstr ""
-
-# settings.json
-msgid "Only show tasks with a given or higher priority. Leave empty to show all tasks."
-msgstr ""
-
-# settings.json
-msgid "Flow"
-msgstr ""
-
-# settings.json
-msgid "Show delete task button"
-msgstr ""
-
-# settings.json
-msgid "Keep open menu after adding new task"
-msgstr ""
-
-# settings.json
-msgid "Order elements by their priority"
+msgid "Action on clicking task"
 msgstr ""
 
 # settings.json
@@ -365,127 +142,7 @@ msgid "Auto-add creation date to new tasks"
 msgstr ""
 
 # settings.json
-msgid "https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension/-/wikis/Templates"
-msgstr ""
-
-# settings.json
-msgid "If the hidden extension is enabled, tasks containing 'h:1' will not be shown"
-msgstr ""
-
-# settings.json
-msgid "Whether a button is shown to mark active tasks as completed or to archive completed tasks, if auto-archive is off."
-msgstr ""
-
-# settings.json
-msgid "Edit"
-msgstr ""
-
-# settings.json
-msgid "Tasks will be truncated to this width (specified in pixels) if truncating is enabled."
-msgstr ""
-
-# settings.json
-msgid "Location to truncate long tasks"
-msgstr ""
-
-# settings.json
 msgid "Auto-archive done tasks"
-msgstr ""
-
-# settings.json
-msgid "If the specified pattern is zero, the elements specified here will be hidden"
-msgstr ""
-
-# settings.json
-msgid "Show edit task button"
-msgstr ""
-
-# settings.json
-msgid "Tasks that don't have the grouping priority can be put in a special 'ungrouped' group, or shown outside any groups"
-msgstr ""
-
-# settings.json
-msgid "Whether long tasks are truncated if they exceed a specified width"
-msgstr ""
-
-# settings.json
-msgid "Shortcuts"
-msgstr ""
-
-# settings.json
-msgid "Whether completed tasks that are not archived will be shown"
-msgstr ""
-
-# settings.json
-msgid "Put ungrouped tasks in separate group"
-msgstr ""
-
-# settings.json
-msgid "Done.txt location"
-msgstr ""
-
-# settings.json
-msgid "Get color from theme"
-msgstr ""
-
-# settings.json
-msgid "Show projects"
-msgstr ""
-
-# settings.json
-msgid "Priority on task completion"
-msgstr ""
-
-# settings.json
-msgid "What should be done with the priority of a task when that task is completed"
-msgstr ""
-
-# settings.json
-msgid "Scroll up/down"
-msgstr ""
-
-# settings.json
-msgid "Pattern to match for zero"
-msgstr ""
-
-# settings.json
-msgid "Contexts"
-msgstr ""
-
-# settings.json
-msgid "Show 'open preferences'"
-msgstr ""
-
-# settings.json
-msgid "Styles"
-msgstr ""
-
-# settings.json
-msgid "Mark as done or archive"
-msgstr ""
-
-# settings.json
-msgid "Show done tasks"
-msgstr ""
-
-# settings.json
-msgid "Tasks can be grouped together based on the selected property"
-msgstr ""
-
-# settings.json
-msgid "Show new task entry"
-msgstr ""
-
-# settings.json
-msgid "Show change task priority buttons"
-msgstr ""
-
-# settings.json
-msgid "The location in the task text where the ellipsization will occur"
-msgstr ""
-
-# settings.json
-msgid "Text"
 msgstr ""
 
 # settings.json
@@ -493,51 +150,7 @@ msgid "Behavior"
 msgstr ""
 
 # settings.json
-msgid "Location to insert new task"
-msgstr ""
-
-# settings.json
-msgid "This color will be used for URLs if 'Custom color' was selected above"
-msgstr ""
-
-# settings.json
-msgid "Keeps open the tasks menu after a new task is added. The new task entry will be focused."
-msgstr ""
-
-# settings.json
-msgid "Template that determines what is displayed in the top bar"
-msgstr ""
-
-# settings.json
-msgid "Whether a menu element is shown to open the todo.txt file in the default text editor"
-msgstr ""
-
-# settings.json
-msgid "applications-utilities-symbolic"
-msgstr ""
-
-# settings.json
-msgid "Show contexts"
-msgstr ""
-
-# settings.json
-msgid "Whether a menu element is shown to open the extension's preferences"
-msgstr ""
-
-# settings.json
-msgid "Whether a button is shown to delete a task"
-msgstr ""
-
-# settings.json
-msgid "Whether an entry field is shown to create new tasks (new tasks can also be added by modifying the todo.txt file)"
-msgstr ""
-
-# settings.json
-msgid "Only show tasks with a priority of or above"
-msgstr ""
-
-# settings.json
-msgid "General"
+msgid "Both"
 msgstr ""
 
 # settings.json
@@ -545,39 +158,15 @@ msgid "Bottom of the file"
 msgstr ""
 
 # settings.json
-msgid "Where in the text-file the new task will be added. Also moves insert box to the top of the interface."
+msgid "Color for detected URLs"
 msgstr ""
 
 # settings.json
-msgid "Priority markup"
+msgid "Confirm task deletion"
 msgstr ""
 
 # settings.json
-msgid "Start"
-msgstr ""
-
-# settings.json
-msgid "Todo.txt location"
-msgstr ""
-
-# settings.json
-msgid "Action on clicking task"
-msgstr ""
-
-# settings.json
-msgid "Truncating"
-msgstr ""
-
-# settings.json
-msgid "Priorities"
-msgstr ""
-
-# settings.json
-msgid "Location of the text file that contains the tasks in todo.txt syntax"
-msgstr ""
-
-# settings.json
-msgid "If this is true, an icon will be shown in the top bar"
+msgid "Contexts"
 msgstr ""
 
 # settings.json
@@ -585,7 +174,23 @@ msgid "Custom color"
 msgstr ""
 
 # settings.json
-msgid "Style priorities"
+msgid "Custom color for URLS"
+msgstr ""
+
+# settings.json
+msgid "Debug"
+msgstr ""
+
+# settings.json
+msgid "Debug level"
+msgstr ""
+
+# settings.json
+msgid "Debugging"
+msgstr ""
+
+# settings.json
+msgid "Dedicated button"
 msgstr ""
 
 # settings.json
@@ -593,7 +198,15 @@ msgid "Detail"
 msgstr ""
 
 # settings.json
-msgid "Whether a creation date is automatically added to newly created tasks"
+msgid "Display"
+msgstr ""
+
+# settings.json
+msgid "Done.txt location"
+msgstr ""
+
+# settings.json
+msgid "Edit"
 msgstr ""
 
 # settings.json
@@ -601,31 +214,35 @@ msgid "End"
 msgstr ""
 
 # settings.json
-msgid "applications-graphics-symbolic"
+msgid "Error"
 msgstr ""
 
 # settings.json
-msgid "Select location of done.txt file"
+msgid "Extensions"
 msgstr ""
 
 # settings.json
-msgid "Both"
+msgid "Files"
 msgstr ""
 
 # settings.json
-msgid "Maximum task width in pixels"
+msgid "Flow"
 msgstr ""
 
 # settings.json
-msgid "Whether contexts are shown in the interface (does not affect grouping)"
+msgid "General"
 msgstr ""
 
 # settings.json
-msgid "Icon"
+msgid "Get color from theme"
 msgstr ""
 
 # settings.json
-msgid "Keep with pri: prefix"
+msgid "Group tasks by"
+msgstr ""
+
+# settings.json
+msgid "Grouping"
 msgstr ""
 
 # settings.json
@@ -633,7 +250,391 @@ msgid "Hidden tasks extension"
 msgstr ""
 
 # settings.json
+msgid "Hide if pattern is zero"
+msgstr ""
+
+# settings.json
+msgid "Icon"
+msgstr ""
+
+# settings.json
+msgid "If the hidden extension is enabled, tasks containing 'h:1' will not be shown"
+msgstr ""
+
+# settings.json
+msgid "If the specified pattern is zero, the elements specified here will be hidden"
+msgstr ""
+
+# settings.json
+msgid "If this is true, an icon will be shown in the top bar"
+msgstr ""
+
+# settings.json
+msgid "If this template evaluates to zero, the top bar element will be hidden. Shortcuts still work."
+msgstr ""
+
+# settings.json
+msgid "Info"
+msgstr ""
+
+# settings.json
+msgid "Interface elements"
+msgstr ""
+
+# settings.json
+msgid "Keep as is (non-standard)"
+msgstr ""
+
+# settings.json
+msgid "Keep open menu after adding new task"
+msgstr ""
+
+# settings.json
+msgid "Keep with pri: prefix"
+msgstr ""
+
+# settings.json
+msgid "Keeps open the tasks menu after a new task is added. The new task entry will be focused."
+msgstr ""
+
+# settings.json
+msgid "Keyboard shortcut to open the task list"
+msgstr ""
+
+# settings.json
+msgid "Level of debug information"
+msgstr ""
+
+# settings.json
+msgid "Location of the text file that contains completed (archived) tasks"
+msgstr ""
+
+# settings.json
+msgid "Location of the text file that contains the tasks in todo.txt syntax"
+msgstr ""
+
+# settings.json
+msgid "Location to insert new task"
+msgstr ""
+
+# settings.json
+msgid "Location to truncate long tasks"
+msgstr ""
+
+# settings.json
+msgid "Mark as done or archive"
+msgstr ""
+
+# settings.json
+msgid "Maximum task width in pixels"
+msgstr ""
+
+# settings.json
+msgid "Method to expand/contract truncated tasks"
+msgstr ""
+
+# settings.json
+msgid "Middle"
+msgstr ""
+
+# settings.json
 msgid "No grouping"
+msgstr ""
+
+# settings.json
+msgid "Nothing"
+msgstr ""
+
+# settings.json
+msgid "Only show tasks with a given or higher priority. Leave empty to show all tasks."
+msgstr ""
+
+# settings.json
+msgid "Only show tasks with a priority of or above"
+msgstr ""
+
+# settings.json
+msgid "Open task list"
+msgstr ""
+
+# settings.json
+msgid "Order elements by their priority"
+msgstr ""
+
+# settings.json
+msgid "Pattern to match for zero"
+msgstr ""
+
+# settings.json
+msgid "Priorities"
+msgstr ""
+
+# settings.json
+msgid "Priority markup"
+msgstr ""
+
+# settings.json
+msgid "Priority on task completion"
+msgstr ""
+
+# settings.json
+msgid "Projects"
+msgstr ""
+
+# settings.json
+msgid "Put ungrouped tasks in separate group"
+msgstr ""
+
+# settings.json
+msgid "Remove"
+msgstr ""
+
+# settings.json
+msgid "Same as task"
+msgstr ""
+
+# settings.json
+msgid "Scroll up/down"
+msgstr ""
+
+# settings.json
+msgid "Select location of done.txt file"
+msgstr ""
+
+# settings.json
+msgid "Select location of todo.txt file"
+msgstr ""
+
+# settings.json
+msgid "Shortcuts"
+msgstr ""
+
+# settings.json
+msgid "Show 'open in text editor'"
+msgstr ""
+
+# settings.json
+msgid "Show 'open preferences'"
+msgstr ""
+
+# settings.json
+msgid "Show change task priority buttons"
+msgstr ""
+
+# settings.json
+msgid "Show contexts"
+msgstr ""
+
+# settings.json
+msgid "Show delete task button"
+msgstr ""
+
+# settings.json
+msgid "Show done tasks"
+msgstr ""
+
+# settings.json
+msgid "Show done/archive task button"
+msgstr ""
+
+# settings.json
+msgid "Show edit task button"
+msgstr ""
+
+# settings.json
+msgid "Show icon"
+msgstr ""
+
+# settings.json
+msgid "Show new task entry"
+msgstr ""
+
+# settings.json
+msgid "Show number of tasks in group"
+msgstr ""
+
+# settings.json
+msgid "Show projects"
+msgstr ""
+
+# settings.json
+msgid "Start"
+msgstr ""
+
+# settings.json
+msgid "Style priorities"
+msgstr ""
+
+# settings.json
+msgid "Styles"
+msgstr ""
+
+# settings.json
+msgid "Tasks can be grouped together based on the selected property"
+msgstr ""
+
+# settings.json
+msgid "Tasks that don't have the grouping priority can be put in a special 'ungrouped' group, or shown outside any groups"
+msgstr ""
+
+# settings.json
+msgid "Tasks will be truncated to this width (specified in pixels) if truncating is enabled."
+msgstr ""
+
+# settings.json
+msgid "Template string for display"
+msgstr ""
+
+# settings.json
+msgid "Template that determines what is displayed in the top bar"
+msgstr ""
+
+# settings.json
+msgid "Text"
+msgstr ""
+
+# settings.json
+msgid "The action that will initiate expansion and contraction of tasks"
+msgstr ""
+
+# settings.json
+msgid "The location in the task text where the ellipsization will occur"
+msgstr ""
+
+# settings.json
+msgid "The number of tasks in a subgroup can be shown in the interface"
+msgstr ""
+
+# settings.json
+msgid "The way that tasks with different priorities are displayed"
+msgstr ""
+
+# settings.json
+msgid "This color will be used for URLs if 'Custom color' was selected above"
+msgstr ""
+
+# settings.json
+msgid "Todo.txt location"
+msgstr ""
+
+# settings.json
+msgid "Top Bar"
+msgstr ""
+
+# settings.json
+msgid "Top of the file"
+msgstr ""
+
+# settings.json
+msgid "Truncate long tasks"
+msgstr ""
+
+# settings.json
+msgid "Truncating"
+msgstr ""
+
+# settings.json
+msgid "URL Color"
+msgstr ""
+
+# settings.json
+msgid "Warning"
+msgstr ""
+
+# settings.json
+msgid "What should be done with the priority of a task when that task is completed"
+msgstr ""
+
+# settings.json
+msgid "What to do when a task is clicked"
+msgstr ""
+
+# settings.json
+msgid "When URLs are detected in a task, they will be displayed in this color"
+msgstr ""
+
+# settings.json
+msgid "Where in the text-file the new task will be added. Also moves insert box to the top of the interface."
+msgstr ""
+
+# settings.json
+msgid "Whether a button is shown to delete a task"
+msgstr ""
+
+# settings.json
+msgid "Whether a button is shown to edit a task"
+msgstr ""
+
+# settings.json
+msgid "Whether a button is shown to mark active tasks as completed or to archive completed tasks, if auto-archive is off."
+msgstr ""
+
+# settings.json
+msgid "Whether a confirmation dialog is shown before deleting a task"
+msgstr ""
+
+# settings.json
+msgid "Whether a creation date is automatically added to newly created tasks"
+msgstr ""
+
+# settings.json
+msgid "Whether a menu element is shown to open the extension's preferences"
+msgstr ""
+
+# settings.json
+msgid "Whether a menu element is shown to open the todo.txt file in the default text editor"
+msgstr ""
+
+# settings.json
+msgid "Whether an entry field is shown to create new tasks (new tasks can also be added by modifying the todo.txt file)"
+msgstr ""
+
+# settings.json
+msgid "Whether arrows are shown to increase or decrease the task priority"
+msgstr ""
+
+# settings.json
+msgid "Whether completed tasks that are not archived will be shown"
+msgstr ""
+
+# settings.json
+msgid "Whether completed tasks will be automatically archived (i.e. moved to the done.txt file)"
+msgstr ""
+
+# settings.json
+msgid "Whether contexts are shown in the interface (does not affect grouping)"
+msgstr ""
+
+# settings.json
+msgid "Whether long tasks are truncated if they exceed a specified width"
+msgstr ""
+
+# settings.json
+msgid "Whether projects are shown in the interface (does not affect grouping)"
+msgstr ""
+
+# settings.json
+msgid "Whether tasks with a certain priority are shown in a specific style"
+msgstr ""
+
+# settings.json
+msgid "Whether the tasks with a higher priority should be shown higher up in the list or the order should be left as in the todo.txt file"
+msgstr ""
+
+# settings.json
+msgid "applications-graphics-symbolic"
+msgstr ""
+
+# settings.json
+msgid "applications-utilities-symbolic"
+msgstr ""
+
+# settings.json
+msgid "emblem-important-symbolic"
+msgstr ""
+
+# settings.json
+msgid "https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension/-/wikis/Templates"
 msgstr ""
 
 # settings.json

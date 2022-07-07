@@ -6,11 +6,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2017-04-13 15:58+0200\n"
+"POT-Creation-Date: 2022-07-07 13:01+0200\n"
 "PO-Revision-Date: 2022-07-04 08:37+0000\n"
 "Last-Translator: Bart Libert <weblate@bart.libert.email>\n"
-"Language-Team: Dutch <https://hosted.weblate.org/projects/"
-"todo-txt-gnome-shell-extension/extension-and-preferences/nl/>\n"
+"Language-Team: Dutch <https://hosted.weblate.org/projects/todo-txt-gnome-"
+"shell-extension/extension-and-preferences/nl/>\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,717 +18,872 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 4.13.1-dev\n"
 
-#: ../errors.js:34
-msgid "%(file) cannot be written. Please check its permissions"
+#: ../libs/errors.js:28
+#, fuzzy
+msgid "%(file) cannot be written. Please check its permissions."
 msgstr "%(file) kan niet geschreven worden. Controleer zijn permissies"
 
-#: ../errors.js:45
-msgid "An error occured while writing to %(file): %(error)"
-msgstr "Er is een fout opgetreden bij het schrijven naar %(file): %(error)"
-
-#: ../extension.js:137
-msgid "New task..."
-msgstr "Nieuwe taak..."
-
-#: ../extension.js:323
-msgid "Open todo.txt file in text editor"
-msgstr "Open todo.txt file in tekstbewerker"
-
-#: ../extension.js:330
-msgid "Cannot open file"
-msgstr "Kan bestand niet openen"
-
-#: ../extension.js:332
-msgid ""
-"An error occured while trying to launch the default text editor: %(error)"
-msgstr "Er is een fout opgetreden bij het starten van de standaardtekstbewerker: %(error)"
-
-#: ../extension.js:417
-msgid "Ungrouped"
-msgstr "Ongegroepeerd"
-
-#: ../extension.js:538
-msgid "Use existing file"
-msgstr "Gebruik bestaand bestand"
-
-#: ../extension.js:543
-msgid "Create new file"
-msgstr "Maak nieuw bestand"
-
-#: ../extension.js:549
-msgid "Open settings"
-msgstr "Open instellingen"
-
-#: ../extension.js:553
-msgid "Cancel"
-msgstr "Annuleren"
-
-#: ../extension.js:556
+#: ../libs/todoTxtManager.js:519
 msgid "%(file) exists already"
 msgstr "%(file) bestaat al"
 
-#: ../extension.js:557
-msgid "Please choose what you want to do"
-msgstr "Kies wat je wil doen"
+#: ../libs/openTextEditorEntry.js:23
+msgid ""
+"An error occured while trying to launch the default text editor: %(error)"
+msgstr ""
+"Er is een fout opgetreden bij het starten van de standaardtekstbewerker: "
+"%(error)"
 
-#: ../extension.js:575
-msgid "No valid %(filename) file specified"
-msgstr "Geen geldig %(filename) bestand opgegeven"
+#: ../libs/errors.js:37
+msgid "An error occured while writing to %(file): %(error)"
+msgstr "Er is een fout opgetreden bij het schrijven naar %(file): %(error)"
 
-#: ../extension.js:576
-msgid "Select location in settings"
-msgstr "Locatie selecteren in de instellingen"
-
-#: ../extension.js:581
-msgid "Create todo.txt and done.txt file in %(path)"
-msgstr "Maak todo.txt en done.txt bestanden aan in de map %(path)"
-
-#: ../extension.js:837 ../extension.js:895
-msgid "Error writing file"
-msgstr "Fout bij het schrijven van een bestand"
-
-#: ../extension.js:848 ../extension.js:902
-msgid "Unknown error during file write: %(error)"
-msgstr "Onbekende fout bij het schrijven van een bestand: %(error)"
-
-#: ../messageDialog.js:40
-msgid "Ok"
-msgstr "Ok"
-
-#: ../todoMenuItem.js:175
-msgid "Edit %(task)"
-msgstr "Bewerk %(task)"
-
-#: ../todoMenuItem.js:185
-msgid "Increase %(task) priority"
-msgstr "Verhoog prioriteit van %(task)"
-
-#: ../todoMenuItem.js:186
-msgid "Decrease %(task) priority"
-msgstr "Verlaag prioriteit %(task)"
-
-#: ../todoMenuItem.js:201
+#: ../libs/todoMenuItem.js:240
 msgid "Archive %(task)"
 msgstr "Archiveer %(task)"
 
-#: ../todoMenuItem.js:211 ../todoMenuItem.js:457
-msgid "Delete %(task)"
-msgstr "Verwijder %(task)"
-
-#: ../todoMenuItem.js:232
-msgid "Expand %(task)"
-msgstr "Vouw %(task) uit"
-
-#: ../todoMenuItem.js:246
-msgid "Mark %(task) as done"
-msgstr "Markeer %(task) als gedaan"
-
-#: ../todoMenuItem.js:479
-msgid "Undo delete %(task)"
-msgstr "%(task) niet verwijderen"
-
-#: ../todoMenuItem.js:489
+#: ../libs/todoMenuItem.js:493
 msgid "Are you sure?"
 msgstr "Weet je het zeker?"
 
-#: ../preferences/pathWidget.js:16
-msgid "Select file"
-msgstr "Selecteer bestand"
+#: ../libs/todoTxtManager.js:516
+msgid "Cancel"
+msgstr "Annuleren"
 
-#: ../preferences/pathWidget.js:49
-msgid "Browse"
-msgstr "Bladeren"
+#: ../libs/openTextEditorEntry.js:21
+msgid "Cannot open file"
+msgstr "Kan bestand niet openen"
 
-#: ../preferences/preferenceWidget.js:124
-msgid "No description"
-msgstr "Geen beschrijving"
+#: ../libs/todoTxtManager.js:506
+msgid "Create new file"
+msgstr "Maak nieuw bestand"
 
-#: ../preferences/priorityMarkupWidget.js:93
-msgid "Wrong priority"
-msgstr "Ongeldige prioriteit"
+#: ../libs/todoTxtManager.js:545
+msgid "Create todo.txt and done.txt file in %(path)"
+msgstr "Maak todo.txt en done.txt bestanden aan in de map %(path)"
 
-#: ../preferences/priorityMarkupWidget.js:107
-msgid "Duplicate priority: %(priority)"
-msgstr "Prioriteit is al gedefineerd: %(priority)"
+#: ../libs/todoMenuItem.js:225
+msgid "Decrease %(task) priority"
+msgstr "Verlaag prioriteit %(task)"
 
-#: ../preferences/priorityMarkupWidget.js:206
-msgid "Priority"
-msgstr "Prioriteit"
+#: ../libs/todoMenuItem.js:250 ../libs/todoMenuItem.js:461
+msgid "Delete %(task)"
+msgstr "Verwijder %(task)"
 
-#: ../preferences/priorityMarkupWidget.js:230
-msgid "Change color"
-msgstr "Wijzig kleur"
+#: ../libs/todoMenuItem.js:216
+msgid "Edit %(task)"
+msgstr "Bewerk %(task)"
 
-#: ../preferences/priorityMarkupWidget.js:233
-msgid "Color"
-msgstr "Kleur"
+#: ../libs/todoTxtManager.js:806 ../libs/todoTxtManager.js:863
+msgid "Error writing file"
+msgstr "Fout bij het schrijven van een bestand"
 
-#: ../preferences/priorityMarkupWidget.js:267
-msgid "Bold"
-msgstr "Vet"
+#: ../libs/todoMenuItem.js:269
+msgid "Expand %(task)"
+msgstr "Vouw %(task) uit"
 
-#: ../preferences/priorityMarkupWidget.js:268
-msgid "Italic"
-msgstr "Cursief"
+#: ../libs/todoMenuItem.js:224
+msgid "Increase %(task) priority"
+msgstr "Verhoog prioriteit van %(task)"
 
-#: ../preferences/priorityMarkupWidget.js:279
-msgid "Add style"
-msgstr "Stijl toevoegen"
+#: ../libs/todoMenuItem.js:282
+msgid "Mark %(task) as done"
+msgstr "Markeer %(task) als gedaan"
 
-#: ../preferences/priorityMarkupWidget.js:286
-msgid "Please enter the priority"
-msgstr "Geef de prioriteit op"
+#: ../libs/newTaskEntry.js:16
+#, fuzzy
+msgid "New task…"
+msgstr "Nieuwe taak..."
 
-#: ../preferences/priorityMarkupWidget.js:288
-msgid "New priority style"
-msgstr "Nieuwe prioriteitsstijl"
+#: ../libs/todoTxtManager.js:539
+msgid "No valid %(filename) file specified"
+msgstr "Geen geldig %(filename) bestand opgegeven"
 
-#: ../preferences/priorityMarkupWidget.js:309
-msgid "Delete"
-msgstr "Verwijderen"
+#: ../libs/messageDialog.js:39
+msgid "Ok"
+msgstr "Ok"
 
-#: ../preferences/shortcutWidget.js:36
-msgid "Function"
-msgstr "Functie"
+#: ../libs/openPreferencesEntry.js:12
+msgid "Open preferences"
+msgstr ""
 
-#: ../preferences/shortcutWidget.js:78
-msgid "Key"
-msgstr "Sneltoets"
+#: ../libs/todoTxtManager.js:512
+msgid "Open settings"
+msgstr "Open instellingen"
 
-#: ../preferences/subCategoryTab.js:50
-msgid "Help"
-msgstr "Hulp"
+#: ../libs/openTextEditorEntry.js:14
+msgid "Open todo.txt file in text editor"
+msgstr "Open todo.txt file in tekstbewerker"
 
-# settings.json
-msgid "Location of the text file that contains completed (archived) tasks"
-msgstr "Locatie van het tekstbestand dat gedane (gearchiveerde) taken bevat"
+#: ../libs/todoTxtManager.js:520
+msgid "Please choose what you want to do"
+msgstr "Kies wat je wil doen"
 
-# settings.json
-msgid "Auto-add creation date to new tasks"
-msgstr "Aanmaakdatum automatisch toevoegen aan nieuwe taken"
+#: ../libs/todoTxtManager.js:540
+msgid "Select location in settings"
+msgstr "Locatie selecteren in de instellingen"
 
-# settings.json
-msgid "Expert"
-msgstr "Expert"
+#: ../libs/todoMenuItem.js:483
+msgid "Undo delete %(task)"
+msgstr "%(task) niet verwijderen"
 
-# settings.json
-msgid "Whether a button is shown to edit a task"
-msgstr "Of er al dan niet een bewerkknop getoond wordt"
+#: ../libs/todoTxtManager.js:384
+msgid "Ungrouped"
+msgstr "Ongegroepeerd"
 
-# settings.json
-msgid "Open task list"
-msgstr "Takenlijst openen"
+#: ../libs/todoTxtManager.js:815 ../libs/todoTxtManager.js:869
+msgid "Unknown error during file write: %(error)"
+msgstr "Onbekende fout bij het schrijven van een bestand: %(error)"
 
-# settings.json
-msgid "Bottom of the file"
-msgstr "Onderaan het bestand"
-
-# settings.json
-msgid "Keep open menu after adding new task"
-msgstr "Menu openhouden na toevoegen taak"
-
-# settings.json
-msgid "Top Bar"
-msgstr "Bovenbalk"
-
-# settings.json
-msgid "Files"
-msgstr "Bestanden"
-
-# settings.json
-msgid ""
-"Templates can contain the following patterns: \n"
-"\t{undone}: number of tasks that are not completed yet\n"
-"\t{unarchived}: number of tasks that are not archived yet\n"
-"\n"
-"If you surround an expression with pipe characters (|), the pattern will be mathematically evaluated after the replacements have been done.\n"
-"For example: '{unarchived}-{undone}' will render as '3-2' for 3 unarchived and 2 undone tasks, but '|{unarchived}-{undone}| will render as '1'\n"
-"\n"
-"\n"
-"You can also use a prefix to pad a number.\n"
-"The prefix consists of three elements:\n"
-"\tA number indicating the desired width. If the number is wider, no padding will be done\n"
-"\tA letter indicating the padding direction:\n"
-"\t\tl: Pad left\n"
-"\t\tr: Pad right\n"
-"\t\tL: Pad at both sides, but more at left side if uneven padding\n"
-"\t\tR: Pad at both sides, but more at right side if uneven padding\n"
-"\tThe character to pad with (optional, default is a space)\n"
-"\tA ':' to split the prefix and the wildcard\n"
-"\n"
-"Examples:\n"
-"\t{3lx:undone} will render as xx2 for 2 undone tasks\n"
-"\t{4R0:unarchived} will render as 0300 if there are 3 unarchived tasks"
-msgstr "Sjablonen kunnen de volgende patronen bevatten: \n\t{undone}: aantal niet-gedane taken\n\t{unarchived}: aantal niet-gearchiveerde taken\n\nAls je een tekstdeel tussen sluistekens (|) zet, zal het patroon wiskundig geëvalueerd worden nadat de vervangingen zijn uitgevoerd\nBijvoorbeeld: '{unarchived}-{undone}' zal getoond worden als '3-2' voor 3 niet-gearchiveerde en 2 niet-gedane taken, maar '|{unarchived}-{hidden}|' zal getoond worden als '1'\n\n\nJe kan ook een voorvoegsel gebruiken om een getal uit te vullen.\nHet voorvoegsel bestaat uit drie elementen:\n\tEen getal om de gewenste breedte aan te geven. Als het getal breder is, wordt er geen uitvulling toegepast\n\tEen letter om de uitvulrichting te kiezen:\n\t\tl: Links uitvullen\n\t\tr: Rechts uitvullen\n\t\tL: Uitvullen aan beide kanten, maar meer aan de linkerkant indien ongelijk\n\t\tR: Uitvullen aan beide kanten, maar meer aan de rechterkant indien ongelijk\n\tHet karakter om mee uit te vullen (optioneel, standaard een spatie)\n\tEen ':' tussen het voorvoegsel en het sjabloon\n\nVoorbeelden:\n\t{3lx:undone} zal getoond worden als xx2 als er 2 niet-gedane taken zijn\n\t{4R0:unarchived} zal getoond worden als 0300 als er 3 niet-gearchiveerde taken zijn"
-
-# settings.json
-msgid "Hide if pattern is zero"
-msgstr "Verbergen als sjabloon nul is"
-
-# settings.json
-msgid ""
-"Where in the text-file the new task will be added. Also moves insert box to "
-"the top of the interface."
-msgstr "Waar in het tekstbestand de nieuwe taak toegevoegd wordt. Heeft ook invloed op de positie van het invoerveld."
-
-# settings.json
-msgid "Scroll up/down to contract/expand"
-msgstr "Scrollen naar boven/beneden om uit/in te vouwen"
-
-# settings.json
-msgid "Icon"
-msgstr "Icoon"
-
-# settings.json
-msgid "Put ungrouped tasks in separate group"
-msgstr "Plaats niet gegroepeerde taken in een aparte groep"
-
-# settings.json
-msgid "Both"
-msgstr "Beide"
-
-# settings.json
-msgid "Mark task as done or archive task"
-msgstr "Taak markeren als gedaan of gearchiveerd"
-
-# settings.json
-msgid "Whether projects are shown in the interface (does not affect grouping)"
-msgstr "Of de projecten al dan niet getoond worden in de interface (geen effect op groepering)"
-
-# settings.json
-msgid "Extensions"
-msgstr "Uitbreidingen"
-
-# settings.json
-msgid "Debug"
-msgstr "Debug"
-
-# settings.json
-msgid "Display"
-msgstr "Weergave"
-
-# settings.json
-msgid "Show projects"
-msgstr "Toon projecten"
-
-# settings.json
-msgid "Level of settings that is shown"
-msgstr "Getoond instellingsniveau"
-
-# settings.json
-msgid "Pattern to match for zero"
-msgstr "Sjabloon om te evalueren naar nul"
-
-# settings.json
-msgid "Select location of done.txt file"
-msgstr "Selecteer de locatie van het done.txt bestand"
-
-# settings.json
-msgid "Truncate long tasks"
-msgstr "Lange taken inkorten"
-
-# settings.json
-msgid "This color will be used for URLs if 'Custom color' was selected above"
-msgstr "Deze kleur zal gebruikt worden als 'Aangepaste kleur' hierboven geselecteerd is"
-
-# settings.json
-msgid "Warning"
-msgstr "Waarschuwing"
-
-# settings.json
-msgid "Advanced"
-msgstr "Geavanceerd"
-
-# settings.json
-msgid "Same as task"
-msgstr "Zelfde als taak"
-
-# settings.json
-msgid "Interface elements"
-msgstr "Interface-elementen"
-
-# settings.json
-msgid "Show change task priority buttons"
-msgstr "Toon verander prioriteit knop"
-
-# settings.json
-msgid "What to do when a task is clicked"
-msgstr "Actie bij het klikken op een taak"
-
-# settings.json
-msgid "Info"
-msgstr "Info"
-
-# settings.json
-msgid "Settings level"
-msgstr "Instellingsniveau"
-
-# settings.json
-msgid "End"
-msgstr "Einde"
-
-# settings.json
-msgid "Style priorities"
-msgstr "Prioriteiten opmaken"
-
-# settings.json
-msgid "Whether arrows are shown to increase or decrease the task priority"
-msgstr "Of er al dan niet pijlen getoond worden om de taakprioriteit aan te passen"
-
-# settings.json
-msgid "The way that tasks with different priorities are displayed"
-msgstr "De manier waarop taken met verschillende prioriteiten weergegeven worden"
-
-# settings.json
-msgid "Location to insert new task"
-msgstr "Locatie van nieuwe taken"
-
-# settings.json
-msgid ""
-"If the hidden extension is enabled, tasks containing 'h:1' will not be shown"
-msgstr "Als de verborgen taken uitbreiding aanstaat, zullen taken die 'h:1' bevatten niet getoond worden"
-
-# settings.json
-msgid "Location of the text file that contains the tasks in todo.txt syntax"
-msgstr "Locatie van het tekstbestand dat taken bevat in de todo.txt syntax"
-
-# settings.json
-msgid "Whether long tasks are truncated if they exceed a specified width"
-msgstr "Of lange taken ingekort worden wanneer ze een bepaalde lengte overschrijden"
-
-# settings.json
-msgid "Styles"
-msgstr "Opmaakstijlen"
-
-# settings.json
-msgid "Whether contexts are shown in the interface (does not affect grouping)"
-msgstr "Of de contexten al dan niet getoond worden in de interface (geen effect op groepering)"
-
-# settings.json
-msgid "Template string for display"
-msgstr "Sjabloon voor weergave"
-
-# settings.json
-msgid "Nothing"
-msgstr "Niets"
+#: ../libs/todoTxtManager.js:501
+msgid "Use existing file"
+msgstr "Gebruik bestaand bestand"
 
 # settings.json
 msgid "Action on clicking task"
 msgstr "Actie bij klikken op taak"
 
 # settings.json
-msgid "Projects"
-msgstr "Projecten"
-
-# settings.json
-msgid ""
-"Tasks will be truncated to this width (specified in pixels) if truncating is"
-" enabled"
-msgstr "Taken zullen ingekort worden tot deze breedte (in pixels) als inkorting geactiveerd is"
-
-# settings.json
-msgid "Select location of todo.txt file"
-msgstr "Selecteer de locatie van het todo.txt bestand"
-
-# settings.json
-msgid "Priority on task completion"
-msgstr "Prioriteit bij voltooien van een taak"
-
-# settings.json
-msgid ""
-"Whether a menu element is shown to open the todo.txt file in the default "
-"text editor"
-msgstr "Of er een menu-element wordt getoond om het todo.txt-bestand te openen in het standaard tekstbewerkingsprogramma"
-
-# settings.json
-msgid "Behavior"
-msgstr "Gedrag"
-
-# settings.json
-msgid "Method to expand/contract truncated tasks"
-msgstr "In-/uitvouwmethode voor ingekorte taken"
-
-# settings.json
-msgid "Grouping"
-msgstr "Groepering"
-
-# settings.json
-msgid "Debug level"
-msgstr "Debugniveau"
-
-# settings.json
-msgid "Custom color for URLS"
-msgstr "Aangepaste kleur voor URLs"
-
-# settings.json
-msgid "Truncating"
-msgstr "Inkorting"
-
-# settings.json
-msgid "Show done/archive task button"
-msgstr "Toon taak afwerken/archiveren knop"
-
-# settings.json
-msgid ""
-"\n"
-"\n"
-"Note that padding and | cannot be used for the zero-matching pattern"
-msgstr "\n\nMerk op dat uitvullen en | niet gebruikt kunnen worden voor het nulsjabloon"
-
-# settings.json
-msgid ""
-"Keeps open the tasks menu after a new task is added. The new task entry will"
-" be focused"
-msgstr "Nadat een nieuwe taak is toegevoegd, blijft het menu open. Het invoerveld krijgt focus."
-
-# settings.json
-msgid "Whether tasks with a certain priority are shown in a specific style"
-msgstr "Of taken met een bepaalde prioriteit al dan niet in een specifieke stijl worden getoond"
-
-# settings.json
-msgid "Detail"
-msgstr "Detail"
-
-# settings.json
-msgid "Start"
-msgstr "Begin"
-
-# settings.json
-msgid "Whether a creation date is automatically added to newly created tasks"
-msgstr "Of een aanmaakdatum al dan niet toegevoegd wordt aan nieuwe taken"
-
-# settings.json
-msgid "Whether a confirmation dialog is shown before deleting a task"
-msgstr "Of er al dan niet een bevestigingsvenster wordt getoond bij het verwijderen van een taak"
-
-# settings.json
-msgid "Basic"
-msgstr "Basis"
-
-# settings.json
-msgid "Priority markup"
-msgstr "Prioriteitsopmaak"
-
-# settings.json
-msgid "Confirm task deletion"
-msgstr "Bevestig taak verwijderen"
-
-# settings.json
-msgid ""
-"Whether a button is shown to mark active tasks as completed or to archive "
-"completed tasks, if auto-archive is off"
-msgstr "Of er al dan niet een knop wordt getoond om actieve taken als afgewerkt te markeren of om afgewerkte taken te archiveren als auto-archiveren uit staat"
-
-# settings.json
-msgid "Keep with pri: prefix"
-msgstr "Behouden met prefix pri:"
-
-# settings.json
-msgid "Top of the file"
-msgstr "Bovenaan het bestand"
-
-# settings.json
-msgid "Keep as is (non-standard)"
-msgstr "Niets aanpassen (niet standaard)"
-
-# settings.json
-msgid "Custom color"
-msgstr "Aangepaste kleur"
-
-# settings.json
-msgid "When URLs are detected in a task, they will be displayed in this color"
-msgstr "Wanneer URLs gedetecteerd worden in een taak, zullen ze in deze kleur getoond worden"
-
-# settings.json
-msgid "Levels"
-msgstr "Niveaus"
-
-# settings.json
-msgid "No grouping"
-msgstr "Niet groeperen"
-
-# settings.json
-msgid "If this is true, an icon will be shown in the top bar"
-msgstr "Of er al dan niet een icoon in de bovenbalk getoond wordt"
-
-# settings.json
-msgid "Hidden tasks extension"
-msgstr "Verborgen taken uitbreiding"
-
-# settings.json
-msgid "Todo.txt location"
-msgstr "Locatie van todo.txt"
-
-# settings.json
-msgid ""
-"Tasks that don't have the grouping priority can be put in a special "
-"'ungrouped' group, or shown outside any groups"
-msgstr "Taken die niet gegroepeerd kunnen worden, worden in een speciale 'niet gegroepeerde' groep geplaatst"
-
-# settings.json
-msgid "Show number of tasks in group"
-msgstr "Toon aantal taken in een groep"
-
-# settings.json
-msgid "Color for detected URLs"
-msgstr "Kleur voor gedetecteerd URLs"
-
-# settings.json
-msgid "Flow"
-msgstr "Flow"
-
-# settings.json
-msgid "Template that determines what is displayed in the top bar"
-msgstr "Sjabloon dat bepaalt wat er getoond wordt in de bovenbalk"
-
-# settings.json
-msgid "Priorities"
-msgstr "Prioriteiten"
+msgid "Auto-add creation date to new tasks"
+msgstr "Aanmaakdatum automatisch toevoegen aan nieuwe taken"
 
 # settings.json
 msgid "Auto-archive done tasks"
 msgstr "Afgewerkte taken automatisch archiveren"
 
 # settings.json
-msgid "The number of tasks in a subgroup can be shown in the interface"
-msgstr "Het aantal taken in een groep kan getoond worden in de interface"
+msgid "Behavior"
+msgstr "Gedrag"
 
 # settings.json
-msgid "Error"
-msgstr "Fout"
+msgid "Both"
+msgstr "Beide"
 
 # settings.json
-msgid "Maximum task width in pixels"
-msgstr "Maximale breedte in pixels"
+msgid "Bottom of the file"
+msgstr "Onderaan het bestand"
 
 # settings.json
-msgid "Edit task"
-msgstr "Bewerk taak"
+msgid "Color for detected URLs"
+msgstr "Kleur voor gedetecteerd URLs"
 
 # settings.json
-msgid "Shortcuts"
-msgstr "Snelkoppelingen"
-
-# settings.json
-msgid "Text"
-msgstr "Tekst"
-
-# settings.json
-msgid "General"
-msgstr "Algemeen"
-
-# settings.json
-msgid "Location to truncate long tasks"
-msgstr "Plaats om lange taken in te korten"
-
-# settings.json
-msgid "Show icon"
-msgstr "Toon icoon"
-
-# settings.json
-msgid "Show delete task button"
-msgstr "Toon verwijder taak knop"
-
-# settings.json
-msgid "Show new task entry"
-msgstr "Toon veld voor nieuwe taak"
-
-# settings.json
-msgid "Level of debug information"
-msgstr "Niveau van debuginformatie"
-
-# settings.json
-msgid "The location in the task text where the ellipsization will occur"
-msgstr "Plaats in de taaktekst waar inkorting zal gebeuren"
-
-# settings.json
-msgid "Show 'open in text editor'"
-msgstr "Toon 'openen in tekstbewerker'"
-
-# settings.json
-msgid "Done.txt location"
-msgstr "Locatie van done.txt"
-
-# settings.json
-msgid ""
-"Whether an entry field is shown to create new tasks (new tasks can also be "
-"added by modifying the todo.txt file)"
-msgstr "Of er al dan niet een veld om nieuwe taken toe te voegen wordt getoond (nieuwe taken kunnen ook toegevoegd worden door het todo.txt bestand aan te passen)"
-
-# settings.json
-msgid "Tasks can be grouped together based on the selected property"
-msgstr "Taken kunnen gegroepeerd worden, gebaseerd op de geselecteerde eigenschap"
-
-# settings.json
-msgid ""
-"Whether completed tasks will be automatically archived (i.e. moved to the "
-"done.txt file)"
-msgstr "Of gedane taken al dan niet automatisch gearchiveerd worden (d.i. verplaatst naar het done.txt bestand)"
-
-# settings.json
-msgid ""
-"\n"
-"\n"
-"When using the 'hidden' extension, an extra pattern is available:\n"
-"\t{hidden}: number of hidden tasks"
-msgstr "\n\nWanneer de verborgen taken uitbreiding aanstaat is een extra patroon beschikbaar:\n\t{hidden}: Aantal verborgen taken"
-
-# settings.json
-msgid "Whether a button is shown to delete a task"
-msgstr "Of er al dan niet een verwijderknop getoond wordt"
-
-# settings.json
-msgid ""
-"What should be done with the priority of a task when that task is completed"
-msgstr "Wat moet er met de prioriteit van een taak gebeuren wanneer deze afgewerkt is"
-
-# settings.json
-msgid "Show edit task button"
-msgstr "Toon bewerk taak knop"
-
-# settings.json
-msgid "Group tasks by"
-msgstr "Groupeer taken per"
+msgid "Confirm task deletion"
+msgstr "Bevestig taak verwijderen"
 
 # settings.json
 msgid "Contexts"
 msgstr "Contexten"
 
 # settings.json
-msgid ""
-"If the specified pattern is zero, the elements specified here will be hidden"
-msgstr "Als het opgegeven sjabloon nul is, zullen de elementen die hier gekozen zijn niet weergegeven worden"
+msgid "Custom color"
+msgstr "Aangepaste kleur"
 
 # settings.json
-msgid "Show contexts"
-msgstr "Toon contexten"
+msgid "Custom color for URLS"
+msgstr "Aangepaste kleur voor URLs"
 
 # settings.json
-msgid "Remove"
-msgstr "Verwijderen"
+msgid "Debug"
+msgstr "Debug"
+
+# settings.json
+msgid "Debug level"
+msgstr "Debugniveau"
+
+# settings.json
+#, fuzzy
+msgid "Debugging"
+msgstr "Debug"
 
 # settings.json
 msgid "Dedicated button"
 msgstr "Specifieke knop"
 
 # settings.json
-msgid "URL Color"
-msgstr "URL-Kleur"
+msgid "Detail"
+msgstr "Detail"
+
+# settings.json
+msgid "Display"
+msgstr "Weergave"
+
+# settings.json
+msgid "Done.txt location"
+msgstr "Locatie van done.txt"
+
+# settings.json
+#, fuzzy
+msgid "Edit"
+msgstr "Bewerk taak"
+
+# settings.json
+msgid "End"
+msgstr "Einde"
+
+# settings.json
+msgid "Error"
+msgstr "Fout"
+
+# settings.json
+msgid "Extensions"
+msgstr "Uitbreidingen"
+
+# settings.json
+msgid "Files"
+msgstr "Bestanden"
+
+# settings.json
+msgid "Flow"
+msgstr "Flow"
+
+# settings.json
+msgid "General"
+msgstr "Algemeen"
+
+# settings.json
+msgid "Get color from theme"
+msgstr "Kleur uit thema"
+
+# settings.json
+msgid "Group tasks by"
+msgstr "Groupeer taken per"
+
+# settings.json
+msgid "Grouping"
+msgstr "Groepering"
+
+# settings.json
+msgid "Hidden tasks extension"
+msgstr "Verborgen taken uitbreiding"
+
+# settings.json
+msgid "Hide if pattern is zero"
+msgstr "Verbergen als sjabloon nul is"
+
+# settings.json
+msgid "Icon"
+msgstr "Icoon"
+
+# settings.json
+msgid ""
+"If the hidden extension is enabled, tasks containing 'h:1' will not be shown"
+msgstr ""
+"Als de verborgen taken uitbreiding aanstaat, zullen taken die 'h:1' bevatten "
+"niet getoond worden"
+
+# settings.json
+msgid ""
+"If the specified pattern is zero, the elements specified here will be hidden"
+msgstr ""
+"Als het opgegeven sjabloon nul is, zullen de elementen die hier gekozen zijn "
+"niet weergegeven worden"
+
+# settings.json
+msgid "If this is true, an icon will be shown in the top bar"
+msgstr "Of er al dan niet een icoon in de bovenbalk getoond wordt"
+
+# settings.json
+msgid ""
+"If this template evaluates to zero, the top bar element will be hidden. "
+"Shortcuts still work."
+msgstr ""
+"Als dit sjabloon bij uitrekening nul oplevert, worden de geselecteerde "
+"element in de bovenbalk verborgen. Sneltoetsen blijven werken."
+
+# settings.json
+msgid "Info"
+msgstr "Info"
+
+# settings.json
+msgid "Interface elements"
+msgstr "Interface-elementen"
+
+# settings.json
+msgid "Keep as is (non-standard)"
+msgstr "Niets aanpassen (niet standaard)"
+
+# settings.json
+msgid "Keep open menu after adding new task"
+msgstr "Menu openhouden na toevoegen taak"
+
+# settings.json
+msgid "Keep with pri: prefix"
+msgstr "Behouden met prefix pri:"
+
+# settings.json
+#, fuzzy
+msgid ""
+"Keeps open the tasks menu after a new task is added. The new task entry will "
+"be focused."
+msgstr ""
+"Nadat een nieuwe taak is toegevoegd, blijft het menu open. Het invoerveld "
+"krijgt focus."
+
+# settings.json
+msgid "Keyboard shortcut to open the task list"
+msgstr ""
+
+# settings.json
+msgid "Level of debug information"
+msgstr "Niveau van debuginformatie"
+
+# settings.json
+msgid "Location of the text file that contains completed (archived) tasks"
+msgstr "Locatie van het tekstbestand dat gedane (gearchiveerde) taken bevat"
+
+# settings.json
+msgid "Location of the text file that contains the tasks in todo.txt syntax"
+msgstr "Locatie van het tekstbestand dat taken bevat in de todo.txt syntax"
+
+# settings.json
+msgid "Location to insert new task"
+msgstr "Locatie van nieuwe taken"
+
+# settings.json
+msgid "Location to truncate long tasks"
+msgstr "Plaats om lange taken in te korten"
+
+# settings.json
+#, fuzzy
+msgid "Mark as done or archive"
+msgstr "Taak markeren als gedaan of gearchiveerd"
+
+# settings.json
+msgid "Maximum task width in pixels"
+msgstr "Maximale breedte in pixels"
+
+# settings.json
+msgid "Method to expand/contract truncated tasks"
+msgstr "In-/uitvouwmethode voor ingekorte taken"
 
 # settings.json
 msgid "Middle"
 msgstr "Midden"
 
 # settings.json
+msgid "No grouping"
+msgstr "Niet groeperen"
+
+# settings.json
+msgid "Nothing"
+msgstr "Niets"
+
+# settings.json
+msgid ""
+"Only show tasks with a given or higher priority. Leave empty to show all "
+"tasks."
+msgstr ""
+
+# settings.json
+msgid "Only show tasks with a priority of or above"
+msgstr ""
+
+# settings.json
+msgid "Open task list"
+msgstr "Takenlijst openen"
+
+#, fuzzy
+msgid "Order elements by their priority"
+msgstr "Geef de prioriteit op"
+
+# settings.json
+msgid "Pattern to match for zero"
+msgstr "Sjabloon om te evalueren naar nul"
+
+# settings.json
+msgid "Priorities"
+msgstr "Prioriteiten"
+
+# settings.json
+msgid "Priority markup"
+msgstr "Prioriteitsopmaak"
+
+# settings.json
+msgid "Priority on task completion"
+msgstr "Prioriteit bij voltooien van een taak"
+
+# settings.json
+msgid "Projects"
+msgstr "Projecten"
+
+# settings.json
+msgid "Put ungrouped tasks in separate group"
+msgstr "Plaats niet gegroepeerde taken in een aparte groep"
+
+# settings.json
+msgid "Remove"
+msgstr "Verwijderen"
+
+# settings.json
+msgid "Same as task"
+msgstr "Zelfde als taak"
+
+# settings.json
+msgid "Scroll up/down"
+msgstr ""
+
+# settings.json
+msgid "Select location of done.txt file"
+msgstr "Selecteer de locatie van het done.txt bestand"
+
+# settings.json
+msgid "Select location of todo.txt file"
+msgstr "Selecteer de locatie van het todo.txt bestand"
+
+# settings.json
+msgid "Shortcuts"
+msgstr "Snelkoppelingen"
+
+# settings.json
+msgid "Show 'open in text editor'"
+msgstr "Toon 'openen in tekstbewerker'"
+
+# settings.json
+#, fuzzy
+msgid "Show 'open preferences'"
+msgstr "Toon 'openen in tekstbewerker'"
+
+# settings.json
+msgid "Show change task priority buttons"
+msgstr "Toon verander prioriteit knop"
+
+# settings.json
+msgid "Show contexts"
+msgstr "Toon contexten"
+
+# settings.json
+msgid "Show delete task button"
+msgstr "Toon verwijder taak knop"
+
+# settings.json
+#, fuzzy
+msgid "Show done tasks"
+msgstr "Toon contexten"
+
+# settings.json
+msgid "Show done/archive task button"
+msgstr "Toon taak afwerken/archiveren knop"
+
+# settings.json
+msgid "Show edit task button"
+msgstr "Toon bewerk taak knop"
+
+# settings.json
+msgid "Show icon"
+msgstr "Toon icoon"
+
+# settings.json
+msgid "Show new task entry"
+msgstr "Toon veld voor nieuwe taak"
+
+# settings.json
+msgid "Show number of tasks in group"
+msgstr "Toon aantal taken in een groep"
+
+# settings.json
+msgid "Show projects"
+msgstr "Toon projecten"
+
+# settings.json
+msgid "Start"
+msgstr "Begin"
+
+# settings.json
+msgid "Style priorities"
+msgstr "Prioriteiten opmaken"
+
+# settings.json
+msgid "Styles"
+msgstr "Opmaakstijlen"
+
+# settings.json
+msgid "Tasks can be grouped together based on the selected property"
+msgstr ""
+"Taken kunnen gegroepeerd worden, gebaseerd op de geselecteerde eigenschap"
+
+# settings.json
+msgid ""
+"Tasks that don't have the grouping priority can be put in a special "
+"'ungrouped' group, or shown outside any groups"
+msgstr ""
+"Taken die niet gegroepeerd kunnen worden, worden in een speciale 'niet "
+"gegroepeerde' groep geplaatst"
+
+# settings.json
+#, fuzzy
+msgid ""
+"Tasks will be truncated to this width (specified in pixels) if truncating is "
+"enabled."
+msgstr ""
+"Taken zullen ingekort worden tot deze breedte (in pixels) als inkorting "
+"geactiveerd is"
+
+# settings.json
+msgid "Template string for display"
+msgstr "Sjabloon voor weergave"
+
+# settings.json
+msgid "Template that determines what is displayed in the top bar"
+msgstr "Sjabloon dat bepaalt wat er getoond wordt in de bovenbalk"
+
+# settings.json
+msgid "Text"
+msgstr "Tekst"
+
+# settings.json
 msgid "The action that will initiate expansion and contraction of tasks"
 msgstr "Actie die in- en uitvouwen van taken veroorzaakt"
 
 # settings.json
-msgid ""
-"If this template evaluates to zero, the top bar element will be hidden. "
-"Shortcuts still work."
-msgstr "Als dit sjabloon bij uitrekening nul oplevert, worden de geselecteerde element in de bovenbalk verborgen. Sneltoetsen blijven werken."
+msgid "The location in the task text where the ellipsization will occur"
+msgstr "Plaats in de taaktekst waar inkorting zal gebeuren"
 
 # settings.json
-msgid "Get color from theme"
-msgstr "Kleur uit thema"
+msgid "The number of tasks in a subgroup can be shown in the interface"
+msgstr "Het aantal taken in een groep kan getoond worden in de interface"
+
+# settings.json
+msgid "The way that tasks with different priorities are displayed"
+msgstr ""
+"De manier waarop taken met verschillende prioriteiten weergegeven worden"
+
+# settings.json
+msgid "This color will be used for URLs if 'Custom color' was selected above"
+msgstr ""
+"Deze kleur zal gebruikt worden als 'Aangepaste kleur' hierboven geselecteerd "
+"is"
+
+# settings.json
+msgid "Todo.txt location"
+msgstr "Locatie van todo.txt"
+
+# settings.json
+msgid "Top Bar"
+msgstr "Bovenbalk"
+
+# settings.json
+msgid "Top of the file"
+msgstr "Bovenaan het bestand"
+
+# settings.json
+msgid "Truncate long tasks"
+msgstr "Lange taken inkorten"
+
+# settings.json
+msgid "Truncating"
+msgstr "Inkorting"
+
+# settings.json
+msgid "URL Color"
+msgstr "URL-Kleur"
+
+# settings.json
+msgid "Warning"
+msgstr "Waarschuwing"
+
+# settings.json
+msgid ""
+"What should be done with the priority of a task when that task is completed"
+msgstr ""
+"Wat moet er met de prioriteit van een taak gebeuren wanneer deze afgewerkt is"
+
+# settings.json
+msgid "What to do when a task is clicked"
+msgstr "Actie bij het klikken op een taak"
+
+# settings.json
+msgid "When URLs are detected in a task, they will be displayed in this color"
+msgstr ""
+"Wanneer URLs gedetecteerd worden in een taak, zullen ze in deze kleur "
+"getoond worden"
+
+# settings.json
+msgid ""
+"Where in the text-file the new task will be added. Also moves insert box to "
+"the top of the interface."
+msgstr ""
+"Waar in het tekstbestand de nieuwe taak toegevoegd wordt. Heeft ook invloed "
+"op de positie van het invoerveld."
+
+# settings.json
+msgid "Whether a button is shown to delete a task"
+msgstr "Of er al dan niet een verwijderknop getoond wordt"
+
+# settings.json
+msgid "Whether a button is shown to edit a task"
+msgstr "Of er al dan niet een bewerkknop getoond wordt"
+
+# settings.json
+#, fuzzy
+msgid ""
+"Whether a button is shown to mark active tasks as completed or to archive "
+"completed tasks, if auto-archive is off."
+msgstr ""
+"Of er al dan niet een knop wordt getoond om actieve taken als afgewerkt te "
+"markeren of om afgewerkte taken te archiveren als auto-archiveren uit staat"
+
+# settings.json
+msgid "Whether a confirmation dialog is shown before deleting a task"
+msgstr ""
+"Of er al dan niet een bevestigingsvenster wordt getoond bij het verwijderen "
+"van een taak"
+
+# settings.json
+msgid "Whether a creation date is automatically added to newly created tasks"
+msgstr "Of een aanmaakdatum al dan niet toegevoegd wordt aan nieuwe taken"
+
+# settings.json
+#, fuzzy
+msgid "Whether a menu element is shown to open the extension's preferences"
+msgstr ""
+"Of er een menu-element wordt getoond om het todo.txt-bestand te openen in "
+"het standaard tekstbewerkingsprogramma"
+
+# settings.json
+msgid ""
+"Whether a menu element is shown to open the todo.txt file in the default "
+"text editor"
+msgstr ""
+"Of er een menu-element wordt getoond om het todo.txt-bestand te openen in "
+"het standaard tekstbewerkingsprogramma"
+
+# settings.json
+msgid ""
+"Whether an entry field is shown to create new tasks (new tasks can also be "
+"added by modifying the todo.txt file)"
+msgstr ""
+"Of er al dan niet een veld om nieuwe taken toe te voegen wordt getoond "
+"(nieuwe taken kunnen ook toegevoegd worden door het todo.txt bestand aan te "
+"passen)"
+
+# settings.json
+msgid "Whether arrows are shown to increase or decrease the task priority"
+msgstr ""
+"Of er al dan niet pijlen getoond worden om de taakprioriteit aan te passen"
+
+# settings.json
+#, fuzzy
+msgid "Whether completed tasks that are not archived will be shown"
+msgstr ""
+"Of gedane taken al dan niet automatisch gearchiveerd worden (d.i. verplaatst "
+"naar het done.txt bestand)"
+
+# settings.json
+msgid ""
+"Whether completed tasks will be automatically archived (i.e. moved to the "
+"done.txt file)"
+msgstr ""
+"Of gedane taken al dan niet automatisch gearchiveerd worden (d.i. verplaatst "
+"naar het done.txt bestand)"
+
+# settings.json
+msgid "Whether contexts are shown in the interface (does not affect grouping)"
+msgstr ""
+"Of de contexten al dan niet getoond worden in de interface (geen effect op "
+"groepering)"
+
+# settings.json
+msgid "Whether long tasks are truncated if they exceed a specified width"
+msgstr ""
+"Of lange taken ingekort worden wanneer ze een bepaalde lengte overschrijden"
+
+# settings.json
+msgid "Whether projects are shown in the interface (does not affect grouping)"
+msgstr ""
+"Of de projecten al dan niet getoond worden in de interface (geen effect op "
+"groepering)"
+
+# settings.json
+msgid "Whether tasks with a certain priority are shown in a specific style"
+msgstr ""
+"Of taken met een bepaalde prioriteit al dan niet in een specifieke stijl "
+"worden getoond"
+
+# settings.json
+msgid ""
+"Whether the tasks with a higher priority should be shown higher up in the "
+"list or the order should be left as in the todo.txt file"
+msgstr ""
+
+# settings.json
+msgid "applications-graphics-symbolic"
+msgstr ""
+
+# settings.json
+msgid "applications-utilities-symbolic"
+msgstr ""
+
+# settings.json
+msgid "emblem-important-symbolic"
+msgstr ""
+
+# settings.json
+msgid ""
+"https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-"
+"extension/-/wikis/Templates"
+msgstr ""
+
+# settings.json
+msgid "preferences-other-symbolic"
+msgstr ""
+
+#~ msgid "Select file"
+#~ msgstr "Selecteer bestand"
+
+#~ msgid "Browse"
+#~ msgstr "Bladeren"
+
+#~ msgid "No description"
+#~ msgstr "Geen beschrijving"
+
+#~ msgid "Wrong priority"
+#~ msgstr "Ongeldige prioriteit"
+
+#~ msgid "Duplicate priority: %(priority)"
+#~ msgstr "Prioriteit is al gedefineerd: %(priority)"
+
+#~ msgid "Priority"
+#~ msgstr "Prioriteit"
+
+#~ msgid "Change color"
+#~ msgstr "Wijzig kleur"
+
+#~ msgid "Color"
+#~ msgstr "Kleur"
+
+#~ msgid "Bold"
+#~ msgstr "Vet"
+
+#~ msgid "Italic"
+#~ msgstr "Cursief"
+
+#~ msgid "Add style"
+#~ msgstr "Stijl toevoegen"
+
+#~ msgid "New priority style"
+#~ msgstr "Nieuwe prioriteitsstijl"
+
+#~ msgid "Delete"
+#~ msgstr "Verwijderen"
+
+#~ msgid "Function"
+#~ msgstr "Functie"
+
+#~ msgid "Key"
+#~ msgstr "Sneltoets"
+
+#~ msgid "Help"
+#~ msgstr "Hulp"
+
+# settings.json
+#~ msgid "Expert"
+#~ msgstr "Expert"
+
+# settings.json
+#~ msgid ""
+#~ "Templates can contain the following patterns: \n"
+#~ "\t{undone}: number of tasks that are not completed yet\n"
+#~ "\t{unarchived}: number of tasks that are not archived yet\n"
+#~ "\n"
+#~ "If you surround an expression with pipe characters (|), the pattern will "
+#~ "be mathematically evaluated after the replacements have been done.\n"
+#~ "For example: '{unarchived}-{undone}' will render as '3-2' for 3 "
+#~ "unarchived and 2 undone tasks, but '|{unarchived}-{undone}| will render "
+#~ "as '1'\n"
+#~ "\n"
+#~ "\n"
+#~ "You can also use a prefix to pad a number.\n"
+#~ "The prefix consists of three elements:\n"
+#~ "\tA number indicating the desired width. If the number is wider, no "
+#~ "padding will be done\n"
+#~ "\tA letter indicating the padding direction:\n"
+#~ "\t\tl: Pad left\n"
+#~ "\t\tr: Pad right\n"
+#~ "\t\tL: Pad at both sides, but more at left side if uneven padding\n"
+#~ "\t\tR: Pad at both sides, but more at right side if uneven padding\n"
+#~ "\tThe character to pad with (optional, default is a space)\n"
+#~ "\tA ':' to split the prefix and the wildcard\n"
+#~ "\n"
+#~ "Examples:\n"
+#~ "\t{3lx:undone} will render as xx2 for 2 undone tasks\n"
+#~ "\t{4R0:unarchived} will render as 0300 if there are 3 unarchived tasks"
+#~ msgstr ""
+#~ "Sjablonen kunnen de volgende patronen bevatten: \n"
+#~ "\t{undone}: aantal niet-gedane taken\n"
+#~ "\t{unarchived}: aantal niet-gearchiveerde taken\n"
+#~ "\n"
+#~ "Als je een tekstdeel tussen sluistekens (|) zet, zal het patroon "
+#~ "wiskundig geëvalueerd worden nadat de vervangingen zijn uitgevoerd\n"
+#~ "Bijvoorbeeld: '{unarchived}-{undone}' zal getoond worden als '3-2' voor 3 "
+#~ "niet-gearchiveerde en 2 niet-gedane taken, maar '|{unarchived}-{hidden}|' "
+#~ "zal getoond worden als '1'\n"
+#~ "\n"
+#~ "\n"
+#~ "Je kan ook een voorvoegsel gebruiken om een getal uit te vullen.\n"
+#~ "Het voorvoegsel bestaat uit drie elementen:\n"
+#~ "\tEen getal om de gewenste breedte aan te geven. Als het getal breder is, "
+#~ "wordt er geen uitvulling toegepast\n"
+#~ "\tEen letter om de uitvulrichting te kiezen:\n"
+#~ "\t\tl: Links uitvullen\n"
+#~ "\t\tr: Rechts uitvullen\n"
+#~ "\t\tL: Uitvullen aan beide kanten, maar meer aan de linkerkant indien "
+#~ "ongelijk\n"
+#~ "\t\tR: Uitvullen aan beide kanten, maar meer aan de rechterkant indien "
+#~ "ongelijk\n"
+#~ "\tHet karakter om mee uit te vullen (optioneel, standaard een spatie)\n"
+#~ "\tEen ':' tussen het voorvoegsel en het sjabloon\n"
+#~ "\n"
+#~ "Voorbeelden:\n"
+#~ "\t{3lx:undone} zal getoond worden als xx2 als er 2 niet-gedane taken "
+#~ "zijn\n"
+#~ "\t{4R0:unarchived} zal getoond worden als 0300 als er 3 niet-"
+#~ "gearchiveerde taken zijn"
+
+# settings.json
+#~ msgid "Scroll up/down to contract/expand"
+#~ msgstr "Scrollen naar boven/beneden om uit/in te vouwen"
+
+# settings.json
+#~ msgid "Level of settings that is shown"
+#~ msgstr "Getoond instellingsniveau"
+
+# settings.json
+#~ msgid "Advanced"
+#~ msgstr "Geavanceerd"
+
+# settings.json
+#~ msgid "Settings level"
+#~ msgstr "Instellingsniveau"
+
+# settings.json
+#~ msgid ""
+#~ "\n"
+#~ "\n"
+#~ "Note that padding and | cannot be used for the zero-matching pattern"
+#~ msgstr ""
+#~ "\n"
+#~ "\n"
+#~ "Merk op dat uitvullen en | niet gebruikt kunnen worden voor het "
+#~ "nulsjabloon"
+
+# settings.json
+#~ msgid "Basic"
+#~ msgstr "Basis"
+
+# settings.json
+#~ msgid "Levels"
+#~ msgstr "Niveaus"
+
+# settings.json
+#~ msgid ""
+#~ "\n"
+#~ "\n"
+#~ "When using the 'hidden' extension, an extra pattern is available:\n"
+#~ "\t{hidden}: number of hidden tasks"
+#~ msgstr ""
+#~ "\n"
+#~ "\n"
+#~ "Wanneer de verborgen taken uitbreiding aanstaat is een extra patroon "
+#~ "beschikbaar:\n"
+#~ "\t{hidden}: Aantal verborgen taken"
