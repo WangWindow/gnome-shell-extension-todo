@@ -8,17 +8,18 @@ msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-07-07 13:50+0200\n"
-"PO-Revision-Date: 2017-04-21 19:58+0200\n"
-"Last-Translator: Maestroschan\n"
-"Language-Team: \n"
+"PO-Revision-Date: 2022-07-08 08:01+0000\n"
+"Last-Translator: Bart Libert <weblate@bart.libert.email>\n"
+"Language-Team: French <https://hosted.weblate.org/projects/"
+"todo-txt-gnome-shell-extension/extension-and-preferences/fr/>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 1.8.11\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 4.13.1-dev\n"
 
 #: ../libs/errors.js:28
-#, fuzzy
 msgid "%(file) cannot be written. Please check its permissions."
 msgstr "%(file) ne peut pas être accédé en écriture. Vérifiez ses permissions."
 
@@ -89,9 +90,8 @@ msgid "Mark %(task) as done"
 msgstr "Marquer %(task) comme fait"
 
 #: ../libs/newTaskEntry.js:16
-#, fuzzy
 msgid "New task…"
-msgstr "Nouvelle tâche..."
+msgstr "Nouvelle tâche…"
 
 #: ../libs/todoTxtManager.js:539
 msgid "No valid %(filename) file specified"
@@ -211,9 +211,8 @@ msgid "Done.txt location"
 msgstr "Emplacement de done.txt"
 
 # settings.json
-#, fuzzy
 msgid "Edit"
-msgstr "Éditer la tâche"
+msgstr "Éditer"
 
 # settings.json
 msgid "End"
