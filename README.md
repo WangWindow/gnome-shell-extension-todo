@@ -15,7 +15,7 @@
 
 <!-- vim-markdown-toc -->
 
-This extension enables you to manage your [todo.txt](http://todotxt.com/ "Todo.txt homepage") file from gnome-shell.
+This extension enables you to manage your [todo.txt](http://todotxt.org/ "Todo.txt homepage") file from gnome-shell.
 
 ## Supported features
 * Adding new tasks
