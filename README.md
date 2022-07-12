@@ -120,6 +120,7 @@ Translators:
 * Роман Каверин (Russian)
 * Danton Medrado (Brazilian Portuguese)
 * F H (Slovakian)
+* Heimen Stoffels (Dutch)
 
 
 Interface mock-ups:
