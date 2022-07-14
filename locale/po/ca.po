@@ -4,21 +4,22 @@
 #
 # Translators:
 # caos30 <sergio.cero@gmail.com>, 2018
+# Bart Libert <weblate@bart.libert.email>, 2022.
 msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-07-07 13:50+0200\n"
-"PO-Revision-Date: 2022-07-07 08:29+0000\n"
+"PO-Revision-Date: 2022-07-14 10:17+0000\n"
 "Last-Translator: Bart Libert <weblate@bart.libert.email>\n"
-"Language-Team: Catalan <https://hosted.weblate.org/projects/todo-txt-gnome-"
-"shell-extension/extension-and-preferences/ca/>\n"
+"Language-Team: Catalan <https://hosted.weblate.org/projects/"
+"todo-txt-gnome-shell-extension/extension-and-preferences/ca/>\n"
 "Language: ca\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.13.1-dev\n"
+"X-Generator: Weblate 4.14-dev\n"
 
 #: ../libs/errors.js:28
 #, fuzzy
@@ -92,9 +93,8 @@ msgid "Mark %(task) as done"
 msgstr "Marcar %(task) com feta"
 
 #: ../libs/newTaskEntry.js:16
-#, fuzzy
 msgid "New task…"
-msgstr "Nova tasca..."
+msgstr "Nova tasca…"
 
 #: ../libs/todoTxtManager.js:539
 msgid "No valid %(filename) file specified"
@@ -517,13 +517,12 @@ msgstr ""
 "un grup especial 'sense grup', o mostrades fora de qualsevol grup"
 
 # settings.json
-#, fuzzy
 msgid ""
 "Tasks will be truncated to this width (specified in pixels) if truncating is "
 "enabled."
 msgstr ""
 "El nom de les tasques serà truncat amb aquesta amplada (especificada en "
-"píxels) si s'habilita el truncament"
+"píxels) si s'habilita el truncament."
 
 # settings.json
 msgid "Template string for display"
@@ -620,13 +619,12 @@ msgid "Whether a button is shown to edit a task"
 msgstr "Si s'ha de mostrar un botó per editar una tasca"
 
 # settings.json
-#, fuzzy
 msgid ""
 "Whether a button is shown to mark active tasks as completed or to archive "
 "completed tasks, if auto-archive is off."
 msgstr ""
 "Si es mostra un botó per marcar les tasques actives com a fetes o per "
-"arxivar tasques completades, si és que l'auto-arxivament no està habilitat"
+"arxivar tasques completades, si és que l'auto-arxivament no està habilitat."
 
 # settings.json
 msgid "Whether a confirmation dialog is shown before deleting a task"

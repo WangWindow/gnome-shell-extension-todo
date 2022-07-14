@@ -5,28 +5,28 @@
 # Translators:
 # Роман Каверин <roman.kaverin@gmail.com>, 2018
 # Роман Каверин <roman.kaverin@gmail.com>, 2018
+# Bart Libert <weblate@bart.libert.email>, 2022.
 msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-07-07 13:50+0200\n"
-"PO-Revision-Date: 2022-07-07 07:16+0000\n"
+"PO-Revision-Date: 2022-07-14 10:17+0000\n"
 "Last-Translator: Bart Libert <weblate@bart.libert.email>\n"
-"Language-Team: Russian <https://hosted.weblate.org/projects/todo-txt-gnome-"
-"shell-extension/extension-and-preferences/ru/>\n"
+"Language-Team: Russian <https://hosted.weblate.org/projects/"
+"todo-txt-gnome-shell-extension/extension-and-preferences/ru/>\n"
 "Language: ru_RU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
-"(n%100>=11 && n%100<=14)? 2 : 3);\n"
-"X-Generator: Weblate 4.13.1-dev\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
+"%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n"
+"%100>=11 && n%100<=14)? 2 : 3);\n"
+"X-Generator: Weblate 4.14-dev\n"
 
 #: ../libs/errors.js:28
-#, fuzzy
 msgid "%(file) cannot be written. Please check its permissions."
-msgstr "Невозможно записать %(file). Проверьте разрешения файла"
+msgstr "Невозможно записать %(file). Проверьте разрешения файла."
 
 #: ../libs/todoTxtManager.js:519
 msgid "%(file) exists already"
@@ -94,9 +94,8 @@ msgid "Mark %(task) as done"
 msgstr "Отметить %(task) выполненным"
 
 #: ../libs/newTaskEntry.js:16
-#, fuzzy
 msgid "New task…"
-msgstr "Новая задача..."
+msgstr "Новая задача…"
 
 #: ../libs/todoTxtManager.js:539
 msgid "No valid %(filename) file specified"
@@ -313,13 +312,12 @@ msgid "Keep with pri: prefix"
 msgstr "Сохранять с префиксом pri:"
 
 # settings.json
-#, fuzzy
 msgid ""
 "Keeps open the tasks menu after a new task is added. The new task entry will "
 "be focused."
 msgstr ""
 "Оставляет список задач открытым после добавления новой задачи. Поле ввода "
-"новой задачи будет активным"
+"новой задачи будет активным."
 
 # settings.json
 msgid "Keyboard shortcut to open the task list"
@@ -511,11 +509,10 @@ msgstr ""
 "отдельную группу \"без группировки\", либо показаны отдельно от групп"
 
 # settings.json
-#, fuzzy
 msgid ""
 "Tasks will be truncated to this width (specified in pixels) if truncating is "
 "enabled."
-msgstr "Текст задачи будет обрезан до указанной длины (в пикселях)"
+msgstr "Текст задачи будет обрезан до указанной длины (в пикселях)."
 
 # settings.json
 msgid "Template string for display"
@@ -608,13 +605,12 @@ msgid "Whether a button is shown to edit a task"
 msgstr "Отображается ли кнопка для редактирования задачи в списке задач"
 
 # settings.json
-#, fuzzy
 msgid ""
 "Whether a button is shown to mark active tasks as completed or to archive "
 "completed tasks, if auto-archive is off."
 msgstr ""
 "Отображается ли кнопка для пометки активных задач выполненными или архивации "
-"выполненных задач, если авто-архивация отключена"
+"выполненных задач, если авто-архивация отключена."
 
 # settings.json
 msgid "Whether a confirmation dialog is shown before deleting a task"

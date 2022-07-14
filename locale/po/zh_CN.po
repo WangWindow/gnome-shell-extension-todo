@@ -2,13 +2,14 @@
 # This file is distributed under the same license as the todo.txt gnome-shell extension.
 # Translators:
 # gmg137 <gmg137@live.com>, 2015-2016,2018,2022
+# Bart Libert <weblate@bart.libert.email>, 2022.
 msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-07-07 15:17+0200\n"
-"PO-Revision-Date: 2022-07-08 10:01+0200\n"
-"Last-Translator: gmg137 <gmg137@live.com>, 2015-2016,2018,2022\n"
+"PO-Revision-Date: 2022-07-14 10:17+0000\n"
+"Last-Translator: Bart Libert <weblate@bart.libert.email>\n"
 "Language-Team: Chinese (Simplified) <https://hosted.weblate.org/projects/"
 "todo-txt-gnome-shell-extension/extension-and-preferences/zh_Hans/>\n"
 "Language: zh_CN\n"
@@ -16,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 4.13.1-dev\n"
+"X-Generator: Weblate 4.14-dev\n"
 
 #: ../libs/errors.js:28
 msgid "%(file) cannot be written. Please check its permissions."
@@ -89,7 +90,7 @@ msgstr "标记 %(task) 为已完成"
 
 #: ../libs/newTaskEntry.js:16
 msgid "New task…"
-msgstr "新的任务..."
+msgstr "新的任务…"
 
 #: ../libs/todoTxtManager.js:539
 msgid "No valid %(filename) file specified"
@@ -493,7 +494,7 @@ msgstr "Tasks that don't have the grouping priority can be put in a special 'ung
 msgid ""
 "Tasks will be truncated to this width (specified in pixels) if truncating is"
 " enabled."
-msgstr "如果启用了截断，任务将被截断到此宽度 (指定像素)"
+msgstr "如果启用了截断，任务将被截断到此宽度 (指定像素)."
 
 # settings.json
 msgid "Template string for display"
@@ -529,7 +530,7 @@ msgstr "上面选择的颜色将用于 URL"
 
 # settings.json
 msgid "Todo.txt location"
-msgstr "Todo.txt 位置 "
+msgstr "Todo.txt 位置"
 
 # settings.json
 msgid "Top Bar"
