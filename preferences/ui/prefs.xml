@@ -106,7 +106,7 @@
         <child>
           <object class="AdwActionRow" id="keep-open-after-new-row">
             <property name="title" translatable="yes">Keep open menu after adding new task</property>
-            <property name="tooltip-text" translatable="yes">Keeps open the tasks menu after a new task is added. The new task entry will be focused</property>
+            <property name="tooltip-text" translatable="yes">Keeps open the tasks menu after a new task is added. The new task entry will be focused.</property>
             <property name="activatable-widget">keep-open-after-new-switch</property>
             <child>
               <object class="GtkSwitch" id="keep-open-after-new-switch">
@@ -231,7 +231,7 @@
         <child>
           <object class="AdwActionRow" id="show-done-or-archive-button-row">
             <property name="title" translatable="yes">Show done/archive task button</property>
-            <property name="tooltip-text" translatable="yes">Whether a button is shown to mark active tasks as completed or to archive completed tasks, if auto-archive is off</property>
+            <property name="tooltip-text" translatable="yes">Whether a button is shown to mark active tasks as completed or to archive completed tasks, if auto-archive is off.</property>
             <property name="activatable-widget">show-done-or-archive-button-switch</property>
             <child>
               <object class="GtkSwitch" id="show-done-or-archive-button-switch">
@@ -388,7 +388,7 @@
         <child>
           <object class="AdwActionRow" id="long-tasks-max-width-spin">
             <property name="title" translatable="yes">Maximum task width in pixels</property>
-            <property name="tooltip-text" translatable="yes">Tasks will be truncated to this width (specified in pixels) if truncating is enabled</property>
+            <property name="tooltip-text" translatable="yes">Tasks will be truncated to this width (specified in pixels) if truncating is enabled.</property>
             <child>
               <object class="GtkAdjustment" id="long-tasks-max-width-adjustment">
                 <property name="lower">1</property>
