@@ -1,13 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <child>
-    <object class="AdwActionRow" id="widget-id">
+    <object class="AdwEntryRow" id="widget-id">
         <property name="title" translatable="yes"></property>
         <property name="tooltip-text" translatable="yes"></property>
-        <property name="activatable-widget"></property>
-        <child>
-            <object class="GtkEntry" id="entry-id">
-                <property name="valign">center</property>
-            </object>
-        </child>
     </object>
 </child>

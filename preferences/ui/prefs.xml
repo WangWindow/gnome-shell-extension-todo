@@ -457,15 +457,9 @@
           </object>
         </child>
         <child>
-          <object class="AdwActionRow" id="display-format-string-string">
+          <object class="AdwEntryRow" id="display-format-string-string">
             <property name="title" translatable="yes">Template string for display</property>
             <property name="tooltip-text" translatable="yes">Template that determines what is displayed in the top bar</property>
-            <property name="activatable-widget">display-format-string-entry</property>
-            <child>
-              <object class="GtkEntry" id="display-format-string-entry">
-                <property name="valign">center</property>
-              </object>
-            </child>
           </object>
         </child>
         <child>
@@ -485,15 +479,9 @@
           </object>
         </child>
         <child>
-          <object class="AdwActionRow" id="hide-pattern-string">
+          <object class="AdwEntryRow" id="hide-pattern-string">
             <property name="title" translatable="yes">Pattern to match for zero</property>
             <property name="tooltip-text" translatable="yes">If this template evaluates to zero, the top bar element will be hidden. Shortcuts still work.</property>
-            <property name="activatable-widget">hide-pattern-entry</property>
-            <child>
-              <object class="GtkEntry" id="hide-pattern-entry">
-                <property name="valign">center</property>
-              </object>
-            </child>
           </object>
         </child>
       </object>
@@ -546,15 +534,9 @@
           </object>
         </child>
         <child>
-          <object class="AdwActionRow" id="only-show-priority-above-string">
+          <object class="AdwEntryRow" id="only-show-priority-above-string">
             <property name="title" translatable="yes">Only show tasks with a priority of or above</property>
             <property name="tooltip-text" translatable="yes">Only show tasks with a given or higher priority. Leave empty to show all tasks.</property>
-            <property name="activatable-widget">only-show-priority-above-entry</property>
-            <child>
-              <object class="GtkEntry" id="only-show-priority-above-entry">
-                <property name="valign">center</property>
-              </object>
-            </child>
           </object>
         </child>
       </object>

@@ -54,10 +54,7 @@ def create_integer_field(name, data, ui_folder):
 def create_string_field(name, data, ui_folder):
     widget = create_widget(os.path.join(ui_folder, 'stringWidget.xml'), name, 'string', data)
 
-    activatable_widget_name = generate_id(name, 'entry')
-    widget.find('.//property[@name="activatable-widget"]').text = activatable_widget_name
 
-    widget.find('.//object[@id="entry-id"]').set('id', activatable_widget_name)
 
     return widget.getroot()
 
