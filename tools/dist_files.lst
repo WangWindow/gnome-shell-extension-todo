@@ -65,7 +65,12 @@ preferences/types/shortcutType.js
 preferences/types/spinType.js
 preferences/types/stringType.js
 preferences/ui/prefs.xml
+preferences/ui/priorityMarkupWidget.xml
 preferences/ui/shortcutEditor.xml
+preferences/ui/shortcutWidget.xml
+preferences/ui/spinWidget.xml
+preferences/ui/stringWidget.xml
+preferences/ui/subcategoryWidget.xml
 prefs.js
 schemas/
 schemas/gschemas.compiled
@@ -81,3 +86,5 @@ third_party/logDecorator/COPYING
 third_party/logDecorator/logDecorator.js
 third_party/logger/COPYING
 third_party/logger/logger.js
+third_party/timeframe/LICENSE
+third_party/timeframe/src/timeframe.js
