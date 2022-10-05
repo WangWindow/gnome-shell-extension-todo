@@ -95,6 +95,50 @@ var Prefs = class {
         }
     }
 
+    _convertWidgetValueToSetting(value, data) {
+        if (!Utils.isChildValid(data, 'extra_params')) {
+            return value;
+        }
+        if (!Utils.isChildValid(data['extra_params'], 'options')) {
+            return value;
+        }
+        const indexedOptions = this._convertOptionArrayToIndexedArray(data['extra_params']['options']);
+        let counter = 0;
+        for (const option in indexedOptions) {
+            if (Object.prototype.hasOwnProperty.call(indexedOptions, option)) {
+                if (counter == value) {
+                    return parseInt(option);
+                }
+                counter++;
+            }
+        }
+        return value;
+    }
+
+    _convertSettingToWidgetValue(value, data) {
+        const MIN_VALUE = 0;
+        if (value < MIN_VALUE) {
+            return MIN_VALUE;
+        }
+        if (!Utils.isChildValid(data, 'extra_params')) {
+            return value;
+        }
+        if (!Utils.isChildValid(data['extra_params'], 'options')) {
+            return value;
+        }
+        const indexedOptions = this._convertOptionArrayToIndexedArray(data['extra_params']['options']);
+        let counter = 0;
+        for (const option in indexedOptions) {
+            if (Object.prototype.hasOwnProperty.call(indexedOptions, option)) {
+                if (option == value) {
+                    return counter;
+                }
+                counter++;
+            }
+        }
+        return value;
+    }
+
     _connectSettings(window) {
         for (const [setting, data] of this.settings.getAll()) {
             const type = Preferences.types.settingsType.getType(data);
@@ -115,9 +159,11 @@ var Prefs = class {
             for (const template of type.additional_templates()) {
                 this.builder.add_from_file(template);
             }
+
             if (type.get_signal() !== null) {
                 widget.connect(type.get_signal(), (object) => {
-                    this.settings.set(setting, type.get_value_from_widget(object));
+                    this.settings.set(setting,
+                        this._convertWidgetValueToSetting(type.get_value_from_widget(object), data));
                 });
             }
             const params = {
@@ -130,7 +176,7 @@ var Prefs = class {
                 logger: this.logger
             };
             type.extra(params);
-            type.update_widget(widget, this.settings.get(setting));
+            type.update_widget(widget, this._convertSettingToWidgetValue(this.settings.get(setting), data));
             this._registerSensitivity(data, () => {
                 this.builder.get_object(`${setting}-${type.get_row()}`).sensitive = this._isSensitive(data);
             });
