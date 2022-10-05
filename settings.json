@@ -472,6 +472,13 @@
                 "summary": "Whether the 'hidden' extension is enabled. If true, tasks containing 'h:1' will not be shown",
                 "help": "If the hidden extension is enabled, tasks containing 'h:1' will not be shown",
                 "human_name": "Hidden tasks extension"
+            },
+            "enable-due-date-extension": {
+                "type": "boolean",
+                "default_value": "true",
+                "summary": "Whether the 'due date' extension is enabled. If true, tasks containing 'due:<some date>' will show when they are due",
+                "help": "If the due date extension is enabled, tasks containing 'due:<some date>' will be shown differently",
+                "human_name": "Due date extension"
             }
         }
     }

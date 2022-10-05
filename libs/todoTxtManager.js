@@ -205,6 +205,7 @@ const TodoTxtButton = GObject.registerClass({
         this.onlyShowPrioritiesAbove = this.settings.get('only-show-priority-above').trim().toUpperCase();
         this.showDoneTasks = this.settings.get('show-done');
         this.showOpenPreferences = this.settings.get('show-open-preferences');
+        this.dueDateExtension = this.settings.get('enable-due-date-extension');
     }
 
     _connectSettingsSignals() {
@@ -243,12 +244,16 @@ const TodoTxtButton = GObject.registerClass({
         this.settings.registerForChange('only-show-priority-above', this.onParamChanged.bind(this));
         this.settings.registerForChange('show-done', this.onParamChanged.bind(this));
         this.settings.registerForChange('show-open-preferences', this.onParamChanged.bind(this));
+        this.settings.registerForChange('enable-due-date-extension', this.onParamChanged.bind(this));
     }
 
     _loadExtensions() {
         this.enabledExtensions = [];
         if (this.hiddenExtension) {
             this.enabledExtensions.push(new JsTodoExtensions.HiddenExtension());
+        }
+        if (this.dueDateExtension) {
+            this.enabledExtensions.push(new JsTodoExtensions.DueExtension());
         }
     }
 

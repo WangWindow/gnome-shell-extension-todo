@@ -10,6 +10,7 @@ const Utils = Extension.imports.libs.utils;
 
 const Third = Extension.imports.third_party;
 const JsTodo = Third.jsTodoTxt.jsTodoTxt;
+const TimeFrame = Third.timeframe.src.timeframe;
 
 const Gettext = imports.gettext;
 const _ = Gettext.domain('todotxt').gettext;
@@ -44,6 +45,7 @@ var TodoMenuItem = GObject.registerClass({
         this.addActor(this.label);
         this._addProjectsLabel();
         this._addContextsLabel();
+        this._addDueDateLabel();
         this._addButtons();
         this._setClickAction();
         this._applyPriorityStyling();
@@ -143,13 +145,23 @@ var TodoMenuItem = GObject.registerClass({
         this.label.set_style(`max-width: ${this.maxWidth}px`);
     }
 
+    _getLabelText(source) {
+        if (source.constructor === Array) {
+            return source.join();
+        }
+        if (source.constructor === Date) {
+            return new TimeFrame.TimeFrame(source.toISOString()).moment();
+        }
+        return source;
+    }
+
     _addLabel(labelSource) {
         const label = new St.Label({
             text: '',
             x_align: St.Align.END
         });
         if (this.task[labelSource] !== null) {
-            label.set_text(this.task[labelSource].join());
+            label.set_text(this._getLabelText(this.task[labelSource]));
             this.addActor(label);
             this.labels.push(label);
         }
@@ -164,6 +176,12 @@ var TodoMenuItem = GObject.registerClass({
     _addContextsLabel() {
         if (this.settings.get('show-contexts-label')) {
             this._addLabel('contexts');
+        }
+    }
+
+    _addDueDateLabel() {
+        if (this.settings.get('enable-due-date-extension')) {
+            this._addLabel('due');
         }
     }
 
@@ -220,7 +238,7 @@ var TodoMenuItem = GObject.registerClass({
 
     _addPriorityButton(up) {
         const prioButton = this._createButton(`go-${(up === true) ? 'up' : 'down'}-symbolic`, (up ===
-                true)
+            true)
             ? _('Increase %(task) priority'.replace('%(task)', this.task.text))
             : _('Decrease %(task) priority'.replace('%(task)', this.task.text)));
         const _up = up;

@@ -638,6 +638,18 @@
             </child>
           </object>
         </child>
+        <child>
+          <object class="AdwActionRow" id="enable-due-date-extension-row">
+            <property name="title" translatable="yes">Due date extension</property>
+            <property name="tooltip-text" translatable="yes">If the due date extension is enabled, tasks containing 'due:&lt;some date&gt;' will be shown differently</property>
+            <property name="activatable-widget">enable-due-date-extension-switch</property>
+            <child>
+              <object class="GtkSwitch" id="enable-due-date-extension-switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
       </object>
     </child>
   </object>

@@ -95,8 +95,10 @@ If you want to contribute to the extension, you have several options:
 * Translate the extension by going to [weblate](https://hosted.weblate.org/engage/todo-txt-gnome-shell-extension/)
 
 ## Credits
-This extension uses [jsTodoTxt](https://github.com/jmhobbs/jsTodoTxt "jsTodoTxt homepage") by John Hobbs and [JavaScript
-Expression Evaluator](https://github.com/silentmatt/js-expression-eval) by Matthew Crumley
+This extension uses the following libraries:
+* [jsTodoTxt](https://github.com/jmhobbs/jsTodoTxt) by John Hobbs 
+* [JavaScript Expression Evaluator](https://github.com/silentmatt/js-expression-eval) by Matthew Crumley
+* [timeframejs](https://github.com/johnsonfash/timeframejs) by Johnson Fash
 
 Parts of this extension are based on:
 

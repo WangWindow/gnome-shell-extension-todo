@@ -10,3 +10,6 @@
 [submodule "third_party/logger"]
 	path = third_party/logger
 	url = https://gitlab.com/todo.txt-gnome-shell-extension/gnome-shell-logger.git
+[submodule "third_party/timeframe"]
+	path = third_party/timeframe
+	url = https://github.com/bartlibert/timeframejs.git
