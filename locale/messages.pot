@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-07-07 15:17+0200\n"
+"POT-Creation-Date: 2022-10-05 15:43+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,7 +21,7 @@ msgstr ""
 msgid "%(file) cannot be written. Please check its permissions."
 msgstr ""
 
-#: ../libs/todoTxtManager.js:519
+#: ../libs/todoTxtManager.js:524
 msgid "%(file) exists already"
 msgstr ""
 
@@ -34,15 +34,15 @@ msgstr ""
 msgid "An error occured while writing to %(file): %(error)"
 msgstr ""
 
-#: ../libs/todoMenuItem.js:240
+#: ../libs/todoMenuItem.js:258
 msgid "Archive %(task)"
 msgstr ""
 
-#: ../libs/todoMenuItem.js:493
+#: ../libs/todoMenuItem.js:511
 msgid "Are you sure?"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:516
+#: ../libs/todoTxtManager.js:521
 msgid "Cancel"
 msgstr ""
 
@@ -50,39 +50,39 @@ msgstr ""
 msgid "Cannot open file"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:506
+#: ../libs/todoTxtManager.js:511
 msgid "Create new file"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:545
+#: ../libs/todoTxtManager.js:550
 msgid "Create todo.txt and done.txt file in %(path)"
 msgstr ""
 
-#: ../libs/todoMenuItem.js:225
+#: ../libs/todoMenuItem.js:243
 msgid "Decrease %(task) priority"
 msgstr ""
 
-#: ../libs/todoMenuItem.js:250 ../libs/todoMenuItem.js:461
+#: ../libs/todoMenuItem.js:268 ../libs/todoMenuItem.js:479
 msgid "Delete %(task)"
 msgstr ""
 
-#: ../libs/todoMenuItem.js:216
+#: ../libs/todoMenuItem.js:234
 msgid "Edit %(task)"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:806 ../libs/todoTxtManager.js:863
+#: ../libs/todoTxtManager.js:811 ../libs/todoTxtManager.js:868
 msgid "Error writing file"
 msgstr ""
 
-#: ../libs/todoMenuItem.js:269
+#: ../libs/todoMenuItem.js:287
 msgid "Expand %(task)"
 msgstr ""
 
-#: ../libs/todoMenuItem.js:224
+#: ../libs/todoMenuItem.js:242
 msgid "Increase %(task) priority"
 msgstr ""
 
-#: ../libs/todoMenuItem.js:282
+#: ../libs/todoMenuItem.js:300
 msgid "Mark %(task) as done"
 msgstr ""
 
@@ -90,7 +90,7 @@ msgstr ""
 msgid "New task…"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:539
+#: ../libs/todoTxtManager.js:544
 msgid "No valid %(filename) file specified"
 msgstr ""
 
@@ -102,7 +102,7 @@ msgstr ""
 msgid "Open preferences"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:512
+#: ../libs/todoTxtManager.js:517
 msgid "Open settings"
 msgstr ""
 
@@ -110,27 +110,27 @@ msgstr ""
 msgid "Open todo.txt file in text editor"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:520
+#: ../libs/todoTxtManager.js:525
 msgid "Please choose what you want to do"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:540
+#: ../libs/todoTxtManager.js:545
 msgid "Select location in settings"
 msgstr ""
 
-#: ../libs/todoMenuItem.js:483
+#: ../libs/todoMenuItem.js:501
 msgid "Undo delete %(task)"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:384
+#: ../libs/todoTxtManager.js:389
 msgid "Ungrouped"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:815 ../libs/todoTxtManager.js:869
+#: ../libs/todoTxtManager.js:820 ../libs/todoTxtManager.js:874
 msgid "Unknown error during file write: %(error)"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:501
+#: ../libs/todoTxtManager.js:506
 msgid "Use existing file"
 msgstr ""
 # settings.json
@@ -206,6 +206,10 @@ msgid "Done.txt location"
 msgstr ""
 
 # settings.json
+msgid "Due date extension"
+msgstr ""
+
+# settings.json
 msgid "Edit"
 msgstr ""
 
@@ -255,6 +259,10 @@ msgstr ""
 
 # settings.json
 msgid "Icon"
+msgstr ""
+
+# settings.json
+msgid "If the due date extension is enabled, tasks containing 'due:<some date>' will be shown differently"
 msgstr ""
 
 # settings.json
