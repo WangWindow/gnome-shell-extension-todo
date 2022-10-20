@@ -1,4 +1,4 @@
-const { Gdk, Gio, GObject, Gtk } = imports.gi;
+const { Adw, Gdk, Gio, GObject, Gtk } = imports.gi;
 
 const ExtensionUtils = imports.misc.extensionUtils;
 const Extension = ExtensionUtils.getCurrentExtension();
@@ -250,13 +250,13 @@ var PriorityMarkupType = class extends SettingsType {
     }
 
     _showErrorMessage(message, parent) {
-        const dialog = new Gtk.MessageDialog({
+        const dialog = new Adw.MessageDialog({
             modal: true,
-            buttons: Gtk.ButtonsType.OK,
-            text: message,
-            message_type: Gtk.MessageType.ERROR,
+            heading: _("Error"),
+            body: message,
             transient_for: parent
         });
+        dialog.add_response('ok', _("Ok"));
         dialog.connect('response', (dialog, ignored_response) => {
             dialog.destroy();
         });
@@ -403,20 +403,37 @@ var PriorityMarkupType = class extends SettingsType {
 
         const addButton = params.builder.get_object(`${params.setting}-add-button`);
         addButton.connect('clicked', () => {
-            const dialog = new Gtk.MessageDialog({
+            const dialog = new Adw.MessageDialog({
                 modal: true,
-                buttons: Gtk.ButtonsType.OK_CANCEL,
-                text: _("Please enter the priority"),
-                message_type: Gtk.MessageType.QUESTION,
-                title: _("New priority style"),
-                transient_for: params.prefsWindow
+                heading: _("New priority style"),
+                body: _("Please enter the priority"),
+                transient_for: params.prefsWindow,
+                default_response: 'add',
+                close_response: 'cancel',
             });
-            const dialogbox = dialog.get_content_area();
-            const userentry = new Gtk.Entry();
-            dialogbox.append(userentry);
+            dialog.add_response('add', _("Add"));
+            dialog.set_response_enabled('add', false);
+            dialog.add_response('cancel', _("Cancel"));
+            dialog.set_extra_child(new Gtk.Entry({
+                activates_default: true,
+                max_length: 1
+            }));
+            const priorityEntry = dialog['extra-child'];
+            priorityEntry.connect('changed', (entry) => {
+                if ((/^[A-Z]$/).test(entry.get_text())) {
+                    dialog.set_response_enabled('add', true);
+                    return;
+                }
+                if ((/^[a-z]$/).test(entry.get_text())) {
+                    entry.set_text(entry.get_text().toUpperCase());
+                    dialog.set_response_enabled('add', true);
+                    return;
+                }
+                dialog.set_response_enabled('add', false);
+            });
             dialog.connect('response', (dialog, response) => {
-                const priority = userentry.get_text();
-                if ((response == Gtk.ResponseType.OK) && (priority !== '')) {
+                const priority = dialog['extra-child'].get_text();
+                if ((response == 'add') && (priority !== '')) {
                     const valid = this._validateModel(priority);
                     if (valid[RESULT]) {
                         const item = new PriorityMarkupSetting();
@@ -440,9 +457,8 @@ var PriorityMarkupType = class extends SettingsType {
                         this._showErrorMessage(valid[MESSAGE], params.prefsWindow);
                     }
                 }
-                dialog.destroy();
             });
-            dialog.show();
+            dialog.present();
         });
 
         const deleteButton = params.builder.get_object(`${params.setting}-delete-button`);
