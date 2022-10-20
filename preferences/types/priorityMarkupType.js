@@ -426,6 +426,16 @@ var PriorityMarkupType = class extends SettingsType {
                         item.bold = false;
                         item.italic = false;
                         this.model.append(item);
+                        this._updatePriorityStyling({
+                            priority: item.priority,
+                            change_color: item.colorStyling,
+                            color: item.color,
+                            bold: item.bold,
+                            italic: item.italic,
+                            replace_prio: params.replace_prio,
+                            setting: params.setting,
+                            settings: params.settings
+                        });
                     } else {
                         this._showErrorMessage(valid[MESSAGE], params.prefsWindow);
                     }

@@ -1,17 +1,20 @@
 # Changelog
 
+# unreleased
+* Fix inability to add new priority stylings
+
 # v38
-  * Port preferences to libadwaita
-  * Initial support for "due date" extension
-  * Allow scrolling main list with mouse wheel when subgroup does not need to be scrolled
-  * Copying tasks with "CTRL-C" works now, as Escape can now be used to cancel edit mode
-  * Merge translation to weblate
-  * Lots of translations updates (Thanks to all translators)
-  * Gnome 43 compatibility
-  * Internal code restructuring and general cleanup
-  * Update all urls to point to new group url
-  * Ellipsize texts at the back by default (follow Adwaita)
-  * Add possibility to add 'open preferences' item to the menu
+* Port preferences to libadwaita
+* Initial support for "due date" extension
+* Allow scrolling main list with mouse wheel when subgroup does not need to be scrolled
+* Copying tasks with "CTRL-C" works now, as Escape can now be used to cancel edit mode
+* Merge translation to weblate
+* Lots of translations updates (Thanks to all translators)
+* Gnome 43 compatibility
+* Internal code restructuring and general cleanup
+* Update all urls to point to new group url
+* Ellipsize texts at the back by default (follow Adwaita)
+* Add possibility to add 'open preferences' item to the menu
 
 # v37
 * Allow pressing Escape to cancel task edit
