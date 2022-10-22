@@ -7,13 +7,16 @@ msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-10-05 15:43+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2022-10-23 20:08+0000\n"
+"Last-Translator: phlostically <phlostically@mailinator.com>\n"
+"Language-Team: Esperanto <https://hosted.weblate.org/projects/"
+"todo-txt-gnome-shell-extension/extension-and-preferences/eo/>\n"
 "Language: eo\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.14.2-dev\n"
 
 #: ../libs/errors.js:28
 msgid "%(file) cannot be written. Please check its permissions."
@@ -34,43 +37,43 @@ msgstr ""
 
 #: ../libs/todoMenuItem.js:258
 msgid "Archive %(task)"
-msgstr ""
+msgstr "Enarkivigi %(task)"
 
 #: ../libs/todoMenuItem.js:511
 msgid "Are you sure?"
-msgstr ""
+msgstr "Ĉu vi certas?"
 
 #: ../libs/todoTxtManager.js:521
 msgid "Cancel"
-msgstr ""
+msgstr "Nuligi"
 
 #: ../libs/openTextEditorEntry.js:21
 msgid "Cannot open file"
-msgstr ""
+msgstr "Ne eblas malfermi dosieron"
 
 #: ../libs/todoTxtManager.js:511
 msgid "Create new file"
-msgstr ""
+msgstr "Krei novan dosieron"
 
 #: ../libs/todoTxtManager.js:550
 msgid "Create todo.txt and done.txt file in %(path)"
-msgstr ""
+msgstr "Krei todo.txt kaj done.txt en %(path)"
 
 #: ../libs/todoMenuItem.js:243
 msgid "Decrease %(task) priority"
-msgstr ""
+msgstr "Malpliigi prioritaton de %(task)"
 
 #: ../libs/todoMenuItem.js:268 ../libs/todoMenuItem.js:479
 msgid "Delete %(task)"
-msgstr ""
+msgstr "Forigi %(task)"
 
 #: ../libs/todoMenuItem.js:234
 msgid "Edit %(task)"
-msgstr ""
+msgstr "Modifi %(task)"
 
 #: ../libs/todoTxtManager.js:811 ../libs/todoTxtManager.js:868
 msgid "Error writing file"
-msgstr ""
+msgstr "Eraro skribi sur dosieron"
 
 #: ../libs/todoMenuItem.js:287
 msgid "Expand %(task)"
@@ -78,15 +81,15 @@ msgstr ""
 
 #: ../libs/todoMenuItem.js:242
 msgid "Increase %(task) priority"
-msgstr ""
+msgstr "Pliigi prioritaton de %(task)"
 
 #: ../libs/todoMenuItem.js:300
 msgid "Mark %(task) as done"
-msgstr ""
+msgstr "Marki %(task) kiel faritan"
 
 #: ../libs/newTaskEntry.js:16
 msgid "New task…"
-msgstr ""
+msgstr "Nova tasko…"
 
 #: ../libs/todoTxtManager.js:544
 msgid "No valid %(filename) file specified"
@@ -94,15 +97,15 @@ msgstr ""
 
 #: ../libs/messageDialog.js:39
 msgid "Ok"
-msgstr ""
+msgstr "Bone"
 
 #: ../libs/openPreferencesEntry.js:12
 msgid "Open preferences"
-msgstr ""
+msgstr "Malfermi preferojn"
 
 #: ../libs/todoTxtManager.js:517
 msgid "Open settings"
-msgstr ""
+msgstr "Malfermi agordojn"
 
 #: ../libs/openTextEditorEntry.js:14
 msgid "Open todo.txt file in text editor"
@@ -122,7 +125,7 @@ msgstr ""
 
 #: ../libs/todoTxtManager.js:389
 msgid "Ungrouped"
-msgstr ""
+msgstr "Sen grupo"
 
 #: ../libs/todoTxtManager.js:820 ../libs/todoTxtManager.js:874
 msgid "Unknown error during file write: %(error)"
@@ -146,11 +149,11 @@ msgstr ""
 
 # settings.json
 msgid "Behavior"
-msgstr ""
+msgstr "Konduto"
 
 # settings.json
 msgid "Both"
-msgstr ""
+msgstr "Ambaŭ"
 
 # settings.json
 msgid "Bottom of the file"
@@ -166,11 +169,11 @@ msgstr ""
 
 # settings.json
 msgid "Contexts"
-msgstr ""
+msgstr "Kuntekstoj"
 
 # settings.json
 msgid "Custom color"
-msgstr ""
+msgstr "Propra koloro"
 
 # settings.json
 msgid "Custom color for URLS"
@@ -178,15 +181,15 @@ msgstr ""
 
 # settings.json
 msgid "Debug"
-msgstr ""
+msgstr "Sencimigo"
 
 # settings.json
 msgid "Debug level"
-msgstr ""
+msgstr "Nivelo de sencimigaj informoj"
 
 # settings.json
 msgid "Debugging"
-msgstr ""
+msgstr "Sencimigado"
 
 # settings.json
 msgid "Dedicated button"
@@ -194,15 +197,15 @@ msgstr ""
 
 # settings.json
 msgid "Detail"
-msgstr ""
+msgstr "Detaloj"
 
 # settings.json
 msgid "Display"
-msgstr ""
+msgstr "Montro"
 
 # settings.json
 msgid "Done.txt location"
-msgstr ""
+msgstr "Loko de done.txt"
 
 # settings.json
 msgid "Due date extension"
@@ -210,31 +213,31 @@ msgstr ""
 
 # settings.json
 msgid "Edit"
-msgstr ""
+msgstr "Redakti"
 
 # settings.json
 msgid "End"
-msgstr ""
+msgstr "Fino"
 
 # settings.json
 msgid "Error"
-msgstr ""
+msgstr "Eraro"
 
 # settings.json
 msgid "Extensions"
-msgstr ""
+msgstr "Etendaĵoj"
 
 # settings.json
 msgid "Files"
-msgstr ""
+msgstr "Dosieroj"
 
 # settings.json
 msgid "Flow"
-msgstr ""
+msgstr "Fluo"
 
 # settings.json
 msgid "General"
-msgstr ""
+msgstr "Ĝenerala"
 
 # settings.json
 msgid "Get color from theme"
@@ -242,11 +245,11 @@ msgstr ""
 
 # settings.json
 msgid "Group tasks by"
-msgstr ""
+msgstr "Grupigi taskojn laŭ"
 
 # settings.json
 msgid "Grouping"
-msgstr ""
+msgstr "Grupigo"
 
 # settings.json
 msgid "Hidden tasks extension"
@@ -258,7 +261,7 @@ msgstr ""
 
 # settings.json
 msgid "Icon"
-msgstr ""
+msgstr "Piktogramo"
 
 # settings.json
 msgid "If the due date extension is enabled, tasks containing 'due:<some date>' will be shown differently"
@@ -282,11 +285,11 @@ msgstr ""
 
 # settings.json
 msgid "Info"
-msgstr ""
+msgstr "Informoj"
 
 # settings.json
 msgid "Interface elements"
-msgstr ""
+msgstr "Fasadaj elementoj"
 
 # settings.json
 msgid "Keep as is (non-standard)"
@@ -342,15 +345,15 @@ msgstr ""
 
 # settings.json
 msgid "Middle"
-msgstr ""
+msgstr "Mezo"
 
 # settings.json
 msgid "No grouping"
-msgstr ""
+msgstr "Ne grupigi"
 
 # settings.json
 msgid "Nothing"
-msgstr ""
+msgstr "Nenio"
 
 # settings.json
 msgid "Only show tasks with a given or higher priority. Leave empty to show all tasks."
@@ -362,7 +365,7 @@ msgstr ""
 
 # settings.json
 msgid "Open task list"
-msgstr ""
+msgstr "Malfermi liston de taskoj"
 
 # settings.json
 msgid "Order elements by their priority"
@@ -374,7 +377,7 @@ msgstr ""
 
 # settings.json
 msgid "Priorities"
-msgstr ""
+msgstr "Prioritatoj"
 
 # settings.json
 msgid "Priority markup"
@@ -386,7 +389,7 @@ msgstr ""
 
 # settings.json
 msgid "Projects"
-msgstr ""
+msgstr "Projektoj"
 
 # settings.json
 msgid "Put ungrouped tasks in separate group"
@@ -394,7 +397,7 @@ msgstr ""
 
 # settings.json
 msgid "Remove"
-msgstr ""
+msgstr "Forigi"
 
 # settings.json
 msgid "Same as task"
@@ -430,7 +433,7 @@ msgstr ""
 
 # settings.json
 msgid "Show contexts"
-msgstr ""
+msgstr "Montri kuntekstojn"
 
 # settings.json
 msgid "Show delete task button"
@@ -450,7 +453,7 @@ msgstr ""
 
 # settings.json
 msgid "Show icon"
-msgstr ""
+msgstr "Montri piktogramon"
 
 # settings.json
 msgid "Show new task entry"
@@ -462,11 +465,11 @@ msgstr ""
 
 # settings.json
 msgid "Show projects"
-msgstr ""
+msgstr "Montri projektojn"
 
 # settings.json
 msgid "Start"
-msgstr ""
+msgstr "Komenco"
 
 # settings.json
 msgid "Style priorities"
@@ -474,7 +477,7 @@ msgstr ""
 
 # settings.json
 msgid "Styles"
-msgstr ""
+msgstr "Stiloj"
 
 # settings.json
 msgid "Tasks can be grouped together based on the selected property"
@@ -498,7 +501,7 @@ msgstr ""
 
 # settings.json
 msgid "Text"
-msgstr ""
+msgstr "Teksto"
 
 # settings.json
 msgid "The action that will initiate expansion and contraction of tasks"
@@ -522,7 +525,7 @@ msgstr ""
 
 # settings.json
 msgid "Todo.txt location"
-msgstr ""
+msgstr "Loko de todo.txt"
 
 # settings.json
 msgid "Top Bar"
@@ -530,7 +533,7 @@ msgstr ""
 
 # settings.json
 msgid "Top of the file"
-msgstr ""
+msgstr "Komenco de la dosiero"
 
 # settings.json
 msgid "Truncate long tasks"
@@ -542,11 +545,11 @@ msgstr ""
 
 # settings.json
 msgid "URL Color"
-msgstr ""
+msgstr "Kolodo de retadresoj"
 
 # settings.json
 msgid "Warning"
-msgstr ""
+msgstr "Averto"
 
 # settings.json
 msgid "What should be done with the priority of a task when that task is completed"
