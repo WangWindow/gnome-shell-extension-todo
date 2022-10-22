@@ -123,6 +123,7 @@ Translators:
 * Danton Medrado (Brazilian Portuguese)
 * F H (Slovakian)
 * Heimen Stoffels (Dutch)
+* phlostically (Esperanto)
 
 
 Interface mock-ups:

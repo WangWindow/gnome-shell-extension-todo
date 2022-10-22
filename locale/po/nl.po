@@ -1,7 +1,8 @@
 # todo.txt gnome-shell extension translation file
 # This file is distributed under the same license as the todo.txt gnome-shell extension package.
 # Translators:
-# Bart Libert <bart.libert@gmail.com>, 2015-2017
+# Bart Libert <bart.libert@gmail.com>, 2015-2022
+# Heimen Stoffels, 2022
 msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
