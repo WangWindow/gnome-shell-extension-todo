@@ -160,7 +160,7 @@ var TodoMenuItem = GObject.registerClass({
             text: '',
             x_align: St.Align.END
         });
-        if (this.task[labelSource] !== null) {
+        if (Utils.isValid(this.task[labelSource])) {
             label.set_text(this._getLabelText(this.task[labelSource]));
             this.addActor(label);
             this.labels.push(label);
