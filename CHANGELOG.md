@@ -1,7 +1,10 @@
 # Changelog
 
-# unreleased
+# v39
 * Fix inability to add new priority stylings
+* Fix issue where tasks were not picked up or saved when due date extension was enabled
+* Use Adw.MessageDialog in preferences
+* New translation: Esperanto
 
 # v38
 * Port preferences to libadwaita
