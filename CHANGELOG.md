@@ -96,7 +96,7 @@
 * Keep open the tasks menu after a new task is added (can be disabled in settings)
 * Possibility to choose the location of new tasks: on top or on bottom of the file
 * Location of "new task entry" reflects insert location setting
-* Bugfix: When a shorcut was changed in the settings, the old one was removed, but the new one was not used
+* Bugfix: When a shortcut was changed in the settings, the old one was removed, but the new one was not used
 * Gnome 3.24 compatibility
 
 ## v21 "Carla"
@@ -112,7 +112,7 @@
 
 ## v20 "Olivia"
 * Changes to file monitoring: removed files, files on drives that only become available after boot,... are detected now
-* New task entry is now always focussed on opening the extension
+* New task entry is now always focused on opening the extension
 * Removed "open and focus" shortcut, as it is now obsolete
 * Added "levels" to preferences interface to make it less cluttered for first-time users
 * Redesign buttons to make it clearer what will be clicked

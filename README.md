@@ -90,8 +90,8 @@ version](https://aur.archlinux.org/packages/gnome-shell-extension-todotxt-git/)
 If you want to contribute to the extension, you have several options:
 
 * Use the extension and report bugs or requests for new features at the [issue tracker](https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension/issues)
-* Contibute code by forking the repo at the [homepage](https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension) and
-  issueing a merge request
+* Contribute code by forking the repo at the [homepage](https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension) and
+  issuing a merge request
 * Translate the extension by going to [weblate](https://hosted.weblate.org/engage/todo-txt-gnome-shell-extension/)
 
 ## Credits
