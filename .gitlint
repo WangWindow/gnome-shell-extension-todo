@@ -1,5 +1,6 @@
 [general]
 contrib=contrib-title-conventional-commits
+regex-style-search=true
 
 [ignore-by-title]
 regex=^.*Update metadata
