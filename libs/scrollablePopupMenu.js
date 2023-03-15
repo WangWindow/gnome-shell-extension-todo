@@ -21,6 +21,8 @@ var ScrollablePopupMenu = class extends PopupMenu.PopupMenu {
             vertical: true
         });
 
+        this._boxPointer.bin.style_class = 'popup-menu-content';
+
         this.scroller.add_actor(this.box);
         this.boxlayout.add(this.scroller);
         this.box.style_class = '';
@@ -28,8 +30,7 @@ var ScrollablePopupMenu = class extends PopupMenu.PopupMenu {
         this.style_class = 'popup-menu-boxpointer';
 
         this._boxPointer.bin.set_child(this.boxlayout);
-        this._boxPointer.add_style_class_name('popup-menu-content');
-
+        this._boxPointer.bin.style_class = 'popup-menu-content';
         this.box.set_style('padding-bottom: 0');
         // global.focus_manager.add_group(this);
         this.reactive = true;
