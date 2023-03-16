@@ -11,7 +11,7 @@ test:
   script:
     - RUNNER=xvfb-run make coverage
     - mkdir -p coverage
-    - lcov_cobertura .coverage/coverage.lcov --output coverage/coverage.xml
+    - /root/.local/bin/lcov_cobertura .coverage/coverage.lcov --output coverage/coverage.xml
   artifacts:
     reports:
       coverage_report:
