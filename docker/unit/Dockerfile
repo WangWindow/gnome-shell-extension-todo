@@ -1,4 +1,4 @@
-FROM bartl/jasmine-gjs
+FROM registry.gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension/jasmine-gjs:latest
 MAINTAINER Bart Libert <bart.libert@gmail.com>
 
 ENV DEBIAN_FRONTEND noninteractive

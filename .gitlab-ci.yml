@@ -6,7 +6,7 @@ stages:
   - package
 
 test:
-  image: bartl/todo-txt-gnome-shell-extension-unit:latest
+  image: registry.gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension/unit-testing:latest
   stage: verify
   script:
     - RUNNER=xvfb-run make coverage
@@ -27,7 +27,7 @@ lint:
     - make check
 
 create_zip:
-  image: bartl/todo-txt-gnome-shell-extension-package:latest
+  image: registry.gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension/packaging:latest
   stage: package
   script:
     - ./tools/make_dev.sh
