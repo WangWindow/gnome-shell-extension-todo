@@ -6,10 +6,10 @@ repos:
         additional_dependencies:
         -   eslint-plugin-gjs@git+https://github.com/bartlibert/eslint-plugin-gjs.git
         -   eslint-plugin-jasmine
--   repo:  https://gitlab.com/smop/pre-commit-hooks
-    rev: v1.0.0
+-   repo: https://github.com/python-jsonschema/check-jsonschema
+    rev: 0.22.0
     hooks:
-    -   id: check-gitlab-ci
+    - id: check-gitlab-ci
 -   repo: https://github.com/codespell-project/codespell
     rev: v2.2.2
     hooks:
