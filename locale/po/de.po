@@ -6,13 +6,14 @@
 # jonnius <jonatan_zeidler@gmx.de>, 2015,2017
 # jonnius <jonatan_zeidler@gmx.de>, 2015
 # Bart Libert <weblate@bart.libert.email>, 2022.
+# Jörn Weigend <das.jott@gmail.com>, 2023.
 msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-07-07 13:50+0200\n"
-"PO-Revision-Date: 2022-07-14 10:17+0000\n"
-"Last-Translator: Bart Libert <weblate@bart.libert.email>\n"
+"PO-Revision-Date: 2023-04-17 15:48+0000\n"
+"Last-Translator: Jörn Weigend <das.jott@gmail.com>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/"
 "todo-txt-gnome-shell-extension/extension-and-preferences/de/>\n"
 "Language: de\n"
@@ -20,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.14-dev\n"
+"X-Generator: Weblate 4.17\n"
 
 #: ../libs/errors.js:28
 msgid "%(file) cannot be written. Please check its permissions."
@@ -107,7 +108,7 @@ msgstr "Ok"
 
 #: ../libs/openPreferencesEntry.js:12
 msgid "Open preferences"
-msgstr ""
+msgstr "Einstellungen öffnen"
 
 #: ../libs/todoTxtManager.js:512
 msgid "Open settings"
@@ -194,9 +195,8 @@ msgid "Debug level"
 msgstr "Fehlerausgabelevel"
 
 # settings.json
-#, fuzzy
 msgid "Debugging"
-msgstr "Fehlerbehebung"
+msgstr "Fehlersuche"
 
 # settings.json
 msgid "Dedicated button"
@@ -215,9 +215,8 @@ msgid "Done.txt location"
 msgstr "Speicherort der done.txt"
 
 # settings.json
-#, fuzzy
 msgid "Edit"
-msgstr "Aufgabe bearbeiten"
+msgstr "Bearbeiten"
 
 # settings.json
 msgid "End"
@@ -311,20 +310,19 @@ msgstr "Menü offen lassen nach dem Erstellen einer Aufgabe"
 
 # settings.json
 msgid "Keep with pri: prefix"
-msgstr "Behalten mit Präfix pri:"
+msgstr "Mit Präfix pri: behalten"
 
 # settings.json
-#, fuzzy
 msgid ""
 "Keeps open the tasks menu after a new task is added. The new task entry will "
 "be focused."
 msgstr ""
-"Hält das Aufgabenmenü offen, nachdem eine neue Aufgabe hinzugefügt wurde. "
-"Der neue Eintrag wird fokussiert."
+"Nach Zufügen einer neue Aufgabe bleibt das Menü geöffnet. Der neue Eintrag "
+"wird fokussiert."
 
 # settings.json
 msgid "Keyboard shortcut to open the task list"
-msgstr ""
+msgstr "Tastenkürzel zum Öffnen der Aufgabenliste"
 
 # settings.json
 msgid "Level of debug information"
@@ -349,9 +347,8 @@ msgid "Location to truncate long tasks"
 msgstr "Stelle zum Kürzen langer Aufgabennamen"
 
 # settings.json
-#, fuzzy
 msgid "Mark as done or archive"
-msgstr "Aufgabe als erledigt markieren oder archivieren"
+msgstr "Als erledigt markieren oder archivieren"
 
 # settings.json
 msgid "Maximum task width in pixels"
@@ -378,18 +375,19 @@ msgid ""
 "Only show tasks with a given or higher priority. Leave empty to show all "
 "tasks."
 msgstr ""
+"Nur Aufgaben mit bestimmter oder höherer Priorität anzeigen. Leer lassen, um "
+"alle Aufgaben anzuzeigen."
 
 # settings.json
 msgid "Only show tasks with a priority of or above"
-msgstr ""
+msgstr "Nur Aufgaben dieser oder höherer Priorität anzeigen"
 
 # settings.json
 msgid "Open task list"
 msgstr "Aufgabenliste öffnen"
 
-#, fuzzy
 msgid "Order elements by their priority"
-msgstr "Bitte die Priorität eingeben"
+msgstr "Elemente nach ihrer Priorität ordnen"
 
 # settings.json
 msgid "Pattern to match for zero"
@@ -425,7 +423,7 @@ msgstr "Gleiche wie bei Aufgaben"
 
 # settings.json
 msgid "Scroll up/down"
-msgstr ""
+msgstr "Hoch-/runterscrollen"
 
 # settings.json
 msgid "Select location of done.txt file"
@@ -444,9 +442,8 @@ msgid "Show 'open in text editor'"
 msgstr "'In Texteditor öffnen' anzeigen"
 
 # settings.json
-#, fuzzy
 msgid "Show 'open preferences'"
-msgstr "'In Texteditor öffnen' anzeigen"
+msgstr "'Einstellungen öffnen' anzeigen"
 
 # settings.json
 msgid "Show change task priority buttons"
@@ -461,9 +458,8 @@ msgid "Show delete task button"
 msgstr "Schaltfläche zum Aufgabe löschen anzeigen"
 
 # settings.json
-#, fuzzy
 msgid "Show done tasks"
-msgstr "Kontext anzeigen"
+msgstr "Zeige erledigte Aufgaben"
 
 # settings.json
 msgid "Show done/archive task button"
@@ -597,8 +593,8 @@ msgstr "Aktion beim Klick auf eine Aufgabe"
 # settings.json
 msgid "When URLs are detected in a task, they will be displayed in this color"
 msgstr ""
-"Wenn Internetadressen in einer Aufgabe erkannt werden, werden sie in dieser "
-"Farbe angezeigt"
+"Werden Internetadressen in einer Aufgabe erkannt, werden sie in dieser Farbe "
+"angezeigt"
 
 # settings.json
 msgid ""
@@ -640,11 +636,9 @@ msgstr ""
 "hinzugefügt wird"
 
 # settings.json
-#, fuzzy
 msgid "Whether a menu element is shown to open the extension's preferences"
 msgstr ""
-"Legt fest, ob ein Menüelement zum Öffnen der todo.txt im Vorgabetexteditor "
-"angezeigt wird"
+"Ob ein Menüelement zum Öffnen der Erweiterungs-Einstellungen angezeigt wird"
 
 # settings.json
 msgid ""
@@ -670,11 +664,8 @@ msgstr ""
 "werden"
 
 # settings.json
-#, fuzzy
 msgid "Whether completed tasks that are not archived will be shown"
-msgstr ""
-"Legt fest, ob erledigte Aufgaben automatisch archiviert werden (z.B. durch "
-"Verschieben in die done.txt-Datei)"
+msgstr "Ob erledigte und nicht archivierte Aufgaben angezeigt werden"
 
 # settings.json
 msgid ""
@@ -710,6 +701,9 @@ msgid ""
 "Whether the tasks with a higher priority should be shown higher up in the "
 "list or the order should be left as in the todo.txt file"
 msgstr ""
+"Ob die Aufgaben mit höherer Priorität weiter oben in der Liste angezeigt "
+"werden sollen oder die Reihenfolge wie in der Datei todo.txt beibehalten "
+"werden soll"
 
 #~ msgid "Select file"
 #~ msgstr "Datei auswählen"
