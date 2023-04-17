@@ -21,7 +21,7 @@ case ${version} in
 esac
 if [ -z "${NO_COMMIT}" ]; then
     git add ${EXTENSION_DIR}/metadata.json
-    git commit -m "chore: Update metadata"
+    SKIP=gitlint git commit -m "chore: Update metadata"
     git tag -a -s "v${version}"
 fi
 glib-compile-schemas ${EXTENSION_DIR}/schemas

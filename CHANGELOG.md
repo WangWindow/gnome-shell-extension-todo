@@ -1,7 +1,8 @@
 # Changelog
 
-# unreleased
+# v40
 * Add Czech translation
+* Gnome 44 compatibility (thanks Pedro Sader Azevedo)
 
 # v39
 * Fix inability to add new priority stylings
