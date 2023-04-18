@@ -113,18 +113,19 @@ Additional code was contributed by:
 * Vladislav Svitlichniy
 
 Translators:
-* gmg (Chinese)
-* Nuno Martins (Portuguese)
-* jonnius (German)
-* Maestroschan (French)
-* caos30 (Catalan)
-* Giulio Favaro (Italian)
-* Роман Каверин (Russian)
+* Ame Rey (Czech)
 * Danton Medrado (Brazilian Portuguese)
 * F H (Slovakian)
+* Giulio Favaro (Italian)
 * Heimen Stoffels (Dutch)
+* Jörn Weigend (German)
+* Maestroschan (French)
+* Nuno Martins (Portuguese)
+* caos30 (Catalan)
+* gmg (Chinese)
+* jonnius (German)
 * phlostically (Esperanto)
-* Ame Rey (Czech)
+* Роман Каверин (Russian)
 
 
 Interface mock-ups:
