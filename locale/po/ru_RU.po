@@ -6,23 +6,24 @@
 # Роман Каверин <roman.kaverin@gmail.com>, 2018
 # Роман Каверин <roman.kaverin@gmail.com>, 2018
 # Bart Libert <weblate@bart.libert.email>, 2022.
+# Dmitriy Q <krotesk@mail.ru>, 2023.
 msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-07-07 13:50+0200\n"
-"PO-Revision-Date: 2022-07-14 10:17+0000\n"
-"Last-Translator: Bart Libert <weblate@bart.libert.email>\n"
+"PO-Revision-Date: 2023-05-06 10:51+0000\n"
+"Last-Translator: Dmitriy Q <krotesk@mail.ru>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/"
 "todo-txt-gnome-shell-extension/extension-and-preferences/ru/>\n"
 "Language: ru_RU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
-"%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n"
-"%100>=11 && n%100<=14)? 2 : 3);\n"
-"X-Generator: Weblate 4.14-dev\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || ("
+"n%100>=11 && n%100<=14)? 2 : 3);\n"
+"X-Generator: Weblate 4.18-dev\n"
 
 #: ../libs/errors.js:28
 msgid "%(file) cannot be written. Please check its permissions."
@@ -107,7 +108,7 @@ msgstr "ОК"
 
 #: ../libs/openPreferencesEntry.js:12
 msgid "Open preferences"
-msgstr ""
+msgstr "Открыть предпочтения"
 
 #: ../libs/todoTxtManager.js:512
 msgid "Open settings"
@@ -187,7 +188,7 @@ msgstr "Пользовательский цвет для URL"
 
 # settings.json
 msgid "Debug"
-msgstr ""
+msgstr "Отладка"
 
 # settings.json
 msgid "Debug level"
@@ -195,7 +196,7 @@ msgstr "Уровень отладки"
 
 # settings.json
 msgid "Debugging"
-msgstr ""
+msgstr "Отладка"
 
 # settings.json
 msgid "Dedicated button"
@@ -203,7 +204,7 @@ msgstr "Отдельной кнопкой"
 
 # settings.json
 msgid "Detail"
-msgstr ""
+msgstr "Подробности"
 
 # settings.json
 msgid "Display"
@@ -224,7 +225,7 @@ msgstr "В конце"
 
 # settings.json
 msgid "Error"
-msgstr ""
+msgstr "Ошибка"
 
 # settings.json
 msgid "Extensions"
@@ -236,7 +237,7 @@ msgstr "Файлы"
 
 # settings.json
 msgid "Flow"
-msgstr ""
+msgstr "Поток"
 
 # settings.json
 msgid "General"
@@ -293,7 +294,7 @@ msgstr ""
 
 # settings.json
 msgid "Info"
-msgstr ""
+msgstr "Информация"
 
 # settings.json
 msgid "Interface elements"
@@ -321,7 +322,7 @@ msgstr ""
 
 # settings.json
 msgid "Keyboard shortcut to open the task list"
-msgstr ""
+msgstr "Клавиатурное сокращение для открытия списка задач"
 
 # settings.json
 msgid "Level of debug information"
@@ -373,10 +374,12 @@ msgid ""
 "Only show tasks with a given or higher priority. Leave empty to show all "
 "tasks."
 msgstr ""
+"Показывать только задачи с заданным или более высоким приоритетом. Оставьте "
+"пустым чтобы показать все задачи."
 
 # settings.json
 msgid "Only show tasks with a priority of or above"
-msgstr ""
+msgstr "Показывать задачи только с приоритетом не ниже"
 
 # settings.json
 msgid "Open task list"
@@ -420,7 +423,7 @@ msgstr "Как у задачи"
 
 # settings.json
 msgid "Scroll up/down"
-msgstr ""
+msgstr "Прокрутить вверх/вниз"
 
 # settings.json
 msgid "Select location of done.txt file"
@@ -573,7 +576,7 @@ msgstr "Цвет URL"
 
 # settings.json
 msgid "Warning"
-msgstr ""
+msgstr "Предупреждение"
 
 # settings.json
 msgid ""
@@ -684,6 +687,8 @@ msgid ""
 "Whether the tasks with a higher priority should be shown higher up in the "
 "list or the order should be left as in the todo.txt file"
 msgstr ""
+"Должны ли задачи с более высоким приоритетом отображаться выше в списке или "
+"порядок должен остаться таким, как в файле todo.txt"
 
 #~ msgid "Select file"
 #~ msgstr "Выбрать файл"
