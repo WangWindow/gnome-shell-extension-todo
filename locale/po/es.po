@@ -2,131 +2,137 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the todo.txt gnome-shell extension package.
 # Rodrigo Medina <hprmedina@gmail.com>, 2023.
+# gallegonovato <fran-carro@hotmail.es>, 2023.
 msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-10-05 15:43+0200\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2023-05-06 10:51+0000\n"
+"Last-Translator: gallegonovato <fran-carro@hotmail.es>\n"
+"Language-Team: Spanish <https://hosted.weblate.org/projects/"
+"todo-txt-gnome-shell-extension/extension-and-preferences/es/>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.18-dev\n"
 
 #: ../libs/errors.js:28
 msgid "%(file) cannot be written. Please check its permissions."
-msgstr ""
+msgstr "No se puede escribir %(file). Por favor, comprueba los permisos."
 
 #: ../libs/todoTxtManager.js:524
 msgid "%(file) exists already"
-msgstr ""
+msgstr "%(file) ya existe"
 
 #: ../libs/openTextEditorEntry.js:23
 msgid ""
 "An error occured while trying to launch the default text editor: %(error)"
 msgstr ""
+"Se ha producido un error al intentar iniciar el editor de texto "
+"predeterminado: %(error)"
 
 #: ../libs/errors.js:37
 msgid "An error occured while writing to %(file): %(error)"
-msgstr ""
+msgstr "Se ha producido un error al escribir en %(file): %(error)"
 
 #: ../libs/todoMenuItem.js:258
 msgid "Archive %(task)"
-msgstr ""
+msgstr "Archivar %(task)"
 
 #: ../libs/todoMenuItem.js:511
 msgid "Are you sure?"
-msgstr ""
+msgstr "¿Estás seguro?"
 
 #: ../libs/todoTxtManager.js:521
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #: ../libs/openTextEditorEntry.js:21
 msgid "Cannot open file"
-msgstr ""
+msgstr "No se puede abrir el archivo"
 
 #: ../libs/todoTxtManager.js:511
 msgid "Create new file"
-msgstr ""
+msgstr "Crear un nuevo archivo"
 
 #: ../libs/todoTxtManager.js:550
 msgid "Create todo.txt and done.txt file in %(path)"
-msgstr ""
+msgstr "Crear los archivos todo.txt y done.txt en %(path)"
 
 #: ../libs/todoMenuItem.js:243
 msgid "Decrease %(task) priority"
-msgstr ""
+msgstr "Disminuir la prioridad de %(task)"
 
 #: ../libs/todoMenuItem.js:268 ../libs/todoMenuItem.js:479
 msgid "Delete %(task)"
-msgstr ""
+msgstr "Borrar %(task)"
 
 #: ../libs/todoMenuItem.js:234
 msgid "Edit %(task)"
-msgstr ""
+msgstr "Editar %(task)"
 
 #: ../libs/todoTxtManager.js:811 ../libs/todoTxtManager.js:868
 msgid "Error writing file"
-msgstr ""
+msgstr "Error al escribir el archivo"
 
 #: ../libs/todoMenuItem.js:287
 msgid "Expand %(task)"
-msgstr ""
+msgstr "Extender %(task)"
 
 #: ../libs/todoMenuItem.js:242
 msgid "Increase %(task) priority"
-msgstr ""
+msgstr "Aumentar la prioridad de %(task)"
 
 #: ../libs/todoMenuItem.js:300
 msgid "Mark %(task) as done"
-msgstr ""
+msgstr "Marcar la %(task) como completada"
 
 #: ../libs/newTaskEntry.js:16
 msgid "New task…"
-msgstr ""
+msgstr "Tarea nueva…"
 
 #: ../libs/todoTxtManager.js:544
 msgid "No valid %(filename) file specified"
-msgstr ""
+msgstr "El archivo especificado %(filename) no es válido"
 
 #: ../libs/messageDialog.js:39
 msgid "Ok"
-msgstr ""
+msgstr "De acuerdo"
 
 #: ../libs/openPreferencesEntry.js:12
 msgid "Open preferences"
-msgstr ""
+msgstr "Abrir las preferencias"
 
 #: ../libs/todoTxtManager.js:517
 msgid "Open settings"
-msgstr ""
+msgstr "Abrir los ajustes"
 
 #: ../libs/openTextEditorEntry.js:14
 msgid "Open todo.txt file in text editor"
-msgstr ""
+msgstr "Abra el archivo todo.txt en un editor de texto"
 
 #: ../libs/todoTxtManager.js:525
 msgid "Please choose what you want to do"
-msgstr ""
+msgstr "Por favor, elige lo que quieres hacer"
 
 #: ../libs/todoTxtManager.js:545
 msgid "Select location in settings"
-msgstr ""
+msgstr "Selecciona la ubicación en los ajustes"
 
 #: ../libs/todoMenuItem.js:501
 msgid "Undo delete %(task)"
-msgstr ""
+msgstr "Restaurar %(task)"
 
 #: ../libs/todoTxtManager.js:389
 msgid "Ungrouped"
-msgstr ""
+msgstr "Desagrupado"
 
 #: ../libs/todoTxtManager.js:820 ../libs/todoTxtManager.js:874
 msgid "Unknown error during file write: %(error)"
-msgstr ""
+msgstr "Error desconocido durante se escribía en el archivo: %(error)"
 
 #: ../libs/todoTxtManager.js:506
 msgid "Use existing file"
