@@ -5,13 +5,14 @@
 # Translators:
 # F H <filip@esohosting.sk>, 2020
 # Bart Libert <weblate@bart.libert.email>, 2022.
+# Jose Riha <jose1711@gmail.com>, 2023.
 msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-07-07 13:50+0200\n"
-"PO-Revision-Date: 2022-07-14 10:17+0000\n"
-"Last-Translator: Bart Libert <weblate@bart.libert.email>\n"
+"PO-Revision-Date: 2023-08-02 22:06+0000\n"
+"Last-Translator: Jose Riha <jose1711@gmail.com>\n"
 "Language-Team: Slovak <https://hosted.weblate.org/projects/"
 "todo-txt-gnome-shell-extension/extension-and-preferences/sk/>\n"
 "Language: sk_SK\n"
@@ -20,7 +21,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n == 1 ? 0 : n % 1 == 0 && n "
 ">= 2 && n <= 4 ? 1 : n % 1 != 0 ? 2: 3);\n"
-"X-Generator: Weblate 4.14-dev\n"
+"X-Generator: Weblate 5.0-dev\n"
 
 #: ../libs/errors.js:28
 msgid "%(file) cannot be written. Please check its permissions."
@@ -105,7 +106,7 @@ msgstr "Ok"
 
 #: ../libs/openPreferencesEntry.js:12
 msgid "Open preferences"
-msgstr ""
+msgstr "Otvoriť predvoľby"
 
 #: ../libs/todoTxtManager.js:512
 msgid "Open settings"
@@ -192,7 +193,6 @@ msgid "Debug level"
 msgstr "Úroveň ladenia"
 
 # settings.json
-#, fuzzy
 msgid "Debugging"
 msgstr "Ladenie"
 
@@ -213,9 +213,8 @@ msgid "Done.txt location"
 msgstr "Umiestnenie súboru done.txt"
 
 # settings.json
-#, fuzzy
 msgid "Edit"
-msgstr "Zmeniť úlohu"
+msgstr "Upraviť"
 
 # settings.json
 msgid "End"
@@ -318,7 +317,7 @@ msgstr ""
 
 # settings.json
 msgid "Keyboard shortcut to open the task list"
-msgstr ""
+msgstr "Klávesová skratka pre otvorenie zoznamu úloh"
 
 # settings.json
 msgid "Level of debug information"
@@ -342,9 +341,8 @@ msgid "Location to truncate long tasks"
 msgstr "Umiestnenie pre skrátenie dlhých úloh"
 
 # settings.json
-#, fuzzy
 msgid "Mark as done or archive"
-msgstr "Označit ako hotové / archivovať"
+msgstr "Označiť ako hotové alebo archivovať"
 
 # settings.json
 msgid "Maximum task width in pixels"
@@ -371,18 +369,19 @@ msgid ""
 "Only show tasks with a given or higher priority. Leave empty to show all "
 "tasks."
 msgstr ""
+"Zobrazovať iba úlohy s danou alebo vyššou prioritou. Ak chcete zobraziť "
+"všetky úlohy, nechajte pole prázdne."
 
 # settings.json
 msgid "Only show tasks with a priority of or above"
-msgstr ""
+msgstr "Zobrazovať iba úloh s rovnakou alebo vyššou prioritou"
 
 # settings.json
 msgid "Open task list"
 msgstr "Otvoriť zoznam úloh"
 
-#, fuzzy
 msgid "Order elements by their priority"
-msgstr "Vložte prioritu"
+msgstr "Zoraďte prvky podľa priority"
 
 # settings.json
 msgid "Pattern to match for zero"
@@ -418,7 +417,7 @@ msgstr "Rovnaký ako úloha"
 
 # settings.json
 msgid "Scroll up/down"
-msgstr ""
+msgstr "Posúvať nahor/nadol"
 
 # settings.json
 msgid "Select location of done.txt file"
@@ -437,13 +436,12 @@ msgid "Show 'open in text editor'"
 msgstr "Zobraziť 'otvoriť v editore'"
 
 # settings.json
-#, fuzzy
 msgid "Show 'open preferences'"
-msgstr "Zobraziť 'otvoriť v editore'"
+msgstr "Zobraziť \"otvoriť predvoľby\""
 
 # settings.json
 msgid "Show change task priority buttons"
-msgstr "Zobraziť tlačidlá zmeny priority"
+msgstr "Zobraziť tlačidlá pre zmenu priority úlohy"
 
 # settings.json
 msgid "Show contexts"
@@ -454,17 +452,16 @@ msgid "Show delete task button"
 msgstr "Zobraziť tlačidlo zmazať úlohu"
 
 # settings.json
-#, fuzzy
 msgid "Show done tasks"
-msgstr "Zobraziť kontexty"
+msgstr "Zobraziť hotové úlohy"
 
 # settings.json
 msgid "Show done/archive task button"
-msgstr "Zobraiť tlačidlo dokončit/archivovať"
+msgstr "Zobraziť tlačidlo dokončiť/archivovať"
 
 # settings.json
 msgid "Show edit task button"
-msgstr "Zobraziť tlačidlo zmeny úlohy"
+msgstr "Zobraziť tlačidlo pre úpravu úlohy"
 
 # settings.json
 msgid "Show icon"
@@ -616,9 +613,8 @@ msgid "Whether a creation date is automatically added to newly created tasks"
 msgstr "Automaticky pridať dátum novej úlohe"
 
 # settings.json
-#, fuzzy
 msgid "Whether a menu element is shown to open the extension's preferences"
-msgstr "Zobraziť 'otvoriť todo.txt v editore' v menu"
+msgstr "Či sa zobrazí prvok ponuky pre otvorenie predvolieb rozšírenia"
 
 # settings.json
 msgid ""
@@ -638,9 +634,8 @@ msgid "Whether arrows are shown to increase or decrease the task priority"
 msgstr "Zobrazovanie šípok hore/dole na zmenu priority"
 
 # settings.json
-#, fuzzy
 msgid "Whether completed tasks that are not archived will be shown"
-msgstr "Automaticky archivovať dokončené úlohy (presúvané do done.txt)"
+msgstr "Či sa majú zobrazovať dokončené úlohy, ktoré nie sú archivované"
 
 # settings.json
 msgid ""
@@ -669,6 +664,8 @@ msgid ""
 "Whether the tasks with a higher priority should be shown higher up in the "
 "list or the order should be left as in the todo.txt file"
 msgstr ""
+"Či majú byť úlohy s vyššou prioritou zobrazené v zozname na vyšších miestach "
+"alebo sa použije poradie ako v súbore todo.txt"
 
 #~ msgid "Select file"
 #~ msgstr "Vybrať súbor"
