@@ -5,13 +5,14 @@
 # Translators:
 # Giulio Favaro <favaro.giulio94@gmail.com>, 2019
 # Bart Libert <weblate@bart.libert.email>, 2022.
+# vrammauro <vittorio.rammauro@email.it>, 2023.
 msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-07-07 13:50+0200\n"
-"PO-Revision-Date: 2022-07-14 10:17+0000\n"
-"Last-Translator: Bart Libert <weblate@bart.libert.email>\n"
+"PO-Revision-Date: 2023-10-27 09:26+0000\n"
+"Last-Translator: vrammauro <vittorio.rammauro@email.it>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/"
 "todo-txt-gnome-shell-extension/extension-and-preferences/it/>\n"
 "Language: it\n"
@@ -19,11 +20,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.14-dev\n"
+"X-Generator: Weblate 5.2-dev\n"
 
 #: ../libs/errors.js:28
 msgid "%(file) cannot be written. Please check its permissions."
 msgstr ""
+"%(file) non può essere sovrascritto. Sei pregato di controllare i permessi."
 
 #: ../libs/todoTxtManager.js:519
 msgid "%(file) exists already"
@@ -33,10 +35,12 @@ msgstr "%(file) esiste già"
 msgid ""
 "An error occured while trying to launch the default text editor: %(error)"
 msgstr ""
+"Si è verificato un errore nell'avvio dell'editor di testo predefinito: "
+"%(error)"
 
 #: ../libs/errors.js:37
 msgid "An error occured while writing to %(file): %(error)"
-msgstr ""
+msgstr "Si è verificato un errore durante la scrittura su %(file): %(error)"
 
 #: ../libs/todoMenuItem.js:240
 msgid "Archive %(task)"
@@ -44,7 +48,7 @@ msgstr "Archivia %(task)"
 
 #: ../libs/todoMenuItem.js:493
 msgid "Are you sure?"
-msgstr ""
+msgstr "Sei sicuro?"
 
 #: ../libs/todoTxtManager.js:516
 msgid "Cancel"
@@ -68,11 +72,11 @@ msgstr ""
 
 #: ../libs/todoMenuItem.js:250 ../libs/todoMenuItem.js:461
 msgid "Delete %(task)"
-msgstr ""
+msgstr "Elimina %(task)"
 
 #: ../libs/todoMenuItem.js:216
 msgid "Edit %(task)"
-msgstr ""
+msgstr "Modifica %(task)"
 
 #: ../libs/todoTxtManager.js:806 ../libs/todoTxtManager.js:863
 msgid "Error writing file"
@@ -80,7 +84,7 @@ msgstr "Errore durante la scrittura del file"
 
 #: ../libs/todoMenuItem.js:269
 msgid "Expand %(task)"
-msgstr ""
+msgstr "Espandi %(task)"
 
 #: ../libs/todoMenuItem.js:224
 msgid "Increase %(task) priority"
@@ -88,7 +92,7 @@ msgstr ""
 
 #: ../libs/todoMenuItem.js:282
 msgid "Mark %(task) as done"
-msgstr ""
+msgstr "Segna %(task) come completato"
 
 #: ../libs/newTaskEntry.js:16
 msgid "New task…"
@@ -96,7 +100,7 @@ msgstr "Nuova attività…"
 
 #: ../libs/todoTxtManager.js:539
 msgid "No valid %(filename) file specified"
-msgstr ""
+msgstr "File indicato %(filename) non valido"
 
 #: ../libs/messageDialog.js:39
 msgid "Ok"
@@ -104,7 +108,7 @@ msgstr "Ok"
 
 #: ../libs/openPreferencesEntry.js:12
 msgid "Open preferences"
-msgstr ""
+msgstr "Preferenze"
 
 #: ../libs/todoTxtManager.js:512
 msgid "Open settings"
@@ -116,19 +120,19 @@ msgstr "Apri il file todo.txt nell'editor"
 
 #: ../libs/todoTxtManager.js:520
 msgid "Please choose what you want to do"
-msgstr ""
+msgstr "Scegli cosa vuoi fare prego"
 
 #: ../libs/todoTxtManager.js:540
 msgid "Select location in settings"
-msgstr ""
+msgstr "Selezione la posizione nelle impostazioni"
 
 #: ../libs/todoMenuItem.js:483
 msgid "Undo delete %(task)"
-msgstr ""
+msgstr "Annulla l'eliminazione %(task)"
 
 #: ../libs/todoTxtManager.js:384
 msgid "Ungrouped"
-msgstr ""
+msgstr "Senza gruppo"
 
 #: ../libs/todoTxtManager.js:815 ../libs/todoTxtManager.js:869
 msgid "Unknown error during file write: %(error)"
@@ -136,11 +140,11 @@ msgstr "Errore sconosciuto durante la scrittura del file: %(error)"
 
 #: ../libs/todoTxtManager.js:501
 msgid "Use existing file"
-msgstr ""
+msgstr "Utilizza un file esistente"
 
 # settings.json
 msgid "Action on clicking task"
-msgstr ""
+msgstr "Azione quando si clicca sull'attività"
 
 # settings.json
 msgid "Auto-add creation date to new tasks"
