@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-10-05 15:43+0200\n"
-"PO-Revision-Date: 2023-05-06 10:51+0000\n"
+"PO-Revision-Date: 2023-11-12 14:01+0000\n"
 "Last-Translator: gallegonovato <fran-carro@hotmail.es>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/"
 "todo-txt-gnome-shell-extension/extension-and-preferences/es/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.18-dev\n"
+"X-Generator: Weblate 5.2-dev\n"
 
 #: ../libs/errors.js:28
 msgid "%(file) cannot be written. Please check its permissions."
@@ -136,500 +136,544 @@ msgstr "Error desconocido durante se escribía en el archivo: %(error)"
 
 #: ../libs/todoTxtManager.js:506
 msgid "Use existing file"
-msgstr ""
+msgstr "Utilizar el archivo existente"
 
 # settings.json
 msgid "Action on clicking task"
-msgstr ""
+msgstr "Acción de hacer clic"
 
 # settings.json
 msgid "Auto-add creation date to new tasks"
-msgstr ""
+msgstr "Añadir automáticamente la fecha de creación a las nuevas tareas"
 
 # settings.json
 msgid "Auto-archive done tasks"
-msgstr ""
+msgstr "Autoarchivar tareas realizadas"
 
 # settings.json
 msgid "Behavior"
-msgstr ""
+msgstr "Comportamiento"
 
 # settings.json
 msgid "Both"
-msgstr ""
+msgstr "Ambos"
 
 # settings.json
 msgid "Bottom of the file"
-msgstr ""
+msgstr "Parte inferior del fichero"
 
 # settings.json
 msgid "Color for detected URLs"
-msgstr ""
+msgstr "Color para las direcciones URL detectadas"
 
 # settings.json
 msgid "Confirm task deletion"
-msgstr ""
+msgstr "Confirmar la eliminación de la tarea"
 
 # settings.json
 msgid "Contexts"
-msgstr ""
+msgstr "Contextos"
 
 # settings.json
 msgid "Custom color"
-msgstr ""
+msgstr "Color personalizado"
 
 # settings.json
 msgid "Custom color for URLS"
-msgstr ""
+msgstr "Color personalizado para las direcciones URL"
 
 # settings.json
 msgid "Debug"
-msgstr ""
+msgstr "Depurar"
 
 # settings.json
 msgid "Debug level"
-msgstr ""
+msgstr "Nivel de depuración"
 
 # settings.json
 msgid "Debugging"
-msgstr ""
+msgstr "Depuración"
 
 # settings.json
 msgid "Dedicated button"
-msgstr ""
+msgstr "Botón exclusivo"
 
 # settings.json
 msgid "Detail"
-msgstr ""
+msgstr "Detalle"
 
 # settings.json
 msgid "Display"
-msgstr ""
+msgstr "Pantalla"
 
 # settings.json
 msgid "Done.txt location"
-msgstr ""
+msgstr "Ubicación de Done.txt"
 
 # settings.json
 msgid "Due date extension"
-msgstr ""
+msgstr "Prórroga del plazo"
 
 # settings.json
 msgid "Edit"
-msgstr ""
+msgstr "Editar"
 
 # settings.json
 msgid "End"
-msgstr ""
+msgstr "Final"
 
 # settings.json
 msgid "Error"
-msgstr ""
+msgstr "Error"
 
 # settings.json
 msgid "Extensions"
-msgstr ""
+msgstr "Extensiones"
 
 # settings.json
 msgid "Files"
-msgstr ""
+msgstr "Archivos"
 
 # settings.json
 msgid "Flow"
-msgstr ""
+msgstr "Flujo"
 
 # settings.json
 msgid "General"
-msgstr ""
+msgstr "General"
 
 # settings.json
 msgid "Get color from theme"
-msgstr ""
+msgstr "Obtener el color del tema"
 
 # settings.json
 msgid "Group tasks by"
-msgstr ""
+msgstr "Agrupar las tareas por"
 
 # settings.json
 msgid "Grouping"
-msgstr ""
+msgstr "Agrupación"
 
 # settings.json
 msgid "Hidden tasks extension"
-msgstr ""
+msgstr "Extensión de las tareas ocultas"
 
 # settings.json
 msgid "Hide if pattern is zero"
-msgstr ""
+msgstr "Ocultar si el patrón es cero"
 
 # settings.json
 msgid "Icon"
-msgstr ""
+msgstr "Icono"
 
 # settings.json
 msgid "If the due date extension is enabled, tasks containing 'due:<some date>' will be shown differently"
 msgstr ""
+"Si la extensión de la fecha de vencimiento está activada, las tareas que "
+"contengan 'due:<some date>' se mostrarán de forma diferente"
 
 # settings.json
 msgid "If the hidden extension is enabled, tasks containing 'h:1' will not be shown"
 msgstr ""
+"Si la extensión oculta está activada, las tareas que contengan 'h:1' no se "
+"mostrarán"
 
 # settings.json
 msgid "If the specified pattern is zero, the elements specified here will be hidden"
 msgstr ""
+"Si el patrón especificado es cero, los elementos especificados aquí se "
+"ocultarán"
 
 # settings.json
 msgid "If this is true, an icon will be shown in the top bar"
-msgstr ""
+msgstr "Si es así, se mostrará un icono en la barra superior"
 
 # settings.json
 msgid "If this template evaluates to zero, the top bar element will be hidden. Shortcuts still work."
 msgstr ""
+"Si esta plantilla se evalúa a cero, el elemento de la barra superior se "
+"ocultará. Los accesos directos siguen funcionando."
 
 # settings.json
 msgid "Info"
-msgstr ""
+msgstr "Información"
 
 # settings.json
 msgid "Interface elements"
-msgstr ""
+msgstr "Elementos de la interfaz"
 
 # settings.json
 msgid "Keep as is (non-standard)"
-msgstr ""
+msgstr "Mantener como está (no estándar)"
 
 # settings.json
 msgid "Keep open menu after adding new task"
-msgstr ""
+msgstr "Mantener abierto el menú después de añadir una nueva tarea"
 
 # settings.json
 msgid "Keep with pri: prefix"
-msgstr ""
+msgstr "Mantener con pri: prefijo"
 
 # settings.json
 msgid "Keeps open the tasks menu after a new task is added. The new task entry will be focused."
 msgstr ""
+"Mantiene abierto el menú de tareas después de añadir una nueva tarea. La "
+"entrada de la nueva tarea estará enfocada."
 
 # settings.json
 msgid "Keyboard shortcut to open the task list"
-msgstr ""
+msgstr "Atajo de teclado para abrir la lista de tareas"
 
 # settings.json
 msgid "Level of debug information"
-msgstr ""
+msgstr "Nivel de información de la depuración"
 
 # settings.json
 msgid "Location of the text file that contains completed (archived) tasks"
 msgstr ""
+"Ubicación del archivo de texto que contiene las tareas completadas "
+"(archivadas)"
 
 # settings.json
 msgid "Location of the text file that contains the tasks in todo.txt syntax"
 msgstr ""
+"Ubicación del archivo de texto que contiene las tareas en la sintaxis todo."
+"txt"
 
 # settings.json
 msgid "Location to insert new task"
-msgstr ""
+msgstr "Ubicación para insertar la nueva tarea"
 
 # settings.json
 msgid "Location to truncate long tasks"
-msgstr ""
+msgstr "Ubicación para truncar tareas largas"
 
 # settings.json
 msgid "Mark as done or archive"
-msgstr ""
+msgstr "Marcar como hecha o archivar"
 
 # settings.json
 msgid "Maximum task width in pixels"
-msgstr ""
+msgstr "Anchura máxima de la tarea en píxeles"
 
 # settings.json
 msgid "Method to expand/contract truncated tasks"
-msgstr ""
+msgstr "Método para ampliar/contraer las tareas truncadas"
 
 # settings.json
 msgid "Middle"
-msgstr ""
+msgstr "Medio"
 
 # settings.json
 msgid "No grouping"
-msgstr ""
+msgstr "Sin agrupar"
 
 # settings.json
 msgid "Nothing"
-msgstr ""
+msgstr "Nada"
 
 # settings.json
 msgid "Only show tasks with a given or higher priority. Leave empty to show all tasks."
 msgstr ""
+"Mostrar sólo las tareas con una prioridad dada o superior. Dejar vacío para "
+"mostrar todas las tareas."
 
 # settings.json
 msgid "Only show tasks with a priority of or above"
-msgstr ""
+msgstr "Mostrar sólo las tareas con una prioridad igual o superior a"
 
 # settings.json
 msgid "Open task list"
-msgstr ""
+msgstr "Abrir la lista de tareas"
 
 # settings.json
 msgid "Order elements by their priority"
-msgstr ""
+msgstr "Ordenar los elementos por su prioridad"
 
 # settings.json
 msgid "Pattern to match for zero"
-msgstr ""
+msgstr "Patrón para el cero"
 
 # settings.json
 msgid "Priorities"
-msgstr ""
+msgstr "Prioridades"
 
 # settings.json
 msgid "Priority markup"
-msgstr ""
+msgstr "Marca para la prioridad"
 
 # settings.json
 msgid "Priority on task completion"
-msgstr ""
+msgstr "Prioridad al completar la tarea"
 
 # settings.json
 msgid "Projects"
-msgstr ""
+msgstr "Proyectos"
 
 # settings.json
 msgid "Put ungrouped tasks in separate group"
-msgstr ""
+msgstr "Poner las tareas no agrupadas en un grupo separado"
 
 # settings.json
 msgid "Remove"
-msgstr ""
+msgstr "Eliminar"
 
 # settings.json
 msgid "Same as task"
-msgstr ""
+msgstr "Igual que la tarea"
 
 # settings.json
 msgid "Scroll up/down"
-msgstr ""
+msgstr "Desplazarse arriba/abajo"
 
 # settings.json
 msgid "Select location of done.txt file"
-msgstr ""
+msgstr "Seleccione la ubicación del archivo done.txt"
 
 # settings.json
 msgid "Select location of todo.txt file"
-msgstr ""
+msgstr "Seleccione la ubicación del archivo todo.txt"
 
 # settings.json
 msgid "Shortcuts"
-msgstr ""
+msgstr "Accesos directos"
 
 # settings.json
 msgid "Show 'open in text editor'"
-msgstr ""
+msgstr "Mostrar 'abrir en editor de texto'"
 
 # settings.json
 msgid "Show 'open preferences'"
-msgstr ""
+msgstr "Mostrar \"preferencias abiertas\""
 
 # settings.json
 msgid "Show change task priority buttons"
-msgstr ""
+msgstr "Mostrar los botones de cambio en la prioridad de las tareas"
 
 # settings.json
 msgid "Show contexts"
-msgstr ""
+msgstr "Mostrar los contextos"
 
 # settings.json
 msgid "Show delete task button"
-msgstr ""
+msgstr "Mostrar el botón de eliminar tarea"
 
 # settings.json
 msgid "Show done tasks"
-msgstr ""
+msgstr "Mostrar las tareas realizadas"
 
 # settings.json
 msgid "Show done/archive task button"
-msgstr ""
+msgstr "Mostrar los botón para la tarea realizada/archivada"
 
 # settings.json
 msgid "Show edit task button"
-msgstr ""
+msgstr "Mostrar el botón editar la tarea"
 
 # settings.json
 msgid "Show icon"
-msgstr ""
+msgstr "Mostrar el icono"
 
 # settings.json
 msgid "Show new task entry"
-msgstr ""
+msgstr "Mostrar la nueva entrada de la tarea"
 
 # settings.json
 msgid "Show number of tasks in group"
-msgstr ""
+msgstr "Mostrar el número de tareas en el grupo"
 
 # settings.json
 msgid "Show projects"
-msgstr ""
+msgstr "Mostrar los proyectos"
 
 # settings.json
 msgid "Start"
-msgstr ""
+msgstr "Empezar"
 
 # settings.json
 msgid "Style priorities"
-msgstr ""
+msgstr "Prioridades del estilo"
 
 # settings.json
 msgid "Styles"
-msgstr ""
+msgstr "Estilos"
 
 # settings.json
 msgid "Tasks can be grouped together based on the selected property"
-msgstr ""
+msgstr "Las tareas pueden agruparse en función de la propiedad seleccionada"
 
 # settings.json
 msgid "Tasks that don't have the grouping priority can be put in a special 'ungrouped' group, or shown outside any groups"
 msgstr ""
+"Las tareas que no tienen prioridad de agrupación pueden colocarse en un "
+"grupo especial \"no agrupado\" o mostrarse fuera de cualquier grupo"
 
 # settings.json
 msgid "Tasks will be truncated to this width (specified in pixels) if truncating is enabled."
 msgstr ""
+"Las tareas se truncarán a esta anchura (especificada en píxeles) si el "
+"truncado está activado."
 
 # settings.json
 msgid "Template string for display"
-msgstr ""
+msgstr "Plantilla para la visualización"
 
 # settings.json
 msgid "Template that determines what is displayed in the top bar"
-msgstr ""
+msgstr "Plantilla que determina lo que se muestra en la barra superior"
 
 # settings.json
 msgid "Text"
-msgstr ""
+msgstr "Texto"
 
 # settings.json
 msgid "The action that will initiate expansion and contraction of tasks"
-msgstr ""
+msgstr "La acción que iniciará la expansión y contracción de las tareas"
 
 # settings.json
 msgid "The location in the task text where the ellipsization will occur"
-msgstr ""
+msgstr "La ubicación en el texto de la tarea donde se producirá la elipsización"
 
 # settings.json
 msgid "The number of tasks in a subgroup can be shown in the interface"
-msgstr ""
+msgstr "El número de tareas de un subgrupo puede mostrarse en la interfaz"
 
 # settings.json
 msgid "The way that tasks with different priorities are displayed"
-msgstr ""
+msgstr "La forma en que se muestran las tareas con diferentes prioridades"
 
 # settings.json
 msgid "This color will be used for URLs if 'Custom color' was selected above"
 msgstr ""
+"Este color se utilizará para las direcciones URL si se ha seleccionado "
+"\"Color personalizado\" más arriba"
 
 # settings.json
 msgid "Todo.txt location"
-msgstr ""
+msgstr "Ubicación de Todo.txt"
 
 # settings.json
 msgid "Top Bar"
-msgstr ""
+msgstr "Barra superior"
 
 # settings.json
 msgid "Top of the file"
-msgstr ""
+msgstr "Comienzo del archivo"
 
 # settings.json
 msgid "Truncate long tasks"
-msgstr ""
+msgstr "Truncar las tareas largas"
 
 # settings.json
 msgid "Truncating"
-msgstr ""
+msgstr "Truncando"
 
 # settings.json
 msgid "URL Color"
-msgstr ""
+msgstr "Color de la dirección URL"
 
 # settings.json
 msgid "Warning"
-msgstr ""
+msgstr "Advertencia"
 
 # settings.json
 msgid "What should be done with the priority of a task when that task is completed"
 msgstr ""
+"Qué debe hacerse con la prioridad de una tarea cuando ésta se ha completado"
 
 # settings.json
 msgid "What to do when a task is clicked"
-msgstr ""
+msgstr "Qué hacer cuando se hace clic en una tarea"
 
 # settings.json
 msgid "When URLs are detected in a task, they will be displayed in this color"
 msgstr ""
+"Cuando se detecten direcciones URLs en una tarea, se mostrarán en este color"
 
 # settings.json
 msgid "Where in the text-file the new task will be added. Also moves insert box to the top of the interface."
 msgstr ""
+"En qué parte del archivo del texto se añadirá la nueva tarea. También mueve "
+"el cuadro de inserción a la parte superior de la interfaz."
 
 # settings.json
 msgid "Whether a button is shown to delete a task"
-msgstr ""
+msgstr "Si se muestra un botón para eliminar una tarea"
 
 # settings.json
 msgid "Whether a button is shown to edit a task"
-msgstr ""
+msgstr "Si se muestra un botón para editar una tarea"
 
 # settings.json
 msgid "Whether a button is shown to mark active tasks as completed or to archive completed tasks, if auto-archive is off."
 msgstr ""
+"Si se muestra un botón para marcar las tareas activas como completadas o "
+"para archivar las tareas completadas, si el archivado automático está "
+"desactivado."
 
 # settings.json
 msgid "Whether a confirmation dialog is shown before deleting a task"
 msgstr ""
+"Si se muestra un cuadro de diálogo de confirmación antes de eliminar una "
+"tarea"
 
 # settings.json
 msgid "Whether a creation date is automatically added to newly created tasks"
 msgstr ""
+"Si se añade automáticamente una fecha de creación a las tareas recién creadas"
 
 # settings.json
 msgid "Whether a menu element is shown to open the extension's preferences"
 msgstr ""
+"Si se muestra un elemento de menú para abrir las preferencias de la extensión"
 
 # settings.json
 msgid "Whether a menu element is shown to open the todo.txt file in the default text editor"
 msgstr ""
+"Si se muestra un elemento de menú para abrir el archivo todo.txt en el "
+"editor de texto predeterminado"
 
 # settings.json
 msgid "Whether an entry field is shown to create new tasks (new tasks can also be added by modifying the todo.txt file)"
 msgstr ""
+"Si se muestra un campo de entrada para crear nuevas tareas (también se "
+"pueden añadir nuevas tareas modificando el archivo todo.txt)"
 
 # settings.json
 msgid "Whether arrows are shown to increase or decrease the task priority"
 msgstr ""
+"Si se muestran las flechas para aumentar o disminuir la prioridad de la tarea"
 
 # settings.json
 msgid "Whether completed tasks that are not archived will be shown"
-msgstr ""
+msgstr "Si se mostrarán las tareas completadas que no están archivada"
 
 # settings.json
 msgid "Whether completed tasks will be automatically archived (i.e. moved to the done.txt file)"
 msgstr ""
+"Si las tareas completadas se archivarán automáticamente (es decir, se "
+"moverán al archivo done.txt)"
 
 # settings.json
 msgid "Whether contexts are shown in the interface (does not affect grouping)"
-msgstr ""
+msgstr "Si los contextos se muestran en la interfaz (no afecta a la agrupación)"
 
 # settings.json
 msgid "Whether long tasks are truncated if they exceed a specified width"
-msgstr ""
+msgstr "Si las tareas largas se truncan si superan una anchura especificada"
 
 # settings.json
 msgid "Whether projects are shown in the interface (does not affect grouping)"
-msgstr ""
+msgstr "Si los proyectos se muestran en la interfaz (no afecta a la agrupación)"
 
 # settings.json
 msgid "Whether tasks with a certain priority are shown in a specific style"
 msgstr ""
+"Si las tareas con una determinada prioridad se muestran en un estilo "
+"específico"
 
 # settings.json
 msgid "Whether the tasks with a higher priority should be shown higher up in the list or the order should be left as in the todo.txt file"
 msgstr ""
+"Si las tareas con una prioridad más alta deben mostrarse más arriba en la "
+"lista o el orden debe dejarse como en el archivo todo.txt"
