@@ -2,7 +2,7 @@ import Clutter from 'gi://Clutter';
 import GObject from 'gi://GObject';
 import St from 'gi://St';
 import {PopupBaseMenuItem} from 'resource:///org/gnome/shell/ui/popupMenu.js';
-import * as TodoTxtItem from './todoMenuItem.js';
+import '../third_party/jsTodoTxt/jsTodoTxt.js';
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 export const NewTaskEntry = GObject.registerClass({
@@ -38,7 +38,7 @@ export const NewTaskEntry = GObject.registerClass({
                 manager.topbar.update({
                     busy: true
                 });
-                const newTask = new TodoTxtItem(text, this.enabledExtensions);
+                const newTask = new window.TodoTxtItem(text, this.enabledExtensions);
                 manager.decorator.addLoggingToNamespace(newTask);
                 manager.addTask(newTask);
             }
