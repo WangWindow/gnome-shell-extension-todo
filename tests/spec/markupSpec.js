@@ -46,7 +46,7 @@ describe('markup', () => {
         expect(markup.color.to_string()).toBe('rgb(0,0,0)');
     });
 
-    it('falls back to default when initalized with a wrong variant', function() {
+    it('falls back to default when initaliazed with a wrong variant', function() {
         const value = [GLib.Variant.new_boolean(true), GLib.Variant.new_boolean(false)];
         const markup = new Markup.Markup(GLib.Variant.new_tuple(value), this.logger);
 
