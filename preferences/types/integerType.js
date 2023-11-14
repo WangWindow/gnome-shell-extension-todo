@@ -1,8 +1,7 @@
 const ExtensionUtils = imports.misc.extensionUtils;
 const SettingsType = ExtensionUtils.getCurrentExtension().imports.preferences.types.settingsType.SettingsType;
 
-/* exported IntegerType */
-var IntegerType = class extends SettingsType {
+export class IntegerType extends SettingsType {
     get_widget() {
         return 'combo';
     }
@@ -18,4 +17,4 @@ var IntegerType = class extends SettingsType {
     update_widget(widget, setting_value) {
         widget.set_selected(setting_value);
     }
-};
+}

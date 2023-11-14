@@ -5,8 +5,7 @@ const _ = Gettext.gettext;
 const ExtensionUtils = imports.misc.extensionUtils;
 const SettingsType = ExtensionUtils.getCurrentExtension().imports.preferences.types.settingsType.SettingsType;
 
-/* exported PathType */
-var PathType = class extends SettingsType {
+export class PathType extends SettingsType {
     _selectPath(entryTarget, title, setting, settings, prefsWindow) {
         let dialogTitle = _("Select file");
         if (title !== null) {
@@ -56,11 +55,9 @@ var PathType = class extends SettingsType {
     }
 
     extra(params) {
-        params.widget.connect('activated', (ignored_object) => {
+        params.widget.connect('activated', (_object) => {
             this._selectPath(params.widget, _(params.settings.getExtraParams(params.setting)['description']),
                 params.setting, params.settings, params.prefsWindow);
         });
     }
-};
-
-
+}

@@ -16,7 +16,7 @@ const ATTR_ITALIC = 'italic';
 const RESULT = 0;
 const MESSAGE = 1;
 
-var PriorityMarkupSetting = GObject.registerClass({
+export const PriorityMarkupSetting = GObject.registerClass({
     GTypeName: 'PriorityMarkupSetting'
 }, class PriorityMarkupSetting extends GObject.Object {
     _init(logger) {
@@ -91,8 +91,7 @@ var PriorityMarkupSetting = GObject.registerClass({
 });
 
 
-/* exported PriorityMarkupType */
-var PriorityMarkupType = class extends SettingsType {
+export class PriorityMarkupType extends SettingsType {
     get_widget() {
         return 'row';
     }
@@ -476,5 +475,4 @@ var PriorityMarkupType = class extends SettingsType {
             this.model.remove(selected);
         });
     }
-};
-
+}

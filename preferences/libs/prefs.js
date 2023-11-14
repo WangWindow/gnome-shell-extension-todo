@@ -3,14 +3,12 @@ const { Gtk } = imports.gi;
 const ExtensionUtils = imports.misc.extensionUtils;
 const Extension = ExtensionUtils.getCurrentExtension();
 const Settings = Extension.imports.libs.settings.Settings;
-const Shared = Extension.imports.libs.sharedConstants;
+import * as Shared from './libs/sharedConstants.js';
 const Utils = Extension.imports.libs.utils;
 
 const Preferences = Extension.imports.preferences;
 
-/* exported Prefs */
-var Prefs = class {
-
+export class Prefs {
     constructor(schema, prefsWindow) {
         this.logger = Utils.getDefaultLogger();
         this.logger.level = Shared.LOG_INFO;
@@ -191,4 +189,4 @@ var Prefs = class {
         }
         this._connectSettings(window);
     }
-};
+}

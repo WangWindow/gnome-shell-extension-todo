@@ -1,8 +1,7 @@
 const ExtensionUtils = imports.misc.extensionUtils;
 const SettingsType = ExtensionUtils.getCurrentExtension().imports.preferences.types.settingsType.SettingsType;
 
-/* exported SpinType */
-var SpinType = class extends SettingsType {
+export class SpinType extends SettingsType {
     get_widget() {
         return 'spin-button';
     }
@@ -18,4 +17,4 @@ var SpinType = class extends SettingsType {
     update_widget(widget, setting_value) {
         widget.set_value(setting_value);
     }
-};
+}

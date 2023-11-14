@@ -2,8 +2,7 @@ const Extension = imports.misc.extensionUtils.getCurrentExtension();
 const Types = Extension.imports.preferences.types;
 const Utils = Extension.imports.libs.utils;
 
-/* exported SettingsType */
-var SettingsType = class {
+export class SettingsType {
     get_widget() {
         return 'unknown';
     }
@@ -33,10 +32,9 @@ var SettingsType = class {
     additional_templates() {
         return [];
     }
-};
+}
 
-/* exported getType */
-function getType(data) {
+export function getType(data) {
     if (Utils.isChildValid(data, 'widget')) {
         if (data['widget'] == 'spin') {
             return new Types.spinType.SpinType();
@@ -68,4 +66,3 @@ function getType(data) {
     }
     return null;
 }
-

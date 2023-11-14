@@ -5,8 +5,7 @@ const Extension = ExtensionUtils.getCurrentExtension();
 const SettingsType = Extension.imports.preferences.types.settingsType.SettingsType;
 const Utils = Extension.imports.libs.utils;
 
-/* exported ShortcutType */
-var ShortcutType = class extends SettingsType {
+export class ShortcutType extends SettingsType {
     get_widget() {
         return 'shortcut';
     }
@@ -86,5 +85,4 @@ var ShortcutType = class extends SettingsType {
         });
         dialog.present();
     }
-};
-
+}

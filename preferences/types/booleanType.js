@@ -1,8 +1,6 @@
-const ExtensionUtils = imports.misc.extensionUtils;
-const SettingsType = ExtensionUtils.getCurrentExtension().imports.preferences.types.settingsType.SettingsType;
+import { SettingsType } from './settingsType.js';
 
-/* exported BooleanType */
-var BooleanType = class extends SettingsType {
+export default class BooleanType extends SettingsType {
     get_widget() {
         return 'switch';
     }
@@ -22,4 +20,4 @@ var BooleanType = class extends SettingsType {
     update_widget(widget, setting_value) {
         widget.set_active(setting_value);
     }
-};
+}

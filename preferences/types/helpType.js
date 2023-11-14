@@ -3,8 +3,7 @@ const { Gio } = imports.gi;
 const ExtensionUtils = imports.misc.extensionUtils;
 const SettingsType = ExtensionUtils.getCurrentExtension().imports.preferences.types.settingsType.SettingsType;
 
-/* exported HelpType */
-var HelpType = class extends SettingsType {
+export class HelpType extends SettingsType {
     get_widget() {
         return 'help-button';
     }
@@ -33,5 +32,4 @@ var HelpType = class extends SettingsType {
             Gio.AppInfo.launch_default_for_uri_async(params.setting_data['url'], null, null, null);
         });
     }
-};
-
+}

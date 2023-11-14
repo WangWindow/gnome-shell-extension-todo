@@ -1,18 +1,14 @@
-const ExtensionUtils = imports.misc.extensionUtils;
-const Extension = ExtensionUtils.getCurrentExtension();
-const Prefs = Extension.imports.preferences.libs.prefs.Prefs;
+import Prefs from './preferences/libs/prefs.js';
 
 const schema = 'org.gnome.shell.extensions.TodoTxt';
 
-/* exported init */
-function init() {
-    ExtensionUtils.initTranslations();
-}
+import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-/* exported fillPreferencesWindow */
-function fillPreferencesWindow(window) {
-    const prefs = new Prefs(schema, window);
-    window.search_enabled = true;
-    prefs.fillPreferencesWindow(window);
+export default class TodoTxtExtensionPreferences extends ExtensionPreferences {
+    fillPreferencesWindow(window) {
+        const prefs = new Prefs(schema, window);
+        window.search_enabled = true;
+        prefs.fillPreferencesWindow(window);
+    }
 }
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
