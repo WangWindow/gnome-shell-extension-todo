@@ -9,7 +9,7 @@ export const OpenPreferencesEntry = GObject.registerClass({
     _init(_data, params) {
         super._init(_("Open preferences"), 'settings-symbolic', params);
         this.connect('activate', (_object, _event) => {
-            ExtensionUtils.openPrefs();
+            Extension.lookupByUUID('todo.txt@bart.libert.gmail.com').openPreferences();
         });
     }
 });

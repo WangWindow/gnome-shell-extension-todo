@@ -20,7 +20,7 @@ export class Settings {
         }
         this._loadedSettings = Utils.getDefaultIfInvalid(this._jsonFileToDictionary(parameters.settingsFile), null);
         this._flatSettings = this._getFlatSettings();
-        this._settings = ExtensionUtils.getSettings(parameters.schema);
+        this._settings = Extension.lookupByUUID('todo.txt@bart.libert.gmail.com').getSettings(parameters.schema);
         this._connectedSignals = [];
     }
 

@@ -176,8 +176,7 @@ const TodoTxtButton = GObject.registerClass({
 
     _initSettings() {
         const params = {
-            settingsFile: `${Utils.getFirstValidChild(Extension, ['path', 'metadata.path'])
-            }/settings.json`,
+            settingsFile: `${Extension.lookupByUUID('todo.txt@bart.libert.gmail.com').path}/settings.json`,
             schema: this.schema,
             logger: this.logger
         };
@@ -480,7 +479,7 @@ const TodoTxtButton = GObject.registerClass({
     }
 
     _launchPreferences() {
-        ExtensionUtils.openPrefs();
+        Extension.lookupByUUID('todo.txt@bart.libert.gmail.com').openPreferences();
     }
 
     _getDefaultConfigPath() {
