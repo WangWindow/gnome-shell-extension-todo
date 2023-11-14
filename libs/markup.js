@@ -1,12 +1,10 @@
-const GLib = imports.gi.GLib;
-const Gdk = imports.gi.Gdk;
+import GLib from 'gi://GLib';
+import Gdk from 'gi://Gdk';
 
-const Me = imports.misc.extensionUtils.getCurrentExtension();
-const Shared = Me.imports.libs.sharedConstants;
-const Utils = Me.imports.libs.utils;
+import * as Shared from './sharedConstants.js';
+import * as Utils from './utils.js'
 
-/* exported Markup */
-var Markup = class {
+export class Markup {
     constructor(variant, logger) {
         this.bold = false;
         this.italic = false;
@@ -59,6 +57,6 @@ var Markup = class {
         return `[object Markup] (bold: ${this.bold}, italic: ${this.italic}, changeColor: ${
             this.changeColor}, color: ${this.color.to_string()})`;
     }
-};
+}
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */

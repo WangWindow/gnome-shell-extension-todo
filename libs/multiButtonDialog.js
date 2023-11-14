@@ -1,18 +1,17 @@
-const ModalDialog = imports.ui.modalDialog;
-const {St, GObject} = imports.gi;
-const valueOrDefault = imports.misc.extensionUtils.getCurrentExtension().imports.libs.utils.getDefaultIfInvalid;
+import * as ModalDialog from 'resource:///org/gnome/shell/ui/modalDialog.js';
+import St from 'gi://St';
+import GObject from 'gi://GObject';
+import {getDefaultIfInvalid as valueOrDefault} from './utils.js'
 
-/* exported ButtonMapping */
-var ButtonMapping = class {
+export class ButtonMapping {
     constructor(label, key, action) {
         this.label = valueOrDefault(label, null);
         this.key = valueOrDefault(key, null);
         this.action = valueOrDefault(action, null);
     }
-};
+}
 
-/* exported MultiButtonDialog */
-var MultiButtonDialog = GObject.registerClass({
+export const MultiButtonDialog = GObject.registerClass({
     GTypeName: 'MultiButtonDialog',
     Signals: { 'opened': {}, 'closed': {} }
 }, class extends ModalDialog.ModalDialog {

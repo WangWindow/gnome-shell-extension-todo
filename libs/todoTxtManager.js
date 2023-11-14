@@ -5,40 +5,38 @@
 // * Arnaud Bonatti https://github.com/Obsidien
 //
 // Licence: GPLv2+
-const Clutter = imports.gi.Clutter;
-const GLib = imports.gi.GLib;
-const GObject = imports.gi.GObject;
-const Gio = imports.gi.Gio;
-const Main = imports.ui.main;
-const Meta = imports.gi.Meta;
-const PanelMenu = imports.ui.panelMenu;
-const PopupMenu = imports.ui.popupMenu;
-const Shell = imports.gi.Shell;
-const St = imports.gi.St;
+import Clutter from 'gi://Clutter';
+import GLib from 'gi://GLib';
+import GObject from 'gi://GObject';
+import Gio from 'gi://Gio';
+import Meta from 'gi://Meta';
+import Shell from 'gi://Shell';
+import St from 'gi://St';
+import {PopupMenu, PopupMenuItem} from 'resource:///org/gnome/shell/ui/popupMenu.js';
+import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-const ExtensionUtils = imports.misc.extensionUtils;
-const Extension = ExtensionUtils.getCurrentExtension();
-const Errors = Extension.imports.libs.errors;
-const JsTextFile = Extension.imports.libs.jsTextFile;
-const Message = Extension.imports.libs.messageDialog.MessageDialog;
-const MultiButtonDialog = Extension.imports.libs.multiButtonDialog;
-const NewTaskEntry = Extension.imports.libs.newTaskEntry;
-const OpenTextEditorEntry = Extension.imports.libs.openTextEditorEntry;
-const OpenPreferencesEntry = Extension.imports.libs.openPreferencesEntry;
-const ScrollablePopupMenu = Extension.imports.libs.scrollablePopupMenu.ScrollablePopupMenu;
-const Settings = Extension.imports.libs.settings.Settings;
-const Shared = Extension.imports.libs.sharedConstants;
-const TodoMenuItem = Extension.imports.libs.todoMenuItem.TodoMenuItem;
-const TopBar = Extension.imports.libs.topBar.TodoTopBar;
-const Utils = Extension.imports.libs.utils;
+import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
-const Third = Extension.imports.third_party;
-const Decorator = Third.logDecorator.logDecorator.LogDecorator;
-const JsTodo = Third.jsTodoTxt.jsTodoTxt;
-const JsTodoExtensions = Third.jsTodoTxt.jsTodoExtensions;
+import * as Errors from './errors.js';
+import * as JsTextFile from './jsTextFile.js';
+import * as Message from './messageDialog.js';
+import * as MultiButtonDialog from './multiButtonDialog.js';
+import { NewTaskEntry } from './newTaskEntry.js';
+import { OpenPreferencesEntry } from './openPreferencesEntry.js';
+import * as OpenTextEditorEntry from './openTextEditorEntry.js';
+import { ScrollablePopupMenu } from './scrollablePopupMenu.js';
+import { Settings } from './settings.js';
+import * as Shared from './sharedConstants.js';
+import * as TodoMenuItem from './todoMenuItem.js';
+import { TodoTopBar as TopBar } from './topBar.js';
+import * as Utils from './utils.js';
 
-const Gettext = imports.gettext;
-const _ = Gettext.domain('todotxt').gettext;
+import { LogDecorator as Decorator } from '../third_party/logDecorator/logDecorator.js';
+import '../third_party/jsTodoTxt/jsTodoTxt.js';
+import '../third_party/jsTodoTxt/jsTodoExtensions.js';
+
+import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 const schema = 'org.gnome.shell.extensions.TodoTxt';
 const openKey = 'open-key';
@@ -130,7 +128,7 @@ const TodoTxtButton = GObject.registerClass({
     }
 
     _createNewTaskEntry() {
-        this.newTask = new NewTaskEntry.NewTaskEntry(this);
+        this.newTask = new NewTaskEntry(this);
     }
 
     _isHiddenTodoItem(task) {
@@ -301,11 +299,11 @@ const TodoTxtButton = GObject.registerClass({
         }
 
         if (this.showOpenInTextEditor) {
-            this.menu.addToSection('bottom', new OpenTextEditorEntry.OpenTextEditorEntry(this));
+            this.menu.addToSection('bottom', new OpenTextEditorEntry(this));
         }
 
         if (this.showOpenPreferences) {
-            this.menu.addToSection('bottom', new OpenPreferencesEntry.OpenPreferencesEntry(this));
+            this.menu.addToSection('bottom', new OpenPreferencesEntry(this));
         }
 
         if (this.menu.isOpen) {
@@ -540,13 +538,13 @@ const TodoTxtButton = GObject.registerClass({
         this.topbar.update({
             error: true
         });
-        const errorItem = new PopupMenu.PopupMenuItem(
+        const errorItem = new PopupMenuItem(
             _("No valid %(filename) file specified").replace('%(filename)', file));
-        const chooseItem = new PopupMenu.PopupMenuItem(`> ${_("Select location in settings")}`);
+        const chooseItem = new PopupMenuItem(`> ${_("Select location in settings")}`);
         chooseItem.connect('activate', () => {
             this._launchPreferences();
         });
-        const createItem = new PopupMenu.PopupMenuItem(`> ${_(
+        const createItem = new PopupMenuItem(`> ${_(
             "Create todo.txt and done.txt file in %(path)").replace(
             '%(path)', this._getDefaultConfigPath())}`);
         createItem.connect('activate', () => {
@@ -898,8 +896,7 @@ const TodoTxtButton = GObject.registerClass({
     }
 });
 
-/* exported TodoTxtManager */
-var TodoTxtManager = class TodoTxtManager {
+export class TodoTxtManager {
     constructor() {
         this._button = null;
         this._logger = null;
@@ -931,5 +928,5 @@ var TodoTxtManager = class TodoTxtManager {
             this._button = null;
         }
     }
-};
+}
 /* vi: set expandtab tabstop=4 shiftwidth=4: */

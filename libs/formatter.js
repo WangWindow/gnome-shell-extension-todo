@@ -1,6 +1,5 @@
-const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const Errors = Extension.imports.libs.errors;
-const Utils = Extension.imports.libs.utils;
+import * as Errors from './errors.js'
+import * as Utils from './utils.js'
 
 const DEFAULT_LEFT_DELIMITER = '%';
 const DEFAULT_RIGHT_DELIMITER = '';
@@ -16,8 +15,7 @@ const TOKEN_POSITION = 5;
 
 const PADDING_EXTENSION = 1;
 
-/* exported Formatter */
-var Formatter = class {
+export class Formatter {
     constructor(format = null, logger = null) {
         this._leftDelimiter = DEFAULT_LEFT_DELIMITER;
         this._rightDelimiter = DEFAULT_RIGHT_DELIMITER;

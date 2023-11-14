@@ -1,14 +1,12 @@
-const GLib = imports.gi.GLib;
-const Gio = imports.gi.Gio;
+import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
 
-const Me = imports.misc.extensionUtils.getCurrentExtension();
-const Errors = Me.imports.libs.errors;
-const Utils = Me.imports.libs.utils;
+import * as Errors from './errors.js';
+import * as Utils from './utils.js';
 
 const LINE_NOT_FOUND = -1;
 
-/* exported JsTextFile */
-var JsTextFile = class {
+export class JsTextFile {
     constructor(path, logger) {
         this.logger = Utils.getDefaultIfInvalid(logger, Utils.getDefaultLogger());
         if (!Utils.isValid(path)) {
@@ -127,6 +125,6 @@ var JsTextFile = class {
     set lines(newlines) {
         this._lines = newlines;
     }
-};
+}
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */

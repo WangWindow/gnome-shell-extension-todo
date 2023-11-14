@@ -1,12 +1,11 @@
-const ByteArray = imports.byteArray;
-const {Gio, Gdk, Gtk} = imports.gi;
+import Gio from 'gi://Gio';
+import Gdk from 'gi://Gdk';
+import Gtk from 'gi://Gtk';
 
-const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const Logger = Extension.imports.third_party.logger.logger.Logger;
-const Shared = Extension.imports.libs.sharedConstants;
+import { Logger } from '../third_party/logger/logger.js';
+import * as Shared from './sharedConstants.js';
 
-/* exported getDefaultLogger */
-function getDefaultLogger() {
+export function getDefaultLogger() {
     const logger = new Logger();
     logger.prefix = '[todo.txt]';
     logger.addLevel('error', '[ERROR  ]', Shared.LOG_ERROR);
@@ -19,8 +18,8 @@ function getDefaultLogger() {
     return logger;
 }
 
-function isValid(object) {
-    if (typeof object == 'undefined') {
+export function isValid(object) {
+    if (typeof object === 'undefined') {
         return false;
     }
     if (object === null) {
@@ -29,8 +28,7 @@ function isValid(object) {
     return true;
 }
 
-/* exported isChildValid */
-function isChildValid(object, child) {
+export function isChildValid(object, child) {
     if (!isValid(object)) {
         return false;
     }
@@ -38,15 +36,14 @@ function isChildValid(object, child) {
 }
 
 /* exported getDefaultIfInvalid */
-function getDefaultIfInvalid(object, defaultValue) {
+export function getDefaultIfInvalid(object, defaultValue) {
     if (!isValid(object)) {
         return defaultValue;
     }
     return object;
 }
 
-/* exported getIconFromNames */
-function getIconFromNames(names) {
+export function getIconFromNames(names) {
     if (!isValid(names)) {
         return null;
     }
@@ -65,8 +62,7 @@ function getDottedChild(object, string) {
     }, object);
 }
 
-/* exported getFirstValidChild */
-function getFirstValidChild(object, candidateChildren) {
+export function getFirstValidChild(object, candidateChildren) {
     for (let i = 0, len = candidateChildren.length; i < len; i++) {
         if (isValid(getDottedChild(object, candidateChildren[i]))) {
             return getDottedChild(object, candidateChildren[i]);
@@ -75,10 +71,9 @@ function getFirstValidChild(object, candidateChildren) {
     return null;
 }
 
-/* exported arrayToString */
-function arrayToString(array) {
+export function arrayToString(array) {
     if (array instanceof Uint8Array) {
-        return ByteArray.toString(array);
+        return new TextDecoder().decode(array);
     }
     return array.toString();
 }
@@ -102,8 +97,8 @@ function isKeyvalForbidden(keyval) {
     return forbiddenKeyvals.includes(keyval);
 }
 
-/* exported isBindingValid */
-function isBindingValid({ mask, keycode, keyval }) {
+// eslint-disable-next-line complexity
+export function isBindingValid({ mask, keycode, keyval }) {
     if ((mask === 0 || mask === Gdk.SHIFT_MASK) && keycode !== 0) { //eslint-disable-line no-magic-numbers
         if (
             (keyval >= Gdk.KEY_a && keyval <= Gdk.KEY_z) ||
@@ -125,8 +120,7 @@ function isBindingValid({ mask, keycode, keyval }) {
     return true;
 }
 
-/* exported isAccelValid */
-function isAccelValid({ mask, keyval }) {
+export function isAccelValid({ mask, keyval }) {
     //eslint-disable-next-line no-magic-numbers
     return Gtk.accelerator_valid(keyval, mask) || (keyval === Gdk.KEY_Tab && mask !== 0);
 }

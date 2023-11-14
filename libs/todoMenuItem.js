@@ -1,23 +1,24 @@
-const {Clutter, Gdk, GObject, St} = imports.gi;
-const Ellipsize = imports.gi.Pango.EllipsizeMode;
-const PopupMenu = imports.ui.popupMenu;
-const GrabHelper = imports.ui.grabHelper;
+import Clutter from 'gi://Clutter';
+import Gdk from 'gi://Gdk';
+import GObject from 'gi://GObject';
+import St from 'gi://St';
+import EllipsizeMode from 'gi://Pango';
+import WrapMode from 'gi://Pango';
+import {PopupBaseMenuItem} from 'resource:///org/gnome/shell/ui/popupMenu.js';
+import {GrabHelper} from 'resource:///org/gnome/shell/ui/grabHelper.js';
 
-const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const Shared = Extension.imports.libs.sharedConstants;
-const UrlHighlighter = Extension.imports.libs.urlHighlighter;
-const Utils = Extension.imports.libs.utils;
+import * as Shared from './sharedConstants.js';
+import * as UrlHighlighter from './urlHighlighter.js';
+import * as Utils from './utils.js';
 
-const Third = Extension.imports.third_party;
-const JsTodo = Third.jsTodoTxt.jsTodoTxt;
-const TimeFrame = Third.timeframe.src.timeframe;
+import * as JsTodo from '../third_party/jsTodoTxt/jsTodoTxt.js';
+import * as TimeFrame from '../third_party/timeframe/src/timeframe.js';
 
-const Gettext = imports.gettext;
-const _ = Gettext.domain('todotxt').gettext;
+import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
-var TodoMenuItem = GObject.registerClass({
+export const TodoMenuItem = GObject.registerClass({
     GTypeName: 'TodoMenuItem'
-}, class extends PopupMenu.PopupBaseMenuItem {
+}, class extends PopupBaseMenuItem {
 
     _init(task, settings, actions, params) {
         const valueOrDefault = Utils.getDefaultIfInvalid;
@@ -89,9 +90,9 @@ var TodoMenuItem = GObject.registerClass({
             // eslint-disable-next-line no-magic-numbers
             const numberOfLinesNeeded = Math.round((singleLineWidth / this.maxWidth) + 1);
 
-            this.label.clutter_text.set_ellipsize(Ellipsize.NONE);
+            this.label.clutter_text.set_ellipsize(EllipsizeMode.NONE);
             this.label.clutter_text.set_line_wrap(true);
-            this.label.clutter_text.set_line_wrap_mode(imports.gi.Pango.WrapMode.WORD_CHAR);
+            this.label.clutter_text.set_line_wrap_mode(WrapMode.WORD_CHAR);
             this.label.set_height(numberOfLinesNeeded * singleLineHeight);
 
             this.labelExpanded = true;
@@ -105,19 +106,19 @@ var TodoMenuItem = GObject.registerClass({
 
     _convertEllipsizeMode(configEllipsizeMode) {
         if (configEllipsizeMode == Shared.TASK_ELLIPSIZE_START) {
-            return Ellipsize.START;
+            return EllipsizeMode.START;
         }
         if (configEllipsizeMode == Shared.TASK_ELLIPSIZE_MIDDLE) {
-            return Ellipsize.MIDDLE;
+            return EllipsizeMode.MIDDLE;
         }
-        return Ellipsize.END;
+        return EllipsizeMode.END;
     }
 
     contractLabel() {
         if (this.labelExpanded) {
             this.label.clutter_text.set_ellipsize(this._convertEllipsizeMode(this.ellipsizeMode));
             this.label.clutter_text.set_line_wrap(false);
-            this.label.clutter_text.set_line_wrap_mode(imports.gi.Pango.WrapMode.WORD_CHAR);
+            this.label.clutter_text.set_line_wrap_mode(WrapMode.WORD_CHAR);
             const AUTO = -1;
             this.label.set_height(AUTO);
             this.labelExpanded = false;

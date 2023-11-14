@@ -1,14 +1,12 @@
-const GObject = imports.gi.GObject;
-const PopupMenu = imports.ui.popupMenu;
-const Gettext = imports.gettext;
-const _ = Gettext.domain('todotxt').gettext;
-const ExtensionUtils = imports.misc.extensionUtils;
+import GObject from 'gi://GObject';
+import {PopupImageMenuItem} from 'resource:///org/gnome/shell/ui/popupMenu.js';
+import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
+import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
-/* exported OpenPreferencesEntry */
-var OpenPreferencesEntry = GObject.registerClass({
+export const OpenPreferencesEntry = GObject.registerClass({
     GTypeName: 'OpenPreferencesEntry'
-}, class extends PopupMenu.PopupImageMenuItem {
-    _init(data, params) {
+}, class extends PopupImageMenuItem {
+    _init(_data, params) {
         super._init(_("Open preferences"), 'settings-symbolic', params);
         this.connect('activate', (ignored_object, ignored_event) => {
             ExtensionUtils.openPrefs();

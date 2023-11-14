@@ -1,9 +1,9 @@
-const GObject = imports.gi.GObject;
-const Util = imports.misc.util;
-const getDefaultIfInvalid = imports.misc.extensionUtils.getCurrentExtension().imports.libs.utils.getDefaultIfInvalid;
+import GObject from 'gi://GObject';
+import * as Util from 'resource:///org/gnome/shell/misc/util.js';
+import {getDefaultIfInvalid} from './utils.js';
+import {URLHighlighter} from 'resource:///org/gnome/shell/ui/messageList.js';
 
-/* exported TaskURLHighlighter */
-var TaskURLHighlighter = GObject.registerClass(class extends imports.ui.messageList.URLHighlighter {
+export const TaskURLHighlighter = GObject.registerClass(class extends URLHighlighter {
     _init(text, lineWrap, allowMarkup, urlMarkupFunction) {
         super._init(text, lineWrap, allowMarkup);
         this.markupFunction = getDefaultIfInvalid(urlMarkupFunction, null);

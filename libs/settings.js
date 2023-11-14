@@ -1,13 +1,11 @@
-const GLib = imports.gi.GLib;
+import GLib from 'gi://GLib';
 
-const ExtensionUtils = imports.misc.extensionUtils;
-const Extension = ExtensionUtils.getCurrentExtension();
-const Errors = Extension.imports.libs.errors;
-const File = Extension.imports.libs.jsTextFile.JsTextFile;
-const Utils = Extension.imports.libs.utils;
+import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+import * as Errors from './errors.js';
+import { JsTextFile as File } from './jsTextFile.js';
+import * as Utils from './utils.js';
 
-/* exported Settings */
-var Settings = class {
+export class Settings {
     constructor(params) {
         const parameters = Object.assign({
             settingsFile: undefined,
@@ -467,6 +465,6 @@ var Settings = class {
     _isSetting(name) {
         return ['boolean', 'dictionary', 'integer', 'path', 'shortcut', 'string', 'help'].includes(this.getType(name));
     }
-};
+}
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */

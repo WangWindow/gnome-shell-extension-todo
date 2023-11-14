@@ -1,14 +1,13 @@
-const {Clutter, GObject, St} = imports.gi;
-const PopupMenu = imports.ui.popupMenu;
-const Me = imports.misc.extensionUtils.getCurrentExtension();
-const TodoTxtItem = Me.imports.third_party.jsTodoTxt.jsTodoTxt.TodoTxtItem;
-const Gettext = imports.gettext;
-const _ = Gettext.domain('todotxt').gettext;
+import Clutter from 'gi://Clutter';
+import GObject from 'gi://GObject';
+import St from 'gi://St';
+import {PopupBaseMenuItem} from 'resource:///org/gnome/shell/ui/popupMenu.js';
+import * as TodoTxtItem from './todoMenuItem.js';
+import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
-/* exported NewTaskEntry */
-var NewTaskEntry = GObject.registerClass({
+export const NewTaskEntry = GObject.registerClass({
     GTypeName: 'NewTaskEntry'
-}, class extends PopupMenu.PopupBaseMenuItem {
+}, class extends PopupBaseMenuItem {
     _init(manager, params) {
         super._init(params);
         this.stEntry = new St.Entry({

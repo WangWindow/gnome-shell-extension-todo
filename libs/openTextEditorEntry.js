@@ -1,15 +1,14 @@
-const {Gio, GLib, GObject} = imports.gi;
-const PopupMenu = imports.ui.popupMenu;
-const Gettext = imports.gettext;
-const _ = Gettext.domain('todotxt').gettext;
+import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
+import GObject from 'gi://GObject';
+import {PopupImageMenuItem} from 'resource:///org/gnome/shell/ui/popupMenu.js';
+import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
-const Me = imports.misc.extensionUtils.getCurrentExtension();
-const Message = Me.imports.libs.messageDialog.MessageDialog;
+import * as Message from './messageDialog.js';
 
-/* exported OpenTextEditorEntry */
-var OpenTextEditorEntry = GObject.registerClass({
+export const OpenTextEditorEntry = GObject.registerClass({
     GTypeName: 'OpenTextEditorEntry'
-}, class extends PopupMenu.PopupImageMenuItem {
+}, class extends PopupImageMenuItem {
     _init(data, params) {
         super._init(_("Open todo.txt file in text editor"), 'editor-symbolic', params);
         this.connect('activate', (object, event) => {

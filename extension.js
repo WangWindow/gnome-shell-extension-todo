@@ -6,9 +6,8 @@
 //
 // Licence: GPLv2+
 
-const ExtensionUtils = imports.misc.extensionUtils;
-const Extension = ExtensionUtils.getCurrentExtension();
-const TodoTxtManager = Extension.imports.libs.todoTxtManager;
+import { TodoTxtManager } from './libs/todoTxtManager.js';
+import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 /* exported init */
 function init(ignored_metadata) {

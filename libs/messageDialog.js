@@ -1,15 +1,14 @@
-const Clutter = imports.gi.Clutter;
-const ModalDialog = imports.ui.modalDialog;
-const {St, GObject} = imports.gi;
+import Clutter from 'gi://Clutter';
+import GObject from 'gi://GObject';
+import St from 'gi://St';
+import {ModalDialog} from 'resource:///org/gnome/shell/ui/modalDialog.js';
 
-const Gettext = imports.gettext;
-const _ = Gettext.domain('todotxt').gettext;
+import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
-/* exported MessageDialog */
-var MessageDialog = GObject.registerClass({
+export const MessageDialog = GObject.registerClass({
     GTypeName: 'MessageDialog',
     Signals: { 'opened': {}, 'closed': {} }
-}, class extends ModalDialog.ModalDialog {
+}, class extends ModalDialog {
 
     _init(title, message) {
         super._init({

@@ -1,23 +1,25 @@
-const {Clutter, GObject, St} = imports.gi;
+import Clutter from 'gi://Clutter';
+import GObject from 'gi://GObject';
+import St from 'gi://St';
 
-const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const Formatter = Extension.imports.libs.formatter.Formatter;
-const Shared = Extension.imports.libs.sharedConstants;
-const Utils = Extension.imports.libs.utils;
+import { Formatter } from './formatter.js'
+import * as Shared from './sharedConstants.js';
+import * as Utils from './utils.js'
 
-const Parser = Extension.imports.third_party.js_expression_eval.parser.Parser;
+import * as Parser from '../third_party/js_expression_eval/parser.js'
 
-/* exported TodoTopBar */
-var TodoTopBar = GObject.registerClass({
+import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
+
+export const TodoTopBar = GObject.registerClass({
     GTypeName: 'TodoTopBar'
 }, class extends St.BoxLayout {
-    _init(params) {
+    constructor(params) {
+        super({
+            style_class: 'panel-status-menu-box'
+        });
         this.buttonText = null;
         this.icon = null;
         this.formatter = null;
-        super._init({
-            style_class: 'panel-status-menu-box'
-        });
 
         const parameters = Object.assign({
             initialText: '…',
@@ -242,4 +244,5 @@ var TodoTopBar = GObject.registerClass({
         this.update();
     }
 });
+
 /* vi: set expandtab tabstop=4 shiftwidth=4: */

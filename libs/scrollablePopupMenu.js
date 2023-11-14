@@ -1,8 +1,9 @@
-const { Gtk, St } = imports.gi;
-const PopupMenu = imports.ui.popupMenu;
+import Gtk from 'gi://Gtk';
+import St from 'gi://St';
+import {PopupMenu, PopupMenuBase, PopupSeparatorMenuItem, PopupSubMenuMenuItem} from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 /* exported ScrollablePopupMenu */
-var ScrollablePopupMenu = class extends PopupMenu.PopupMenu {
+export class ScrollablePopupMenu extends PopupMenu {
     constructor(sourceActor, arrowAlignment, arrowSide, logger) {
         super(sourceActor, arrowAlignment, arrowSide);
         this._topSection = null;
@@ -112,7 +113,7 @@ var ScrollablePopupMenu = class extends PopupMenu.PopupMenu {
         const bottomHasVisibleChildren = this._sectionHasVisibleChildren('bottom');
         const topHasVisibleChildren = this._sectionHasVisibleChildren('top');
         return !bottomHasVisibleChildren && !topHasVisibleChildren &&
-            PopupMenu.PopupMenuBase.prototype.isEmpty.call(this);
+            PopupMenuBase.prototype.isEmpty.call(this);
     }
 
     _addSectionDelimiter(name) {
@@ -120,7 +121,7 @@ var ScrollablePopupMenu = class extends PopupMenu.PopupMenu {
             this._logger.error(`Tried to add delimiter to invalid section ${name}`);
             return;
         }
-        this[this._getSectionName(name)].add((new PopupMenu.PopupSeparatorMenuItem()));
+        this[this._getSectionName(name)].add((new PopupSeparatorMenuItem()));
     }
 
     addToSection(section, actor) {
@@ -176,7 +177,7 @@ var ScrollablePopupMenu = class extends PopupMenu.PopupMenu {
 
     addMenuItem(menuItem, position) {
         super.addMenuItem(menuItem, position);
-        if (menuItem instanceof PopupMenu.PopupSubMenuMenuItem) {
+        if (menuItem instanceof PopupSubMenuMenuItem) {
             const menu = menuItem.menu;
             menu.connect('open-state-changed', (item, open) => {
                 if (open === true) {
@@ -209,6 +210,6 @@ var ScrollablePopupMenu = class extends PopupMenu.PopupMenu {
             });
         }
     }
-};
+}
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
