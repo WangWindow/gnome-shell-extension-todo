@@ -145,7 +145,6 @@ export class PriorityMarkupType extends SettingsType {
         this.prioritiesMarkup = params.settings.get(params.setting);
         for (const markup in this.prioritiesMarkup) {
             if (Object.prototype.hasOwnProperty.call(this.prioritiesMarkup, markup)) {
-                log(this.prioritiesMarkup[markup].changeColor);
                 this._addPriorityToModel({
                     model: this.model,
                     priority: markup,
