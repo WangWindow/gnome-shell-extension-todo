@@ -247,10 +247,10 @@ const TodoTxtButton = GObject.registerClass({
     _loadExtensions() {
         this.enabledExtensions = [];
         if (this.hiddenExtension) {
-            this.enabledExtensions.push(new JsTodoExtensions.HiddenExtension());
+            this.enabledExtensions.push(new window.HiddenExtension());
         }
         if (this.dueDateExtension) {
-            this.enabledExtensions.push(new JsTodoExtensions.DueExtension());
+            this.enabledExtensions.push(new window.DueExtension());
         }
     }
 
@@ -405,7 +405,7 @@ const TodoTxtButton = GObject.registerClass({
         for (let i = 0; i < lines.length; i++) {
             if (lines[i] !== '' && lines[i] !== '\n') {
                 try {
-                    const task = new JsTodo.TodoTxtItem(lines[i], this.enabledExtensions);
+                    const task = new window.TodoTxtItem(lines[i], this.enabledExtensions);
                     this.decorator.addLoggingToNamespace(task);
                     this.tasks.push(task);
                 } catch (exception) {
@@ -771,7 +771,7 @@ const TodoTxtButton = GObject.registerClass({
     }
 
     completeTask(task) {
-        const doneTask = new JsTodo.TodoTxtItem(task.toString(), this.enabledExtensions);
+        const doneTask = new window.TodoTxtItem(task.toString(), this.enabledExtensions);
         this.decorator.addLoggingToNamespace(doneTask);
         doneTask.complete = true;
         doneTask.completed = new Date();
@@ -844,7 +844,7 @@ const TodoTxtButton = GObject.registerClass({
     }
 
     modifyTaskPriority(task, higher) {
-        const newTask = new JsTodo.TodoTxtItem(task.toString(), this.enabledExtensions);
+        const newTask = new window.TodoTxtItem(task.toString(), this.enabledExtensions);
         this.decorator.addLoggingToNamespace(newTask);
         this.logger.debug(`Modify${task.toString()}, higher:${higher}`);
         newTask.priority = this._traverseChars(task.priority, higher);
