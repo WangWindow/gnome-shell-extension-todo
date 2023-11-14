@@ -20,6 +20,7 @@ export const PriorityMarkupSetting = GObject.registerClass({
     GTypeName: 'PriorityMarkupSetting'
 }, class PriorityMarkupSetting extends GObject.Object {
     _init(logger) {
+        // eslint-disable-next-line no-restricted-syntax
         super._init();
         this._priority = '';
         this._styleColor = false;
@@ -102,7 +103,7 @@ export class PriorityMarkupType extends SettingsType {
 
     _buildToggleColumn(params) {
         const factory = new Gtk.SignalListItemFactory();
-        factory.connect('setup', (ignored_factory, item) => {
+        factory.connect('setup', (_factory, item) => {
             const box = new Gtk.Box();
             const MARGIN = 5;
             const toggle = new Gtk.Switch({
@@ -117,7 +118,7 @@ export class PriorityMarkupType extends SettingsType {
             item.set_child(box);
         });
 
-        factory.connect('bind', (factory, listItem) => {
+        factory.connect('bind', (_factory, listItem) => {
             const toggle = listItem.get_child().get_first_child();
             const item = listItem.get_item();
             toggle.active = item[params.attribute];
@@ -133,7 +134,7 @@ export class PriorityMarkupType extends SettingsType {
             });
         });
 
-        factory.connect('unbind', (factory, item) => {
+        factory.connect('unbind', (_factory, item) => {
             item.get_child().get_first_child().disconnect('notify::active', this._connections[item]);
         });
 
@@ -180,11 +181,11 @@ export class PriorityMarkupType extends SettingsType {
 
     _updatePriorityStyling(params) {
         if (params.priority === null) {
-            log('Priority can not be null');
+            this.logger.error('Priority can not be null');
             return false;
         }
-        var currentValue = this.prioritiesMarkup[params.priority];
-        if (typeof currentValue == 'undefined') {
+        let currentValue = this.prioritiesMarkup[params.priority];
+        if (typeof currentValue === 'undefined') {
             // create new tuple with default values
             this.prioritiesMarkup[params.priority] = new Markup();
             currentValue = this.prioritiesMarkup[params.priority];
@@ -203,7 +204,7 @@ export class PriorityMarkupType extends SettingsType {
         if (params.italic !== null) {
             currentValue.italic = params.italic;
         }
-        if (params.replace_prio != params.priority) {
+        if (params.replace_prio !== params.priority) {
             if ((params.replace_prio !== null) && (params.replace_prio !== undefined)) {
                 delete this.prioritiesMarkup[params.replace_prio];
             }
@@ -256,8 +257,8 @@ export class PriorityMarkupType extends SettingsType {
             transient_for: parent
         });
         dialog.add_response('ok', _("Ok"));
-        dialog.connect('response', (dialog, ignored_response) => {
-            dialog.destroy();
+        dialog.connect('response', (dialog_object, _response) => {
+            dialog_object.destroy();
         });
         dialog.show();
     }
@@ -310,13 +311,13 @@ export class PriorityMarkupType extends SettingsType {
 
         const PRIO_LENGTH = 1;
 
-        var prioFactory = new Gtk.SignalListItemFactory();
-        prioFactory.connect('setup', (factory, item) => {
+        let prioFactory = new Gtk.SignalListItemFactory();
+        prioFactory.connect('setup', (_factory, item) => {
             const entry = new Gtk.Entry();
             entry.set_max_length(PRIO_LENGTH);
             item.set_child(entry);
         });
-        prioFactory.connect('bind', (factory, item) => {
+        prioFactory.connect('bind', (_factory, item) => {
             const entry = item.get_child();
             item.get_child().get_buffer().set_text(item.get_item().priority, PRIO_LENGTH);
             this._connections[item] = entry.get_buffer().connect('inserted-text',
@@ -352,7 +353,7 @@ export class PriorityMarkupType extends SettingsType {
             settings: params.settings,
             prefsWindow: params.prefsWindow
         });
-        var colorFactory = new Gtk.SignalListItemFactory();
+        let colorFactory = new Gtk.SignalListItemFactory();
         colorFactory.connect('setup', (factory, item) => {
             item.set_child(new Gtk.ColorButton({ modal: true }));
         });
@@ -430,9 +431,9 @@ export class PriorityMarkupType extends SettingsType {
                 }
                 dialog.set_response_enabled('add', false);
             });
-            dialog.connect('response', (dialog, response) => {
-                const priority = dialog['extra-child'].get_text();
-                if ((response == 'add') && (priority !== '')) {
+            dialog.connect('response', (dialog_object, response) => {
+                const priority = dialog_object['extra-child'].get_text();
+                if ((response === 'add') && (priority !== '')) {
                     const valid = this._validateModel(priority);
                     if (valid[RESULT]) {
                         const item = new PriorityMarkupSetting();

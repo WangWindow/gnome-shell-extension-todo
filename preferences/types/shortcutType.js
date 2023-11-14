@@ -21,7 +21,7 @@ export class ShortcutType extends SettingsType {
             return;
         }
         accelerator_label.set_text(params.settings.get(params.setting));
-        params.widget.connect('activated', (ignored_object) => {
+        params.widget.connect('activated', (_object) => {
             this._selectShortcut(params.setting, params.settings, accelerator_label, params.builder, params.logger);
         });
     }
@@ -47,7 +47,7 @@ export class ShortcutType extends SettingsType {
             return;
         }
         accelerator_label.set_text(settings.get(shortcut));
-        controller.connect('key-pressed', (widget, keyval, keycode, state) => {
+        controller.connect('key-pressed', (_widget, keyval, keycode, state) => {
             let mask = state & Gtk.accelerator_get_default_mod_mask();
             mask &= ~Gdk.ModifierType.LOCK_MASK;
 

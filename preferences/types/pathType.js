@@ -46,7 +46,7 @@ export class PathType extends SettingsType {
         return null;
     }
 
-    get_value_from_widget(ignored_object) {
+    get_value_from_widget(_object) {
         return null;
     }
 

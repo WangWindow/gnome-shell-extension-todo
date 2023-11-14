@@ -15,18 +15,18 @@ export class SettingsType {
         return null;
     }
 
-    get_value_from_widget(ignored_object) {
+    get_value_from_widget(_object) {
         return null;
     }
 
-    update_widget(ignored_widget, ignored_setting_value) {
+    update_widget(_widget, _setting_value) {
     }
 
-    validate(ignored_setting, ignored_setting_data) {
+    validate(_setting, _setting_data) {
         return [true, ''];
     }
 
-    extra(ignored_params) {
+    extra(_params) {
     }
 
     additional_templates() {
@@ -36,32 +36,32 @@ export class SettingsType {
 
 export function getType(data) {
     if (Utils.isChildValid(data, 'widget')) {
-        if (data['widget'] == 'spin') {
+        if (data['widget'] === 'spin') {
             return new Types.spinType.SpinType();
         }
-        if (data['widget'] == 'color') {
+        if (data['widget'] === 'color') {
             return new Types.colorType.ColorType();
         }
-        if (data['widget'] == 'priorityMarkup') {
+        if (data['widget'] === 'priorityMarkup') {
             return new Types.priorityMarkupType.PriorityMarkupType();
         }
     }
-    if (data['type'] == 'boolean') {
+    if (data['type'] === 'boolean') {
         return new Types.booleanType.BooleanType();
     }
-    if (data['type'] == 'integer') {
+    if (data['type'] === 'integer') {
         return new Types.integerType.IntegerType();
     }
-    if (data['type'] == 'string') {
+    if (data['type'] === 'string') {
         return new Types.stringType.StringType();
     }
-    if (data['type'] == 'path') {
+    if (data['type'] === 'path') {
         return new Types.pathType.PathType();
     }
-    if (data['type'] == 'help') {
+    if (data['type'] === 'help') {
         return new Types.helpType.HelpType();
     }
-    if (data['type'] == 'shortcut') {
+    if (data['type'] === 'shortcut') {
         return new Types.shortcutType.ShortcutType();
     }
     return null;

@@ -68,12 +68,12 @@ export class Prefs {
         for (const checkSetting in sensitivityArray) {
             if (Object.prototype.hasOwnProperty.call(sensitivityArray, checkSetting)) {
                 let checkSettingArray = sensitivityArray[checkSetting];
-                if (this.settings.getType(checkSetting) == 'integer') {
+                if (this.settings.getType(checkSetting) === 'integer') {
                     checkSettingArray = this._convertOptionArrayToIndexedArray(sensitivityArray[
                         checkSetting]);
                 }
                 const currentCheckSettingValue = this.settings.get(checkSetting);
-                if (typeof checkSettingArray[currentCheckSettingValue] != 'undefined') {
+                if (typeof checkSettingArray[currentCheckSettingValue] !== 'undefined') {
                     return checkSettingArray[currentCheckSettingValue];
                 }
             }
@@ -104,7 +104,7 @@ export class Prefs {
         let counter = 0;
         for (const option in indexedOptions) {
             if (Object.prototype.hasOwnProperty.call(indexedOptions, option)) {
-                if (counter == value) {
+                if (counter === value) {
                     return parseInt(option);
                 }
                 counter++;
@@ -128,7 +128,7 @@ export class Prefs {
         let counter = 0;
         for (const option in indexedOptions) {
             if (Object.prototype.hasOwnProperty.call(indexedOptions, option)) {
-                if (option == value) {
+                if (option === value) {
                     return counter;
                 }
                 counter++;

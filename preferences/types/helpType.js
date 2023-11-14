@@ -16,7 +16,7 @@ export class HelpType extends SettingsType {
         return null;
     }
 
-    get_value_from_widget(ignored_object) {
+    get_value_from_widget(_object) {
         return null;
     }
 
@@ -28,7 +28,7 @@ export class HelpType extends SettingsType {
     }
 
     extra(params) {
-        params.widget.connect('clicked', (ignored_object) => {
+        params.widget.connect('clicked', (_object) => {
             Gio.AppInfo.launch_default_for_uri_async(params.setting_data['url'], null, null, null);
         });
     }
