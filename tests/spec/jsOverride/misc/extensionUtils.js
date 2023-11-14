@@ -1,7 +1,6 @@
 const Gio = imports.gi.Gio;
 
-/* exported getCurrentExtension */
-function getCurrentExtension() {
+export function getCurrentExtension() {
     const meta = {};
     meta.uuid = 'todo.txt@bart.libert.gmail.com';
     const extension = {};
@@ -22,8 +21,7 @@ function getCurrentExtension() {
     return extension;
 }
 
-/* exported getSettings */
-function getSettings(schema) {
+export function getSettings(schema) {
     const GioSSS = Gio.SettingsSchemaSource;
 
     const schemaDir = getCurrentExtension().dir.get_child('tests/spec/resources/schemas');

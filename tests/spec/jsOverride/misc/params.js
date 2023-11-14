@@ -14,8 +14,7 @@
 //
 // Return value: a new object, containing the merged parameters from
 // @params and @defaults
-/* exported parse */
-function parse(params, defaults, allowExtras) {
+export function parse(params, defaults, allowExtras) {
     const ret = {};
     let prop;
 

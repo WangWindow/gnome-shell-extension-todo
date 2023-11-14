@@ -22,7 +22,7 @@ describe('settings', () => {
     });
 
     afterEach(function() {
-        for (var key in this.settings.getGioSettings().list_keys()) {
+        for (let key in this.settings.getGioSettings().list_keys()) {
             if (Object.prototype.hasOwnProperty.call(this.settings.getGioSettings().list_keys(),key)) {
                 this.settings.getGioSettings().reset(this.settings.getGioSettings().list_keys()[
                     key]);
