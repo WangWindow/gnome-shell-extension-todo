@@ -12,7 +12,7 @@ export class Settings {
             schema: null,
             logger: null
         }, params);
-        if (typeof parameters.logger == 'undefined' || parameters.logger === null) {
+        if (typeof parameters.logger === 'undefined' || parameters.logger === null) {
             this.logger = Utils.getDefaultLogger();
             this.logger.warning('Using default logger instead of injected one');
         } else {
@@ -32,7 +32,7 @@ export class Settings {
         try {
             return JSON.parse(jsonFile.lines.join(''));
         } catch (err) {
-            if (err.name == 'SyntaxError') {
+            if (err.name === 'SyntaxError') {
                 throw new Errors.JsonError(`${settingsFile} is not a valid JSON file`);
             }
             throw err;
@@ -42,7 +42,7 @@ export class Settings {
     _getFlatRecursive(toFlatten, resultDict) {
         for (const element in toFlatten) {
             if (Object.prototype.hasOwnProperty.call(toFlatten, element)) {
-                if (element == 'type') {
+                if (element === 'type') {
                     continue;
                 }
                 if (this._isContainer(toFlatten[element])) {
@@ -90,19 +90,19 @@ export class Settings {
     }
 
     _getFromSchema(setting) {
-        if (this.getType(setting) == 'boolean') {
+        if (this.getType(setting) === 'boolean') {
             return this._settings.get_boolean(setting);
         }
-        if (this.getType(setting) == 'string') {
+        if (this.getType(setting) === 'string') {
             return this._settings.get_string(setting);
         }
-        if (this.getType(setting) == 'path') {
+        if (this.getType(setting) === 'path') {
             return this._translatePath(this._settings.get_string(setting));
         }
-        if (this.getType(setting) == 'integer') {
+        if (this.getType(setting) === 'integer') {
             return this._settings.get_int(setting);
         }
-        if (this.getType(setting) == 'dictionary') {
+        if (this.getType(setting) === 'dictionary') {
             const valueObject = this.getValueObject(setting);
             const value = this._settings.get_value(setting);
             if (valueObject !== null) {
@@ -123,7 +123,7 @@ export class Settings {
             }
             return value.deep_unpack();
         }
-        if (this.getType(setting) == 'shortcut') {
+        if (this.getType(setting) === 'shortcut') {
             const SHORTCUT_LOCATION = 0;
             return this._settings.get_strv(setting)[SHORTCUT_LOCATION];
         }
@@ -143,23 +143,23 @@ export class Settings {
     }
 
     _getTypeBasedDefault(setting) {
-        if (this.getType(setting) == 'boolean') {
+        if (this.getType(setting) === 'boolean') {
             return false;
         }
-        if (this.getType(setting) == 'string') {
+        if (this.getType(setting) === 'string') {
             return '';
         }
-        if (this.getType(setting) == 'path') {
+        if (this.getType(setting) === 'path') {
             return this._translatePath('~');
         }
-        if (this.getType(setting) == 'integer') {
+        if (this.getType(setting) === 'integer') {
             const DEFAULT_INTEGER_SETTING_VALUE = 0;
             return DEFAULT_INTEGER_SETTING_VALUE;
         }
-        if (this.getType(setting) == 'dictionary') {
+        if (this.getType(setting) === 'dictionary') {
             return [];
         }
-        if (this.getType(setting) == 'shortcut') {
+        if (this.getType(setting) === 'shortcut') {
             return '';
         }
         this.logger.error(`Could not return correct value for ${setting}`);
@@ -188,13 +188,13 @@ export class Settings {
     set(setting, value) {
         this.logger.info(`Setting ${this.getType(setting)} ${setting} to ${value}`);
 
-        if (this.getType(setting) == 'boolean') {
+        if (this.getType(setting) === 'boolean') {
             this._settings.set_boolean(setting, value);
             return;
         }
 
-        if (this.getType(setting) == 'string' || this.getType(setting) == 'path') {
-            if (typeof value == 'string') {
+        if (this.getType(setting) === 'string' || this.getType(setting) === 'path') {
+            if (typeof value === 'string') {
                 this._settings.set_string(setting, value);
                 return;
             }
@@ -203,8 +203,8 @@ export class Settings {
 
         }
 
-        if (this.getType(setting) == 'integer') {
-            if (typeof value == 'number') {
+        if (this.getType(setting) === 'integer') {
+            if (typeof value === 'number') {
                 this._settings.set_int(setting, value);
                 return;
             }
@@ -213,7 +213,7 @@ export class Settings {
 
         }
 
-        if (this.getType(setting) == 'dictionary') {
+        if (this.getType(setting) === 'dictionary') {
             let variant = null;
             if (this.getValueObject(setting) !== null) {
                 const keyType = new GLib.VariantType(this.getSignature(setting)).element().key();
@@ -232,7 +232,7 @@ export class Settings {
             return;
         }
 
-        if (this.getType(setting) == 'shortcut') {
+        if (this.getType(setting) === 'shortcut') {
             this._settings.set_strv(setting, [value]);
             return;
         }
@@ -292,13 +292,13 @@ export class Settings {
         const catArr = this._loadedSettings[category];
         for (const key in catArr) {
             if (Object.prototype.hasOwnProperty.call(catArr, key)) {
-                if (key == 'type') {
+                if (key === 'type') {
                     continue;
                 }
                 if (this._isSubcontainer(catArr[key])) {
                     for (const subkey in catArr[key]) {
                         if (Object.prototype.hasOwnProperty.call(catArr[key], subkey)) {
-                            if (subkey == 'type') {
+                            if (subkey === 'type') {
                                 continue;
                             }
                             toReturn.push([subkey, catArr[key][subkey]]);
@@ -322,7 +322,7 @@ export class Settings {
         const toReturn = [];
         for (const key in this._loadedSettings[category][subcontainer]) {
             if (Object.prototype.hasOwnProperty.call(this._loadedSettings[category][subcontainer], key)) {
-                if (key == 'type') {
+                if (key === 'type') {
                     continue;
                 }
                 toReturn.push([key, this._loadedSettings[category][subcontainer][key]]);
@@ -339,7 +339,7 @@ export class Settings {
         }
         const toReturn = [];
         for (const setting in this._flatSettings) {
-            if (this.getType(setting) == type || (anyType && this._isSetting(setting))) {
+            if (this.getType(setting) === type || (anyType && this._isSetting(setting))) {
                 toReturn.push([setting, this._flatSettings[setting]]);
             }
         }
@@ -361,7 +361,7 @@ export class Settings {
         const toReturn = [];
         for (const element in this._loadedSettings[category]) {
             if (Object.prototype.hasOwnProperty.call(this._loadedSettings[category], element)) {
-                if (element == 'type') {
+                if (element === 'type') {
                     continue;
                 }
                 const subElement = this._loadedSettings[category][element];
@@ -401,17 +401,17 @@ export class Settings {
     }
 
     _isContainer(element) {
-        if (Object.prototype.hasOwnProperty.call(element, 'type') && element.type == 'category') {
+        if (Object.prototype.hasOwnProperty.call(element, 'type') && element.type === 'category') {
             return true;
         }
         return this._isSubcontainer(element);
     }
 
     _isSubcontainer(element) {
-        if (Object.prototype.hasOwnProperty.call(element, 'type') && element.type == 'subcategory') {
+        if (Object.prototype.hasOwnProperty.call(element, 'type') && element.type === 'subcategory') {
             return true;
         }
-        if (Object.prototype.hasOwnProperty.call(element, 'type') && element.type == 'subsection') {
+        if (Object.prototype.hasOwnProperty.call(element, 'type') && element.type === 'subsection') {
             return true;
         }
         return false;
@@ -432,7 +432,7 @@ export class Settings {
                     [result, lastCategory, lastSubcontainer] = this._recursiveSearch(needle, haystack[element],
                         lastCategory, lastSubcontainer);
                 }
-                if (element == needle) {
+                if (element === needle) {
                     result = haystack[element];
                 }
                 if (result !== null) {
@@ -455,7 +455,7 @@ export class Settings {
     hasSubcategories(category) {
         const subcontainers = this.getAllSubContainers(category);
         for (const i in subcontainers) {
-            if (this._getSetting(subcontainers[i]).type == 'subcategory') {
+            if (this._getSetting(subcontainers[i]).type === 'subcategory') {
                 return true;
             }
         }

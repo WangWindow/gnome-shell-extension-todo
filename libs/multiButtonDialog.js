@@ -16,6 +16,7 @@ export const MultiButtonDialog = GObject.registerClass({
     Signals: { 'opened': {}, 'closed': {} }
 }, class extends ModalDialog.ModalDialog {
     _init(title, question, buttonMappings) {
+        // eslint-disable-next-line no-restricted-syntax
         super._init({
             styleClass: 'confirm-dialog'
         });

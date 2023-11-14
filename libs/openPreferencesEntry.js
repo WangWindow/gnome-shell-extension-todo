@@ -8,7 +8,7 @@ export const OpenPreferencesEntry = GObject.registerClass({
 }, class extends PopupImageMenuItem {
     _init(_data, params) {
         super._init(_("Open preferences"), 'settings-symbolic', params);
-        this.connect('activate', (ignored_object, ignored_event) => {
+        this.connect('activate', (_object, _event) => {
             ExtensionUtils.openPrefs();
         });
     }

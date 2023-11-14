@@ -154,7 +154,7 @@ export const TodoTopBar = GObject.registerClass({
     _hideIfMatching() {
         this.get_parent().remove_style_class_name('panelButtonHidden');
         this.get_parent().add_style_class_name('panel-button');
-        if (this.hideIfPatternZero == Shared.HIDE_ON_PATTERN_ZERO_NOTHING) {
+        if (this.hideIfPatternZero === Shared.HIDE_ON_PATTERN_ZERO_NOTHING) {
             return;
         }
         try {
@@ -175,7 +175,7 @@ export const TodoTopBar = GObject.registerClass({
         if (this.hideIfPatternZero & Shared.HIDE_ON_PATTERN_ZERO_ICON) {
             this._hideIcon();
         }
-        if (this.hideIfPatternZero == Shared.HIDE_ON_PATTERN_ZERO_BOTH) {
+        if (this.hideIfPatternZero === Shared.HIDE_ON_PATTERN_ZERO_BOTH) {
             this.get_parent().remove_style_class_name('panel-button');
             this.get_parent().add_style_class_name('panelButtonHidden');
         }

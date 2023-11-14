@@ -130,20 +130,20 @@ export class ScrollablePopupMenu extends PopupMenu {
             return;
         }
         if (this[this._getSectionName(section)] === null) {
-            if (section == 'bottom') {
+            if (section === 'bottom') {
                 this._addSectionAfter('bottom', this.scroller);
-            } else if (section == 'top') {
+            } else if (section === 'top') {
                 this._addSectionBefore('top', this.scroller);
             }
         }
         if (!this._sectionHasVisibleChildren(section)) {
             this._addSectionDelimiter(section);
         }
-        if (section == 'bottom') {
+        if (section === 'bottom') {
             this._bottomSection.add(actor);
             return;
         }
-        if (section == 'top') {
+        if (section === 'top') {
             const lastChild = this._topSection.get_last_child();
             this._topSection.insert_child_below(actor, lastChild);
         }
@@ -151,7 +151,7 @@ export class ScrollablePopupMenu extends PopupMenu {
 
 
     _getHeight(preferred, parent_before, parent_after) {
-        if ((preferred < parent_after) && (parent_before != parent_after)) {
+        if ((preferred < parent_after) && (parent_before !== parent_after)) {
             this._logger.debug(`Using preferred height ${preferred}`);
             return preferred;
         }
@@ -173,7 +173,7 @@ export class ScrollablePopupMenu extends PopupMenu {
         return third;
     }
 
-    itemActivated(ignored_animate) { }
+    itemActivated(_animate) { }
 
     addMenuItem(menuItem, position) {
         super.addMenuItem(menuItem, position);
@@ -196,14 +196,14 @@ export class ScrollablePopupMenu extends PopupMenu {
                         parent_preferred_height_before, parent_preferred_height));
                 }
             });
-            menu.itemActivated = function(ignored_animate) { };
-            menu.actor.connect('scroll-event', (ignored_event) => {
+            menu.itemActivated = function(_animate) { };
+            menu.actor.connect('scroll-event', (_event) => {
                 if (!menu.actor.vscrollbar_visible) {
                     // scroll the parent if the child menu has no scrollbar
                     menu.actor.enable_mouse_scrolling = false;
                     return false;
                 }
-                if (menu.actor.enable_mouse_scrolling == false) {
+                if (menu.actor.enable_mouse_scrolling === false) {
                     menu.actor.enable_mouse_scrolling = true;
                 }
                 return false;

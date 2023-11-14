@@ -43,7 +43,7 @@ export class JsTextFile {
         let content = Utils.arrayToString(contents);
         const LAST_CHARACTER = -1;
         const FIRST_CHARACTER = 0;
-        if (content.slice(LAST_CHARACTER) == '\n') {
+        if (content.slice(LAST_CHARACTER) === '\n') {
             content = content.slice(FIRST_CHARACTER, LAST_CHARACTER);
         }
         this._lines = content.split('\n');
@@ -90,7 +90,7 @@ export class JsTextFile {
 
     removeLine(text) {
         const lineNum = this._getLineNum(text);
-        if (lineNum == LINE_NOT_FOUND) {
+        if (lineNum === LINE_NOT_FOUND) {
             return false;
         }
         const NUMBER_OF_LINES_TO_REMOVE = 1;
@@ -115,7 +115,7 @@ export class JsTextFile {
             return false;
         }
         const index = this._getLineNum(oldtext);
-        if (index != LINE_NOT_FOUND) {
+        if (index !== LINE_NOT_FOUND) {
             this._lines[index] = newtext;
             return true;
         }

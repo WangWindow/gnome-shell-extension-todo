@@ -9,6 +9,7 @@ export const NewTaskEntry = GObject.registerClass({
     GTypeName: 'NewTaskEntry'
 }, class extends PopupBaseMenuItem {
     _init(manager, params) {
+        // eslint-disable-next-line no-restricted-syntax
         super._init(params);
         this.stEntry = new St.Entry({
             name: 'newTaskEntry',
@@ -25,7 +26,7 @@ export const NewTaskEntry = GObject.registerClass({
 
         entryNewTask.connect('key-press-event', (origin, event) => {
             const symbol = event.get_key_symbol();
-            if (symbol == Clutter.KEY_Return || symbol == Clutter.KEY_KP_Enter || symbol == Clutter.KEY_ISO_Enter) {
+            if (symbol === Clutter.KEY_Return || symbol === Clutter.KEY_KP_Enter || symbol === Clutter.KEY_ISO_Enter) {
                 const text = origin.get_text();
                 origin.set_text('');
                 if (!manager.keepOpenAfterNew) {

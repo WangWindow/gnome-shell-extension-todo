@@ -11,6 +11,7 @@ export const MessageDialog = GObject.registerClass({
 }, class extends ModalDialog {
 
     _init(title, message) {
+        // eslint-disable-next-line no-restricted-syntax
         super._init({
             styleClass: 'message-dialog'
         });

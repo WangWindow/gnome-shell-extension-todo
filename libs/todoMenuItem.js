@@ -22,6 +22,7 @@ export const TodoMenuItem = GObject.registerClass({
 
     _init(task, settings, actions, params) {
         const valueOrDefault = Utils.getDefaultIfInvalid;
+        // eslint-disable-next-line no-restricted-syntax
         super._init(params);
         this.labelExpanded = false;
         this.buttons = [];
@@ -105,10 +106,10 @@ export const TodoMenuItem = GObject.registerClass({
     }
 
     _convertEllipsizeMode(configEllipsizeMode) {
-        if (configEllipsizeMode == Shared.TASK_ELLIPSIZE_START) {
+        if (configEllipsizeMode === Shared.TASK_ELLIPSIZE_START) {
             return EllipsizeMode.START;
         }
-        if (configEllipsizeMode == Shared.TASK_ELLIPSIZE_MIDDLE) {
+        if (configEllipsizeMode === Shared.TASK_ELLIPSIZE_MIDDLE) {
             return EllipsizeMode.MIDDLE;
         }
         return EllipsizeMode.END;
@@ -131,13 +132,13 @@ export const TodoMenuItem = GObject.registerClass({
     _truncate(expansionMode) {
         this.label.clutter_text.set_ellipsize(this._convertEllipsizeMode(this.ellipsizeMode));
         this.label.set_reactive(true);
-        if (expansionMode == Shared.TASK_EXPAND_SCROLL || expansionMode == Shared.TASK_EXPAND_BOTH) {
-            this.label.connect('scroll-event', (o, e) => {
-                if (e.get_scroll_direction() == Clutter.ScrollDirection.UP) {
+        if (expansionMode === Shared.TASK_EXPAND_SCROLL || expansionMode === Shared.TASK_EXPAND_BOTH) {
+            this.label.connect('scroll-event', (_o, e) => {
+                if (e.get_scroll_direction() === Clutter.ScrollDirection.UP) {
                     this.contractLabel();
                     return;
                 }
-                if (e.get_scroll_direction() == Clutter.ScrollDirection.DOWN) {
+                if (e.get_scroll_direction() === Clutter.ScrollDirection.DOWN) {
                     this.expandLabel();
 
                 }
@@ -191,14 +192,14 @@ export const TodoMenuItem = GObject.registerClass({
             return `<span foreground="${color}"><u>${url}</u></span>`;
         };
         const urlColor = this.settings.get('url-color');
-        if (urlColor == Shared.URL_COLOR_TASK) {
-            markupFunction = (url, ignored_color) => {
+        if (urlColor === Shared.URL_COLOR_TASK) {
+            markupFunction = (url, _color) => {
                 return `<u>${url}</u>`;
             };
         }
-        if (urlColor == Shared.URL_COLOR_CUSTOM) {
+        if (urlColor === Shared.URL_COLOR_CUSTOM) {
             const hexColor = this._RGBAStringtoHexString(this.settings.get('custom-url-color'));
-            markupFunction = (url, ignored_color) => {
+            markupFunction = (url, _color) => {
                 return `<span foreground="${hexColor}"><u>${url}</u></span>`;
             };
         }
@@ -209,7 +210,7 @@ export const TodoMenuItem = GObject.registerClass({
 
     _addButtons() {
         const expansionMode = this.settings.get('long-tasks-expansion-mode');
-        if (expansionMode == Shared.TASK_EXPAND_BUTTON || expansionMode == Shared.TASK_EXPAND_BOTH) {
+        if (expansionMode === Shared.TASK_EXPAND_BUTTON || expansionMode === Shared.TASK_EXPAND_BOTH) {
             this._addExpandButton();
         }
         if (this.settings.get('show-done-or-archive-button')) {
@@ -366,7 +367,7 @@ export const TodoMenuItem = GObject.registerClass({
     }
 
     set active(active) {
-        const activeChanged = active != this.active;
+        const activeChanged = active !== this.active;
         if (activeChanged) {
             this._active = active;
             if (active) {
@@ -441,14 +442,14 @@ export const TodoMenuItem = GObject.registerClass({
             this.exitEditMode();
         });
         this.editTask.connect('secondary-icon-clicked', () => this.exitEditMode());
-        this.editTask.clutter_text.connect('key-press-event', (actor, event) => {
+        this.editTask.clutter_text.connect('key-press-event', (_actor, event) => {
             const symbol = event.get_key_symbol();
-            if (symbol == Clutter.KEY_Return || symbol == Clutter.KEY_KP_Enter || symbol ==
+            if (symbol === Clutter.KEY_Return || symbol === Clutter.KEY_KP_Enter || symbol ===
                 Clutter.KEY_ISO_Enter) {
                 this.taskActions.editAction(oldTask, new JsTodo.TodoTxtItem(this.editTask.get_text()));
                 return Clutter.EVENT_STOP;
             }
-            if (symbol == Clutter.KEY_Escape) {
+            if (symbol === Clutter.KEY_Escape) {
                 this.exitEditMode();
                 return Clutter.EVENT_STOP;
             }

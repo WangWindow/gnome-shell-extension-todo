@@ -143,32 +143,32 @@ const TodoTxtButton = GObject.registerClass({
             return null;
         }
         const actions = {
-            doneAction: (task) => {
+            doneAction: (taskToComplete) => {
                 this.topbar.update({
                     busy: true
                 });
-                this.completeTask(task);
+                this.completeTask(taskToComplete);
             },
-            archiveAction: (task) => {
+            archiveAction: (taskToArchive) => {
                 this.topbar.update({
                     busy: true
                 });
-                this.archiveTask(task);
+                this.archiveTask(taskToArchive);
             },
-            deleteAction: (task) => {
+            deleteAction: (taskToDelete) => {
                 this.topbar.update({
                     busy: true
                 });
-                this.removeTask(task);
+                this.removeTask(taskToDelete);
             },
             editAction: (oldTask, newTask) => {
                 this.modifyTask(oldTask, newTask, true);
             },
-            priorityAction: (task, up) => {
+            priorityAction: (taskToModify, up) => {
                 this.topbar.update({
                     busy: true
                 });
-                this.modifyTaskPriority(task, up);
+                this.modifyTaskPriority(taskToModify, up);
             }
         };
         return new TodoMenuItem(task, this.settings, actions);
@@ -198,7 +198,7 @@ const TodoTxtButton = GObject.registerClass({
         this.showNumberOfGroupElements = this.settings.get('show-number-of-group-elements');
         this.hiddenExtension = this.settings.get('enable-hidden-extension');
         this.keepOpenAfterNew = this.settings.get('keep-open-after-new');
-        this.insertTaskAtTop = (this.settings.get('task-insert-location') == Shared.TASK_INSERT_LOCATION_TOP);
+        this.insertTaskAtTop = (this.settings.get('task-insert-location') === Shared.TASK_INSERT_LOCATION_TOP);
         this.orderByPriority = this.settings.get('order-by-priority');
         this.onlyShowPrioritiesAbove = this.settings.get('only-show-priority-above').trim().toUpperCase();
         this.showDoneTasks = this.settings.get('show-done');
@@ -345,7 +345,7 @@ const TodoTxtButton = GObject.registerClass({
     _createGroupSubMenu(name, tasks) {
         const groupItem = new PopupMenu.PopupSubMenuMenuItem(name);
         groupItem.setActive = (active) => {
-            const activeChanged = active != this.active;
+            const activeChanged = active !== this.active;
             if (activeChanged) {
                 this.active = active;
                 if (active) {
@@ -373,7 +373,7 @@ const TodoTxtButton = GObject.registerClass({
     }
 
     _createTasksMenu() {
-        if (this.groupBy == Shared.NO_GROUPING) {
+        if (this.groupBy === Shared.NO_GROUPING) {
             this._addTasksToMain(this.tasks);
             return;
         }
@@ -382,7 +382,7 @@ const TodoTxtButton = GObject.registerClass({
         for (const group in groupedTasks) {
             if (Object.prototype.hasOwnProperty.call(groupedTasks, group)) {
                 let groupItem = null;
-                if (group == '"__nogroup__"') {
+                if (group === '"__nogroup__"') {
                     if (this.groupUngrouped) {
                         groupItem = this._createGroupSubMenu(_("Ungrouped"), groupedTasks[group]);
                     } else {
@@ -404,7 +404,7 @@ const TodoTxtButton = GObject.registerClass({
     _createTasksFromFile(lines) {
         this.tasks.length = 0;
         for (let i = 0; i < lines.length; i++) {
-            if (lines[i] !== '' && lines[i] != '\n') {
+            if (lines[i] !== '' && lines[i] !== '\n') {
                 try {
                     const task = new JsTodo.TodoTxtItem(lines[i], this.enabledExtensions);
                     this.decorator.addLoggingToNamespace(task);
@@ -425,7 +425,7 @@ const TodoTxtButton = GObject.registerClass({
         for (const group in groups) {
             if (Object.prototype.hasOwnProperty.call(groups, group)) {
                 const groupName = `"${groups[group]}"`;
-                if (typeof groupedTasks[groupName] == 'undefined') {
+                if (typeof groupedTasks[groupName] === 'undefined') {
                     groupedTasks[groupName] = [task];
                 } else {
                     groupedTasks[groupName].push(task);
@@ -657,31 +657,31 @@ const TodoTxtButton = GObject.registerClass({
         }
     }
 
-    onParamChanged(self, key) {
+    onParamChanged(_self, key) {
         this.logger.debug(`${key} has changed to ${this.settings.get(key)}`);
-        if (key == 'auto-archive') {
+        if (key === 'auto-archive') {
             this.autoarchive = this.settings.get('auto-archive');
             return;
         }
-        if (key == 'donetxt-location') {
+        if (key === 'donetxt-location') {
             this.donefile = this.settings.get('donetxt-location');
             this._refresh();
             return;
         }
-        if (key == 'debug-level') {
+        if (key === 'debug-level') {
             this.debugLevel = this.settings.get('debug-level');
             this.logger.level = this.debugLevel;
             return;
         }
-        if (key == 'add-creation-date') {
+        if (key === 'add-creation-date') {
             this.addCreationDate = this.settings.get('add-creation-date');
             return;
         }
-        if (key == 'priority-on-done') {
+        if (key === 'priority-on-done') {
             this.priorityOnDone = this.settings.get('priority-on-done');
             return;
         }
-        if (key == 'keep-open-after-new') {
+        if (key === 'keep-open-after-new') {
             this.keepOpenAfterNew = this.settings.get('keep-open-after-new');
             return;
         }
@@ -692,7 +692,7 @@ const TodoTxtButton = GObject.registerClass({
     _addKeyBinding(key, keyFunction) {
         if (Main.wm.addKeybinding) {
             let mode = Shell.ActionMode;
-            if (typeof mode == 'undefined') {
+            if (typeof mode === 'undefined') {
                 mode = Shell.KeyBindingMode;
             }
             Main.wm.addKeybinding(key, this.settings.getGioSettings(), Meta.KeyBindingFlags.NONE,
@@ -725,7 +725,7 @@ const TodoTxtButton = GObject.registerClass({
 
     removeTask(task) {
         const index = this.tasks.indexOf(task);
-        if (index == -1) { // eslint-disable-line no-magic-numbers
+        if (index === -1) { // eslint-disable-line no-magic-numbers
             this.logger.debug('Task not found');
             return false;
         }
@@ -748,7 +748,7 @@ const TodoTxtButton = GObject.registerClass({
 
     modifyTask(oldTask, newTask, save) {
         const index = this.tasks.indexOf(oldTask);
-        if (index == -1) { // eslint-disable-line no-magic-numbers
+        if (index === -1) { // eslint-disable-line no-magic-numbers
             this.logger.debug('Task not found');
             return false;
         }
@@ -760,11 +760,11 @@ const TodoTxtButton = GObject.registerClass({
     }
 
     _modifyTaskPriorityOnComplete(task) {
-        if (this.priorityOnDone == Shared.TASK_DONE_PRIORITY_REMOVE) {
+        if (this.priorityOnDone === Shared.TASK_DONE_PRIORITY_REMOVE) {
             task.priority = null;
             return;
         }
-        if (this.priorityOnDone == Shared.TASK_DONE_PRIORITY_KEEP_PRI) {
+        if (this.priorityOnDone === Shared.TASK_DONE_PRIORITY_KEEP_PRI) {
             task.text += ` pri:${task.priority}`;
             task.priority = null;
 
@@ -808,8 +808,8 @@ const TodoTxtButton = GObject.registerClass({
         } catch (exception) {
             const title = _("Error writing file");
             let message = null;
-            if (exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_PERMISSION_ERROR ||
-                exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_ERROR) {
+            if (exception.type === Errors.TodoTxtErrorTypes.FILE_WRITE_PERMISSION_ERROR ||
+                exception.type === Errors.TodoTxtErrorTypes.FILE_WRITE_ERROR) {
                 message = new Message(title, exception.message);
             } else if (exception instanceof Errors.IoError) {
                 this._createNoFileMenu('done.txt');
@@ -826,17 +826,17 @@ const TodoTxtButton = GObject.registerClass({
     _traverseChars(char, prev) {
         const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
         /* eslint-disable no-magic-numbers */
-        if (char == chars.charAt(0) && prev) {
+        if (char === chars.charAt(0) && prev) {
             return chars.charAt(chars.length - 1);
         }
-        if (char == chars.charAt(chars.length - 1) && !prev) {
+        if (char === chars.charAt(chars.length - 1) && !prev) {
             return chars.charAt(0);
         }
-        if ((typeof char == 'undefined' || char === null) && prev) {
+        if ((typeof char === 'undefined' || char === null) && prev) {
             this.logger.debug(`undefined char, returning ${chars.charAt(0)}`);
             return chars.charAt(0);
         }
-        if ((typeof char == 'undefined' || char === null) && !prev) {
+        if ((typeof char === 'undefined' || char === null) && !prev) {
             this.logger.debug(`undefined char, returning ${chars.charAt(chars.length - 1)}`);
             return chars.charAt(chars.length - 1);
         }
@@ -865,8 +865,8 @@ const TodoTxtButton = GObject.registerClass({
         } catch (exception) {
             const title = _("Error writing file");
             let message = null;
-            if (exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_PERMISSION_ERROR ||
-                exception.type == Errors.TodoTxtErrorTypes.FILE_WRITE_ERROR) {
+            if (exception.type === Errors.TodoTxtErrorTypes.FILE_WRITE_PERMISSION_ERROR ||
+                exception.type === Errors.TodoTxtErrorTypes.FILE_WRITE_ERROR) {
                 message = new Message(title, exception.message);
             } else {
                 message = new Message(title, _("Unknown error during file write: %(error)").replace(
