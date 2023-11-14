@@ -1,6 +1,9 @@
 env:
   es2021: true
-extends: 'eslint:recommended'
+  jasmine: true
+extends:
+  - 'eslint:recommended'
+  - 'plugin:jasmine/recommended'
 rules:
   # See: https://eslint.org/docs/latest/rules/#possible-problems
   array-callback-return: error
