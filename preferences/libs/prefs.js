@@ -3,7 +3,7 @@ const { Gtk } = imports.gi;
 const ExtensionUtils = imports.misc.extensionUtils;
 const Extension = ExtensionUtils.getCurrentExtension();
 const Settings = Extension.imports.libs.settings.Settings;
-import * as Shared from './libs/sharedConstants.js';
+import * as Shared from '../../libs/sharedConstants.js';
 const Utils = Extension.imports.libs.utils;
 
 const Preferences = Extension.imports.preferences;
