@@ -3,7 +3,7 @@
 	url = https://gitlab.com/todo.txt-gnome-shell-extension/gnome-shell-logdecorator.git
 [submodule "third_party/jsTodoTxt"]
 	path = third_party/jsTodoTxt
-	url = https://github.com/jmhobbs/jsTodoTxt.git
+	url = https://github.com/bartlibert/jsTodoTxt.git
 [submodule "third_party/js_expression_eval"]
 	path = third_party/js_expression_eval
 	url = https://github.com/silentmatt/js-expression-eval.git
