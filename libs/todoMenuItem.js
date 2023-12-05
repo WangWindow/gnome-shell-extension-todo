@@ -57,7 +57,7 @@ export const TodoMenuItem = GObject.registerClass({
         }
 
         this.label.add_style_class_name('todo-txt-task-label');
-        this.grabHelper = new GrabHelper.GrabHelper(this);
+        this.grabHelper = new GrabHelper(this);
         this.connect('destroy', this._onDestroy.bind(this));
     }
 
