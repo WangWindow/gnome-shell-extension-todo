@@ -33,8 +33,8 @@ import { TodoTopBar as TopBar } from './topBar.js';
 import * as Utils from './utils.js';
 
 import { LogDecorator as Decorator } from '../third_party/logDecorator/logDecorator.js';
-import '../third_party/jsTodoTxt/jsTodoTxt.js';
-import '../third_party/jsTodoTxt/jsTodoExtensions.js';
+import { TodoTxtItem } from '../third_party/jsTodoTxt/jsTodoTxt.js';
+import { DueExtension, HiddenExtension } from '../third_party/jsTodoTxt/jsTodoExtensions.js';
 
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
@@ -247,10 +247,10 @@ const TodoTxtButton = GObject.registerClass({
     _loadExtensions() {
         this.enabledExtensions = [];
         if (this.hiddenExtension) {
-            this.enabledExtensions.push(new window.HiddenExtension());
+            this.enabledExtensions.push(new HiddenExtension());
         }
         if (this.dueDateExtension) {
-            this.enabledExtensions.push(new window.DueExtension());
+            this.enabledExtensions.push(new DueExtension());
         }
     }
 
@@ -405,7 +405,7 @@ const TodoTxtButton = GObject.registerClass({
         for (let i = 0; i < lines.length; i++) {
             if (lines[i] !== '' && lines[i] !== '\n') {
                 try {
-                    const task = new window.TodoTxtItem(lines[i], this.enabledExtensions);
+                    const task = new TodoTxtItem(lines[i], this.enabledExtensions);
                     this.decorator.addLoggingToNamespace(task);
                     this.tasks.push(task);
                 } catch (exception) {
@@ -771,7 +771,7 @@ const TodoTxtButton = GObject.registerClass({
     }
 
     completeTask(task) {
-        const doneTask = new window.TodoTxtItem(task.toString(), this.enabledExtensions);
+        const doneTask = new TodoTxtItem(task.toString(), this.enabledExtensions);
         this.decorator.addLoggingToNamespace(doneTask);
         doneTask.complete = true;
         doneTask.completed = new Date();
@@ -844,7 +844,7 @@ const TodoTxtButton = GObject.registerClass({
     }
 
     modifyTaskPriority(task, higher) {
-        const newTask = new window.TodoTxtItem(task.toString(), this.enabledExtensions);
+        const newTask = new TodoTxtItem(task.toString(), this.enabledExtensions);
         this.decorator.addLoggingToNamespace(newTask);
         this.logger.debug(`Modify${task.toString()}, higher:${higher}`);
         newTask.priority = this._traverseChars(task.priority, higher);
