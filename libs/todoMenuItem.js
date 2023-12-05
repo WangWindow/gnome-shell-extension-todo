@@ -160,7 +160,7 @@ export const TodoMenuItem = GObject.registerClass({
     _addLabel(labelSource) {
         const label = new St.Label({
             text: '',
-            x_align: St.Align.END
+            x_align: Clutter.ActorAlign.END
         });
         if (Utils.isValid(this.task[labelSource])) {
             label.set_text(this._getLabelText(this.task[labelSource]));
@@ -313,7 +313,7 @@ export const TodoMenuItem = GObject.registerClass({
                 gicon,
                 y_expand: false
             }),
-            y_align: St.Align.START,
+            y_align: Clutter.ActorAlign.START,
             reactive: true,
             can_focus: true,
             track_hover: true,
