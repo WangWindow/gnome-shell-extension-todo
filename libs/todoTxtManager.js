@@ -28,7 +28,7 @@ import * as OpenTextEditorEntry from './openTextEditorEntry.js';
 import { ScrollablePopupMenu } from './scrollablePopupMenu.js';
 import { Settings } from './settings.js';
 import * as Shared from './sharedConstants.js';
-import * as TodoMenuItem from './todoMenuItem.js';
+import { TodoMenuItem } from './todoMenuItem.js';
 import { TodoTopBar as TopBar } from './topBar.js';
 import * as Utils from './utils.js';
 
