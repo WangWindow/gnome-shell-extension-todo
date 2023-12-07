@@ -146,7 +146,7 @@ export class Prefs {
                 continue;
             }
             for (const template of type.additional_templates()) {
-                this.builder.add_from_file(template);
+                this.builder.add_from_file(`${this.extensionPath}/${template}`);
             }
 
             if (type.get_signal() !== null) {

@@ -26,7 +26,7 @@ export class ShortcutType extends SettingsType {
     }
 
     additional_templates() {
-        return [`${Extension.path}/preferences/ui/shortcutEditor.xml`];
+        return ['preferences/ui/shortcutEditor.xml'];
     }
 
     _selectShortcut(shortcut, settings, label, builder, logger) {
