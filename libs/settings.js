@@ -1,6 +1,7 @@
 import GLib from 'gi://GLib';
 
 import * as Errors from './errors.js';
+import { Markup } from  './markup.js';
 import { JsTextFile as File } from './jsTextFile.js';
 import * as Utils from './utils.js';
 
@@ -106,17 +107,14 @@ export class Settings {
             const valueObject = this.getValueObject(setting);
             const value = this._settings.get_value(setting);
             if (valueObject !== null) {
-                const dictionary = value.unpack();
-                const valueArray = valueObject.split('.');
-                let ctr = Extension.imports.libs;
-                for (const element in valueArray) {
-                    if (Object.prototype.hasOwnProperty.call(valueArray, element)) {
-                        ctr = ctr[valueArray[element]];
-                    }
+                if (valueObject !== 'markup.Markup') {
+                    this.logger.error(`${valueObject} is not a supported dictionary`);
+                    return {}
                 }
+                const dictionary = value.unpack();
                 for (const key in dictionary) {
                     if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
-                        dictionary[key] = new ctr(dictionary[key]);
+                        dictionary[key] = new Markup(dictionary[key]);
                     }
                 }
                 return dictionary;
