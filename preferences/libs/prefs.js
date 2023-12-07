@@ -130,7 +130,7 @@ export class Prefs {
 
     _connectSettings(window) {
         for (const [setting, data] of this.settings.getAll()) {
-            const type = Preferences.types.settingsType.getType(data);
+            const type = getSettingsType(data);
             if (type === null) {
                 this.logger.error(`No type for ${setting}`);
                 continue;

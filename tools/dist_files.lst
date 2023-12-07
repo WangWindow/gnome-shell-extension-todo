@@ -57,6 +57,7 @@ preferences/types
 preferences/types/booleanType.js
 preferences/types/colorType.js
 preferences/types/helpType.js
+preferences/types/helpers.js
 preferences/types/integerType.js
 preferences/types/pathType.js
 preferences/types/priorityMarkupType.js
