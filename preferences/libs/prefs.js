@@ -1,12 +1,9 @@
-const { Gtk } = imports.gi;
+import Gtk from 'gi://Gtk';
 
-const ExtensionUtils = imports.misc.extensionUtils;
-const Extension = ExtensionUtils.getCurrentExtension();
-const Settings = Extension.imports.libs.settings.Settings;
+import { Settings } from '../../libs/settings.js';
 import * as Shared from '../../libs/sharedConstants.js';
-const Utils = Extension.imports.libs.utils;
-
-const Preferences = Extension.imports.preferences;
+import * as Utils from '../../libs/utils.js';
+import { getType as getSettingsType } from '../types/helpers.js'
 
 export class Prefs {
     constructor(params, prefsWindow) {

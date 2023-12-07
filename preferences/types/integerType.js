@@ -1,5 +1,4 @@
-const ExtensionUtils = imports.misc.extensionUtils;
-const SettingsType = ExtensionUtils.getCurrentExtension().imports.preferences.types.settingsType.SettingsType;
+import { SettingsType } from './settingsType.js'
 
 export class IntegerType extends SettingsType {
     get_widget() {

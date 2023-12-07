@@ -1,9 +1,8 @@
-const { Gtk, Gdk } = imports.gi;
+import Gtk from 'gi://Gtk';
+import Gdk from 'gi://Gdk';
 
-const ExtensionUtils = imports.misc.extensionUtils;
-const Extension = ExtensionUtils.getCurrentExtension();
-const SettingsType = Extension.imports.preferences.types.settingsType.SettingsType;
-const Utils = Extension.imports.libs.utils;
+import { SettingsType } from './settingsType.js';
+import * as Utils from '../../libs/utils.js';
 
 export class ShortcutType extends SettingsType {
     get_widget() {

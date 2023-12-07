@@ -1,9 +1,7 @@
-const { Gtk } = imports.gi;
-const Gettext = imports.gettext.domain('todotxt');
-const _ = Gettext.gettext;
+import Gtk from 'gi://Gtk';
+import {gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-const ExtensionUtils = imports.misc.extensionUtils;
-const SettingsType = ExtensionUtils.getCurrentExtension().imports.preferences.types.settingsType.SettingsType;
+import { SettingsType } from './settingsType.js'
 
 export class PathType extends SettingsType {
     _selectPath(entryTarget, title, setting, settings, prefsWindow) {

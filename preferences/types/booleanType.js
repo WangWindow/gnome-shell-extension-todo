@@ -1,6 +1,6 @@
 import { SettingsType } from './settingsType.js';
 
-export default class BooleanType extends SettingsType {
+export class BooleanType extends SettingsType {
     get_widget() {
         return 'switch';
     }

@@ -1,13 +1,14 @@
-const { Adw, Gdk, Gio, GObject, Gtk } = imports.gi;
+import Adw from 'gi://Adw';
+import Gdk from 'gi://Gdk';
+import Gio from 'gi://Gio';
+import GObject from 'gi://GObject';
+import Gtk from 'gi://Gtk';
 
-const ExtensionUtils = imports.misc.extensionUtils;
-const Extension = ExtensionUtils.getCurrentExtension();
-const Markup = Extension.imports.libs.markup.Markup;
-const SettingsType = Extension.imports.preferences.types.settingsType.SettingsType;
-const Utils = Extension.imports.libs.utils;
+import { Markup } from '../../libs/markup.js';
+import { SettingsType } from './settingsType.js'
+import * as Utils from '../../libs/utils.js'
 
-const Gettext = imports.gettext.domain('todotxt');
-const _ = Gettext.gettext;
+import {gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 const ATTR_CHANGE_COLOR = 'colorStyling';
 const ATTR_BOLD = 'bold';

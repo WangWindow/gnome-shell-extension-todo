@@ -1,7 +1,5 @@
-const { Gdk } = imports.gi;
-
-const ExtensionUtils = imports.misc.extensionUtils;
-const SettingsType = ExtensionUtils.getCurrentExtension().imports.preferences.types.settingsType.SettingsType;
+import Gdk from  'gi://Gdk';
+import { SettingsType } from './settingsType.js'
 
 export class ColorType extends SettingsType {
     get_widget() {
