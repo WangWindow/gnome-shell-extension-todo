@@ -1,5 +1,9 @@
 # Changelog
 
+# v41
+* Gnome 45 compatibility (huge effort, please don't break things like this anymore Gnome!)
+* Updated translations
+
 # v40
 * Add Czech translation
 * Gnome 44 compatibility (thanks Pedro Sader Azevedo)
