@@ -19,14 +19,6 @@ const TodoTxtError = class extends Error {
     }
 };
 
-export class FileWritePermissionError extends TodoTxtError {
-    constructor(filename, logFunction) {
-        super(_("%(file) cannot be written. Please check its permissions.").replace('%(file)', filename),
-            logFunction);
-        this.type = TodoTxtErrorTypes.FILE_WRITE_PERMISSION_ERROR;
-    }
-}
-
 export class FileWriteError extends TodoTxtError {
     constructor(error, filename, logFunction, _) {
         super(_("An error occured while writing to %(file): %(error)").replace('%(file)', filename).replace(
