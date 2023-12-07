@@ -9,19 +9,16 @@ const Utils = Extension.imports.libs.utils;
 const Preferences = Extension.imports.preferences;
 
 export class Prefs {
-    constructor(schema, prefsWindow) {
+    constructor(params, prefsWindow) {
         this.logger = Utils.getDefaultLogger();
         this.logger.level = Shared.LOG_INFO;
-        const params = {
-            settingsFile: `${Extension.path}/settings.json`,
-            schema,
-            logger: this.logger
-        };
+        params['logger'] = this.logger;
 
         this.settings = new Settings(params);
         this.builder = Gtk.Builder.new();
-        this.builder.add_from_file(`${Extension.path}/preferences/ui/prefs.xml`);
+        this.builder.add_from_file(`${params.extensionPath}/preferences/ui/prefs.xml`);
         this.window = prefsWindow;
+        this.extensionPath = params.extensionPath;
     }
 
     _optionToInteger(option) {

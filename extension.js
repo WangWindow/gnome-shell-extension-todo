@@ -11,8 +11,14 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 export default class TodoTxtExtension extends Extension {
     enable() {
+        const params = {
+            settingsFile: `${this.path}/settings.json`,
+            schema: 'org.gnome.shell.extensions.TodoTxt',
+            settings: this.getSettings('org.gnome.shell.extensions.TodoTxt'),
+            extensionPath: this.path
+        }
         this._manager = new TodoTxtManager();
-        this._manager.enable();
+        this._manager.enable(params);
     }
     disable() {
         this._manager.disable();

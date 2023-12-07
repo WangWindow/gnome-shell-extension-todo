@@ -1,5 +1,3 @@
-import {gettext as _} from 'resource://org/gnome/shell/extensions/extension.js'
-
 export const TodoTxtErrorTypes = {
     TODO_TXT_ERROR: 0,
     FILE_WRITE_PERMISSION_ERROR: 1,
@@ -30,7 +28,7 @@ export class FileWritePermissionError extends TodoTxtError {
 }
 
 export class FileWriteError extends TodoTxtError {
-    constructor(error, filename, logFunction) {
+    constructor(error, filename, logFunction, _) {
         super(_("An error occured while writing to %(file): %(error)").replace('%(file)', filename).replace(
             '%(error)', error), logFunction);
         this.type = TodoTxtErrorTypes.FILE_WRITE_ERROR;

@@ -1,6 +1,5 @@
 import GLib from 'gi://GLib';
 
-import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Errors from './errors.js';
 import { JsTextFile as File } from './jsTextFile.js';
 import * as Utils from './utils.js';
@@ -10,7 +9,8 @@ export class Settings {
         const parameters = Object.assign({
             settingsFile: undefined,
             schema: null,
-            logger: null
+            logger: null,
+            settings: null,
         }, params);
         if (typeof parameters.logger === 'undefined' || parameters.logger === null) {
             this.logger = Utils.getDefaultLogger();
@@ -20,13 +20,13 @@ export class Settings {
         }
         this._loadedSettings = Utils.getDefaultIfInvalid(this._jsonFileToDictionary(parameters.settingsFile), null);
         this._flatSettings = this._getFlatSettings();
-        this._settings = Extension.lookupByUUID('todo.txt@bart.libert.gmail.com').getSettings(parameters.schema);
+        this._settings = parameters.settings;
         this._connectedSignals = [];
     }
 
     _jsonFileToDictionary(settingsFile) {
         if (settingsFile === undefined) {
-            settingsFile = `${Extension.path}/settings.json`;
+            this.logger.error('No settings file defined');
         }
         const jsonFile = new File(settingsFile, this.logger);
         try {

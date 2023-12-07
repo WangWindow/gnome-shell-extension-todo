@@ -45,7 +45,7 @@ const TodoTxtButton = GObject.registerClass({
     GTypeName: 'TodoTxtButton'
 }, class TodoTxtButton extends PanelMenu.Button {
 
-    _init(logger) {
+    _init(params) {
         super._init(0, 'todo.txt', true);
         this.settings = null;
         this.autoarchive = false;
@@ -60,8 +60,8 @@ const TodoTxtButton = GObject.registerClass({
         this.keepOpenAfterNew = true;
         this.insertTaskAtTop = false;
         this.schema = schema;
-        this.logger = logger;
-        this._initSettings();
+        this.logger = params.logger;
+        this._initSettings(params);
         this._loadSettings();
 
         this.logger.level = this.debugLevel;
@@ -69,7 +69,7 @@ const TodoTxtButton = GObject.registerClass({
         this.decorator = new Decorator();
         this.decorator.logger = this.logger.flow;
 
-        this.popupMenu = new ScrollablePopupMenu(this, 0, St.Side.TOP, logger);
+        this.popupMenu = new ScrollablePopupMenu(this, 0, St.Side.TOP, this.logger);
         this.decorator.addLoggingToNamespace(this.popupMenu);
 
         this.setMenu(this.popupMenu);
@@ -174,12 +174,7 @@ const TodoTxtButton = GObject.registerClass({
         return new TodoMenuItem(task, this.settings, actions);
     }
 
-    _initSettings() {
-        const params = {
-            settingsFile: `${Extension.lookupByUUID('todo.txt@bart.libert.gmail.com').path}/settings.json`,
-            schema: this.schema,
-            logger: this.logger
-        };
+    _initSettings(params) {
         this.settings = new Settings(params);
     }
 
@@ -901,9 +896,14 @@ export class TodoTxtManager {
         this._logger = null;
     }
 
-    enable() {
+    enable(params) {
         this._logger = Utils.getDefaultLogger();
-        this._button = new TodoTxtButton(this._logger);
+
+        const parameters = Object.assign({
+            logger: this._logger
+        }, params);
+        print(parameters.logger)
+        this._button = new TodoTxtButton(parameters);
         const decorator = new Decorator();
         decorator.logger = this._logger.flow;
         decorator.addLoggingToNamespace(this._button);

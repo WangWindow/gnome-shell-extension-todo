@@ -7,7 +7,7 @@ import * as Utils from './utils.js';
 const LINE_NOT_FOUND = -1;
 
 export class JsTextFile {
-    constructor(path, logger) {
+    constructor(path, logger, translatorFunction) {
         this.logger = Utils.getDefaultIfInvalid(logger, Utils.getDefaultLogger());
         if (!Utils.isValid(path)) {
             throw new Errors.IoError('JsTextFile: no path specified', this.logger.error);
@@ -16,6 +16,7 @@ export class JsTextFile {
         this.path = path;
         this._lines = null;
         this._loadLines();
+        this.translatorFunction = translatorFunction;
     }
 
     // Returns true if file exists, false if not
@@ -71,7 +72,7 @@ export class JsTextFile {
             // make sure file ends with a newline
             GLib.file_set_contents(this.path, `${lines}\n`);
         } catch (exception) {
-            throw new Errors.FileWriteError(exception.toString(), this.path, this.logger.error);
+            throw new Errors.FileWriteError(exception.toString(), this.path, this.logger.error, this.translatorFunction);
         }
     }
 
