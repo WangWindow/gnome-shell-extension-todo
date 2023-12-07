@@ -112,20 +112,7 @@ Additional code was contributed by:
 * Larissa Reis
 * Vladislav Svitlichniy
 
-Translators:
-* Ame Rey (Czech)
-* Danton Medrado (Brazilian Portuguese)
-* F H (Slovakian)
-* Giulio Favaro (Italian)
-* Heimen Stoffels (Dutch)
-* Jörn Weigend (German)
-* Maestroschan (French)
-* Nuno Martins (Portuguese)
-* caos30 (Catalan)
-* gmg (Chinese)
-* jonnius (German)
-* phlostically (Esperanto)
-* Роман Каверин (Russian)
+Thanks to all translators!
 
 
 Interface mock-ups:
