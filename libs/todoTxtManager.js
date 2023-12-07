@@ -24,7 +24,7 @@ import * as Message from './messageDialog.js';
 import * as MultiButtonDialog from './multiButtonDialog.js';
 import { NewTaskEntry } from './newTaskEntry.js';
 import { OpenPreferencesEntry } from './openPreferencesEntry.js';
-import * as OpenTextEditorEntry from './openTextEditorEntry.js';
+import { OpenTextEditorEntry } from './openTextEditorEntry.js';
 import { ScrollablePopupMenu } from './scrollablePopupMenu.js';
 import { Settings } from './settings.js';
 import * as Shared from './sharedConstants.js';
