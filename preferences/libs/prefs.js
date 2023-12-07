@@ -21,15 +21,12 @@ export class Prefs {
     _optionToInteger(option) {
         const result = /^#(.*)#$/.exec(option);
         if (result !== null) {
-            // eslint-disable-next-line no-magic-numbers
             const importPath = result[1].charAt(0).toLowerCase() + result[1].substring(1);
             const parts = importPath.split('.');
-            const FIRST_PART = 0;
-            let temp = Extension.imports[`libs/${parts[FIRST_PART]}`];
-            for (let i = 1; i < parts.length; i++) {
-                temp = temp[parts[i]];
+            if (parts[0] !== 'sharedConstants') {
+                this.logger.error(`Can only convert to integer from sharedConstants, not ${parts[0]}`);
             }
-            return parseInt(temp);
+            return parseInt(Shared[parts[1]]);
         }
         return parseInt(option);
     }
