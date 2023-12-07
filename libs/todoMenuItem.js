@@ -7,7 +7,7 @@ import {PopupBaseMenuItem} from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {GrabHelper} from 'resource:///org/gnome/shell/ui/grabHelper.js';
 
 import * as Shared from './sharedConstants.js';
-import * as UrlHighlighter from './urlHighlighter.js';
+import { TaskURLHighlighter } from './urlHighlighter.js';
 import * as Utils from './utils.js';
 
 import * as JsTodo from '../third_party/jsTodoTxt/jsTodoTxt.js';
@@ -202,7 +202,7 @@ export const TodoMenuItem = GObject.registerClass({
                 return `<span foreground="${hexColor}"><u>${url}</u></span>`;
             };
         }
-        this.highlighter = new UrlHighlighter.TaskURLHighlighter(this.task.text, false, true, markupFunction);
+        this.highlighter = new TaskURLHighlighter(this.task.text, false, true, markupFunction);
         this.label = this.highlighter;
         this.label.x_expand = true;
     }
