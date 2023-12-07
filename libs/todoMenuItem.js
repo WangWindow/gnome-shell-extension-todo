@@ -2,8 +2,7 @@ import Clutter from 'gi://Clutter';
 import Gdk from 'gi://Gdk';
 import GObject from 'gi://GObject';
 import St from 'gi://St';
-import EllipsizeMode from 'gi://Pango';
-import WrapMode from 'gi://Pango';
+import Pango from 'gi://Pango';
 import {PopupBaseMenuItem} from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {GrabHelper} from 'resource:///org/gnome/shell/ui/grabHelper.js';
 
@@ -91,9 +90,9 @@ export const TodoMenuItem = GObject.registerClass({
             // eslint-disable-next-line no-magic-numbers
             const numberOfLinesNeeded = Math.round((singleLineWidth / this.maxWidth) + 1);
 
-            this.label.clutter_text.set_ellipsize(EllipsizeMode.NONE);
+            this.label.clutter_text.set_ellipsize(Pango.EllipsizeMode.NONE);
             this.label.clutter_text.set_line_wrap(true);
-            this.label.clutter_text.set_line_wrap_mode(WrapMode.WORD_CHAR);
+            this.label.clutter_text.set_line_wrap_mode(Pango.WrapMode.WORD_CHAR);
             this.label.set_height(numberOfLinesNeeded * singleLineHeight);
 
             this.labelExpanded = true;
@@ -107,19 +106,19 @@ export const TodoMenuItem = GObject.registerClass({
 
     _convertEllipsizeMode(configEllipsizeMode) {
         if (configEllipsizeMode === Shared.TASK_ELLIPSIZE_START) {
-            return EllipsizeMode.START;
+            return Pango.EllipsizeMode.START;
         }
         if (configEllipsizeMode === Shared.TASK_ELLIPSIZE_MIDDLE) {
-            return EllipsizeMode.MIDDLE;
+            return Pango.EllipsizeMode.MIDDLE;
         }
-        return EllipsizeMode.END;
+        return Pango.EllipsizeMode.END;
     }
 
     contractLabel() {
         if (this.labelExpanded) {
             this.label.clutter_text.set_ellipsize(this._convertEllipsizeMode(this.ellipsizeMode));
             this.label.clutter_text.set_line_wrap(false);
-            this.label.clutter_text.set_line_wrap_mode(WrapMode.WORD_CHAR);
+            this.label.clutter_text.set_line_wrap_mode(Pango.WrapMode.WORD_CHAR);
             const AUTO = -1;
             this.label.set_height(AUTO);
             this.labelExpanded = false;
