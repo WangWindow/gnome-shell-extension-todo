@@ -6,7 +6,8 @@ import { Formatter } from './formatter.js'
 import * as Shared from './sharedConstants.js';
 import * as Utils from './utils.js'
 
-import * as Parser from '../third_party/js_expression_eval/parser.js'
+window.exports = {}
+import('../third_party/js_expression_eval/parser.js');
 
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
@@ -79,7 +80,7 @@ export const TodoTopBar = GObject.registerClass({
         this.formatter.externalParserLeftDelimiter = '|';
         this.formatter.externalParserRightDelimiter = '|';
         this.formatter.externalParser = (string) => {
-            return Parser.evaluate(string);
+            return window.exports.Parser.evaluate(string);
         };
         this.formatter.tokenLength = 0;
         this.formatter.setReplacement('unarchived', () => {
@@ -158,7 +159,7 @@ export const TodoTopBar = GObject.registerClass({
             return;
         }
         try {
-            const parsed = Parser.evaluate(this.formatter.getString({
+            const parsed = window.exports.Parser.evaluate(this.formatter.getString({
                 formatString: this.hidePattern
             }));
             const PATTERN_ZERO = 0;
