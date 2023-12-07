@@ -12,7 +12,7 @@ import Gio from 'gi://Gio';
 import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
-import {PopupMenu, PopupMenuItem} from 'resource:///org/gnome/shell/ui/popupMenu.js';
+import {PopupMenuItem, PopupSubMenuMenuItem} from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
@@ -337,7 +337,7 @@ const TodoTxtButton = GObject.registerClass({
     }
 
     _createGroupSubMenu(name, tasks) {
-        const groupItem = new PopupMenu.PopupSubMenuMenuItem(name);
+        const groupItem = new PopupSubMenuMenuItem(name);
         groupItem.setActive = (active) => {
             const activeChanged = active !== this.active;
             if (activeChanged) {
