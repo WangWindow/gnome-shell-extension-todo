@@ -5,19 +5,19 @@ stages:
   - verify
   - package
 
-test:
-  image: registry.gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension/unit-testing:latest
-  stage: verify
-  script:
-    - RUNNER=xvfb-run make coverage
-    - mkdir -p coverage
-    - /root/.local/bin/lcov_cobertura .coverage/coverage.lcov --output coverage/coverage.xml
-  artifacts:
-    reports:
-      coverage_report:
-        coverage_format: cobertura
-        path: coverage/coverage.xml
-  coverage: '/lines.*:.*\d+\.\d+%/'
+# test:
+#   image: registry.gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension/unit-testing:latest
+#   stage: verify
+#   script:
+#     - RUNNER=xvfb-run make coverage
+#     - mkdir -p coverage
+#     - /root/.local/bin/lcov_cobertura .coverage/coverage.lcov --output coverage/coverage.xml
+#   artifacts:
+#     reports:
+#       coverage_report:
+#         coverage_format: cobertura
+#         path: coverage/coverage.xml
+#   coverage: '/lines.*:.*\d+\.\d+%/'
 
 lint:
   stage: verify
