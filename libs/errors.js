@@ -21,7 +21,7 @@ const TodoTxtError = class extends Error {
 
 export class FileWriteError extends TodoTxtError {
     constructor(error, filename, logFunction, _) {
-        super(_("An error occured while writing to %(file): %(error)").replace('%(file)', filename).replace(
+        super(_("An error occurred while writing to %(file): %(error)").replace('%(file)', filename).replace(
             '%(error)', error), logFunction);
         this.type = TodoTxtErrorTypes.FILE_WRITE_ERROR;
     }
