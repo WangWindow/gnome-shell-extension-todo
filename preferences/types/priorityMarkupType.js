@@ -150,7 +150,7 @@ export class PriorityMarkupType extends SettingsType {
                     model: this.model,
                     priority: markup,
                     change_color: this.prioritiesMarkup[markup].changeColor,
-                    color: this.prioritiesMarkup[markup].color.to_string(),
+                    color: this.prioritiesMarkup[markup].color,
                     bold: this.prioritiesMarkup[markup].bold,
                     italic: this.prioritiesMarkup[markup].italic,
                     logger: params.logger

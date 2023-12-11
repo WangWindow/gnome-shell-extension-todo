@@ -1,5 +1,4 @@
 import Clutter from 'gi://Clutter';
-import Gdk from 'gi://Gdk';
 import GObject from 'gi://GObject';
 import St from 'gi://St';
 import Pango from 'gi://Pango';
@@ -72,9 +71,8 @@ export const TodoMenuItem = GObject.registerClass({
         return (0 + (Math.round(rgbaColor * 255)).toString(16)).slice(-2); // eslint-disable-line no-magic-numbers
     }
 
-    _RGBAStringtoHexString(rgbaColorSting) {
-        const rgbaColor = new Gdk.RGBA();
-        rgbaColor.parse(rgbaColorSting);
+    _RGBAStringtoHexString(rgbaColorString) {
+        const rgbaColor = Clutter.Color.from_string(rgbaColorString);
         return `#${this._RGBAColorToHex(rgbaColor.red)}${
             this._RGBAColorToHex(rgbaColor.green)}${
             this._RGBAColorToHex(rgbaColor.blue)}`;
@@ -339,15 +337,15 @@ export const TodoMenuItem = GObject.registerClass({
         }
         let style = '';
         if (markup.changeColor === true) {
-            style = `${style}color:${markup.color.to_string()};`;
+            style = `${style}color:${markup.color}; `;
         }
         if (markup.bold === true) {
-            style = `${style}font-weight: bold;`;
+            style = `${style}font-weight: bold; `;
         }
         if (markup.italic === true) {
-            style = `${style}font-style: italic;`;
+            style = `${style}font-style: italic; `;
         }
-        this.actor.set_style(style);
+        this.label.set_style(style);
     }
 
     _setClickAction() {

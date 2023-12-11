@@ -1,5 +1,5 @@
 import GLib from 'gi://GLib';
-import Gdk from 'gi://Gdk';
+import Clutter from 'gi://Clutter';
 
 import * as Shared from './sharedConstants.js';
 import * as Utils from './utils.js'
@@ -9,8 +9,7 @@ export class Markup {
         this.bold = false;
         this.italic = false;
         this.changeColor = false;
-        this.color = new Gdk.RGBA();
-        this.color.parse('rgb(0,0,0)');
+        this.colorFromString = 'rgb(0,0,0)';
         if (Utils.isValid(logger)) {
             this.logger = logger;
         } else {
@@ -33,14 +32,14 @@ export class Markup {
         this.bold = unpack[Shared.STYLE_BOLD];
         this.italic = unpack[Shared.STYLE_ITALIC];
         this.changeColor = unpack[Shared.STYLE_CHANGE_COLOR];
-        this.color.parse(unpack[Shared.STYLE_COLOR]);
+        this.colorFromString = unpack[Shared.STYLE_COLOR];
     }
 
     set colorFromString(colorString) {
-        try {
-            this.color.parse(colorString);
-        } catch (err) {
-            this.logger.error(`Could not parse color: ${err}`);
+        let result = false;
+        [result, this._color] = Clutter.Color.from_string(colorString);
+        if (!result) {
+            this.logger.error(`Could not convert ${colorString} to color`)
         }
     }
 
@@ -49,13 +48,17 @@ export class Markup {
         tuple[Shared.STYLE_BOLD] = GLib.Variant.new_boolean(this.bold);
         tuple[Shared.STYLE_ITALIC] = GLib.Variant.new_boolean(this.italic);
         tuple[Shared.STYLE_CHANGE_COLOR] = GLib.Variant.new_boolean(this.changeColor);
-        tuple[Shared.STYLE_COLOR] = GLib.Variant.new_string(this.color.to_string());
+        tuple[Shared.STYLE_COLOR] = GLib.Variant.new_string(this.color);
         return GLib.Variant.new_tuple(tuple);
     }
 
     toString() {
         return `[object Markup] (bold: ${this.bold}, italic: ${this.italic}, changeColor: ${
-            this.changeColor}, color: ${this.color.to_string()})`;
+            this.changeColor}, color: ${this.color})`;
+    }
+
+    get color() {
+        return `rgb(${this._color.red}, ${this._color.green}, ${this._color.blue})`
     }
 }
 

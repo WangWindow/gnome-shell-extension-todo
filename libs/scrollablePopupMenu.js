@@ -1,4 +1,3 @@
-import Gtk from 'gi://Gtk';
 import St from 'gi://St';
 import {PopupMenu, PopupMenuBase, PopupSeparatorMenuItem, PopupSubMenuMenuItem} from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
@@ -14,8 +13,8 @@ export class ScrollablePopupMenu extends PopupMenu {
         this._boxPointer.bin.set_child(null);
 
         this.scroller = new St.ScrollView({
-            hscrollbar_policy: Gtk.PolicyType.NEVER,
-            vscrollbar_policy: Gtk.PolicyType.AUTOMATIC
+            hscrollbar_policy: St.PolicyType.NEVER,
+            vscrollbar_policy: St.PolicyType.AUTOMATIC
         });
 
         this.boxlayout = new St.BoxLayout({
