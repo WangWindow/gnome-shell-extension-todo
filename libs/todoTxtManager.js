@@ -16,8 +16,6 @@ import {PopupMenuItem, PopupSubMenuMenuItem} from 'resource:///org/gnome/shell/u
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
-
 import * as Errors from './errors.js';
 import * as JsTextFile from './jsTextFile.js';
 import * as Message from './messageDialog.js';
@@ -61,6 +59,7 @@ const TodoTxtButton = GObject.registerClass({
         this.insertTaskAtTop = false;
         this.schema = schema;
         this.logger = params.logger;
+        this.extension = params.extension;
         this._initSettings(params);
         this._loadSettings();
 
@@ -474,7 +473,7 @@ const TodoTxtButton = GObject.registerClass({
     }
 
     _launchPreferences() {
-        Extension.lookupByUUID('todo.txt@bart.libert.gmail.com').openPreferences();
+        this.extension.openPreferences();
     }
 
     _getDefaultConfigPath() {

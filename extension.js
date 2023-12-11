@@ -15,7 +15,8 @@ export default class TodoTxtExtension extends Extension {
             settingsFile: `${this.path}/settings.json`,
             schema: 'org.gnome.shell.extensions.TodoTxt',
             settings: this.getSettings('org.gnome.shell.extensions.TodoTxt'),
-            extensionPath: this.path
+            extensionPath: this.path,
+            extension: this
         }
         this._manager = new TodoTxtManager();
         this._manager.enable(params);
