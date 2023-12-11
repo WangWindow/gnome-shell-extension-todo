@@ -1,5 +1,8 @@
 # Changelog
 
+# v42
+* Fix some review comments
+
 # v41
 * Gnome 45 compatibility (huge effort, please don't break things like this anymore Gnome!)
 * Updated translations
