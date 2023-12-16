@@ -7,13 +7,14 @@
 # Роман Каверин <roman.kaverin@gmail.com>, 2018
 # Bart Libert <weblate@bart.libert.email>, 2022.
 # Dmitriy Q <krotesk@mail.ru>, 2023.
+# gfbdrgng <hnaofegnp@hldrive.com>, 2023.
 msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-07-07 13:50+0200\n"
-"PO-Revision-Date: 2023-05-06 10:51+0000\n"
-"Last-Translator: Dmitriy Q <krotesk@mail.ru>\n"
+"PO-Revision-Date: 2023-12-17 05:08+0000\n"
+"Last-Translator: gfbdrgng <hnaofegnp@hldrive.com>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/"
 "todo-txt-gnome-shell-extension/extension-and-preferences/ru/>\n"
 "Language: ru_RU\n"
@@ -23,7 +24,7 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || ("
 "n%100>=11 && n%100<=14)? 2 : 3);\n"
-"X-Generator: Weblate 4.18-dev\n"
+"X-Generator: Weblate 5.3\n"
 
 #: ../libs/errors.js:28
 msgid "%(file) cannot be written. Please check its permissions."
@@ -215,7 +216,6 @@ msgid "Done.txt location"
 msgstr "Расположение done.txt"
 
 # settings.json
-#, fuzzy
 msgid "Edit"
 msgstr "Редактировать"
 
@@ -345,9 +345,8 @@ msgid "Location to truncate long tasks"
 msgstr "Как обрезать длинные задачи"
 
 # settings.json
-#, fuzzy
 msgid "Mark as done or archive"
-msgstr "Отметить выполненной/архивной"
+msgstr "Пометить как выполненное или архивировать"
 
 # settings.json
 msgid "Maximum task width in pixels"
@@ -385,9 +384,8 @@ msgstr "Показывать задачи только с приоритетом
 msgid "Open task list"
 msgstr "Открыть список задач"
 
-#, fuzzy
 msgid "Order elements by their priority"
-msgstr "Укажите приоритет"
+msgstr "Упорядочить элементы по их приоритету"
 
 # settings.json
 msgid "Pattern to match for zero"
@@ -442,9 +440,8 @@ msgid "Show 'open in text editor'"
 msgstr "Показывать пункт \"открыть в текстовом редакторе\""
 
 # settings.json
-#, fuzzy
 msgid "Show 'open preferences'"
-msgstr "Показывать пункт \"открыть в текстовом редакторе\""
+msgstr "Показать \"открытые предпочтения\""
 
 # settings.json
 msgid "Show change task priority buttons"
@@ -459,9 +456,8 @@ msgid "Show delete task button"
 msgstr "Показывать кнопку \"удалить задачу\""
 
 # settings.json
-#, fuzzy
 msgid "Show done tasks"
-msgstr "Показывать контекст"
+msgstr "Показать выполненные задания"
 
 # settings.json
 msgid "Show done/archive task button"
@@ -624,11 +620,8 @@ msgid "Whether a creation date is automatically added to newly created tasks"
 msgstr "Добавляется ли автоматически дата к создаваемым задачам"
 
 # settings.json
-#, fuzzy
 msgid "Whether a menu element is shown to open the extension's preferences"
-msgstr ""
-"Отображается ли пункт меню \"открыть todo.txt в текстовом редакторе\" в "
-"списке задач"
+msgstr "Отображается ли элемент меню для открытия настроек расширения"
 
 # settings.json
 msgid ""
@@ -651,11 +644,8 @@ msgid "Whether arrows are shown to increase or decrease the task priority"
 msgstr "Отображаются ли в списке задач стрелки для изменения приоритета задачи"
 
 # settings.json
-#, fuzzy
 msgid "Whether completed tasks that are not archived will be shown"
-msgstr ""
-"Когда задача отмечена выполненной, она будет автоматически архивирована (т."
-"е. перемещена в файл done.txt)"
+msgstr "Будут ли показаны завершенные задания, которые не архивируются"
 
 # settings.json
 msgid ""
