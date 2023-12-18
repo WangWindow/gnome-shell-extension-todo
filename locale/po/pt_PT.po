@@ -3,13 +3,14 @@
 # Translators:
 # Nuno Martins <nc.martins@campus.fct.unl.pt>, 2015-2016
 # Bart Libert <weblate@bart.libert.email>, 2022.
+# ssantos <ssantos@web.de>, 2023.
 msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-07-07 13:50+0200\n"
-"PO-Revision-Date: 2022-07-14 10:17+0000\n"
-"Last-Translator: Bart Libert <weblate@bart.libert.email>\n"
+"PO-Revision-Date: 2023-12-19 16:08+0000\n"
+"Last-Translator: ssantos <ssantos@web.de>\n"
 "Language-Team: Portuguese (Portugal) <https://hosted.weblate.org/projects/"
 "todo-txt-gnome-shell-extension/extension-and-preferences/pt_PT/>\n"
 "Language: pt_PT\n"
@@ -17,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.14-dev\n"
+"X-Generator: Weblate 5.3\n"
 
 #: ../libs/errors.js:28
 msgid "%(file) cannot be written. Please check its permissions."
@@ -103,7 +104,7 @@ msgstr "Confirmar"
 
 #: ../libs/openPreferencesEntry.js:12
 msgid "Open preferences"
-msgstr ""
+msgstr "Abrir as preferências"
 
 #: ../libs/todoTxtManager.js:512
 msgid "Open settings"
@@ -151,7 +152,7 @@ msgstr "Auto-arquivar tarefas completadas"
 
 # settings.json
 msgid "Behavior"
-msgstr ""
+msgstr "Comportamento"
 
 # settings.json
 msgid "Both"
@@ -159,7 +160,7 @@ msgstr "Ambos"
 
 # settings.json
 msgid "Bottom of the file"
-msgstr ""
+msgstr "Parte inferior do ficheiro"
 
 # settings.json
 msgid "Color for detected URLs"
@@ -190,9 +191,8 @@ msgid "Debug level"
 msgstr "Nível de debug"
 
 # settings.json
-#, fuzzy
 msgid "Debugging"
-msgstr "Debug"
+msgstr "Depuração"
 
 # settings.json
 msgid "Dedicated button"
@@ -211,9 +211,8 @@ msgid "Done.txt location"
 msgstr "Localização do done.txt"
 
 # settings.json
-#, fuzzy
 msgid "Edit"
-msgstr "Editar tarefa"
+msgstr "Editar"
 
 # settings.json
 msgid "End"
@@ -225,7 +224,7 @@ msgstr "Erro"
 
 # settings.json
 msgid "Extensions"
-msgstr ""
+msgstr "Extensões"
 
 # settings.json
 msgid "Files"
@@ -253,7 +252,7 @@ msgstr "Agrupamento"
 
 # settings.json
 msgid "Hidden tasks extension"
-msgstr ""
+msgstr "Extensões de tarefas ocultas"
 
 # settings.json
 msgid "Hide if pattern is zero"
@@ -267,6 +266,8 @@ msgstr "Ícone"
 msgid ""
 "If the hidden extension is enabled, tasks containing 'h:1' will not be shown"
 msgstr ""
+"Se ocultar extensão estiver ativada, tarefas que contem 'h:1' não serão "
+"mostradas"
 
 # settings.json
 msgid ""
@@ -301,7 +302,7 @@ msgstr "Manter como está (não é o padrão)"
 
 # settings.json
 msgid "Keep open menu after adding new task"
-msgstr ""
+msgstr "Manter menu aberto após adicionar uma tarefa"
 
 # settings.json
 msgid "Keep with pri: prefix"
@@ -312,10 +313,12 @@ msgid ""
 "Keeps open the tasks menu after a new task is added. The new task entry will "
 "be focused."
 msgstr ""
+"Mantém o menu de tarefas aberto após a adição de uma tarefa. A entrada de "
+"tarefa nova será focada."
 
 # settings.json
 msgid "Keyboard shortcut to open the task list"
-msgstr ""
+msgstr "Atalho de teclado para abrir a lista de tarefas"
 
 # settings.json
 msgid "Level of debug information"
@@ -332,18 +335,16 @@ msgstr ""
 "Localização do ficheiro de texto que contém as tarefas em sintaxe todo.txt"
 
 # settings.json
-#, fuzzy
 msgid "Location to insert new task"
-msgstr "Localização do truncar de tarefas longas"
+msgstr "Local para inserir a nova tarefa"
 
 # settings.json
 msgid "Location to truncate long tasks"
 msgstr "Localização do truncar de tarefas longas"
 
 # settings.json
-#, fuzzy
 msgid "Mark as done or archive"
-msgstr "Marcar tarefa como concluída ou arquivar tarefa"
+msgstr "Marcar como feito ou arquivo"
 
 # settings.json
 msgid "Maximum task width in pixels"
@@ -370,10 +371,12 @@ msgid ""
 "Only show tasks with a given or higher priority. Leave empty to show all "
 "tasks."
 msgstr ""
+"Apenas mostrar tarefas com uma prioridade dada ou maior. Deixe vazio para "
+"mostrar todas as tarefas."
 
 # settings.json
 msgid "Only show tasks with a priority of or above"
-msgstr ""
+msgstr "Mostrar apenas tarefas com uma prioridade ou superior"
 
 # settings.json
 msgid "Open task list"
@@ -417,7 +420,7 @@ msgstr "Igual à tarefa"
 
 # settings.json
 msgid "Scroll up/down"
-msgstr ""
+msgstr "Rolar para cima/para baixo"
 
 # settings.json
 msgid "Select location of done.txt file"
@@ -436,9 +439,8 @@ msgid "Show 'open in text editor'"
 msgstr "Mostrar 'abrir no editor de texto'"
 
 # settings.json
-#, fuzzy
 msgid "Show 'open preferences'"
-msgstr "Mostrar 'abrir no editor de texto'"
+msgstr "Mostrar 'abrir preferências'"
 
 # settings.json
 msgid "Show change task priority buttons"
@@ -453,9 +455,8 @@ msgid "Show delete task button"
 msgstr "Mostrar botão para eliminar tarefa"
 
 # settings.json
-#, fuzzy
 msgid "Show done tasks"
-msgstr "Mostrar contextos"
+msgstr "Mostrar tarefas realizadas"
 
 # settings.json
 msgid "Show done/archive task button"
@@ -557,7 +558,7 @@ msgstr "Barra de topo"
 
 # settings.json
 msgid "Top of the file"
-msgstr ""
+msgstr "Topo do ficheiro"
 
 # settings.json
 msgid "Truncate long tasks"
@@ -596,6 +597,8 @@ msgid ""
 "Where in the text-file the new task will be added. Also moves insert box to "
 "the top of the interface."
 msgstr ""
+"Onde no ficheiro de texto a nova tarefa será adicionada. Também move a caixa "
+"de inserção para a parte superior da interface."
 
 # settings.json
 msgid "Whether a button is shown to delete a task"
@@ -693,6 +696,8 @@ msgid ""
 "Whether the tasks with a higher priority should be shown higher up in the "
 "list or the order should be left as in the todo.txt file"
 msgstr ""
+"Se as tarefas com maior prioridade devem ser mostradas mais acima na lista "
+"ou a ordem deve ser deixada como no ficheiro todo.txt"
 
 #~ msgid "Select file"
 #~ msgstr "Selecionar ficheiro"
