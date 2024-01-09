@@ -10,7 +10,7 @@ import { TaskURLHighlighter } from './urlHighlighter.js';
 import * as Utils from './utils.js';
 
 import * as JsTodo from '../third_party/jsTodoTxt/jsTodoTxt.js';
-import * as TimeFrame from '../third_party/timeframe/src/timeframe.js';
+import TimeFrame from '../third_party/timeframe/src/timeframe.js';
 
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
@@ -149,7 +149,7 @@ export const TodoMenuItem = GObject.registerClass({
             return source.join();
         }
         if (source.constructor === Date) {
-            return new TimeFrame.TimeFrame(source.toISOString()).moment();
+            return new TimeFrame(source.toISOString()).moment();
         }
         return source;
     }
