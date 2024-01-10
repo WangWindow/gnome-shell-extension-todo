@@ -1,5 +1,8 @@
 # Changelog
 
+# v43
+* Fix due date extension for gnome-45 (thanks ell nix)
+
 # v42
 * Fix some review comments
 

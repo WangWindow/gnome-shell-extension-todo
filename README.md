@@ -111,9 +111,9 @@ Additional code was contributed by:
 * Nneko Branche
 * Larissa Reis
 * Vladislav Svitlichniy
+* ell nix
 
 Thanks to all translators!
-
 
 Interface mock-ups:
 Stephen Michel
