@@ -650,6 +650,18 @@
             </child>
           </object>
         </child>
+        <child>
+          <object class="AdwActionRow" id="enable-comments-extension-row">
+            <property name="title" translatable="yes">Comments extension</property>
+            <property name="tooltip-text" translatable="yes">If the comments extension is enabled, tasks starting with a # will be hidden</property>
+            <property name="activatable-widget">enable-comments-extension-switch</property>
+            <child>
+              <object class="GtkSwitch" id="enable-comments-extension-switch">
+                <property name="valign">center</property>
+              </object>
+            </child>
+          </object>
+        </child>
       </object>
     </child>
   </object>

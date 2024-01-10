@@ -197,6 +197,7 @@ const TodoTxtButton = GObject.registerClass({
         this.showDoneTasks = this.settings.get('show-done');
         this.showOpenPreferences = this.settings.get('show-open-preferences');
         this.dueDateExtension = this.settings.get('enable-due-date-extension');
+        this.commentsExtension = this.settings.get('enable-comments-extension');
     }
 
     _connectSettingsSignals() {
@@ -236,6 +237,7 @@ const TodoTxtButton = GObject.registerClass({
         this.settings.registerForChange('show-done', this.onParamChanged.bind(this));
         this.settings.registerForChange('show-open-preferences', this.onParamChanged.bind(this));
         this.settings.registerForChange('enable-due-date-extension', this.onParamChanged.bind(this));
+        this.settings.registerForChange('enable-comments-extension', this.onParamChanged.bind(this));
     }
 
     _loadExtensions() {
@@ -399,6 +401,10 @@ const TodoTxtButton = GObject.registerClass({
         for (let i = 0; i < lines.length; i++) {
             if (lines[i] !== '' && lines[i] !== '\n') {
                 try {
+                    if (this.commentsExtension && /^#/.test(lines[i])) {
+                        continue
+                    }
+
                     const task = new TodoTxtItem(lines[i], this.enabledExtensions);
                     this.decorator.addLoggingToNamespace(task);
                     this.tasks.push(task);

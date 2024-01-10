@@ -210,6 +210,10 @@ msgid "Due date extension"
 msgstr ""
 
 # settings.json
+msgid "Comments extension"
+msgstr ""
+
+# settings.json
 msgid "Edit"
 msgstr ""
 
@@ -267,6 +271,10 @@ msgstr ""
 
 # settings.json
 msgid "If the hidden extension is enabled, tasks containing 'h:1' will not be shown"
+msgstr ""
+
+# settings.json
+msgid "If the comments extension is enabled, tasks starting with a # will be hidden"
 msgstr ""
 
 # settings.json

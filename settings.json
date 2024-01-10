@@ -479,6 +479,13 @@
                 "summary": "Whether the 'due date' extension is enabled. If true, tasks containing 'due:<some date>' will show when they are due",
                 "help": "If the due date extension is enabled, tasks containing 'due:<some date>' will be shown differently",
                 "human_name": "Due date extension"
+            },
+            "enable-comments-extension": {
+                "type": "boolean",
+                "default_value": "false",
+                "summary": "Whether the 'comments' extension is enabled. If true, tasks starting with a hashtag (#) will be hidden",
+                "help": "If the comments extension is enabled, tasks starting with a # will be hidden",
+                "human_name": "Comments extension"
             }
         }
     }
