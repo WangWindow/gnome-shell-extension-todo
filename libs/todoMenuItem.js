@@ -49,6 +49,7 @@ export const TodoMenuItem = GObject.registerClass({
         this._addButtons();
         this._setClickAction();
         this._applyPriorityStyling();
+        this._applyDoneTaskStyling();
 
         if (settings.get('truncate-long-tasks')) {
             this._truncate(settings.get('long-tasks-expansion-mode'));
@@ -325,6 +326,32 @@ export const TodoMenuItem = GObject.registerClass({
             this.buttons.push(button);
         }
         return button;
+    }
+
+    _applyDoneTaskStyling() {
+        if (!this.task.complete) {
+            return
+        }
+
+        let style = '';
+        if (this.settings.get('done-task-italic')) {
+            style += 'font-style: italic; '
+        }
+
+        if (this.settings.get('done-task-bold')) {
+            style += 'font-weight: bold; '
+        }
+
+        if (this.settings.get('done-task-strikethrough')) {
+            style += 'text-decoration: line-through; '
+        }
+
+        let [result, color] = Clutter.Color.from_string(this.settings.get('custom-done-tasks-color') || '')
+        if (this.settings.get('color-done-tasks') && result) {
+            style += `color: rgb(${color.red}, ${color.green}, ${color.blue}); `
+        }
+
+        this.label.set_style(style);
     }
 
     _applyPriorityStyling() {

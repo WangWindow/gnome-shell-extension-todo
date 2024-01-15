@@ -221,6 +221,11 @@ const TodoTxtButton = GObject.registerClass({
         this.settings.registerForChange('click-action', this.onParamChanged.bind(this));
         this.settings.registerForChange('open-key', this.onShortcutChanged.bind(this));
         this.settings.registerForChange('confirm-delete', this.onParamChanged.bind(this));
+        this.settings.registerForChange('done-task-italic', this.onParamChanged.bind(this));
+        this.settings.registerForChange('done-task-bold', this.onParamChanged.bind(this));
+        this.settings.registerForChange('done-task-strikethrough', this.onParamChanged.bind(this));
+        this.settings.registerForChange('color-done-tasks', this.onParamChanged.bind(this));
+        this.settings.registerForChange('custom-done-tasks-color', this.onParamChanged.bind(this));
         this.settings.registerForChange('url-color', this.onParamChanged.bind(this));
         this.settings.registerForChange('custom-url-color', this.onParamChanged.bind(this));
         this.settings.registerForChange('long-tasks-expansion-mode', this.onParamChanged.bind(this));

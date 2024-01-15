@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-10-05 15:43+0200\n"
+"POT-Creation-Date: 2024-01-10 19:03+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,44 +17,40 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../libs/errors.js:28
-msgid "%(file) cannot be written. Please check its permissions."
-msgstr ""
-
-#: ../libs/todoTxtManager.js:524
+#: ../libs/todoTxtManager.js:520
 msgid "%(file) exists already"
 msgstr ""
 
-#: ../libs/openTextEditorEntry.js:23
+#: ../libs/openTextEditorEntry.js:22
 msgid ""
 "An error occured while trying to launch the default text editor: %(error)"
 msgstr ""
 
-#: ../libs/errors.js:37
-msgid "An error occured while writing to %(file): %(error)"
+#: ../libs/errors.js:24
+msgid "An error occurred while writing to %(file): %(error)"
 msgstr ""
 
 #: ../libs/todoMenuItem.js:258
 msgid "Archive %(task)"
 msgstr ""
 
-#: ../libs/todoMenuItem.js:511
+#: ../libs/todoMenuItem.js:537
 msgid "Are you sure?"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:521
+#: ../libs/todoTxtManager.js:517
 msgid "Cancel"
 msgstr ""
 
-#: ../libs/openTextEditorEntry.js:21
+#: ../libs/openTextEditorEntry.js:20
 msgid "Cannot open file"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:511
+#: ../libs/todoTxtManager.js:507
 msgid "Create new file"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:550
+#: ../libs/todoTxtManager.js:546
 msgid "Create todo.txt and done.txt file in %(path)"
 msgstr ""
 
@@ -62,7 +58,7 @@ msgstr ""
 msgid "Decrease %(task) priority"
 msgstr ""
 
-#: ../libs/todoMenuItem.js:268 ../libs/todoMenuItem.js:479
+#: ../libs/todoMenuItem.js:268 ../libs/todoMenuItem.js:505
 msgid "Delete %(task)"
 msgstr ""
 
@@ -70,7 +66,7 @@ msgstr ""
 msgid "Edit %(task)"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:811 ../libs/todoTxtManager.js:868
+#: ../libs/todoTxtManager.js:807 ../libs/todoTxtManager.js:864
 msgid "Error writing file"
 msgstr ""
 
@@ -90,7 +86,7 @@ msgstr ""
 msgid "New task…"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:544
+#: ../libs/todoTxtManager.js:540
 msgid "No valid %(filename) file specified"
 msgstr ""
 
@@ -98,39 +94,39 @@ msgstr ""
 msgid "Ok"
 msgstr ""
 
-#: ../libs/openPreferencesEntry.js:12
+#: ../libs/openPreferencesEntry.js:9
 msgid "Open preferences"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:517
+#: ../libs/todoTxtManager.js:513
 msgid "Open settings"
 msgstr ""
 
-#: ../libs/openTextEditorEntry.js:14
+#: ../libs/openTextEditorEntry.js:13
 msgid "Open todo.txt file in text editor"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:525
+#: ../libs/todoTxtManager.js:521
 msgid "Please choose what you want to do"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:545
+#: ../libs/todoTxtManager.js:541
 msgid "Select location in settings"
 msgstr ""
 
-#: ../libs/todoMenuItem.js:501
+#: ../libs/todoMenuItem.js:527
 msgid "Undo delete %(task)"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:389
+#: ../libs/todoTxtManager.js:385
 msgid "Ungrouped"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:820 ../libs/todoTxtManager.js:874
+#: ../libs/todoTxtManager.js:816 ../libs/todoTxtManager.js:870
 msgid "Unknown error during file write: %(error)"
 msgstr ""
 
-#: ../libs/todoTxtManager.js:506
+#: ../libs/todoTxtManager.js:502
 msgid "Use existing file"
 msgstr ""
 # settings.json
@@ -150,11 +146,19 @@ msgid "Behavior"
 msgstr ""
 
 # settings.json
+msgid "Bold"
+msgstr ""
+
+# settings.json
 msgid "Both"
 msgstr ""
 
 # settings.json
 msgid "Bottom of the file"
+msgstr ""
+
+# settings.json
+msgid "Color done tasks"
 msgstr ""
 
 # settings.json
@@ -175,6 +179,10 @@ msgstr ""
 
 # settings.json
 msgid "Custom color for URLS"
+msgstr ""
+
+# settings.json
+msgid "Custom color for done tasks"
 msgstr ""
 
 # settings.json
@@ -199,6 +207,10 @@ msgstr ""
 
 # settings.json
 msgid "Display"
+msgstr ""
+
+# settings.json
+msgid "Done Task Style"
 msgstr ""
 
 # settings.json
@@ -266,6 +278,10 @@ msgid "Icon"
 msgstr ""
 
 # settings.json
+msgid "If enabled, done tasks will use a custom color"
+msgstr ""
+
+# settings.json
 msgid "If the due date extension is enabled, tasks containing 'due:<some date>' will be shown differently"
 msgstr ""
 
@@ -295,6 +311,10 @@ msgstr ""
 
 # settings.json
 msgid "Interface elements"
+msgstr ""
+
+# settings.json
+msgid "Italic"
 msgstr ""
 
 # settings.json
@@ -478,6 +498,10 @@ msgid "Start"
 msgstr ""
 
 # settings.json
+msgid "Strikethrough"
+msgstr ""
+
+# settings.json
 msgid "Style priorities"
 msgstr ""
 
@@ -527,6 +551,10 @@ msgstr ""
 
 # settings.json
 msgid "This color will be used for URLs if 'Custom color' was selected above"
+msgstr ""
+
+# settings.json
+msgid "This color will be used for done tasks if 'Color done tasks' was enabled above"
 msgstr ""
 
 # settings.json
@@ -619,6 +647,18 @@ msgstr ""
 
 # settings.json
 msgid "Whether contexts are shown in the interface (does not affect grouping)"
+msgstr ""
+
+# settings.json
+msgid "Whether done tasks are styled in bold"
+msgstr ""
+
+# settings.json
+msgid "Whether done tasks are styled in italics"
+msgstr ""
+
+# settings.json
+msgid "Whether done tasks are styled in strikethrough"
 msgstr ""
 
 # settings.json
