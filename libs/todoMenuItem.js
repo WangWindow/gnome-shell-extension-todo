@@ -64,14 +64,15 @@ export const TodoMenuItem = GObject.registerClass({
     }
 
     _RGBAColorToHex(rgbaColor) {
-        return (0 + (Math.round(rgbaColor * 255)).toString(16)).slice(-2); // eslint-disable-line no-magic-numbers
+        return rgbaColor.toString(16).padStart(2, "0");
     }
 
     _RGBAStringtoHexString(rgbaColorString) {
-        const rgbaColor = Clutter.Color.from_string(rgbaColorString);
-        return `#${this._RGBAColorToHex(rgbaColor.red)}${
-            this._RGBAColorToHex(rgbaColor.green)}${
-            this._RGBAColorToHex(rgbaColor.blue)}`;
+        const [success, rgbaColor] = Clutter.Color.from_string(rgbaColorString);
+        if (success) {
+            return `#${this._RGBAColorToHex(rgbaColor.red)}${this._RGBAColorToHex(rgbaColor.green)}${this._RGBAColorToHex(rgbaColor.blue)}`;
+        }
+        return null;
     }
 
     expandLabel() {
@@ -192,9 +193,11 @@ export const TodoMenuItem = GObject.registerClass({
         }
         if (urlColor === Shared.URL_COLOR_CUSTOM) {
             const hexColor = this._RGBAStringtoHexString(this.settings.get('custom-url-color'));
-            markupFunction = (url, _color) => {
-                return `<span foreground="${hexColor}"><u>${url}</u></span>`;
-            };
+            if (hexColor !== null) {
+                markupFunction = (url, _color) => {
+                    return `<span foreground="${hexColor}"><u>${url}</u></span>`;
+                };
+            }
         }
         this.highlighter = new TaskURLHighlighter(this.task.text, false, true, markupFunction);
         this.label = this.highlighter;
