@@ -92,7 +92,7 @@ const TodoTxtButton = GObject.registerClass({
             busy: true
         });
 
-        this.add_actor(this.topbar);
+        this.add_child(this.topbar);
 
         this._installShortcuts();
 
