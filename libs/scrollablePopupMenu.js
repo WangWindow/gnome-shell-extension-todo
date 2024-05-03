@@ -23,7 +23,7 @@ export class ScrollablePopupMenu extends PopupMenu {
 
         this._boxPointer.bin.style_class = 'popup-menu-content';
 
-        this.scroller.set_child(this.box);
+        this.scroller.add_child(this.box);
         this.boxlayout.add_child(this.scroller);
         this.box.style_class = '';
 
