@@ -29,7 +29,7 @@ export class ScrollablePopupMenu extends PopupMenu {
 
         this.style_class = 'popup-menu-boxpointer';
 
-        this._boxPointer.bin.set_child(this.boxlayout);
+        this._boxPointer.bin.add_child(this.boxlayout);
         this._boxPointer.bin.style_class = 'popup-menu-content';
         this.box.set_style('padding-bottom: 0');
         // global.focus_manager.add_group(this);
