@@ -1,4 +1,5 @@
 import Clutter from 'gi://Clutter';
+import Cogl from 'gi://Cogl';
 import GObject from 'gi://GObject';
 import St from 'gi://St';
 import Pango from 'gi://Pango';
@@ -68,7 +69,7 @@ export const TodoMenuItem = GObject.registerClass({
     }
 
     _RGBAStringtoHexString(rgbaColorString) {
-        const [success, rgbaColor] = Clutter.Color.from_string(rgbaColorString);
+        const [success, rgbaColor] = Cogl.Color.from_string(rgbaColorString);
         if (success) {
             return `#${this._RGBAColorToHex(rgbaColor.red)}${this._RGBAColorToHex(rgbaColor.green)}${this._RGBAColorToHex(rgbaColor.blue)}`;
         }
