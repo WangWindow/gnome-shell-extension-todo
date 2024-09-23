@@ -1,5 +1,9 @@
 # Changelog
 
+# v45
+* Make compatible with Gnome Shell 47
+* Updated translations
+
 # v44
 * Make compatible with GNOME Shell 46 (thanks Jonathan Hatakeyama Zeidler)
 * Add done task style (thanks ellnix)
