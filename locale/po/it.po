@@ -6,13 +6,14 @@
 # Giulio Favaro <favaro.giulio94@gmail.com>, 2019
 # Bart Libert <weblate@bart.libert.email>, 2022.
 # vrammauro <vittorio.rammauro@email.it>, 2023.
+# "Francesco P. Carmone" <enforcetitan@gmail.com>, 2024.
 msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-07-07 13:50+0200\n"
-"PO-Revision-Date: 2023-10-27 09:26+0000\n"
-"Last-Translator: vrammauro <vittorio.rammauro@email.it>\n"
+"PO-Revision-Date: 2024-05-10 23:08+0000\n"
+"Last-Translator: \"Francesco P. Carmone\" <enforcetitan@gmail.com>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/"
 "todo-txt-gnome-shell-extension/extension-and-preferences/it/>\n"
 "Language: it\n"
@@ -20,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.2-dev\n"
+"X-Generator: Weblate 5.5.4\n"
 
 #: ../libs/errors.js:28
 msgid "%(file) cannot be written. Please check its permissions."
@@ -68,7 +69,7 @@ msgstr "Crea i file todo.txt e done.txt in %(path)"
 
 #: ../libs/todoMenuItem.js:225
 msgid "Decrease %(task) priority"
-msgstr ""
+msgstr "Decrementa priorità %(task)"
 
 #: ../libs/todoMenuItem.js:250 ../libs/todoMenuItem.js:461
 msgid "Delete %(task)"
@@ -88,7 +89,7 @@ msgstr "Espandi %(task)"
 
 #: ../libs/todoMenuItem.js:224
 msgid "Increase %(task) priority"
-msgstr ""
+msgstr "Incrementa priorità %(task)"
 
 #: ../libs/todoMenuItem.js:282
 msgid "Mark %(task) as done"
@@ -152,11 +153,11 @@ msgstr "Aggiungi automaticamente la data di creazione alle nuove attività"
 
 # settings.json
 msgid "Auto-archive done tasks"
-msgstr ""
+msgstr "Archivia automaticamente task"
 
 # settings.json
 msgid "Behavior"
-msgstr ""
+msgstr "Comportamento"
 
 # settings.json
 msgid "Both"
@@ -168,7 +169,7 @@ msgstr ""
 
 # settings.json
 msgid "Color for detected URLs"
-msgstr ""
+msgstr "Colore degli URL riconosciuti"
 
 # settings.json
 msgid "Confirm task deletion"
@@ -180,7 +181,7 @@ msgstr ""
 
 # settings.json
 msgid "Custom color"
-msgstr ""
+msgstr "Colore personalizzato"
 
 # settings.json
 msgid "Custom color for URLS"
@@ -188,23 +189,23 @@ msgstr ""
 
 # settings.json
 msgid "Debug"
-msgstr ""
+msgstr "Debug"
 
 # settings.json
 msgid "Debug level"
-msgstr ""
+msgstr "Livello di debug"
 
 # settings.json
 msgid "Debugging"
-msgstr ""
+msgstr "Debugging"
 
 # settings.json
 msgid "Dedicated button"
-msgstr ""
+msgstr "Bottone apposito"
 
 # settings.json
 msgid "Detail"
-msgstr ""
+msgstr "Dettaglio"
 
 # settings.json
 msgid "Display"
@@ -216,23 +217,23 @@ msgstr ""
 
 # settings.json
 msgid "Edit"
-msgstr ""
+msgstr "Modifica"
 
 # settings.json
 msgid "End"
-msgstr ""
+msgstr "Fine"
 
 # settings.json
 msgid "Error"
-msgstr ""
+msgstr "Errore"
 
 # settings.json
 msgid "Extensions"
-msgstr ""
+msgstr "Estensioni"
 
 # settings.json
 msgid "Files"
-msgstr ""
+msgstr "Files"
 
 # settings.json
 msgid "Flow"
@@ -244,15 +245,15 @@ msgstr ""
 
 # settings.json
 msgid "Get color from theme"
-msgstr ""
+msgstr "Prendi colore dal tema"
 
 # settings.json
 msgid "Group tasks by"
-msgstr ""
+msgstr "Raggruppa task per"
 
 # settings.json
 msgid "Grouping"
-msgstr ""
+msgstr "Raggruppamento"
 
 # settings.json
 msgid "Hidden tasks extension"
@@ -264,7 +265,7 @@ msgstr ""
 
 # settings.json
 msgid "Icon"
-msgstr ""
+msgstr "Icona"
 
 # settings.json
 msgid ""
@@ -278,7 +279,7 @@ msgstr ""
 
 # settings.json
 msgid "If this is true, an icon will be shown in the top bar"
-msgstr ""
+msgstr "Se è vero, un'icona apparirà nella barra in alto"
 
 # settings.json
 msgid ""
@@ -292,15 +293,15 @@ msgstr ""
 
 # settings.json
 msgid "Interface elements"
-msgstr ""
+msgstr "Elementi dell'interfaccia"
 
 # settings.json
 msgid "Keep as is (non-standard)"
-msgstr ""
+msgstr "Mantieni com'è (non-standard)"
 
 # settings.json
 msgid "Keep open menu after adding new task"
-msgstr ""
+msgstr "Mantiene il menù aperto dopo avere aggiunto una nuova task"
 
 # settings.json
 msgid "Keep with pri: prefix"
@@ -311,26 +312,30 @@ msgid ""
 "Keeps open the tasks menu after a new task is added. The new task entry will "
 "be focused."
 msgstr ""
+"Mantiene il menù aperto dopo avere aggiunto una nuova task. Il focus sarà "
+"sulla nuova voce."
 
 # settings.json
 msgid "Keyboard shortcut to open the task list"
-msgstr ""
+msgstr "Scorciatoia per aprire la lista di task"
 
 # settings.json
 msgid "Level of debug information"
-msgstr ""
+msgstr "Informazioni sul livello di debug"
 
 # settings.json
 msgid "Location of the text file that contains completed (archived) tasks"
 msgstr ""
+"Posizione del file di testo che contiene le task completate (archiviate)"
 
 # settings.json
 msgid "Location of the text file that contains the tasks in todo.txt syntax"
 msgstr ""
+"Posizione del file di testo che contiene le task nelal sintassi todo.txt"
 
 # settings.json
 msgid "Location to insert new task"
-msgstr ""
+msgstr "Posizione dove inserire la nuova task"
 
 # settings.json
 msgid "Location to truncate long tasks"
@@ -338,11 +343,11 @@ msgstr ""
 
 # settings.json
 msgid "Mark as done or archive"
-msgstr ""
+msgstr "Segna come completata o archiviata"
 
 # settings.json
 msgid "Maximum task width in pixels"
-msgstr ""
+msgstr "Massima larghezza task in pixel"
 
 # settings.json
 msgid "Method to expand/contract truncated tasks"
@@ -350,21 +355,23 @@ msgstr ""
 
 # settings.json
 msgid "Middle"
-msgstr ""
+msgstr "Mezzo"
 
 # settings.json
 msgid "No grouping"
-msgstr ""
+msgstr "Nessun raggruppamento"
 
 # settings.json
 msgid "Nothing"
-msgstr ""
+msgstr "Niente"
 
 # settings.json
 msgid ""
 "Only show tasks with a given or higher priority. Leave empty to show all "
 "tasks."
 msgstr ""
+"Mostra task con priorità data o maggiore. Lasciare vuoto per mostrare tutte "
+"le task."
 
 # settings.json
 msgid "Only show tasks with a priority of or above"
@@ -376,7 +383,7 @@ msgstr "Apri lista delle attività"
 
 # settings.json
 msgid "Order elements by their priority"
-msgstr ""
+msgstr "Ordina gli elementi per priorità"
 
 # settings.json
 msgid "Pattern to match for zero"
@@ -384,7 +391,7 @@ msgstr ""
 
 # settings.json
 msgid "Priorities"
-msgstr ""
+msgstr "Priorità"
 
 # settings.json
 msgid "Priority markup"
@@ -392,19 +399,19 @@ msgstr ""
 
 # settings.json
 msgid "Priority on task completion"
-msgstr ""
+msgstr "Priorità nel completamento task"
 
 # settings.json
 msgid "Projects"
-msgstr ""
+msgstr "Progetti"
 
 # settings.json
 msgid "Put ungrouped tasks in separate group"
-msgstr ""
+msgstr "Sposta le task senza gruppo in un gruppo separato"
 
 # settings.json
 msgid "Remove"
-msgstr ""
+msgstr "Rimuovi"
 
 # settings.json
 msgid "Same as task"
@@ -412,27 +419,27 @@ msgstr ""
 
 # settings.json
 msgid "Scroll up/down"
-msgstr ""
+msgstr "Scorri su/giù"
 
 # settings.json
 msgid "Select location of done.txt file"
-msgstr ""
+msgstr "Scegli la posizione del file 'done.txt'"
 
 # settings.json
 msgid "Select location of todo.txt file"
-msgstr ""
+msgstr "Scegli la posizione del file 'todo.txt'"
 
 # settings.json
 msgid "Shortcuts"
-msgstr ""
+msgstr "Scorciatoglie"
 
 # settings.json
 msgid "Show 'open in text editor'"
-msgstr ""
+msgstr "Mostra 'apri nell'editor di testo'"
 
 # settings.json
 msgid "Show 'open preferences'"
-msgstr ""
+msgstr "Mostra 'apri impostazioni'"
 
 # settings.json
 msgid "Show change task priority buttons"
@@ -444,11 +451,11 @@ msgstr ""
 
 # settings.json
 msgid "Show delete task button"
-msgstr ""
+msgstr "Mostra tasto elimina task"
 
 # settings.json
 msgid "Show done tasks"
-msgstr ""
+msgstr "Mostra task complete"
 
 # settings.json
 msgid "Show done/archive task button"
@@ -456,15 +463,15 @@ msgstr ""
 
 # settings.json
 msgid "Show edit task button"
-msgstr ""
+msgstr "Mostra bottone modifica task"
 
 # settings.json
 msgid "Show icon"
-msgstr ""
+msgstr "Mostra icona"
 
 # settings.json
 msgid "Show new task entry"
-msgstr ""
+msgstr "Mostra voce nuova entry"
 
 # settings.json
 msgid "Show number of tasks in group"
@@ -512,11 +519,11 @@ msgstr ""
 
 # settings.json
 msgid "Text"
-msgstr ""
+msgstr "Testo"
 
 # settings.json
 msgid "The action that will initiate expansion and contraction of tasks"
-msgstr ""
+msgstr "L'azione che inizierà l'espansione e contrazione delle task"
 
 # settings.json
 msgid "The location in the task text where the ellipsization will occur"
@@ -536,11 +543,11 @@ msgstr ""
 
 # settings.json
 msgid "Todo.txt location"
-msgstr ""
+msgstr "Posizione Todo.txt"
 
 # settings.json
 msgid "Top Bar"
-msgstr ""
+msgstr "Barra in alto"
 
 # settings.json
 msgid "Top of the file"
@@ -556,11 +563,11 @@ msgstr ""
 
 # settings.json
 msgid "URL Color"
-msgstr ""
+msgstr "Colore URL"
 
 # settings.json
 msgid "Warning"
-msgstr ""
+msgstr "Attenzione"
 
 # settings.json
 msgid ""
@@ -569,7 +576,7 @@ msgstr ""
 
 # settings.json
 msgid "What to do when a task is clicked"
-msgstr ""
+msgstr "Cosa fare quando una task è cliccata"
 
 # settings.json
 msgid "When URLs are detected in a task, they will be displayed in this color"

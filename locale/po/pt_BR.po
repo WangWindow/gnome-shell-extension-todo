@@ -5,13 +5,14 @@
 # Translators:
 # Danton Medrado, 2020
 # Bart Libert <weblate@bart.libert.email>, 2022.
+# Mariana Batista <mariana-batista99@hotmail.com>, 2024.
 msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-07-07 13:50+0200\n"
-"PO-Revision-Date: 2022-07-14 10:17+0000\n"
-"Last-Translator: Bart Libert <weblate@bart.libert.email>\n"
+"PO-Revision-Date: 2024-07-01 14:09+0000\n"
+"Last-Translator: Mariana Batista <mariana-batista99@hotmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "todo-txt-gnome-shell-extension/extension-and-preferences/pt_BR/>\n"
 "Language: pt_BR\n"
@@ -19,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 4.14-dev\n"
+"X-Generator: Weblate 5.7-dev\n"
 
 #: ../libs/errors.js:28
 msgid "%(file) cannot be written. Please check its permissions."
@@ -104,7 +105,7 @@ msgstr "Ok"
 
 #: ../libs/openPreferencesEntry.js:12
 msgid "Open preferences"
-msgstr ""
+msgstr "Abrir preferências"
 
 #: ../libs/todoTxtManager.js:512
 msgid "Open settings"
@@ -191,9 +192,8 @@ msgid "Debug level"
 msgstr "Nível de depuração"
 
 # settings.json
-#, fuzzy
 msgid "Debugging"
-msgstr "Depurar"
+msgstr "Depuração"
 
 # settings.json
 msgid "Dedicated button"
@@ -212,9 +212,8 @@ msgid "Done.txt location"
 msgstr "Localização do Done.txt"
 
 # settings.json
-#, fuzzy
 msgid "Edit"
-msgstr "Editar tarefa"
+msgstr "Editar"
 
 # settings.json
 msgid "End"
@@ -320,7 +319,7 @@ msgstr ""
 
 # settings.json
 msgid "Keyboard shortcut to open the task list"
-msgstr ""
+msgstr "Atalho de teclado para abrir a lista de tarefas"
 
 # settings.json
 msgid "Level of debug information"
@@ -344,9 +343,8 @@ msgid "Location to truncate long tasks"
 msgstr "Local para truncar tarefas longas"
 
 # settings.json
-#, fuzzy
 msgid "Mark as done or archive"
-msgstr "Marcar tarefa como concluída ou arquivar tarefa"
+msgstr "Marcar como concluído ou arquivar"
 
 # settings.json
 msgid "Maximum task width in pixels"
@@ -373,18 +371,19 @@ msgid ""
 "Only show tasks with a given or higher priority. Leave empty to show all "
 "tasks."
 msgstr ""
+"Mostre apenas tarefas com prioridade determinada ou superior. Deixe em "
+"branco para mostrar todas as tarefas."
 
 # settings.json
 msgid "Only show tasks with a priority of or above"
-msgstr ""
+msgstr "Mostrar apenas tarefas com prioridade igual ou superior"
 
 # settings.json
 msgid "Open task list"
 msgstr "Abrir lista de tarefas"
 
-#, fuzzy
 msgid "Order elements by their priority"
-msgstr "Defina a prioridade"
+msgstr "Ordenar os elementos por sua prioridade"
 
 # settings.json
 msgid "Pattern to match for zero"
@@ -420,7 +419,7 @@ msgstr "Igual à tarefa"
 
 # settings.json
 msgid "Scroll up/down"
-msgstr ""
+msgstr "Rolar para cima/para baixo"
 
 # settings.json
 msgid "Select location of done.txt file"
@@ -439,9 +438,8 @@ msgid "Show 'open in text editor'"
 msgstr "Mostrar 'abrir no editor de texto'"
 
 # settings.json
-#, fuzzy
 msgid "Show 'open preferences'"
-msgstr "Mostrar 'abrir no editor de texto'"
+msgstr "Mostrar 'preferências abertas'"
 
 # settings.json
 msgid "Show change task priority buttons"
@@ -456,9 +454,8 @@ msgid "Show delete task button"
 msgstr "Mostrar botão excluir tarefa"
 
 # settings.json
-#, fuzzy
 msgid "Show done tasks"
-msgstr "Mostrar contextos"
+msgstr "Mostrar tarefas concluídas"
 
 # settings.json
 msgid "Show done/archive task button"
@@ -631,11 +628,9 @@ msgstr ""
 "criadas"
 
 # settings.json
-#, fuzzy
 msgid "Whether a menu element is shown to open the extension's preferences"
 msgstr ""
-"Se é mostrado um elemento de menu para abrir o arquivo todo.txt no editor de "
-"texto padrão"
+"Se um elemento de menu é mostrado para abrir as preferências da extensão"
 
 # settings.json
 msgid ""
@@ -659,11 +654,8 @@ msgstr ""
 "Se as setas são mostradas para aumentar ou diminuir a prioridade da tarefa"
 
 # settings.json
-#, fuzzy
 msgid "Whether completed tasks that are not archived will be shown"
-msgstr ""
-"Se as tarefas concluídas serão arquivadas automaticamente (ou seja, movidas "
-"para o arquivo done.txt)"
+msgstr "Se as tarefas concluídas que não estão arquivadas serão mostradas"
 
 # settings.json
 msgid ""
@@ -696,6 +688,8 @@ msgid ""
 "Whether the tasks with a higher priority should be shown higher up in the "
 "list or the order should be left as in the todo.txt file"
 msgstr ""
+"Se as tarefas com maior prioridade devem ser mostradas no topo da lista ou a "
+"ordem deve ser deixada como no arquivo todo.txt"
 
 #~ msgid "Select file"
 #~ msgstr "Selecione o arquivo"

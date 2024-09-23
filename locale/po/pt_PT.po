@@ -3,13 +3,13 @@
 # Translators:
 # Nuno Martins <nc.martins@campus.fct.unl.pt>, 2015-2016
 # Bart Libert <weblate@bart.libert.email>, 2022.
-# ssantos <ssantos@web.de>, 2023.
+# ssantos <ssantos@web.de>, 2023, 2024.
 msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-07-07 13:50+0200\n"
-"PO-Revision-Date: 2023-12-19 16:08+0000\n"
+"PO-Revision-Date: 2024-07-15 12:09+0000\n"
 "Last-Translator: ssantos <ssantos@web.de>\n"
 "Language-Team: Portuguese (Portugal) <https://hosted.weblate.org/projects/"
 "todo-txt-gnome-shell-extension/extension-and-preferences/pt_PT/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.3\n"
+"X-Generator: Weblate 5.7-dev\n"
 
 #: ../libs/errors.js:28
 msgid "%(file) cannot be written. Please check its permissions."
@@ -382,9 +382,8 @@ msgstr "Mostrar apenas tarefas com uma prioridade ou superior"
 msgid "Open task list"
 msgstr "Abrir lista de tarefas"
 
-#, fuzzy
 msgid "Order elements by their priority"
-msgstr "Por favor introduza a prioridade"
+msgstr "Ordenar os elementos por sua prioridade"
 
 # settings.json
 msgid "Pattern to match for zero"
@@ -628,11 +627,9 @@ msgstr ""
 "Se a data de criação é automaticamente adicionada a tarefas acabadas de criar"
 
 # settings.json
-#, fuzzy
 msgid "Whether a menu element is shown to open the extension's preferences"
 msgstr ""
-"Se um elemento de menu é apresentado para abrir o ficheiro todo.txt no "
-"editor de texto pré-definido"
+"Se um elemento de menu é mostrado para abrir as preferências da extensão"
 
 # settings.json
 msgid ""
@@ -658,11 +655,8 @@ msgstr ""
 "são apresentadas"
 
 # settings.json
-#, fuzzy
 msgid "Whether completed tasks that are not archived will be shown"
-msgstr ""
-"Se tarefas completadas são arquivadas automaticamente (ou seja, movidas para "
-"o ficheiro done.txt)"
+msgstr "Se as tarefas concluídas que não estão arquivadas serão mostradas"
 
 # settings.json
 msgid ""
