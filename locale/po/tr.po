@@ -7,202 +7,207 @@ msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-01-10 19:03+0100\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2024-10-07 11:15+0000\n"
+"Last-Translator: Taylan Tatlı <taylantatli90@gmail.com>\n"
+"Language-Team: Turkish <https://hosted.weblate.org/projects/"
+"todo-txt-gnome-shell-extension/extension-and-preferences/tr/>\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.8-dev\n"
 
 #: ../libs/todoTxtManager.js:520
 msgid "%(file) exists already"
-msgstr ""
+msgstr "%(file) zaten mevcut"
 
 #: ../libs/openTextEditorEntry.js:22
 msgid ""
 "An error occured while trying to launch the default text editor: %(error)"
 msgstr ""
+"Varsayılan metin düzenleyicisini başlatmaya çalışırken bir hata oluştu: "
+"%(error)"
 
 #: ../libs/errors.js:24
 msgid "An error occurred while writing to %(file): %(error)"
-msgstr ""
+msgstr "%(file) dosyasına yazılırken bir hata oluştu: %(error)"
 
 #: ../libs/todoMenuItem.js:258
 msgid "Archive %(task)"
-msgstr ""
+msgstr "%(task) arşivle"
 
 #: ../libs/todoMenuItem.js:537
 msgid "Are you sure?"
-msgstr ""
+msgstr "Emin misin?"
 
 #: ../libs/todoTxtManager.js:517
 msgid "Cancel"
-msgstr ""
+msgstr "İptal"
 
 #: ../libs/openTextEditorEntry.js:20
 msgid "Cannot open file"
-msgstr ""
+msgstr "Dosya açılamıyor"
 
 #: ../libs/todoTxtManager.js:507
 msgid "Create new file"
-msgstr ""
+msgstr "Yeni dosya oluştur"
 
 #: ../libs/todoTxtManager.js:546
 msgid "Create todo.txt and done.txt file in %(path)"
-msgstr ""
+msgstr "%(path) dizininde todo.txt ve done.txt dosyalarını oluştur"
 
 #: ../libs/todoMenuItem.js:243
 msgid "Decrease %(task) priority"
-msgstr ""
+msgstr "%(task) önceliğini düşür"
 
 #: ../libs/todoMenuItem.js:268 ../libs/todoMenuItem.js:505
 msgid "Delete %(task)"
-msgstr ""
+msgstr "%(task) sil"
 
 #: ../libs/todoMenuItem.js:234
 msgid "Edit %(task)"
-msgstr ""
+msgstr "%(task) düzenle"
 
 #: ../libs/todoTxtManager.js:807 ../libs/todoTxtManager.js:864
 msgid "Error writing file"
-msgstr ""
+msgstr "Dosya yazılırken hata oluştu"
 
 #: ../libs/todoMenuItem.js:287
 msgid "Expand %(task)"
-msgstr ""
+msgstr "%(task) genişlet"
 
 #: ../libs/todoMenuItem.js:242
 msgid "Increase %(task) priority"
-msgstr ""
+msgstr "%(task) önceliğini yükselt"
 
 #: ../libs/todoMenuItem.js:300
 msgid "Mark %(task) as done"
-msgstr ""
+msgstr "%(task) tamamlandı olarak işaretle"
 
 #: ../libs/newTaskEntry.js:16
 msgid "New task…"
-msgstr ""
+msgstr "Yeni görev…"
 
 #: ../libs/todoTxtManager.js:540
 msgid "No valid %(filename) file specified"
-msgstr ""
+msgstr "Geçerli bir %(filename) dosyası belirtilmedi"
 
 #: ../libs/messageDialog.js:39
 msgid "Ok"
-msgstr ""
+msgstr "Tamam"
 
 #: ../libs/openPreferencesEntry.js:9
 msgid "Open preferences"
-msgstr ""
+msgstr "Tercihleri aç"
 
 #: ../libs/todoTxtManager.js:513
 msgid "Open settings"
-msgstr ""
+msgstr "Ayarları aç"
 
 #: ../libs/openTextEditorEntry.js:13
 msgid "Open todo.txt file in text editor"
-msgstr ""
+msgstr "todo.txt dosyasını metin editöründe aç"
 
 #: ../libs/todoTxtManager.js:521
 msgid "Please choose what you want to do"
-msgstr ""
+msgstr "Lütfen ne yapmak istediğinizi seçin"
 
 #: ../libs/todoTxtManager.js:541
 msgid "Select location in settings"
-msgstr ""
+msgstr "Ayarlarda konumu seçin"
 
 #: ../libs/todoMenuItem.js:527
 msgid "Undo delete %(task)"
-msgstr ""
+msgstr "%(task) silinmesini geri al"
 
 #: ../libs/todoTxtManager.js:385
 msgid "Ungrouped"
-msgstr ""
+msgstr "Gruplandırılmamış"
 
 #: ../libs/todoTxtManager.js:816 ../libs/todoTxtManager.js:870
 msgid "Unknown error during file write: %(error)"
-msgstr ""
+msgstr "Dosya yazma sırasında bilinmeyen hata: %(error)"
 
 #: ../libs/todoTxtManager.js:502
 msgid "Use existing file"
-msgstr ""
+msgstr "Mevcut dosyayı kullan"
 
 # settings.json
 msgid "Action on clicking task"
-msgstr ""
+msgstr "Göreve tıklandığında yapılacak işlem"
 
 # settings.json
 msgid "Auto-add creation date to new tasks"
-msgstr ""
+msgstr "Yeni görevlere otomatik olarak oluşturulma tarihi ekle"
 
 # settings.json
 msgid "Auto-archive done tasks"
-msgstr ""
+msgstr "Tamamlanan görevleri otomatik arşivle"
 
 # settings.json
 msgid "Behavior"
-msgstr ""
+msgstr "Davranış"
 
 # settings.json
 msgid "Bold"
-msgstr ""
+msgstr "Kalın"
 
 # settings.json
 msgid "Both"
-msgstr ""
+msgstr "İkiside"
 
 # settings.json
 msgid "Bottom of the file"
-msgstr ""
+msgstr "Dosyanın sonu"
 
 # settings.json
 msgid "Color done tasks"
-msgstr ""
+msgstr "Tamamlanan görevleri renklendir"
 
 # settings.json
 msgid "Color for detected URLs"
-msgstr ""
+msgstr "Algılanan URL'leri renklendir"
 
 # settings.json
 msgid "Confirm task deletion"
-msgstr ""
+msgstr "Görev silmeyi onayla"
 
 # settings.json
 msgid "Contexts"
-msgstr ""
+msgstr "Bağlam menüsü"
 
 # settings.json
 msgid "Custom color"
-msgstr ""
+msgstr "Özel renk"
 
 # settings.json
 msgid "Custom color for URLS"
-msgstr ""
+msgstr "URL'ler için özel renk"
 
 # settings.json
 msgid "Custom color for done tasks"
-msgstr ""
+msgstr "Tamamlanan görevler için özel renk"
 
 # settings.json
 msgid "Debug"
-msgstr ""
+msgstr "Hata ayıklama"
 
 # settings.json
 msgid "Debug level"
-msgstr ""
+msgstr "Hata ayıklama seviyesi"
 
 # settings.json
 msgid "Debugging"
-msgstr ""
+msgstr "Hata Ayıklama"
 
 # settings.json
 msgid "Dedicated button"
-msgstr ""
+msgstr "Özel buton"
 
 # settings.json
 msgid "Detail"
-msgstr ""
+msgstr "Ayrıntı"
 
 # settings.json
 msgid "Display"
