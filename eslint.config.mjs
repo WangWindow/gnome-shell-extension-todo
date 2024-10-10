@@ -3,6 +3,7 @@
 
 import js from '@eslint/js';
 import jasmine from "eslint-plugin-jasmine";
+import globals from "globals";
 
 export default [
     js.configs.recommended,
@@ -28,6 +29,7 @@ export default [
                 setInterval: 'readonly',
                 clearTimeout: 'readonly',
                 clearInterval: 'readonly',
+                ...globals.jasmine,
             },
             parserOptions: {
                 ecmaVersion: 2022,
@@ -143,8 +145,5 @@ export default [
         plugins: {
             jasmine
         },
-        env: {
-            jasmine: true
-        }
     },
 ];
