@@ -139,5 +139,11 @@ export default [
                 },
             ],
         },
+        plugins: {
+            jasmine
+        },
+        env: {
+            jasmine: true
+        }
     },
 ];
