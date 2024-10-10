@@ -2,6 +2,7 @@
 // SPDX-FileCopyrightText: No rights reserved
 
 import js from '@eslint/js';
+import jasmine from "eslint-plugin-jasmine";
 
 export default [
     js.configs.recommended,
