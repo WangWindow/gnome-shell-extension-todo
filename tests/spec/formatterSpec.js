@@ -1,6 +1,6 @@
 const Formatter = imports.libs.formatter;
 
-/* eslint-disable no-magic-numbers */
+
 const TestReplacementProvider = class {
     constructor() {
         this._numberOfTasks = 1;

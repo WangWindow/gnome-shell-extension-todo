@@ -3,7 +3,7 @@ import Gdk from 'gi://Gdk';
 
 import * as Markup from '../../libs/markup.js';
 
-/* eslint-disable no-magic-numbers */
+
 describe('markup', () => {
     beforeEach(function() {
         this.logger = jasmine.createSpyObj('logger', ['error']);

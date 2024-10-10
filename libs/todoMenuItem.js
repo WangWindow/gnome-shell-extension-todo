@@ -83,7 +83,7 @@ export const TodoMenuItem = GObject.registerClass({
             const NATURAL_VALUE = 1;
             const singleLineWidth = this.label.clutter_text.get_preferred_width(NO_HEIGHT_DEFINED)[NATURAL_VALUE];
             const singleLineHeight = this.label.clutter_text.get_preferred_height(NO_WIDTH_DEFINED)[NATURAL_VALUE];
-            // eslint-disable-next-line no-magic-numbers
+
             const numberOfLinesNeeded = Math.round((singleLineWidth / this.maxWidth) + 1);
 
             this.label.clutter_text.set_ellipsize(Pango.EllipsizeMode.NONE);
@@ -93,7 +93,7 @@ export const TodoMenuItem = GObject.registerClass({
 
             this.labelExpanded = true;
             for (let i = 0, len = this.buttons.length; i < len; i++) {
-                // eslint-disable-next-line no-magic-numbers
+
                 this.buttons[i].set_style(`margin-bottom: ${(numberOfLinesNeeded - 1) * singleLineHeight}px;`
                 );
             }

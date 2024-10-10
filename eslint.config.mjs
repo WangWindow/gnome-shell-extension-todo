@@ -30,6 +30,7 @@ export default [
                 clearTimeout: 'readonly',
                 clearInterval: 'readonly',
                 ...globals.jasmine,
+                global: 'readonly',
             },
             parserOptions: {
                 ecmaVersion: 2022,

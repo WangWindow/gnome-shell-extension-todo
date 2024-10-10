@@ -5,7 +5,7 @@ const Gio = imports.gi.Gio;
 const Helper = imports.spec.lib.utest_helpers;
 const Settings = imports.libs.settings.Settings;
 
-/* eslint-disable no-magic-numbers */
+
 describe('settings', () => {
     beforeEach(function() {
         this.logger = jasmine.createSpyObj('logger', ['error', 'debug', 'info']);

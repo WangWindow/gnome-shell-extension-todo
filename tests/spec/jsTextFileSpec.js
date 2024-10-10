@@ -2,7 +2,7 @@ import * as Helper from './lib/utest_helpers.js';
 import * as JsTextFile from '../../libs/jsTextFile.js';
 import * as Utils from '../../libs/utils.js';
 
-/* eslint-disable no-magic-numbers */
+
 describe('jsTextFile initialization', () => {
     beforeEach(function() {
         this.logger = jasmine.createSpyObj('logger', ['error', 'debug']);
@@ -128,6 +128,6 @@ describe('a jsTextFile with empty lines', () => {
         expect(this.textFile.lines).toEqual(['test1', '', '', 'test2', '', 'test3', '', '']);
     });
 });
-/* eslint-enable no-magic-numbers */
+
 
 /* vi: set expandtab tabstop=4 shiftwidth=4: */
