@@ -164,7 +164,7 @@ describe('a formatter', () => {
         expect(this.formatter.getString()).toBe('number of tasks: 4');
     });
 
-    it('provides printf style replacments with left padding', function() {
+    it('provides printf style replacements with left padding', function() {
         this.formatter.setReplacement('s', 'string');
         this.formatter.setReplacement('d', 10);
         this.formatter.formatString = '%8ls %4l0d %3ls';
@@ -176,7 +176,7 @@ describe('a formatter', () => {
         expect(this.formatter.getString()).toBe('the string is string and 10 is the decimal');
     });
 
-    it('provides bracket replacments with left padding', function() {
+    it('provides bracket replacements with left padding', function() {
         this.formatter.leftDelimiter = '{';
         this.formatter.rightDelimiter = '}';
         this.formatter.tokenLength = 0;
@@ -187,7 +187,7 @@ describe('a formatter', () => {
         expect(this.formatter.getString()).toBe('    this is a string x43 this is a string');
     });
 
-    it('provides bracket replacments from a function with left padding', function() {
+    it('provides bracket replacements from a function with left padding', function() {
         this.formatter.leftDelimiter = '{';
         this.formatter.rightDelimiter = '}';
         this.formatter.tokenLength = 0;
@@ -413,7 +413,7 @@ describe('a formatter', () => {
         expect(this.formatter.getString()).toBe('a number: 3, a string: three');
     });
 
-    it('has configurable external paser delimiters', function() {
+    it('has configurable external parser delimiters', function() {
         this.formatter.externalParserLeftDelimiter = '[';
         this.formatter.externalParserRightDelimiter = ']';
 

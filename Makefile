@@ -8,7 +8,7 @@ help:
 	@printf "\ttest      run unit tests\n"
 	@printf "\tcheck     perform eslint checks on project code\n"
 	@printf "\tbeautify  style the code with eslint\n"
-	@printf "\tdep       download and setup external depencies\n"
+	@printf "\tdep       download and setup external dependencies\n"
 	@printf "\tclean     remove all temporary files (*.rej, *.orig, *.porig, *~)\n"
 	@printf "\trealclean remove all temporary files and external dependencies\n"
 	@printf "\trelease   tags repo with new version and creates a new zip file for distribution\n"
