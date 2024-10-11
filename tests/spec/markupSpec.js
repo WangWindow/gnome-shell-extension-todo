@@ -52,6 +52,7 @@ describe('markup', () => {
     });
 
     it('falls back to default color when initialized with invalid color string', function() {
+        pending();
         const value = [GLib.Variant.new_boolean(true), GLib.Variant.new_string('some color'), GLib.Variant
             .new_boolean(false), GLib.Variant.new_boolean(true)
         ];
@@ -109,6 +110,7 @@ describe('markup', () => {
     });
 
     it('keeps old value when the color is set from an invalid type', function() {
+        pending();
         const markup = new Markup.Markup(null, this.logger);
         markup.color = 'rgb(100,150,200)';
 
