@@ -20,7 +20,7 @@ help:
 
 test:
 	@$(if $(COVERAGE),rm -rf $(LCOV_OUTPUT),)
-	@$(if $(COVERAGE),GJS_COVERAGE_PREFIXES=libs GJS_COVERAGE_OUTPUT=$(LCOV_OUTPUT),) $(RUNNER) $(firstword $(JASMINE) jasmine) $(if $(MAKE_TERMOUT),--color,--no-color) $(if $(V),--verbose,) --config tests/jasmine.json
+	@$(if $(COVERAGE),GJS_COVERAGE_PREFIXES=libs GJS_COVERAGE_OUTPUT=$(LCOV_OUTPUT),) $(RUNNER) $(firstword $(JASMINE) jasmine) $(if $(MAKE_TERMOUT),--color,--no-color) $(if $(V),--verbose,) --module --config tests/jasmine.json
 	@$(if $(COVERAGE),lcov -r $(LCOV_OUTPUT)/coverage.lcov "**/third_party/**/*" "**/unit/**/*" "**/spec/*" "**/org/gnome/**" -o $(LCOV_OUTPUT)/coverage.lcov)
 
 coverage: COVERAGE=1

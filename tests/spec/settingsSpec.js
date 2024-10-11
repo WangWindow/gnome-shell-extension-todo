@@ -1,22 +1,24 @@
-const Extension = imports.misc.extensionUtils.getCurrentExtension();
-const FileUtils = imports.spec.lib.fileUtils;
-const GLib = imports.gi.GLib;
-const Gio = imports.gi.Gio;
-const Helper = imports.spec.lib.utest_helpers;
-const Settings = imports.libs.settings.Settings;
+import * as ExtensionUtils from './jsOverride/misc/extensionUtils.js'
+import * as FileUtils from './lib/fileUtils.js'
+import GLib from 'gi://GLib';
+import Gio from 'gi://Gio';
+import * as Helper from './lib/utest_helpers.js';
+import { Settings } from '../../libs/settings.js';
 
-
+/* eslint-disable no-magic-numbers */
 describe('settings', () => {
     beforeEach(function() {
+        const extension = ExtensionUtils.getCurrentExtension();
         this.logger = jasmine.createSpyObj('logger', ['error', 'debug', 'info']);
-        this._settingsJSON = GLib.build_filenamev([Extension.path, 'tests', 'spec', 'resources', 'test.json']);
-        this._xmlpath = GLib.build_filenamev([Extension.path, 'tests', 'spec', 'resources', 'schemas']);
+        this._settingsJSON = GLib.build_filenamev([extension.path, 'tests', 'spec', 'resources', 'test.json']);
+        this._xmlpath = GLib.build_filenamev([extension.path, 'tests', 'spec', 'resources', 'schemas']);
         GLib.spawn_command_line_sync(`glib-compile-schemas ${this._xmlpath}`);
         const parameters = {
             settingsFile: this._settingsJSON,
             schema: 'org.gnome.shell.extensions.TodoTxt.unit',
             schemaDir: this._xmlpath,
-            logger: this.logger
+            logger: this.logger,
+            settings: ExtensionUtils.getSettings('org.gnome.shell.extensions.TodoTxt.unit')
         };
         this.settings = new Settings(parameters);
     });
@@ -213,12 +215,12 @@ describe('settings', () => {
         expect(dorfl.golem.changeColor).toBeTruthy();
         expect(dorfl.golem.bold).toBeTruthy();
         expect(dorfl.golem.italic).toBeFalsy();
-        expect(dorfl.golem.color.to_string()).toBe('rgb(12,12,12)');
+        expect(dorfl.golem.color).toBe('rgb(12,12,12)');
 
         expect(dorfl.feet.changeColor).toBeFalsy();
         expect(dorfl.feet.bold).toBeTruthy();
         expect(dorfl.feet.italic).toBeFalsy();
-        expect(dorfl.feet.color.to_string()).toBe('rgb(65,14,0)');
+        expect(dorfl.feet.color).toBe('rgb(65,14,0)');
     });
 
     it('can get shortcuts', function() {

@@ -1,4 +1,4 @@
-const Gio = imports.gi.Gio;
+import Gio from 'gi://Gio';
 
 export function deleteFile(file) {
     return file['delete'](null);

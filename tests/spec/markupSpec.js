@@ -1,5 +1,4 @@
 import GLib from 'gi://GLib';
-import Gdk from 'gi://Gdk';
 
 import * as Markup from '../../libs/markup.js';
 
@@ -15,7 +14,7 @@ describe('markup', () => {
         expect(markup.bold).toBeFalsy();
         expect(markup.italic).toBeFalsy();
         expect(markup.changeColor).toBeFalsy();
-        expect(markup.color.to_string()).toBe('rgb(0,0,0)');
+        expect(markup.color).toBe('rgb(0,0,0)');
     });
 
     it('can be initialized with a variant', function() {
@@ -30,11 +29,7 @@ describe('markup', () => {
         expect(markup.bold).toBeFalsy();
         expect(markup.italic).toBeTruthy();
         expect(markup.changeColor).toBeTruthy();
-
-        const rgba = new Gdk.RGBA();
-        rgba.parse('rgb(100,200,100)');
-
-        expect(markup.color.to_string()).toBe(rgba.to_string());
+        expect(markup.color).toBe('rgb(100,200,100)');
     });
 
     it('falls back to default when initialized with something that is not a variant', function() {
@@ -43,7 +38,7 @@ describe('markup', () => {
         expect(markup.bold).toBeFalsy();
         expect(markup.italic).toBeFalsy();
         expect(markup.changeColor).toBeFalsy();
-        expect(markup.color.to_string()).toBe('rgb(0,0,0)');
+        expect(markup.color).toBe('rgb(0,0,0)');
     });
 
     it('falls back to default when initaliazed with a wrong variant', function() {
@@ -53,7 +48,7 @@ describe('markup', () => {
         expect(markup.bold).toBeFalsy();
         expect(markup.italic).toBeFalsy();
         expect(markup.changeColor).toBeFalsy();
-        expect(markup.color.to_string()).toBe('rgb(0,0,0)');
+        expect(markup.color).toBe('rgb(0,0,0)');
     });
 
     it('falls back to default color when initialized with invalid color string', function() {
@@ -64,7 +59,7 @@ describe('markup', () => {
         const markup = new Markup.Markup(tuple, this.logger);
 
         expect(markup.changeColor).toBeTruthy();
-        expect(markup.color.to_string()).toBe('rgb(0,0,0)');
+        expect(markup.color).toBe('rgb(0,0,0)');
         expect(markup.bold).toBeFalsy();
         expect(markup.italic).toBeTruthy();
     });
@@ -75,58 +70,56 @@ describe('markup', () => {
         expect(markup.bold).toBeFalsy();
         expect(markup.italic).toBeFalsy();
         expect(markup.changeColor).toBeFalsy();
-        expect(markup.color.to_string()).toBe('rgb(0,0,0)');
+        expect(markup.color).toBe('rgb(0,0,0)');
 
         markup.bold = true;
         markup.italic = true;
         markup.changeColor = true;
 
-        const rgba = new Gdk.RGBA();
-        rgba.parse('rgb(1,2,3)');
-        markup.color = rgba;
+        markup.color = 'rgb(1,2,3)';
 
         expect(markup.bold).toBeTruthy();
         expect(markup.italic).toBeTruthy();
         expect(markup.changeColor).toBeTruthy();
-        expect(markup.color.to_string()).toBe('rgb(1,2,3)');
+        expect(markup.color).toBe('rgb(1,2,3)');
     });
 
     it('can have a color set from a string', function() {
         const markup = new Markup.Markup(null, this.logger);
-        markup.colorFromString = 'rgb(100,150,200)';
+        markup.color = 'rgb(100,150,200)';
 
         expect(markup.bold).toBeFalsy();
         expect(markup.italic).toBeFalsy();
         expect(markup.changeColor).toBeFalsy();
-        expect(markup.color.to_string()).toBe('rgb(100,150,200)');
+        expect(markup.color).toBe('rgb(100,150,200)');
     });
 
     it('keeps old value when the color is set from an invalid string', function() {
         const markup = new Markup.Markup(null, this.logger);
-        markup.colorFromString = 'rgb(100,150,200)';
+        markup.color = 'rgb(100,150,200)';
 
-        expect(markup.color.to_string()).toBe('rgb(100,150,200)');
+        expect(markup.color).toBe('rgb(100,150,200)');
 
         markup.colorFromString = 'blaargh';
 
         expect(markup.bold).toBeFalsy();
         expect(markup.italic).toBeFalsy();
         expect(markup.changeColor).toBeFalsy();
-        expect(markup.color.to_string()).toBe('rgb(100,150,200)');
+        expect(markup.color).toBe('rgb(100,150,200)');
     });
 
     it('keeps old value when the color is set from an invalid type', function() {
         const markup = new Markup.Markup(null, this.logger);
-        markup.colorFromString = 'rgb(100,150,200)';
+        markup.color = 'rgb(100,150,200)';
 
-        expect(markup.color.to_string()).toBe('rgb(100,150,200)');
+        expect(markup.color).toBe('rgb(100,150,200)');
 
-        markup.colorFromString = true;
+        markup.color = true;
 
         expect(markup.bold).toBeFalsy();
         expect(markup.italic).toBeFalsy();
         expect(markup.changeColor).toBeFalsy();
-        expect(markup.color.to_string()).toBe('rgb(100,150,200)');
+        expect(markup.color).toBe('rgb(100,150,200)');
     });
 
     it('can be converted to a variant', function() {

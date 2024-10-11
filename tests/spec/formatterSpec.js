@@ -1,6 +1,6 @@
-const Formatter = imports.libs.formatter;
+import {Formatter} from '../../libs/formatter.js'
 
-
+/* eslint-disable no-magic-numbers */
 const TestReplacementProvider = class {
     constructor() {
         this._numberOfTasks = 1;
@@ -15,7 +15,7 @@ const TestReplacementProvider = class {
 
 describe('a formatter', () => {
     beforeEach(function() {
-        this.formatter = new Formatter.Formatter();
+        this.formatter = new Formatter();
         const logger = jasmine.createSpyObj('logger', ['error']);
         this.formatter.logger = logger;
     });
@@ -35,7 +35,7 @@ describe('a formatter', () => {
     });
 
     it('can be initialized with a format in the constructor', () => {
-        const formatterInit = new Formatter.Formatter('{tasks}');
+        const formatterInit = new Formatter('{tasks}');
 
         expect(formatterInit.formatString).toBe('{tasks}');
     });
