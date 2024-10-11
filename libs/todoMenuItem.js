@@ -345,7 +345,7 @@ export const TodoMenuItem = GObject.registerClass({
             style += 'text-decoration: line-through; '
         }
 
-        let [result, color] = Clutter.Color.from_string(this.settings.get('custom-done-tasks-color') || '')
+        let [result, color] = Cogl.Color.from_string(this.settings.get('custom-done-tasks-color') || '')
         if (this.settings.get('color-done-tasks') && result) {
             style += `color: rgb(${color.red}, ${color.green}, ${color.blue}); `
         }
