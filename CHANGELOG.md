@@ -1,5 +1,9 @@
 # Changelog
 
+# v48
+
+- Added Tamil translation (thanks TamilNeram - தமிழ்நேரம்)
+
 # v47
 
 - Make compatible with Gnome Shell 48
