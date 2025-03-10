@@ -1,5 +1,9 @@
 # Changelog
 
+# v49
+
+- Add missing translations files
+
 # v48
 
 - Added Tamil translation (thanks TamilNeram - தமிழ்நேரம்)
