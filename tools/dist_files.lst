@@ -19,7 +19,10 @@ libs/topBar.js
 libs/urlHighlighter.js
 libs/utils.js
 locale/ca/LC_MESSAGES/todotxt.mo
+locale/cs/LC_MESSAGES/todotxt.mo
 locale/de/LC_MESSAGES/todotxt.mo
+locale/eo/LC_MESSAGES/todotxt.mo
+locale/es/LC_MESSAGES/todotxt.mo
 locale/fr/LC_MESSAGES/todotxt.mo
 locale/it/LC_MESSAGES/todotxt.mo
 locale/nl/LC_MESSAGES/todotxt.mo
@@ -27,6 +30,8 @@ locale/pt_BR/LC_MESSAGES/todotxt.mo
 locale/pt_PT/LC_MESSAGES/todotxt.mo
 locale/ru_RU/LC_MESSAGES/todotxt.mo
 locale/sk_SK/LC_MESSAGES/todotxt.mo
+locale/ta/LC_MESSAGES/todotxt.mo
+locale/tr/LC_MESSAGES/todotxt.mo
 locale/zh_CN/LC_MESSAGES/todotxt.mo
 metadata.json
 preferences/libs/prefs.js
