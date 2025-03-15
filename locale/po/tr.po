@@ -2,13 +2,14 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the todo.txt gnome-shell extension package.
 # Taylan Tatlı <taylantatli90@gmail.com>, 2024.
+# Baris Ozyurt <barisozyurt@gmail.com>, 2025.
 msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-01-10 19:03+0100\n"
-"PO-Revision-Date: 2024-10-07 11:15+0000\n"
-"Last-Translator: Taylan Tatlı <taylantatli90@gmail.com>\n"
+"PO-Revision-Date: 2025-03-16 05:43+0000\n"
+"Last-Translator: Baris Ozyurt <barisozyurt@gmail.com>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/"
 "todo-txt-gnome-shell-extension/extension-and-preferences/tr/>\n"
 "Language: tr\n"
@@ -16,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.8-dev\n"
+"X-Generator: Weblate 5.11-dev\n"
 
 #: ../libs/todoTxtManager.js:520
 msgid "%(file) exists already"
@@ -211,55 +212,55 @@ msgstr "Ayrıntı"
 
 # settings.json
 msgid "Display"
-msgstr ""
+msgstr "Görüntüleme"
 
 # settings.json
 msgid "Done Task Style"
-msgstr ""
+msgstr "Tamamlanmış Görev Stili"
 
 # settings.json
 msgid "Done.txt location"
-msgstr ""
+msgstr "Done.txt konumu"
 
 # settings.json
 msgid "Due date extension"
-msgstr ""
+msgstr "Son tarih uzatma"
 
 # settings.json
 msgid "Comments extension"
-msgstr ""
+msgstr "Yorum uzantısı"
 
 # settings.json
 msgid "Edit"
-msgstr ""
+msgstr "Düzenle"
 
 # settings.json
 msgid "End"
-msgstr ""
+msgstr "Son"
 
 # settings.json
 msgid "Error"
-msgstr ""
+msgstr "Hata"
 
 # settings.json
 msgid "Extensions"
-msgstr ""
+msgstr "Uzantılar"
 
 # settings.json
 msgid "Files"
-msgstr ""
+msgstr "Dosyalar"
 
 # settings.json
 msgid "Flow"
-msgstr ""
+msgstr "Akış"
 
 # settings.json
 msgid "General"
-msgstr ""
+msgstr "Genel"
 
 # settings.json
 msgid "Get color from theme"
-msgstr ""
+msgstr "Rengi temadan al"
 
 # settings.json
 msgid "Group tasks by"
