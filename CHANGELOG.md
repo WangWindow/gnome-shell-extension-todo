@@ -1,5 +1,9 @@
 # Changelog
 
+# v50
+
+- Update Turkish translations (thanks Baris Ozyurt)
+
 # v49
 
 - Add missing translations files
