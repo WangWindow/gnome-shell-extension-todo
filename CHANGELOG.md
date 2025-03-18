@@ -1,5 +1,9 @@
 # Changelog
 
+# v51
+
+- Update Tamil translations
+
 # v50
 
 - Update Turkish translations (thanks Baris Ozyurt)
