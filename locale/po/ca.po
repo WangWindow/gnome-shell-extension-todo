@@ -5,13 +5,14 @@
 # Translators:
 # caos30 <sergio.cero@gmail.com>, 2018
 # Bart Libert <weblate@bart.libert.email>, 2022.
+# Marco Moreno <hibarioath@proton.me>, 2025.
 msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-07-07 13:50+0200\n"
-"PO-Revision-Date: 2022-07-14 10:17+0000\n"
-"Last-Translator: Bart Libert <weblate@bart.libert.email>\n"
+"PO-Revision-Date: 2025-06-02 20:02+0000\n"
+"Last-Translator: Marco Moreno <hibarioath@proton.me>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/"
 "todo-txt-gnome-shell-extension/extension-and-preferences/ca/>\n"
 "Language: ca\n"
@@ -19,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.14-dev\n"
+"X-Generator: Weblate 5.12-dev\n"
 
 #: ../libs/errors.js:28
 #, fuzzy
@@ -106,7 +107,7 @@ msgstr "Ok"
 
 #: ../libs/openPreferencesEntry.js:12
 msgid "Open preferences"
-msgstr ""
+msgstr "Obrir les preferències"
 
 #: ../libs/todoTxtManager.js:512
 msgid "Open settings"
@@ -193,7 +194,6 @@ msgid "Debug level"
 msgstr "Nivell de depuració"
 
 # settings.json
-#, fuzzy
 msgid "Debugging"
 msgstr "Depuració"
 
@@ -214,9 +214,8 @@ msgid "Done.txt location"
 msgstr "Ubicació de Done.txt"
 
 # settings.json
-#, fuzzy
 msgid "Edit"
-msgstr "Editar la tasca"
+msgstr "Editar"
 
 # settings.json
 msgid "End"
