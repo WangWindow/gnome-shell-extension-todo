@@ -1,5 +1,9 @@
 # Changelog
 
+# v52
+
+- Update Catalan translations
+
 # v51
 
 - Update Tamil translations
