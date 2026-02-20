@@ -26,6 +26,7 @@ export const TodoMenuItem = GObject.registerClass({
         this.labelExpanded = false;
         this.buttons = [];
         this.labels = [];
+        this.editTask = null;
         this.taskActions = Object.assign({
             'doneAction': null,
             'archiveAction': null,
@@ -443,6 +444,10 @@ export const TodoMenuItem = GObject.registerClass({
     }
 
     enterEditMode() {
+        if (this.editTask !== null) {
+            return;
+        }
+        this.editModeActive = true;
         const oldTask = this.task;
         this.removeButtonsAndLabels();
         this.actor.remove_child(this.label);
