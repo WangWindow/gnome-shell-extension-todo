@@ -4,7 +4,8 @@
   "name": "Todo.txt",
   "shell-version": [
     "48",
-    "49"
+    "49",
+    "50"
   ],
   "url": "https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension",
   "uuid": "todo.txt@bart.libert.gmail.com",

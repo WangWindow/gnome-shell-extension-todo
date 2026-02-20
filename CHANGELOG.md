@@ -1,5 +1,10 @@
 # Changelog
 
+# v54
+
+- Make compatible with Gnome Shell 50
+- Fix bug where multiple edit boxes could be spawned
+
 # v53
 
 - Make compatible with Gnome Shell 49
