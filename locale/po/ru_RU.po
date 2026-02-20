@@ -8,13 +8,14 @@
 # Bart Libert <weblate@bart.libert.email>, 2022.
 # Dmitriy Q <krotesk@mail.ru>, 2023.
 # gfbdrgng <hnaofegnp@hldrive.com>, 2023.
+# Yurt Page <yurtpage@gmail.com>, 2025.
 msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-07-07 13:50+0200\n"
-"PO-Revision-Date: 2023-12-17 05:08+0000\n"
-"Last-Translator: gfbdrgng <hnaofegnp@hldrive.com>\n"
+"PO-Revision-Date: 2025-06-08 22:01+0000\n"
+"Last-Translator: Yurt Page <yurtpage@gmail.com>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/"
 "todo-txt-gnome-shell-extension/extension-and-preferences/ru/>\n"
 "Language: ru_RU\n"
@@ -24,7 +25,7 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || ("
 "n%100>=11 && n%100<=14)? 2 : 3);\n"
-"X-Generator: Weblate 5.3\n"
+"X-Generator: Weblate 5.12-dev\n"
 
 #: ../libs/errors.js:28
 msgid "%(file) cannot be written. Please check its permissions."
@@ -197,7 +198,7 @@ msgstr "Уровень отладки"
 
 # settings.json
 msgid "Debugging"
-msgstr "Отладка"
+msgstr "Отлаживание"
 
 # settings.json
 msgid "Dedicated button"

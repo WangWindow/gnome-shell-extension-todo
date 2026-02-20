@@ -6,13 +6,14 @@
 # caos30 <sergio.cero@gmail.com>, 2018
 # Bart Libert <weblate@bart.libert.email>, 2022.
 # Marco Moreno <hibarioath@proton.me>, 2025.
+# Ricard Rodríguez <rcard@insicuri.net>, 2025.
 msgid ""
 msgstr ""
 "Project-Id-Version: todo.txt gnome-shell extension\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-07-07 13:50+0200\n"
-"PO-Revision-Date: 2025-06-02 20:02+0000\n"
-"Last-Translator: Marco Moreno <hibarioath@proton.me>\n"
+"PO-Revision-Date: 2025-09-30 22:01+0000\n"
+"Last-Translator: Ricard Rodríguez <rcard@insicuri.net>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/"
 "todo-txt-gnome-shell-extension/extension-and-preferences/ca/>\n"
 "Language: ca\n"
@@ -20,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.12-dev\n"
+"X-Generator: Weblate 5.14-dev\n"
 
 #: ../libs/errors.js:28
 #, fuzzy
@@ -324,7 +325,7 @@ msgstr ""
 
 # settings.json
 msgid "Keyboard shortcut to open the task list"
-msgstr ""
+msgstr "Drecera del teclat per obrir la llista de tasques"
 
 # settings.json
 msgid "Level of debug information"
@@ -379,10 +380,12 @@ msgid ""
 "Only show tasks with a given or higher priority. Leave empty to show all "
 "tasks."
 msgstr ""
+"Mostra només tasques amb una prioritat determinada o superior. Deixeu buit "
+"per mostrar totes les tasques."
 
 # settings.json
 msgid "Only show tasks with a priority of or above"
-msgstr ""
+msgstr "Mostrar només tasques amb una prioritat igual o superior a"
 
 # settings.json
 msgid "Open task list"
@@ -426,7 +429,7 @@ msgstr "Igual que la tasca"
 
 # settings.json
 msgid "Scroll up/down"
-msgstr ""
+msgstr "Desplaceu -vos cap amunt/cap avall"
 
 # settings.json
 msgid "Select location of done.txt file"
@@ -702,6 +705,8 @@ msgid ""
 "Whether the tasks with a higher priority should be shown higher up in the "
 "list or the order should be left as in the todo.txt file"
 msgstr ""
+"Si les tasques amb una prioritat més alta haurien de mostrar-se més amunt a "
+"la llista o bé si l'ordre s'hauria de deixar com al fitxer todo.txt"
 
 #~ msgid "Select file"
 #~ msgstr "Escolliu un fitxer"
