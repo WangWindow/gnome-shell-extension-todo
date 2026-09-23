@@ -857,15 +857,17 @@ const TodoTxtButton = GObject.registerClass({
             let message = null;
             if (exception.type === Errors.TodoTxtErrorTypes.FILE_WRITE_PERMISSION_ERROR ||
                 exception.type === Errors.TodoTxtErrorTypes.FILE_WRITE_ERROR) {
-                message = new Message(title, exception.message);
+                message = new Message.MessageDialog(title, exception.message);
             } else if (exception instanceof Errors.IoError) {
                 this._createNoFileMenu('done.txt');
             } else {
-                message = new Message(title,
+                message = new Message.MessageDialog(title,
                     _("Unknown error during file write: %(error)").replace('%(error)', exception.toString())
                 );
             }
-            message.open();
+            if (message !== null) {
+                message.open();
+            }
         }
         return false;
     }
@@ -917,9 +919,9 @@ const TodoTxtButton = GObject.registerClass({
             let message = null;
             if (exception.type === Errors.TodoTxtErrorTypes.FILE_WRITE_PERMISSION_ERROR ||
                 exception.type === Errors.TodoTxtErrorTypes.FILE_WRITE_ERROR) {
-                message = new Message(title, exception.message);
+                message = new Message.MessageDialog(title, exception.message);
             } else {
-                message = new Message(title, _("Unknown error during file write: %(error)").replace(
+                message = new Message.MessageDialog(title, _("Unknown error during file write: %(error)").replace(
                     '%(error)', exception.toString()));
             }
             message.open();
