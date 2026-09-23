@@ -51,8 +51,12 @@ const TodoTxtButton = GObject.registerClass({
         this.groupBy = null;
         this.groupUngrouped = false;
         this.monitor = null;
+        this.monitorId = null;
         this.volumeMonitor = null;
+        this.volumeMonitorIds = [];
         this.linkMonitor = null;
+        this.linkMonitorId = null;
+        this.menuOpenStateId = null;
         this.fileLoaded = false;
         this.enabledExtensions = [];
         this.keepOpenAfterNew = true;
@@ -291,11 +295,6 @@ const TodoTxtButton = GObject.registerClass({
             }
             this._createNewTaskEntry();
             this.menu.addToSection(section, this.newTask);
-            this.menu.connect('open-state-changed', (open) => {
-                if (open) {
-                    this.newTask.grab_key_focus();
-                }
-            });
         }
 
         if (this.showOpenInTextEditor) {
@@ -461,11 +460,9 @@ const TodoTxtButton = GObject.registerClass({
         }
         const gFile = Gio.file_new_for_path(path);
         if (gFile.query_info('standard::is-symlink', Gio.FileQueryInfoFlags.NONE, null).get_is_symlink()) {
-            if (this.linkMonitor !== null) {
-                this.linkMonitor.cancel();
-            }
+            this._cancel_link_monitor();
             this.linkMonitor = gFile.monitor(Gio.FileMonitorFlags.NONE, null);
-            this.linkMonitor.connect('changed', this._linkChanged.bind(this));
+            this.linkMonitorId = this.linkMonitor.connect('changed', this._linkChanged.bind(this));
             return this._get_symlink_target_absolute(gFile);
         }
         return null;
@@ -577,8 +574,18 @@ const TodoTxtButton = GObject.registerClass({
 
     _monitorMounts() {
         this.volumeMonitor = Gio.VolumeMonitor.get();
-        this.volumeMonitor.connect('mount-added', this._mountChanged.bind(this));
-        this.volumeMonitor.connect('mount-removed', this._mountChanged.bind(this));
+        this.volumeMonitorIds = [
+            this.volumeMonitor.connect('mount-added', this._mountChanged.bind(this)),
+            this.volumeMonitor.connect('mount-removed', this._mountChanged.bind(this))
+        ];
+    }
+
+    _stopMonitoringMounts() {
+        if (this.volumeMonitor !== null) {
+            this.volumeMonitorIds.forEach(id => this.volumeMonitor.disconnect(id));
+            this.volumeMonitorIds = [];
+            this.volumeMonitor = null;
+        }
     }
 
     _checkForFile() {
@@ -605,7 +612,7 @@ const TodoTxtButton = GObject.registerClass({
         this.logger.debug(`Monitoring ${fileM.get_path()}`);
         this.monitor = fileM.monitor(Gio.FileMonitorFlags.WATCH_MOUNTS | Gio.FileMonitorFlags.WATCH_MOVES,
             null);
-        this.monitor.connect('changed', this._monitored.bind(this));
+        this.monitorId = this.monitor.connect('changed', this._monitored.bind(this));
         if (this._checkForFile()) {
             this._refresh();
         }
@@ -615,30 +622,48 @@ const TodoTxtButton = GObject.registerClass({
         const menuManager = Main.panel._menus || Main.panel.menuManager;
         menuManager.addMenu(this.menu);
 
+        this.menuOpenStateId = this.menu.connect('open-state-changed', (_menu, open) => {
+            if (open && this.showNewTaskEntry) {
+                this.newTask.grab_key_focus();
+            }
+        });
         this._monitorFile();
         this._monitorMounts();
         this._connectSettingsSignals();
     }
 
-    _cancel_monitors() {
-        if (this.monitor !== null) {
-            if (!this.monitor.cancel()) {
-                this.debug.error('Could not cancel file monitor');
-            }
-            this.monitor = null;
-        }
+    _cancel_link_monitor() {
         if (this.linkMonitor !== null) {
+            this.linkMonitor.disconnect(this.linkMonitorId);
+            this.linkMonitorId = null;
             if (!this.linkMonitor.cancel()) {
-                this.debug.error('Could not cancel link monitor');
+                this.logger.error('Could not cancel link monitor');
             }
             this.linkMonitor = null;
         }
     }
 
+    _cancel_monitors() {
+        if (this.monitor !== null) {
+            this.monitor.disconnect(this.monitorId);
+            this.monitorId = null;
+            if (!this.monitor.cancel()) {
+                this.logger.error('Could not cancel file monitor');
+            }
+            this.monitor = null;
+        }
+        this._cancel_link_monitor();
+    }
+
     disable() {
         const menuManager = Main.panel._menus || Main.panel.menuManager;
         menuManager.removeMenu(this.menu);
+        if (this.menuOpenStateId !== null) {
+            this.menu.disconnect(this.menuOpenStateId);
+            this.menuOpenStateId = null;
+        }
         this._cancel_monitors();
+        this._stopMonitoringMounts();
         global.display.remove_keybinding(openKey);
         this.settings.unregisterCallbacks();
     }
