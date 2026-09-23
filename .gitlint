@@ -1,7 +1,3 @@
 [general]
-contrib=contrib-title-conventional-commits
 regex-style-search=true
 ignore=B6
-
-[contrib-title-conventional-commits]
-types = fix,chore,refactor,docs,feat,test,style,perf,ci
