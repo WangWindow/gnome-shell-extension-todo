@@ -50,7 +50,6 @@ preferences/ui/prefs.xml
 preferences/ui/shortcutEditor.xml
 prefs.js
 README.md
-schemas/gschemas.compiled
 schemas/org.gnome.shell.extensions.TodoTxt.gschema.xml
 settings.json
 stylesheet.css
