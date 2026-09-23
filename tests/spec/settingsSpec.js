@@ -7,7 +7,7 @@ import { Settings } from '../../libs/settings.js';
 
 /* eslint-disable no-magic-numbers */
 describe('settings', () => {
-    beforeEach(function() {
+    beforeEach(async function() {
         const extension = ExtensionUtils.getCurrentExtension();
         this.logger = jasmine.createSpyObj('logger', ['error', 'debug', 'info']);
         this._settingsJSON = GLib.build_filenamev([extension.path, 'tests', 'spec', 'resources', 'test.json']);
@@ -20,7 +20,7 @@ describe('settings', () => {
             logger: this.logger,
             settings: ExtensionUtils.getSettings('org.gnome.shell.extensions.TodoTxt.unit')
         };
-        this.settings = new Settings(parameters);
+        this.settings = await Settings.create(parameters);
     });
 
     afterEach(function() {
@@ -37,25 +37,25 @@ describe('settings', () => {
         this.settings = null;
     });
 
-    it('throws an error when initialized with a non-existing settings file', function() {
+    it('throws an error when initialized with a non-existing settings file', async function() {
         const params = {
             settingsFile: '/bla/this/bla/path/bla/does/bla/not/bla/exist/bla/bla',
             logger: this.logger
         };
 
-        expect(() => new Settings(params)).toThrowError(
+        await expectAsync(Settings.create(params)).toBeRejectedWithError(
             'JsTextFile: trying to load non-existing file /bla/this/bla/path/bla/does/bla/not/bla/exist/bla/bla'
         );
     });
 
-    it('throws an error when initialized with an invalid json file', function() {
+    it('throws an error when initialized with an invalid json file', async function() {
         const invalidSettingsJSON = Helper.makeTemporaryFile('[{foo:bar},{"foo":"bar"}]');
         const params = {
             settingsFile: invalidSettingsJSON.get_path(),
             logger: this.logger
         };
 
-        expect(() => new Settings(params)).toThrowError(
+        await expectAsync(Settings.create(params)).toBeRejectedWithError(
             `${invalidSettingsJSON.get_path()} is not a valid JSON file`);
         FileUtils.deleteGFile(invalidSettingsJSON);
     });

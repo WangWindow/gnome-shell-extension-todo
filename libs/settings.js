@@ -2,7 +2,7 @@ import GLib from 'gi://GLib';
 
 import * as Errors from './errors.js';
 import { Markup } from  './markup.js';
-import { JsTextFile as File } from './jsTextFile.js';
+import { JsTextFile } from './jsTextFile.js';
 import * as Utils from './utils.js';
 
 export class Settings {
@@ -19,17 +19,30 @@ export class Settings {
         } else {
             this.logger = parameters.logger;
         }
-        this._loadedSettings = Utils.getDefaultIfInvalid(this._jsonFileToDictionary(parameters.settingsFile), null);
-        this._flatSettings = this._getFlatSettings();
+        this._settingsFile = parameters.settingsFile;
+        this._loadedSettings = null;
+        this._flatSettings = {};
         this._settings = parameters.settings;
         this._connectedSignals = [];
     }
 
-    _jsonFileToDictionary(settingsFile) {
+    static async create(params, cancellable = null) {
+        const settings = new Settings(params);
+        await settings.load(cancellable);
+        return settings;
+    }
+
+    async load(cancellable = null) {
+        this._loadedSettings = Utils.getDefaultIfInvalid(await this._jsonFileToDictionary(this._settingsFile,
+            cancellable), null);
+        this._flatSettings = this._getFlatSettings();
+    }
+
+    async _jsonFileToDictionary(settingsFile, cancellable) {
         if (settingsFile === undefined) {
             this.logger.error('No settings file defined');
         }
-        const jsonFile = new File(settingsFile, this.logger);
+        const jsonFile = await JsTextFile.load(settingsFile, this.logger, undefined, cancellable);
         try {
             return JSON.parse(jsonFile.lines.join(''));
         } catch (err) {

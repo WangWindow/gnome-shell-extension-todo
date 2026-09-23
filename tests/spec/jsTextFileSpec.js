@@ -18,20 +18,19 @@ describe('jsTextFile initialization', () => {
         }).toThrowError(/JsTextFile: no path specified/);
     });
 
-    it('with an invalid path throws an error', function() {
-        expect(() => {
-            new JsTextFile.JsTextFile('/foo/bar/this/does/not/exist/I/hope', this.logger);
-        }).toThrowError(
-            /JsTextFile: trying to load non-existing file \/foo\/bar\/this\/does\/not\/exist\/I\/hope/
-        );
+    it('with an invalid path throws an error when loaded', async function() {
+        await expectAsync(JsTextFile.JsTextFile.load('/foo/bar/this/does/not/exist/I/hope', this.logger))
+            .toBeRejectedWithError(
+                /JsTextFile: trying to load non-existing file \/foo\/bar\/this\/does\/not\/exist\/I\/hope/
+            );
     });
 });
 
 describe('a normal jsTextFile', () => {
-    beforeEach(function() {
+    beforeEach(async function() {
         this.logger = jasmine.createSpyObj('logger', ['error', 'debug']);
         this._tempFile = Helper.makeTemporaryFile('test1\ntest2\ntest3\n');
-        this.textFile = new JsTextFile.JsTextFile(this._tempFile.get_path(), this.logger);
+        this.textFile = await JsTextFile.JsTextFile.load(this._tempFile.get_path(), this.logger);
     });
 
     afterEach(function() {
@@ -92,10 +91,10 @@ describe('a normal jsTextFile', () => {
 });
 
 describe('a jsTextFile with empty lines', () => {
-    beforeEach(function() {
+    beforeEach(async function() {
         this.logger = jasmine.createSpyObj('logger', ['error', 'debug']);
         this.tempFile = Helper.makeTemporaryFile('test1\n\n\ntest2\n\ntest3\n\n\n');
-        this.textFile = new JsTextFile.JsTextFile(this.tempFile.get_path(), this.logger);
+        this.textFile = await JsTextFile.JsTextFile.load(this.tempFile.get_path(), this.logger);
     });
 
     afterEach(function() {
@@ -108,16 +107,16 @@ describe('a jsTextFile with empty lines', () => {
         expect(this.textFile.lines.join()).toBe('test1,test2,test3');
     });
 
-    it('can be saved with empty lines intact', function() {
-        this.textFile.saveFile(false);
+    it('can be saved with empty lines intact', async function() {
+        expect(await this.textFile.saveFile(false)).toBeTruthy();
         const [ok, content] = this.tempFile.load_contents(null);
 
         expect(ok).toBeTruthy();
         expect(Utils.arrayToString(content)).toEqual('test1\n\n\ntest2\n\ntest3\n\n\n');
     });
 
-    it('can be saved with empty lines removed', function() {
-        this.textFile.saveFile(true);
+    it('can be saved with empty lines removed', async function() {
+        expect(await this.textFile.saveFile(true)).toBeTruthy();
         const [ok, content] = this.tempFile.load_contents(null);
 
         expect(ok).toBeTruthy();

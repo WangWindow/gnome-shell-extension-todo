@@ -6,12 +6,17 @@ import * as Utils from '../../libs/utils.js';
 import { getType as getSettingsType } from '../types/helpers.js'
 
 export class Prefs {
-    constructor(params, prefsWindow) {
-        this.logger = Utils.getDefaultLogger();
-        this.logger.level = Shared.LOG_INFO;
-        params['logger'] = this.logger;
+    static async create(params, prefsWindow) {
+        const logger = Utils.getDefaultLogger();
+        logger.level = Shared.LOG_INFO;
+        params['logger'] = logger;
+        const settings = await Settings.create(params);
+        return new Prefs(params, prefsWindow, settings);
+    }
 
-        this.settings = new Settings(params);
+    constructor(params, prefsWindow, settings) {
+        this.logger = params.logger;
+        this.settings = settings;
         this.builder = Gtk.Builder.new();
         this.builder.add_from_file(`${params.extensionPath}/preferences/ui/prefs.xml`);
         this.window = prefsWindow;

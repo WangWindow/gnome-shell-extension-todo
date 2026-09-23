@@ -4,6 +4,9 @@ import Gio from 'gi://Gio';
 import * as Errors from './errors.js';
 import * as Utils from './utils.js';
 
+Gio._promisify(Gio.File.prototype, 'load_contents_async');
+Gio._promisify(Gio.File.prototype, 'replace_contents_bytes_async', 'replace_contents_finish');
+
 const LINE_NOT_FOUND = -1;
 
 export class JsTextFile {
@@ -14,9 +17,19 @@ export class JsTextFile {
         }
         this.logger.debug(`Creating JsTextFile for path ${path}`);
         this.path = path;
-        this._lines = null;
-        this._loadLines();
+        this._lines = [];
         this.translatorFunction = translatorFunction;
+    }
+
+    static async createEmpty(path) {
+        await Gio.file_new_for_path(path).replace_contents_bytes_async(new GLib.Bytes(new Uint8Array()), null, false,
+            Gio.FileCreateFlags.NONE, null);
+    }
+
+    static async load(path, logger, translatorFunction, cancellable = null) {
+        const textFile = new JsTextFile(path, logger, translatorFunction);
+        await textFile._loadLines(cancellable);
+        return textFile;
     }
 
     // Returns true if file exists, false if not
@@ -29,17 +42,17 @@ export class JsTextFile {
     }
 
     // Loads all lines from the text file
-    _loadLines() {
-        if (!this.exists()) {
-            throw new Errors.IoError(`JsTextFile: trying to load non-existing file ${this.path}`,
-                this.logger.error);
-        }
+    async _loadLines(cancellable) {
         const file = Gio.file_new_for_path(this.path);
-        const [result, contents] = file.load_contents(null);
-        if (!result) {
-            this.logger.error(`Could not read file: ${this.path}`);
-            throw new Errors.IoError(`JsTextFile: trying to load non-existing file ${this.path}`,
-                this.logger.error);
+        let contents = null;
+        try {
+            [contents] = await file.load_contents_async(cancellable);
+        } catch (exception) {
+            if (exception instanceof GLib.Error && exception.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND)) {
+                throw new Errors.IoError(`JsTextFile: trying to load non-existing file ${this.path}`,
+                    this.logger.error);
+            }
+            throw exception;
         }
         let content = Utils.arrayToString(contents);
         const LAST_CHARACTER = -1;
@@ -60,9 +73,9 @@ export class JsTextFile {
     }
 
     // Saves the lines to a file
-    saveFile(removeEmptyLines) {
+    async saveFile(removeEmptyLines) {
         if (!this.exists()) {
-            return;
+            return false;
         }
         if (removeEmptyLines === true) {
             this._removeEmptyLines();
@@ -70,10 +83,13 @@ export class JsTextFile {
         try {
             const lines = this._lines.join('\n');
             // make sure file ends with a newline
-            GLib.file_set_contents(this.path, `${lines}\n`);
+            const bytes = new GLib.Bytes(new TextEncoder().encode(`${lines}\n`));
+            await Gio.file_new_for_path(this.path).replace_contents_bytes_async(bytes, null, false,
+                Gio.FileCreateFlags.NONE, null);
         } catch (exception) {
             throw new Errors.FileWriteError(exception.toString(), this.path, this.logger.error, this.translatorFunction);
         }
+        return true;
     }
 
     _removeEmptyLines() {

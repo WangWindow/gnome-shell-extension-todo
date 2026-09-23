@@ -57,6 +57,10 @@ const TodoTxtButton = GObject.registerClass({
         this.linkMonitor = null;
         this.linkMonitorId = null;
         this.menuOpenStateId = null;
+        this.newTask = null;
+        this._queue = Promise.resolve();
+        this._cancellable = new Gio.Cancellable();
+        this._disabled = false;
         this.fileLoaded = false;
         this.enabledExtensions = [];
         this.keepOpenAfterNew = true;
@@ -99,8 +103,6 @@ const TodoTxtButton = GObject.registerClass({
         this.add_child(this.topbar);
 
         this._installShortcuts();
-
-        this._refresh();
     }
 
     getNbOfUnarchivedTasks() {
@@ -150,35 +152,35 @@ const TodoTxtButton = GObject.registerClass({
                 this.topbar.update({
                     busy: true
                 });
-                this.completeTask(taskToComplete);
+                this._enqueue(() => this.completeTask(taskToComplete));
             },
             archiveAction: (taskToArchive) => {
                 this.topbar.update({
                     busy: true
                 });
-                this.archiveTask(taskToArchive);
+                this._enqueue(() => this.archiveTask(taskToArchive));
             },
             deleteAction: (taskToDelete) => {
                 this.topbar.update({
                     busy: true
                 });
-                this.removeTask(taskToDelete);
+                this._enqueue(() => this.removeTask(taskToDelete));
             },
             editAction: (oldTask, newTask) => {
-                this.modifyTask(oldTask, newTask, true);
+                this._enqueue(() => this.modifyTask(oldTask, newTask, true));
             },
             priorityAction: (taskToModify, up) => {
                 this.topbar.update({
                     busy: true
                 });
-                this.modifyTaskPriority(taskToModify, up);
+                this._enqueue(() => this.modifyTaskPriority(taskToModify, up));
             }
         };
         return new TodoMenuItem(task, this.settings, actions);
     }
 
     _initSettings(params) {
-        this.settings = new Settings(params);
+        this.settings = params.todoTxtSettings;
     }
 
     _loadSettings() {
@@ -259,26 +261,41 @@ const TodoTxtButton = GObject.registerClass({
         }
     }
 
-    _refresh() {
-        // Clear
-        this.menu.removeAll();
-        this.menu.clearSection('top');
-        this.menu.clearSection('bottom');
+    _enqueue(operation) {
+        this._queue = this._queue.then(() => (this._disabled ? false : operation())).catch(exception => {
+            console.error('todo.txt:', exception);
+            return false;
+        });
+        return this._queue;
+    }
 
+    _refresh() {
+        return this._enqueue(() => this._reload());
+    }
+
+    async _reload() {
         let todoFile = null;
         // Sync
         try {
-            todoFile = new JsTextFile.JsTextFile(this.todofile, this.logger);
+            todoFile = await JsTextFile.JsTextFile.load(this.todofile, this.logger, _, this._cancellable);
         } catch (exception) { // eslint-disable-line no-unused-vars
+            if (this._disabled) {
+                return false;
+            }
             this.logger.info('File could not be read, showing \'no file\' menu');
             this._createNoFileMenu('todo.txt');
             return false;
         }
-
-        this.decorator.addLoggingToNamespace(todoFile);
-        if (!todoFile.exists()) {
+        if (this._disabled) {
             return false;
         }
+
+        this.decorator.addLoggingToNamespace(todoFile);
+
+        this.menu.removeAll();
+        this.menu.clearSection('top');
+        this.menu.clearSection('bottom');
+        this.newTask = null;
 
         this._loadExtensions();
 
@@ -305,7 +322,7 @@ const TodoTxtButton = GObject.registerClass({
             this.menu.addToSection('bottom', new OpenPreferencesEntry(this));
         }
 
-        if (this.menu.isOpen) {
+        if (this.menu.isOpen && this.newTask !== null) {
             this.newTask.grab_key_focus();
         }
         return true;
@@ -449,9 +466,7 @@ const TodoTxtButton = GObject.registerClass({
     }
 
     _linkChanged() {
-        if (this._monitorFile()) {
-            this._refresh();
-        }
+        this._monitorFile();
     }
 
     _create_link_monitor_if_necessary(path) {
@@ -495,11 +510,18 @@ const TodoTxtButton = GObject.registerClass({
         return false;
     }
 
+    _createEmptyFileForSetting(file, setting) {
+        JsTextFile.JsTextFile.createEmpty(file).then(() => {
+            this.settings.set(setting, file);
+        }).catch(exception => {
+            console.error(`todo.txt: could not create ${file}`, exception);
+        });
+    }
+
     _createDefaultFileOrReuseExisting(path, fileName, setting) {
         const file = GLib.build_filenamev([path, fileName]);
         if (!this._fileExists(file)) {
-            GLib.file_set_contents(file, '');
-            this.settings.set(setting, file);
+            this._createEmptyFileForSetting(file, setting);
             return;
         }
         const useExistingButton = new MultiButtonDialog.ButtonMapping(_("Use existing file"), null,
@@ -510,8 +532,7 @@ const TodoTxtButton = GObject.registerClass({
         const overwriteExistingButton = new MultiButtonDialog.ButtonMapping(_("Create new file"), null,
             () => {
                 this.logger.debug('Creating new file');
-                GLib.file_set_contents(file, '');
-                this.settings.set(setting, file);
+                this._createEmptyFileForSetting(file, setting);
             });
         const openSettingsButton = new MultiButtonDialog.ButtonMapping(_("Open settings"), Clutter.Return,
             () => {
@@ -554,22 +575,21 @@ const TodoTxtButton = GObject.registerClass({
         this.menu.removeAll();
         this.menu.clearSection('top');
         this.menu.clearSection('bottom');
+        this.newTask = null;
         this.menu.addMenuItem(errorItem);
         this.menu.addMenuItem(chooseItem);
         this.menu.addMenuItem(createItem);
     }
 
     _monitored() {
-        if (this._checkForFile()) {
-            this._refresh();
-        }
+        this._checkForFile();
+        this._refresh();
     }
 
     _mountChanged() {
         this.logger.debug('Mount changed, checking if file exists');
-        if (this._checkForFile()) {
-            this._refresh();
-        }
+        this._checkForFile();
+        this._refresh();
     }
 
     _monitorMounts() {
@@ -589,21 +609,17 @@ const TodoTxtButton = GObject.registerClass({
     }
 
     _checkForFile() {
-        try {
-            const jsTextFile = new JsTextFile.JsTextFile(this.todofile, this.logger);
-            this.decorator.addLoggingToNamespace(jsTextFile);
-            this.logger.debug(`File found: ${this.todofile}`);
-            if (this.fileLoaded === false) {
-                this._create_link_monitor_if_necessary(this.todofile);
-            }
-            this.fileLoaded = true;
-            return true;
-        } catch (exception) { // eslint-disable-line no-unused-vars
-            this.logger.info('File could not be monitored, showing \'no file\' menu');
-            this._createNoFileMenu('todo.txt');
+        if (!Utils.isValid(this.todofile) || !this._fileExists(this.todofile)) {
+            this.logger.info('File could not be monitored');
             this.fileLoaded = false;
             return false;
         }
+        this.logger.debug(`File found: ${this.todofile}`);
+        if (this.fileLoaded === false) {
+            this._create_link_monitor_if_necessary(this.todofile);
+        }
+        this.fileLoaded = true;
+        return true;
     }
 
     _monitorFile() {
@@ -613,9 +629,8 @@ const TodoTxtButton = GObject.registerClass({
         this.monitor = fileM.monitor(Gio.FileMonitorFlags.WATCH_MOUNTS | Gio.FileMonitorFlags.WATCH_MOVES,
             null);
         this.monitorId = this.monitor.connect('changed', this._monitored.bind(this));
-        if (this._checkForFile()) {
-            this._refresh();
-        }
+        this._checkForFile();
+        this._refresh();
     }
 
     enable() {
@@ -623,7 +638,7 @@ const TodoTxtButton = GObject.registerClass({
         menuManager.addMenu(this.menu);
 
         this.menuOpenStateId = this.menu.connect('open-state-changed', (_menu, open) => {
-            if (open && this.showNewTaskEntry) {
+            if (open && this.newTask !== null) {
                 this.newTask.grab_key_focus();
             }
         });
@@ -656,6 +671,8 @@ const TodoTxtButton = GObject.registerClass({
     }
 
     disable() {
+        this._disabled = true;
+        this._cancellable.cancel();
         const menuManager = Main.panel._menus || Main.panel.menuManager;
         menuManager.removeMenu(this.menu);
         if (this.menuOpenStateId !== null) {
@@ -679,11 +696,7 @@ const TodoTxtButton = GObject.registerClass({
 
     onTodoFileChanged() {
         this._loadSettings();
-        this._cancel_monitors();
-        if (this._monitorFile()) {
-            this._refresh();
-
-        }
+        this._monitorFile();
     }
 
     onParamChanged(_self, key) {
@@ -752,7 +765,7 @@ const TodoTxtButton = GObject.registerClass({
         this._loadSettings();
     }
 
-    removeTask(task) {
+    async removeTask(task) {
         const index = this.tasks.indexOf(task);
         if (index === -1) {
             this.logger.debug('Task not found');
@@ -764,18 +777,20 @@ const TodoTxtButton = GObject.registerClass({
     }
 
     addTask(task) {
-        if (this.addCreationDate) {
-            task.date = new Date();
-        }
-        if (this.insertTaskAtTop === true) {
-            this.tasks.unshift(task);
-        } else {
-            this.tasks.push(task);
-        }
-        return this.saveTasksToFile();
+        return this._enqueue(() => {
+            if (this.addCreationDate) {
+                task.date = new Date();
+            }
+            if (this.insertTaskAtTop === true) {
+                this.tasks.unshift(task);
+            } else {
+                this.tasks.push(task);
+            }
+            return this.saveTasksToFile();
+        });
     }
 
-    modifyTask(oldTask, newTask, save) {
+    async modifyTask(oldTask, newTask, save) {
         const index = this.tasks.indexOf(oldTask);
         if (index === -1) {
             this.logger.debug('Task not found');
@@ -800,7 +815,7 @@ const TodoTxtButton = GObject.registerClass({
         }
     }
 
-    completeTask(task) {
+    async completeTask(task) {
         const doneTask = new TodoTxtItem(task.toString(), this.enabledExtensions);
         this.decorator.addLoggingToNamespace(doneTask);
         doneTask.complete = true;
@@ -809,7 +824,7 @@ const TodoTxtButton = GObject.registerClass({
             this._modifyTaskPriorityOnComplete(doneTask);
         }
         // Modify tasks list, but don't save yet
-        if (!this.modifyTask(task, doneTask, false)) {
+        if (!await this.modifyTask(task, doneTask, false)) {
             return false;
         }
         // If autoarchive is on, archive task and save both files
@@ -820,21 +835,24 @@ const TodoTxtButton = GObject.registerClass({
         return this.saveTasksToFile();
     }
 
-    archiveTask(task) {
+    async archiveTask(task) {
         if (!task.complete) {
             this.logger.debug('archiveTask: trying to archive task that is not done');
             return false;
         }
         try {
-            const jsTextFile = new JsTextFile.JsTextFile(this.donefile, this.logger);
+            const jsTextFile = await JsTextFile.JsTextFile.load(this.donefile, this.logger, _, this._cancellable);
 
             this.decorator.addLoggingToNamespace(jsTextFile);
             if (!jsTextFile.addLine(task.toString(), this.insertTaskAtTop)) {
                 this.logger.debug('Could not add task to done file');
             }
-            jsTextFile.saveFile(true);
-            return this.removeTask(task);
+            await jsTextFile.saveFile(true);
+            return await this.removeTask(task);
         } catch (exception) {
+            if (this._disabled) {
+                return false;
+            }
             const title = _("Error writing file");
             let message = null;
             if (exception.type === Errors.TodoTxtErrorTypes.FILE_WRITE_PERMISSION_ERROR ||
@@ -873,16 +891,16 @@ const TodoTxtButton = GObject.registerClass({
 
     }
 
-    modifyTaskPriority(task, higher) {
+    async modifyTaskPriority(task, higher) {
         const newTask = new TodoTxtItem(task.toString(), this.enabledExtensions);
         this.decorator.addLoggingToNamespace(newTask);
         this.logger.debug(`Modify${task.toString()}, higher:${higher}`);
         newTask.priority = this._traverseChars(task.priority, higher);
-        return this.modifyTask(task, newTask, true);
+        return await this.modifyTask(task, newTask, true);
     }
 
-    saveTasksToFile() {
-        const jsTextFile = new JsTextFile.JsTextFile(this.todofile, this.logger);
+    async saveTasksToFile() {
+        const jsTextFile = new JsTextFile.JsTextFile(this.todofile, this.logger, _);
         this.decorator.addLoggingToNamespace(jsTextFile);
         const textArray = [];
         for (let i = 0; i < this.tasks.length; i++) {
@@ -890,8 +908,11 @@ const TodoTxtButton = GObject.registerClass({
         }
         jsTextFile.lines = textArray;
         try {
-            return jsTextFile.saveFile(true);
+            return await jsTextFile.saveFile(true);
         } catch (exception) {
+            if (this._disabled) {
+                return false;
+            }
             const title = _("Error writing file");
             let message = null;
             if (exception.type === Errors.TodoTxtErrorTypes.FILE_WRITE_PERMISSION_ERROR ||
@@ -929,16 +950,32 @@ export class TodoTxtManager {
     constructor() {
         this._button = null;
         this._logger = null;
+        this._cancellable = null;
     }
 
     enable(params) {
         this._logger = Utils.getDefaultLogger();
+        this._cancellable = new Gio.Cancellable();
 
         const parameters = Object.assign({
             logger: this._logger
         }, params);
-        print(parameters.logger)
-        this._button = new TodoTxtButton(parameters);
+        this._createButton(parameters, this._cancellable).catch(exception => {
+            if (!(exception instanceof GLib.Error && exception.matches(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED))) {
+                console.error('todo.txt: could not load settings', exception);
+            }
+        });
+    }
+
+    async _createButton(parameters, cancellable) {
+        const settings = await Settings.create(parameters, cancellable);
+        // disable() may have been called while the settings were loading
+        if (cancellable.is_cancelled()) {
+            return;
+        }
+        this._button = new TodoTxtButton(Object.assign({
+            todoTxtSettings: settings
+        }, parameters));
         const decorator = new Decorator();
         decorator.logger = this._logger.flow;
         decorator.addLoggingToNamespace(this._button);
@@ -947,6 +984,10 @@ export class TodoTxtManager {
     }
 
     disable() {
+        if (this._cancellable !== null) {
+            this._cancellable.cancel();
+            this._cancellable = null;
+        }
         if (this._button !== null) {
             this._button.disable();
         }

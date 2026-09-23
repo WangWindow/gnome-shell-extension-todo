@@ -2,7 +2,7 @@ import { Prefs } from './preferences/libs/prefs.js';
 import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 export default class TodoTxtExtensionPreferences extends ExtensionPreferences {
-    fillPreferencesWindow(window) {
+    async fillPreferencesWindow(window) {
         const schema = 'org.gnome.shell.extensions.TodoTxt'
         const params = {
             settingsFile: `${this.path}/settings.json`,
@@ -10,7 +10,7 @@ export default class TodoTxtExtensionPreferences extends ExtensionPreferences {
             settings: this.getSettings(schema),
             extensionPath: this.path
         }
-        const prefs = new Prefs(params, window);
+        const prefs = await Prefs.create(params, window);
         window.search_enabled = true;
         prefs.fillPreferencesWindow(window);
     }
