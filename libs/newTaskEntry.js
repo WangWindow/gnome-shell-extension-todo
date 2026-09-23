@@ -1,4 +1,3 @@
-import Clutter from 'gi://Clutter';
 import GObject from 'gi://GObject';
 import St from 'gi://St';
 import {PopupBaseMenuItem} from 'resource:///org/gnome/shell/ui/popupMenu.js';
@@ -24,24 +23,21 @@ export const NewTaskEntry = GObject.registerClass({
         const tasksMenu = manager.menu;
         const entryNewTask = this.stEntry.clutter_text;
 
-        entryNewTask.connect('key-press-event', (origin, event) => {
-            const symbol = event.get_key_symbol();
-            if (symbol === Clutter.KEY_Return || symbol === Clutter.KEY_KP_Enter || symbol === Clutter.KEY_ISO_Enter) {
-                const text = origin.get_text();
-                origin.set_text('');
-                if (!manager.keepOpenAfterNew) {
-                    tasksMenu.close();
-                }
-                if (text === '') {
-                    return;
-                }
-                manager.topbar.update({
-                    busy: true
-                });
-                const newTask = new window.TodoTxtItem(text, this.enabledExtensions);
-                manager.decorator.addLoggingToNamespace(newTask);
-                manager.addTask(newTask);
+        entryNewTask.connect('activate', origin => {
+            const text = origin.get_text();
+            origin.set_text('');
+            if (!manager.keepOpenAfterNew) {
+                tasksMenu.close();
             }
+            if (text === '') {
+                return;
+            }
+            manager.topbar.update({
+                busy: true
+            });
+            const newTask = new window.TodoTxtItem(text, this.enabledExtensions);
+            manager.decorator.addLoggingToNamespace(newTask);
+            manager.addTask(newTask);
         });
         this.add_child(this.stEntry);
     }

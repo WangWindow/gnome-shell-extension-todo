@@ -129,16 +129,19 @@ export const TodoMenuItem = GObject.registerClass({
         this.label.clutter_text.set_ellipsize(this._convertEllipsizeMode(this.ellipsizeMode));
         this.label.set_reactive(true);
         if (expansionMode === Shared.TASK_EXPAND_SCROLL || expansionMode === Shared.TASK_EXPAND_BOTH) {
-            this.label.connect('scroll-event', (_o, e) => {
-                if (e.get_scroll_direction() === Clutter.ScrollDirection.UP) {
+            const scrollController = new Clutter.ScrollController({
+                flags: Clutter.ScrollControllerFlags.SCROLL_VERTICAL | Clutter.ScrollControllerFlags.DISCRETE
+            });
+            scrollController.connect('scroll', (_controller, _sprite, _source, _dx, dy) => {
+                if (dy < 0) {
                     this.contractLabel();
                     return;
                 }
-                if (e.get_scroll_direction() === Clutter.ScrollDirection.DOWN) {
+                if (dy > 0) {
                     this.expandLabel();
-
                 }
             });
+            this.label.add_action(scrollController);
         }
         // Preserve existing styles and add max-width
        const currentStyle = this.label.get_style() || '';
@@ -472,19 +475,19 @@ export const TodoMenuItem = GObject.registerClass({
             this.exitEditMode();
         });
         this.editTask.connect('secondary-icon-clicked', () => this.exitEditMode());
-        this.editTask.clutter_text.connect('key-press-event', (_actor, event) => {
-            const symbol = event.get_key_symbol();
-            if (symbol === Clutter.KEY_Return || symbol === Clutter.KEY_KP_Enter || symbol ===
-                Clutter.KEY_ISO_Enter) {
-                this.taskActions.editAction(oldTask, new JsTodo.TodoTxtItem(this.editTask.get_text()));
-                return Clutter.EVENT_STOP;
-            }
+        this.editTask.clutter_text.connect('activate', () => {
+            this.taskActions.editAction(oldTask, new JsTodo.TodoTxtItem(this.editTask.get_text()));
+        });
+        const keyController = new Clutter.KeyController();
+        keyController.connect('key-press', () => {
+            const [, symbol] = keyController.get_key();
             if (symbol === Clutter.KEY_Escape) {
                 this.exitEditMode();
                 return Clutter.EVENT_STOP;
             }
             return Clutter.EVENT_PROPAGATE;
         });
+        this.editTask.clutter_text.add_action(keyController);
         const EDIT_TASK_FIELD_POSITION = 1;
         this.actor.insert_child_at_index(this.editTask, EDIT_TASK_FIELD_POSITION);
         this.grabHelper.grab({
