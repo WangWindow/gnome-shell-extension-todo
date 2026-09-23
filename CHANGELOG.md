@@ -1,5 +1,9 @@
 # Changelog
 
+# v55
+
+- Make compatible with Gnome Shell 51
+
 # v54
 
 - Make compatible with Gnome Shell 50
