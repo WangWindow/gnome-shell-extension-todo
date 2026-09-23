@@ -1,5 +1,10 @@
 # Changelog
 
+# v56
+
+- Fix shaxli warnings
+- Make file IO async
+
 # v55
 
 - Make compatible with Gnome Shell 51
