@@ -1,3 +1,4 @@
-schemas
-.coverage
 node_modules
+.coverage
+schemas/gschemas.compiled
+*.zip

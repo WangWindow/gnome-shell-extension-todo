@@ -1,50 +1,44 @@
 import GObject from 'gi://GObject';
 import St from 'gi://St';
-import {PopupBaseMenuItem} from 'resource:///org/gnome/shell/ui/popupMenu.js';
-import '../third_party/jsTodoTxt/jsTodoTxt.js';
-import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
+
+import { PopupBaseMenuItem } from 'resource:///org/gnome/shell/ui/popupMenu.js';
+import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 export const NewTaskEntry = GObject.registerClass({
-    GTypeName: 'NewTaskEntry'
+    GTypeName: 'NewTaskEntry',
 }, class extends PopupBaseMenuItem {
-    _init(manager, params) {
-        // eslint-disable-next-line no-restricted-syntax
-        super._init(params);
-        this.stEntry = new St.Entry({
+    _init(manager) {
+        super._init({
+            activate: false,
+            hover: false,
+            can_focus: false,
+        });
+        this.remove_style_class_name('popup-inactive-menu-item');
+        this.add_style_class_name('todo-new-task');
+
+        this._manager = manager;
+        this._entry = new St.Entry({
             name: 'newTaskEntry',
-            hint_text: _("New task…"),
-            track_hover: true,
-            can_focus: true
+            hint_text: _('New task…'),
+            can_focus: true,
+            x_expand: true,
         });
+        this._entry.add_style_class_name('todo-new-task-entry');
+        this.add_child(this._entry);
 
-        this.add_style_class_name('newTaskSection');
-        this.stEntry.add_style_class_name('newTaskEntry');
+        this._entry.clutter_text.connect('activate', () => this._submit());
+    }
 
-        const tasksMenu = manager.menu;
-        const entryNewTask = this.stEntry.clutter_text;
+    _submit() {
+        const text = this._entry.get_text().trim();
+        if (text === '')
+            return;
 
-        entryNewTask.connect('activate', origin => {
-            const text = origin.get_text();
-            origin.set_text('');
-            if (!manager.keepOpenAfterNew) {
-                tasksMenu.close();
-            }
-            if (text === '') {
-                return;
-            }
-            manager.topbar.update({
-                busy: true
-            });
-            const newTask = new window.TodoTxtItem(text, this.enabledExtensions);
-            manager.decorator.addLoggingToNamespace(newTask);
-            manager.addTask(newTask);
-        });
-        this.add_child(this.stEntry);
+        this._entry.set_text('');
+        this._manager.addTask(text);
     }
 
     grab_key_focus() {
-        this.stEntry.grab_key_focus();
+        this._entry.grab_key_focus();
     }
 });
-
-/* vi: set expandtab tabstop=4 shiftwidth=4: */

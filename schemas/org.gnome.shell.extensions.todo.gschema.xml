@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="todotxt">
+  <schema id="org.gnome.shell.extensions.todo" path="/org/gnome/shell/extensions/todo/">
+    <key name="todotxt-location" type="s">
+      <default>'~/.local/share/todo.txt/todo.txt'</default>
+      <summary>Location of the todo.txt file</summary>
+      <description>Path to the file containing active tasks in todo.txt format.</description>
+    </key>
+    <key name="donetxt-location" type="s">
+      <default>'~/.local/share/todo.txt/done.txt'</default>
+      <summary>Location of the done.txt file</summary>
+      <description>Path to the file containing completed and archived tasks.</description>
+    </key>
+    <key name="auto-archive" type="b">
+      <default>false</default>
+      <summary>Archive completed tasks automatically</summary>
+      <description>Move a task to done.txt as soon as it is marked as completed.</description>
+    </key>
+    <key name="show-done" type="b">
+      <default>true</default>
+      <summary>Show completed tasks</summary>
+      <description>Show completed tasks that have not been archived yet.</description>
+    </key>
+    <key name="add-creation-date" type="b">
+      <default>false</default>
+      <summary>Add a creation date to new tasks</summary>
+      <description>Prefix new tasks with the current date in YYYY-MM-DD format.</description>
+    </key>
+    <key name="confirm-delete" type="b">
+      <default>true</default>
+      <summary>Confirm before deleting a task</summary>
+      <description>Show a confirmation dialog before a task is deleted.</description>
+    </key>
+    <key name="keep-open-after-new" type="b">
+      <default>true</default>
+      <summary>Keep the menu open after adding a task</summary>
+      <description>Keep the task menu open and focus the new task entry after a task is added.</description>
+    </key>
+    <key name="task-insert-location" type="i">
+      <default>0</default>
+      <summary>Where to insert new tasks</summary>
+      <description>0 inserts at the bottom of todo.txt, 1 inserts at the top.</description>
+      <range min="0" max="1"/>
+    </key>
+    <key name="open-key" type="as">
+      <default>['&lt;Super&gt;t']</default>
+      <summary>Shortcut to open the task list</summary>
+      <description>Accelerator used to open the task menu.</description>
+    </key>
+    <key name="show-new-task-entry" type="b">
+      <default>true</default>
+      <summary>Show the new task entry</summary>
+      <description>Show an entry field for creating new tasks inside the menu.</description>
+    </key>
+    <key name="show-done-button" type="b">
+      <default>true</default>
+      <summary>Show the done/archive button</summary>
+      <description>Show a button to complete active tasks or archive completed tasks.</description>
+    </key>
+    <key name="show-delete-button" type="b">
+      <default>true</default>
+      <summary>Show the delete button</summary>
+      <description>Show a button to delete a task.</description>
+    </key>
+    <key name="show-edit-button" type="b">
+      <default>true</default>
+      <summary>Show the edit button</summary>
+      <description>Show a button to edit a task in place.</description>
+    </key>
+    <key name="show-open-in-text-editor" type="b">
+      <default>false</default>
+      <summary>Show "Open in text editor"</summary>
+      <description>Show a menu entry that opens todo.txt in the default text editor.</description>
+    </key>
+    <key name="show-open-preferences" type="b">
+      <default>true</default>
+      <summary>Show "Preferences"</summary>
+      <description>Show a menu entry that opens the extension preferences.</description>
+    </key>
+    <key name="show-status-icon" type="b">
+      <default>true</default>
+      <summary>Show the panel icon</summary>
+      <description>Show an icon in the top bar.</description>
+    </key>
+    <key name="show-task-count" type="b">
+      <default>true</default>
+      <summary>Show the task count</summary>
+      <description>Show the number of unfinished tasks next to the panel icon.</description>
+    </key>
+    <key name="order-by-priority" type="b">
+      <default>true</default>
+      <summary>Order tasks by priority</summary>
+      <description>Display tasks with a priority before tasks without one. The file itself is not reordered.</description>
+    </key>
+  </schema>
+</schemalist>

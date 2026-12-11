@@ -1,137 +1,90 @@
-# todo.txt gnome-shell extension
+# Todo.txt GNOME Shell extension
 
-<!-- vim-markdown-toc GitLab -->
+A small, self-contained [todo.txt](http://todotxt.org/) manager for GNOME Shell.
 
-- [Supported features](#supported-features)
-- [Known issues/missing features](#known-issuesmissing-features)
-- [Screenshots](#screenshots)
-- [Installation](#installation)
-  - [Gnome extensions webpage](#gnome-extensions-webpage)
-  - [AUR](#aur)
-  - [From source](#from-source)
-- [Contributing](#contributing)
-- [Credits](#credits)
-- [Licence](#licence)
+The extension stores tasks in a plain text file using todo.txt syntax. There are
+no runtime dependencies, no git submodules, and no Python build tools.
 
-<!-- vim-markdown-toc -->
+## Features
 
-This extension enables you to manage your [todo.txt](http://todotxt.org/ "Todo.txt homepage") file from gnome-shell.
+- Add, edit, complete, archive and delete tasks.
+- Priority parsing and optional priority sorting.
+- Projects (`+project`) and contexts (`@context`) are kept in the task text.
+- Creation and completion dates in `YYYY-MM-DD` format.
+- Optional automatic archiving to `done.txt`.
+- Optional file watcher: changes made in a text editor show up in the menu.
+- Configurable shortcut (`Super+T` by default).
+- Native libadwaita preferences page.
 
-## Supported features
+The menu only changes the task text file. It does not rewrite task order, and
+unknown tokens in a task are preserved.
 
-- Adding new tasks
-- Marking tasks as completed
-- Deleting tasks (optionally with confirmation dialog)
-- Show tasks grouped by projects or contexts
-- Auto-archive of done tasks to done.txt
-- Tasks are sorted by priority
-- Done but not archived tasks are shown in italic text and include "archive" button
-- Editing tasks
-- Changes in todo.txt file via other ways are reflected in the extension
-- Tasks can be shown in a specific style, based on the priority
-- URLs in tasks can be opened in the default browser by clicking on them
+## Install
 
-## Known issues/missing features
+Requirements:
 
-- Task priority is not shown (but is considered for sorting)
-- There is no possibility to show archived tasks
-- …
+- GNOME Shell 45–51
+- `glib-compile-schemas`
+- `node` only for the optional syntax check (`make check`)
 
-## Screenshots
+```sh
+git clone <this repository>
+cd gnome-shell-extension-todo
+make install
+gnome-extensions enable todo@choco2233
+```
 
-- Ungrouped mode
-- Some tasks with projects and/or contexts
-- One task with high priority
-- One task with an URL, shown with default gnome theme color for URLs
+On Wayland, log out and back in after installing, then enable the extension.
 
-![Ungrouped todo.txt screenshot](https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension/raw/master/images/basic.png "Todo.txt in ungrouped mode")
+The extension is installed to:
 
-- Grouped by projects
-- Ungrouped tasks not in a separate group
-- Custom URL color
-- Custom top bar display
-- Different color and style based on task priority
-- Projects label hidden
-- Long tasks are truncated
-- Buttons to change priority
+```text
+~/.local/share/gnome-shell/extensions/todo@choco2233
+```
 
-![Grouped todo.txt screenshot](https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension/raw/master/images/advanced.png "Todo.txt with advanced settings")
+To build a distributable zip:
 
-Preferences:
+```sh
+make pack
+```
 
-![Preferences screenshot](https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension/raw/master/images/preferences.png "Todo.txt preferences")
+## Configuration
 
-## Installation
+Open the extension preferences from the panel menu or with:
 
-### Gnome extensions webpage
+```sh
+gnome-extensions prefs todo@choco2233
+```
 
-This the preferred way for most systems, go to [the Gnome extensions web page](https://extensions.gnome.org/extension/570/todotxt/) and click the on/off switch.
+Default files:
 
-### AUR
+```text
+~/.local/share/todo.txt/todo.txt
+~/.local/share/todo.txt/done.txt
+```
 
-This extension has been packaged for [Arch Linux](https://archlinux.org) by otaj. Two versions are available in the AUR: [the
-latest release](https://aur.archlinux.org/packages/gnome-shell-extension-todotxt/) or [the (potentially unstable!) git
-version](https://aur.archlinux.org/packages/gnome-shell-extension-todotxt-git/)
+If no todo.txt file exists, open the menu and choose **Create todo.txt and
+done.txt in …**, or select an existing file in preferences.
 
-### From source
+## Todo.txt syntax
 
-- Obtain the source code, either by cloning the repository or by downloading a tarball from [the GitLab page](https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension/)
-- Extract, copy or move the code to the directory ~/.local/share/gnome-shell/extensions/todo.txt@bart.libert.gmail.com
-  *Note: only this directory name will work, so pay attention*
-- Make sure the following dependencies are installed on your system:
-  - glib-compile-schemas (In Debian, this is provided by the package libglib2.0-bin, check your distro's documentation for the correct package for your case)
-  - python
-  - The python modules mentioned in the file requirements.txt (If you use pip, you can do pip install -r requirements.txt). Note that additional requirements might be necessary for these. This depends on your system, so it's hard to provide a complete list (a web search engine like [google](https://encrypted.google.com) or [duckduckgo](https://duckduckgo.com) might help you if necessary), but some examples include:
-    - For debian testing: libxml2-dev, libxslt-dev, zlib1g-dev
-    - For Fedora 25: redhat-rpm-config
-- Run "make install"
-- Enable the extension with gnome-tweak-tool
-- Configure the extension with gnome-shell-extension-preferences
+```text
+(A) 2026-12-11 Write the report +work @desk
+x 2026-12-11 2026-12-10 Call the dentist
+```
 
-## Contributing
+- `(A)` is a priority, from `A` (highest) to `Z` (lowest).
+- `+project` and `@context` are ordinary task text tokens.
+- A completed task starts with `x` followed by its completion date.
+- The first date on an unfinished task is treated as its creation date.
 
-If you want to contribute to the extension, you have several options:
+## Notes
 
-- Use the extension and report bugs or requests for new features at the [issue tracker](https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension/issues)
-- Contribute code by forking the repo at the [homepage](https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension) and
-  issuing a merge request
-- Translate the extension by going to [weblate](https://hosted.weblate.org/engage/todo-txt-gnome-shell-extension/)
-
-## Credits
-
-This extension uses the following libraries:
-
-- [jsTodoTxt](https://github.com/jmhobbs/jsTodoTxt) by John Hobbs
-- [JavaScript Expression Evaluator](https://github.com/silentmatt/js-expression-eval) by Matthew Crumley
-- [timeframejs](https://github.com/johnsonfash/timeframejs) by Johnson Fash
-
-Parts of this extension are based on:
-
-- [Todo list](https://extensions.gnome.org/extension/162/todo-list/) by bsaleil
-- [SettingsCenter](https://extensions.gnome.org/extension/341/settingscenter/) by Xes
-- [Night Theme Switcher](https://nightthemeswitcher.romainvigier.fr/) by Romain Vigier
-
-Additional code was contributed by:
-
-- Adam Schmalhofer
-- Nneko Branche
-- Larissa Reis
-- Vladislav Svitlichniy
-- ell nix
-- Jonatan Hatakeyama Zeidler
-- LeonardNJU
-
-Thanks to all translators!
-
-Interface mock-ups:
-Stephen Michel
-
-Packaging:
-
-- otaj (Arch Linux)
-
-Thank you!
+This project is a refactor of the original
+[todo.txt GNOME Shell extension](https://gitlab.com/todo.txt-gnome-shell-extension/todo-txt-gnome-shell-extension)
+by Bart Libert and contributors. The todo.txt format itself is maintained by
+the todo.txt community.
 
 ## Licence
 
-This code is released under GPLv2+
+GPL-2.0-or-later. See [COPYING](COPYING).

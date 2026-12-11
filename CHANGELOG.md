@@ -1,5 +1,15 @@
 # Changelog
 
+# v57
+
+- Rename extension UUID to `todo@choco2233`
+- Replace the git submodules with a small built-in todo.txt parser
+- Replace the Python-generated settings system with a handwritten GSettings schema and native libadwaita preferences
+- Remove Docker, GitLab CI and Jasmine test infrastructure
+- Keep the core todo.txt workflow: add, edit, complete, archive and delete tasks, priorities, projects and contexts
+- Remove grouping, URL highlighting, top bar expression templates and complex style settings
+- Fix the IBus candidate popup being hidden behind the task menu
+
 # v56
 
 - Fix shaxli warnings
